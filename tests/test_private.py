@@ -43,6 +43,9 @@ class Original(unittest.TestCase):
             folder = Path(temporary(self))
             g = generate.Generator(p, folder, recovered).run()
             self.assertEqual(g.fallback, [])
+            if recovered:
+                for f in folder.glob("*.asm"):
+                    self.assertEqual(f.read_text(), (ROOT / "src/gen" / f.name).read_text(), f"{f.name}: run `make analyze`")
             objects = [assemble(folder, f.stem, f.read_text()) for f in sorted(folder.glob("*.asm"))]
             objects.append(assemble(folder, "stack_segment", (ROOT / "src/asm/stack.asm").read_text()))
             exe, _ = omflink.link(objects, json.loads((ROOT / "config/link.json").read_text()))

@@ -54,7 +54,7 @@ def main():
         files.add((s, o, int(end, 16)))
         (recovered if method == "asm" else pascal).update(dict.fromkeys(symbols.split(), file))
 
-    generated = json.loads((ROOT / "build/gen/generate.json").read_text())["counts"]
+    generated = json.loads((ROOT / "src/gen/generate.json").read_text())["counts"]
     built = mz.parse((ROOT / "build/1-095.EXE").read_bytes())
     wrong, _ = verify.compare(built, json.loads((ROOT / "target.json").read_text()))
     compiled = differential_ok = None
@@ -122,13 +122,14 @@ def main():
             "routines_differentially_verified": differential_ok,
             "differential_calls": calls,
         },
-        "opaque_binary_dependency": {
-            "note": "bytes whose source is generated from the private original at `make analyze`; "
-                    "building without the original needs them recovered as committed source",
+        "source": {
+            "note": "generated source is committed, so building does not open the original; it is a mechanical "
+                    "transcription and still has to be replaced by recovered source",
             "generated_disassembly_and_code_constants_bytes": total - data - source_bytes,
             "generated_data_directives_bytes": data,
-            "committed_source_bytes": source_bytes,
-            "committed_source_percent": round(100 * source_bytes / total, 3),
+            "hand_written_bytes": source_bytes,
+            "hand_written_percent": round(100 * source_bytes / total, 3),
+            "original_needed_to_build": False,
             "raw_binary_inclusions": 0,
         },
         "packed_distribution_file": "not reproduced: no LZEXE 0.91 compressor yet",

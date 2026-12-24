@@ -14,7 +14,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 | [R2](https://github.com/diegoami/openonenil95/issues/3) | Symbol, type, record and run-time recovery | typed data source, named routines | R1 |
 | [R3](https://github.com/diegoami/openonenil95/issues/4) | Incremental high-level decompilation with mixed builds | `build/1-095-mixed.EXE` with whole units in Pascal | R1; types from R2 as needed |
 | [R4](https://github.com/diegoami/openonenil95/issues/5) | Match, player and management routines | the game units as source | R2, R3 |
-| [R5](https://github.com/diegoami/openonenil95/issues/6) | Complete source-based reconstruction | the executable built without the original | R4 |
+| [R5](https://github.com/diegoami/openonenil95/issues/6) | Complete source-based reconstruction | the executable built from recovered source only | R4 |
 | [R6](https://github.com/diegoami/openonenil95/issues/7) | Verification and frozen release | release candidate and coverage report | R5 |
 
 ## R0 Binary analysis and reproducible toolchain
@@ -55,9 +55,9 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 
 ## R5 Complete source-based executable reconstruction
 
-- [ ] `opaque_binary_dependency` in `progress.json` is zero apart from data files the player supplies: `make analyze` is no longer part of the build.
-- [ ] A clean checkout without the original builds an executable that boots, loads a 95 save, plays and saves.
-- [ ] The owner has decided how the game's texts and tables are distributed (see below).
+- [x] The build does not open the original: `make build verify` passes in a clean checkout.
+- [ ] Generated source in `progress.json` is zero: every module of `src/gen` is replaced by recovered source, apart from data files the player supplies.
+- [ ] That fully recovered executable boots, loads a 95 save, plays and saves.
 
 ## R6 Binary and behavioural verification, frozen release
 
@@ -66,10 +66,13 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [ ] The packed file: an LZEXE 0.91 compressor that reproduces the 106,784 bytes, or a statement that it is out of scope.
 - [ ] Tracked files audited for private material; release notes and tag proposed to the owner.
 
-## Owner decisions needed
+## Owner decisions
 
-1. **May the generated disassembly be committed?** It contains the game's code, texts and tables, and
-   this repository is public. Until decided it stays private, so a clean checkout cannot build without
-   the original (needed by R5). onenil-archaeology commits generated listings, not data usable to rebuild.
-2. **Is a private Turbo Pascal 7 available?** Without it high-level source can be shown equivalent, not byte-identical.
-3. **Borland's run-time** (8,086 bytes, `CRT`, `DOSUNIT`, `SYSTEM`): replace it or link the owner's copy.
+**Decided 2026-12-24:** the generated disassembly, with the game's code, texts and tables, is committed in
+`src/gen`. Executables, data files, saves and screenshots stay out.
+
+Needed:
+
+1. **Is a private Turbo Pascal 7 available?** Without it high-level source can be shown equivalent, not byte-identical.
+2. **Borland's run-time** (8,086 bytes, `CRT`, `DOSUNIT`, `SYSTEM`): replace it or link the owner's copy. Its
+   disassembly is in `src/gen` with the rest; it is Borland's work, not the game's.

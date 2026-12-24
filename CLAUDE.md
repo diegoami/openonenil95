@@ -11,11 +11,13 @@ rebuilds One-Nil 95, `1-095.EXE`; research serves that goal.
    the mixed build and needs a differential run against the original machine code.
 3. **Say what a thing is.** Raw binary, `db` directives, generated disassembly, hand-written assembly,
    high-level source, differentially verified: they are counted apart. A listing or decompiler output
-   is not recovered source. A rebuild from generated source is not a source release.
+   is not recovered source, and neither is `src/gen`, although it is committed and builds the program.
+   Never edit `src/gen` by hand: change the configuration or the recovered source and run `make analyze`.
 4. **Preserve** integer widths, overflow, record layouts, calling conventions, random-number
    consumption, event order, timing and quirks. No fixes, no speculative football rules.
 5. **Private stays private.** The repository is public. Never commit or print game files, saves,
-   screenshots, memory dumps, the generated source in `build/`, credentials or a proprietary compiler.
+   screenshots, memory dumps, built executables, credentials or a proprietary compiler. The one exception
+   is the generated disassembly in `src/gen/*.asm` (owner decision, 2026-12-24).
    Never change the Drive folder. Run `make check-private` before pushing; name every path in `git add`.
 6. **Tests.** Public tests need no private file. Say which private checks ran. Show that a new
    comparison can fail.

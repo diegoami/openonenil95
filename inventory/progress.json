@@ -40,12 +40,13 @@
     "routines_differentially_verified": 7,
     "differential_calls": 9867
   },
-  "opaque_binary_dependency": {
-    "note": "bytes whose source is generated from the private original at `make analyze`; building without the original needs them recovered as committed source",
+  "source": {
+    "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",
     "generated_disassembly_and_code_constants_bytes": 164918,
     "generated_data_directives_bytes": 42288,
-    "committed_source_bytes": 266,
-    "committed_source_percent": 0.128,
+    "hand_written_bytes": 266,
+    "hand_written_percent": 0.128,
+    "original_needed_to_build": false,
     "raw_binary_inclusions": 0
   },
   "packed_distribution_file": "not reproduced: no LZEXE 0.91 compressor yet",

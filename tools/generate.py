@@ -1,9 +1,10 @@
 """Generate NASM source for the whole One-Nil 95 module from the owner's executable.
 
-    python3 tools/generate.py 1-095.EXE OUTDIR [--no-recovered | --mixed]
+    python3 tools/generate.py 1-095.EXE OUTDIR [--no-recovered]
 
-One file per original segment. The output reproduces the game's code, texts and tables, so it is
-private: OUTDIR must be ignored by git. Every instruction is rendered as text, assembled once by
+One file per original segment. `make analyze` writes src/gen, which is committed (owner decision,
+2026-12-24): it reproduces the game's code, texts and tables and is not hand-recovered source. Ranges with a
+Pascal version are conditional: assembled with -DMIXED they are vacated and link to the Pascal. Every instruction is rendered as text, assembled once by
 NASM on its own and compared with the original bytes; one that NASM cannot reproduce falls back to
 `db` and is counted. Hand-written files listed in config/recovered.tsv replace their range.
 """
@@ -80,7 +81,7 @@ def quote(raw):
 
 
 class Generator:
-    def __init__(self, program, out, recovered=True, mixed=False):
+    def __init__(self, program, out, recovered=True):
         self.p, self.out = program, out
         self.units = {int(r[0], 16): r[1:] for r in analyze.rows(ROOT / "config/units.tsv")}
         self.names = {}
@@ -90,12 +91,11 @@ class Generator:
             self.names[analyze.address(addr)] = name
         self.recovered = []
         rows = [r for r in analyze.rows(ROOT / "config/recovered.tsv") if recovered]
-        moved = {r[0] for r in rows if r[3] == "pascal" and mixed}
+        moved = {r[0] for r in rows if r[3] == "pascal"}
         for start, end, file, method, symbols in rows:
             s, a = analyze.address(start)
-            # In a mixed build a range with a Pascal version is vacated: its callers link to that.
-            if (method == "pascal") == (start in moved):
-                self.recovered.append((s, a, int(end, 16), None if start in moved else file, symbols.split()))
+            if method == "asm":     # last field: a mixed build takes this range from Pascal
+                self.recovered.append((s, a, int(end, 16), file, start in moved))
         self.counts = Counter()
         self.fallback = []
         self.code_refs = set()   # labels wanted in code segments
@@ -125,7 +125,8 @@ class Generator:
         t = near_target(ins)
         if t is not None:
             if t < self.p.size[seg]:
-                away = any(r[0] == seg and r[1] <= t < r[2] and not r[3] for r in self.recovered)
+                away = any(r[0] == seg and r[1] <= t < r[2] and r[4] and not r[1] <= off < r[2]
+                           for r in self.recovered)
                 if away and not (ins.bytes[0] == 0xE8 and self.p.image[a - 1] == 0x0E):
                     raise SystemExit(f"{seg:04X}:{off:04X} enters a vacated range other than by PUSH CS / CALL NEAR")
                 sym["near"] = self.code_name(seg, t) + ("_near" if away else "")
@@ -173,8 +174,6 @@ class Generator:
         inside = lambda s, o: next((r for r in self.recovered if r[0] == s and r[1] <= o < r[2]), None)
         for (seg, off), ins in sorted(self.p.ins.items()):
             hidden = inside(seg, off)
-            if hidden and not hidden[3]:
-                continue
             if (seg, off) not in good:
                 if any(b in self.p.relocs for b in range(16 * seg + off, 16 * seg + off + ins.size)):
                     raise SystemExit(f"Relocated instruction needs a fallback at {seg:04X}:{off:04X}")
@@ -200,7 +199,7 @@ class Generator:
         for (s, o) in self.names:
             if s != self.p.ds:
                 wanted[s].add(o), cross[s].add(o)
-        for r in (r for r in self.recovered if r[3]):  # what hand-written source uses is declared by that source
+        for r in self.recovered:  # what hand-written source uses is declared by that source
             source = re.sub(r";.*", "", (ROOT / r[3]).read_text())
             known = {v: o for (s, o), v in self.names.items() if s == self.p.ds}
             used = {int(m, 16) for m in re.findall(r"\bg_([0-9A-F]{4})\b", source)}
@@ -213,15 +212,14 @@ class Generator:
         for seg, size in self.p.segments:
             self.code(seg, size, text, wanted[seg], cross[seg], bases[seg], inside)
         self.data(wanted[self.p.ds])
-        self.counts["recovered_asm_bytes"] = sum(r[2] - r[1] for r in self.recovered if r[3])
-        self.counts["vacated_bytes"] = sum(r[2] - r[1] for r in self.recovered if not r[3])
+        self.counts["recovered_asm_bytes"] = sum(r[2] - r[1] for r in self.recovered)
         (self.out / "generate.json").write_text(json.dumps(
             dict(counts=self.counts, fallback=[f"{s:04X}:{o:04X} {h}" for s, o, h in self.fallback]), indent=1))
         return self
 
     def header(self, seg, bases, cross):
         name, kind, evidence = self.units[seg]
-        lines = [f"; {name} ({kind}), original segment {seg:04X}. GENERATED FROM THE OWNER'S EXECUTABLE: PRIVATE.",
+        lines = [f"; {name} ({kind}), original segment {seg:04X}. GENERATED by tools/generate.py: do not edit.",
                  f"; {evidence}", "bits 16", "cpu 386", '%include "encoding.inc"']
         for s in sorted(bases - {seg}):
             lines.append(f"extern {self.units[s][0]}_BASE")
@@ -229,11 +227,14 @@ class Generator:
             lines.append("extern " + (self.data_name(o) if s == self.p.ds else self.code_name(s, o)))
         lines.append(f"segment {name} align=16 class={kind.upper()} use16")
         lines += [f"global {name}_BASE", f"{name}_BASE:"]
-        cross = cross | {o for r in self.recovered if r[0] == seg and not r[3]
-                         for o in range(r[1], r[2]) if (seg, o) in self.p.roots}
-        gone = {o for r in self.recovered if r[0] == seg and not r[3] for o in range(r[1], r[2])}
-        lines += [f"{'extern' if o in gone else 'global'} "
-                  f"{self.data_name(o) if seg == self.p.ds else self.code_name(seg, o)}" for o in sorted(cross)]
+        gone = sorted(o for r in self.recovered if r[0] == seg and r[4]
+                      for o in range(r[1], r[2]) if (seg, o) in self.p.roots)
+        lines += [f"global {self.data_name(o) if seg == self.p.ds else self.code_name(seg, o)}"
+                  for o in sorted(cross - set(gone))]
+        if gone:        # near callers use NAME_near: the routine itself, or a jump to its Pascal version
+            names = [self.code_name(seg, o) for o in gone]
+            lines += ["%ifdef MIXED", *(f"extern {n}" for n in names), "%else"]
+            lines += [x for n in names for x in (f"global {n}", f"%define {n}_near {n}")] + ["%endif"]
         return lines
 
     def code(self, seg, size, text, wanted, cross, bases, inside):
@@ -250,16 +251,17 @@ class Generator:
             if r:
                 if off != r[1]:
                     raise SystemExit("A recovered range starts inside an item")
-                if not r[3]:
+                include = f'%include "{Path(r[3]).name}"  ; {seg:04X}:{r[1]:04X}-{r[2]:04X}, hand-written'
+                if r[4]:
                     # Near callers push CS themselves, so a far jump keeps the far routine's frame.
-                    lines += ["", f"; {seg:04X}:{r[1]:04X}-{r[2]:04X} vacated: linked from Pascal"]
+                    lines += ["", "%ifdef MIXED"]
                     starts = [o for o in range(r[1], r[2]) if (seg, o) in self.p.roots]
                     for o, end in zip(starts, starts[1:] + [r[2]]):
                         name = self.code_name(seg, o)
                         lines += [f"{name}_near: jmp far {name}", f"    times {end - o}-($-{name}_near) int3"]
-                    off = r[2]
-                    continue
-                lines += ["", f'%include "{Path(r[3]).name}"  ; {seg:04X}:{r[1]:04X}-{r[2]:04X}, hand-written', ""]
+                    lines += ["%else", include, "%endif", ""]
+                else:
+                    lines += ["", include, ""]
                 off = r[2]
                 continue
             if (seg, off) in self.p.roots:
@@ -309,9 +311,8 @@ if __name__ == "__main__":
     ap.add_argument("exe")
     ap.add_argument("out", type=Path)
     ap.add_argument("--no-recovered", action="store_true", help="generate every range")
-    ap.add_argument("--mixed", action="store_true", help="vacate the ranges that have a Pascal version")
     a = ap.parse_args()
-    g = Generator(analyze.load_program(a.exe), a.out, not a.no_recovered, a.mixed).run()
+    g = Generator(analyze.load_program(a.exe), a.out, not a.no_recovered).run()
     print(json.dumps(g.counts))
     if g.fallback:
         print("not reproduced by NASM:", *[f"{s:04X}:{o:04X} {h}" for s, o, h in g.fallback][:40], sep="\n  ")

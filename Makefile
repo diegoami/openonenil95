@@ -13,7 +13,7 @@ help:
 	@echo "bootstrap-pascal  build Free Pascal for i8086 into .cache/fpc (mixed builds)"
 	@echo "fetch             copy the private One-Nil95 folder from the configured rclone remote"
 	@echo "unpack        (*) verify the original and write the unpacked image and MZ to .cache"
-	@echo "analyze       (*) write the private generated source to build/gen and build/gen-mixed"
+	@echo "analyze       (*) regenerate the disassembly in src/gen (committed)"
 	@echo "build             assemble and link build/1-095.EXE from source"
 	@echo "build-mixed       the same with the Pascal routines: build/1-095-mixed.EXE"
 	@echo "verify            compare build/1-095.EXE with the pinned digests"
@@ -45,8 +45,7 @@ unpack: $(ORIGINAL)
 	$(PYTHON) unpack.py $(ORIGINAL) .cache/unpacked/image.bin .cache/unpacked/1-095.EXE
 
 analyze: $(ORIGINAL)
-	$(PYTHON) tools/generate.py $(ORIGINAL) build/gen
-	$(PYTHON) tools/generate.py $(ORIGINAL) build/gen-mixed --mixed
+	$(PYTHON) tools/generate.py $(ORIGINAL) src/gen
 
 build:
 	$(PYTHON) tools/build.py

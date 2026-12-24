@@ -23,6 +23,12 @@ class Policy(unittest.TestCase):
             ranges.setdefault(start, set()).add((end, symbols))
         self.assertTrue(all(len(v) == 1 for v in ranges.values()))
 
+    def test_only_the_generated_modules_are_exempt(self):
+        for name in ("src/gen/DATA.asm", "src/gen/SYSTEM.asm"):
+            self.assertTrue(check_private.ALLOWED.fullmatch(name))
+        for name in ("src/gen/x/DATA.asm", "src/gen/generate.json", "src/asm/DATA.asm", "docs/src/gen/DATA.asm"):
+            self.assertFalse(check_private.ALLOWED.fullmatch(name))
+
     def test_private_bytes_are_found(self):
         secret = bytes(range(7, 107))
         files = {"raw": b"x" * 9 + secret[10:70], "hex": b"db " + secret[5:40].hex(" ").encode(),

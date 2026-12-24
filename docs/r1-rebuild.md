@@ -1,8 +1,8 @@
 # R1: rebuilding the executable
 
 ```
-1-095.EXE --analyze--> build/gen/*.asm --nasm--> objects --omflink--> build/1-095.EXE --verify--> target.json
- (private)              (private)          src/asm, src/pas ---^
+1-095.EXE --analyze--> src/gen/*.asm --nasm--> objects --omflink--> build/1-095.EXE --verify--> target.json
+ (private, once)        (committed)    src/asm, src/pas ---^
 ```
 
 `tools/analyze.py` follows control flow from the entry point, then the reviewed addresses in
@@ -22,14 +22,15 @@ writes the relocation table and header. `tools/build.py` never opens the origina
 | High-level source (Pascal), compiled | the same 7 routines; **none** matches byte for byte |
 | Differentially verified high-level routines | 7 |
 
-The rebuild proves that the analysis is complete enough to regenerate the program. It is not a
-source release: 99.87 % of the source is derived mechanically from the original and stays private.
+The rebuild proves that the analysis is complete enough to regenerate the program. It is not
+recovered source: 99.87 % is a mechanical transcription of the original, committed by the owner's decision
+of 2026-12-24.
 
 ## The seven routines
 
 The studio's generator (24AC:0CDC NextRandom, 0D01 Random, 0D1C OneIn, 0D3F CoinFlip) and three pure
 match helpers (1994:081B and 084B pitch bounds, 0DAE clamp to 1..32). `config/recovered.tsv` lists the
-ranges. In the mixed build a range is vacated: far callers link to the Pascal, near callers reach it
+ranges. With `-DMIXED` a range is vacated: far callers link to the Pascal, near callers reach it
 through a far jump, the rest is `INT3`. The Pascal units go before the data segment, which moves data and
 stack, so the run also tests that references between segments are symbolic.
 

@@ -2,8 +2,8 @@
 
     python3 tools/build.py [--mixed]
 
-Reads the generated modules (build/gen, or build/gen-mixed) and src/. `make analyze` writes the
-generated modules from the owner's executable.
+Reads src/gen (generated once from the owner's executable by `make analyze`, and committed) and the
+hand-written files in src/asm and src/pas.
 """
 import argparse
 import subprocess
@@ -27,9 +27,9 @@ def main():
     ap.add_argument("--mixed", action="store_true", help="link the Pascal versions of recovered routines")
     mixed = ap.parse_args().mixed
     tag = "-mixed" if mixed else ""
-    sources = sorted((BUILD / f"gen{tag}").glob("*.asm"))
+    sources = sorted((ROOT / "src/gen").glob("*.asm"))
     if not sources:
-        raise SystemExit(f"build/gen{tag} is empty: run `make analyze` with the private 1-095.EXE first.")
+        raise SystemExit("src/gen is empty: restore it from git, or run `make analyze`.")
     sources.append(ROOT / "src/asm/stack.asm")
     if mixed:
         sources.append(ROOT / "src/asm/fpc_support.asm")
@@ -39,7 +39,7 @@ def main():
         old.unlink()
     targets = [objects / (s.stem + ".obj") for s in sources]
     with ThreadPoolExecutor() as pool:
-        list(pool.map(lambda st: run(["nasm", "-f", "obj", "-I", "src/include/", "-I", "src/asm/",
+        list(pool.map(lambda st: run(["nasm", "-f", "obj", *(["-DMIXED"] if mixed else []), "-I", "src/include/", "-I", "src/asm/",
                                       "-o", st[1], st[0]]), zip(sources, targets)))
     if mixed:
         if not (FPC / "ppcross8086").exists():

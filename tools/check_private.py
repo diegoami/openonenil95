@@ -4,7 +4,8 @@
 
 Always: no tracked path under build/, private/ or .cache, and no game file type. With the owner's
 files present: no tracked file shares WINDOW raw bytes with one of them or with the unpacked image,
-nor HEX_WINDOW bytes written in hexadecimal.
+nor HEX_WINDOW bytes written in hexadecimal. src/gen/*.asm is exempt from this content scan only: the
+owner allowed the generated disassembly in the public repository on 2026-12-24. Nothing else is.
 """
 import re
 import subprocess
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 WINDOW, HEX_WINDOW = 48, 24
+ALLOWED = re.compile(r"src/gen/[A-Z]+\.asm")
 NAMES = re.compile(r"(^|/)(build|private|\.cache)(/|$)|\.(exe|dat|pal|tfn|pif|obj|o|bin|sav|1-0|png)$", re.I)
 
 
@@ -45,7 +47,8 @@ def main():
         import unpack
         blobs.append(unpack.recover((folder / "1-095.EXE").read_bytes()).image)
     if blobs:
-        bad += scan({n: (ROOT / n).read_bytes() for n in names if (ROOT / n).is_file()}, blobs)
+        bad += scan({n: (ROOT / n).read_bytes() for n in names
+                     if (ROOT / n).is_file() and not ALLOWED.fullmatch(n)}, blobs)
     if bad:
         raise SystemExit("\n".join(bad))
     print(f"{len(names)} tracked files clean" + (f" against {len(blobs)} private files" if blobs else

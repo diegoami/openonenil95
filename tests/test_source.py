@@ -1,4 +1,5 @@
 """Instruction text, the linker, and the hand-written sources, on synthetic programs."""
+import json
 import struct
 import subprocess
 import unittest
@@ -9,6 +10,7 @@ import emu
 import generate
 import mz
 import omflink
+import verify
 import x86text
 
 ENCODINGS = """89e5 8bec 03f8 01c7 33c0 31c0 8ad0 668bca 86c4 87de 91 c8000100 c8020000 c8041f00 6a02 6aff 68feff
@@ -79,6 +81,21 @@ start: call far far_routine
         for message, change in cases.items():
             with self.subTest(message), self.assertRaisesRegex(omflink.LinkError, message):
                 self.build(**change)
+
+
+@needs_nasm
+class Rebuild(unittest.TestCase):
+    def test_committed_source_builds_the_pinned_program(self):
+        """No original needed: the digests in target.json decide."""
+        folder = temporary(self)
+        files = sorted((ROOT / "src/gen").glob("*.asm")) + [ROOT / "src/asm/stack.asm"]
+        layout = json.loads((ROOT / "config/link.json").read_text())
+        target = json.loads((ROOT / "target.json").read_text())
+        exe, _ = omflink.link([assemble(folder, f.stem, f.read_text()) for f in files], layout)
+        self.assertEqual(verify.compare(mz.parse(exe), target)[0], {})
+        broken = bytearray(exe)
+        broken[-1] ^= 1
+        self.assertIn("image_sha256", verify.compare(mz.parse(bytes(broken)), target)[0])
 
 
 def draw(seed, n):

@@ -1,0 +1,10 @@
+{
+ "counts": {
+  "native": 57757,
+  "macro": 4461,
+  "code_segment_db_bytes": 3488,
+  "data_db_bytes": 42288,
+  "recovered_asm_bytes": 266
+ },
+ "fallback": []
+}
