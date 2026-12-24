@@ -132,7 +132,7 @@ global STUDIO_1304
 global STUDIO_1341
 global STUDIO_1389
 global STUDIO_13FA
-global STUDIO_1485
+global ReserveMemory
 global STUDIO_14EE
 global STUDIO_19A6
 global STUDIO_1AD5
@@ -2516,7 +2516,7 @@ STUDIO_1464:
 STUDIO_1477:
     db 0x0D,'Out of memory'  ; 1477
 
-STUDIO_1485:
+ReserveMemory:
     push bp                                     ; 1485
     mov bp, sp                                  ; 1486
     call far SYSTEM_0303                        ; 1488
@@ -3758,7 +3758,7 @@ Studio_Init:
     push di                                     ; 1EF6
     push strict word 0xFA0                      ; 1EF7
     push cs                                     ; 1EFA
-    call near STUDIO_1485                       ; 1EFB
+    call near ReserveMemory                     ; 1EFB
     xor ax, ax                                  ; 1EFE
     mov dx, word [g_A524]                       ; 1F00
     mov word [g_E0E0], ax                       ; 1F04

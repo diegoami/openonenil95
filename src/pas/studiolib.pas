@@ -22,6 +22,8 @@ type
 { A stored screen; the first parameter is where the text page is. }
 procedure UnpackScreen(Page: Pointer; const Screen); external name 'STUDIO_0000';
 procedure MoveBytes(const Source; var Dest; Count: Word); external name 'STUDIO_01C2';
+{ Exchanges Count bytes, from the first on. }
+procedure SwapBytes(var A, B; Count: Word); external name 'STUDIO_0203';
 procedure FillBytes(var Dest; Count, Value: Word); external name 'STUDIO_0222';
 procedure FillWords(Dest: Pointer; Count, Value: Word); external name 'STUDIO_0243';
 function BitSet(Bit, Value: Word): Boolean; external name 'STUDIO_0259';
@@ -46,6 +48,7 @@ procedure ReadAnyKey; external name 'STUDIO_0C17';
 function KeyPressed: Boolean; external name 'STUDIO_0C58';
 procedure QueueKey(Code: Word); external name 'STUDIO_0C81';
 function StudioRandom(N: Word): Word; external name 'Studio_Random';
+function CoinFlip: Boolean; external name 'Studio_CoinFlip';
 function OneIn(N: Word): Boolean; external name 'Studio_OneIn';
 { Files: the result code goes to DiskError, the handle is in FileHandle. }
 procedure WriteBytes(const Source; Count: Word); external name 'STUDIO_116A';
@@ -56,7 +59,7 @@ procedure CloseFile; external name 'CloseFile';
 function OpenFile(const Name: string): Boolean; external name 'STUDIO_1341';
 function ReadWholeFile(const Name: string; var Dest; Count: Word): Boolean; external name 'STUDIO_1389';
 { GetMem and zeros; ends the program when memory is short. }
-procedure Reserve(var P: Pointer; Size: Word); external name 'STUDIO_1485';
+procedure Reserve(var P: Pointer; Size: Word); external name 'ReserveMemory';
 { 16 colours of 3 bytes. }
 procedure SetPalette(const Colours); external name 'STUDIO_1AD5';
 

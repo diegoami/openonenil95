@@ -5,6 +5,7 @@ it). call() pushes Pascal arguments, enters the routine by a far call and stops 
 """
 import struct
 import sys
+import threading
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,7 +16,7 @@ from unicorn import x86_const as X  # noqa: E402
 LOAD_SEGMENT = 0x1000
 RETURN = (0x0F00, 0x0010)      # below the program: nothing runs there
 STACK_TOP = 0x3F00
-LIMIT = 10_000_000       # microseconds
+LIMIT = 10             # seconds
 PRESERVED = ((X.UC_X86_REG_AX, 0xAAAA), (X.UC_X86_REG_BX, 0xBBBB), (X.UC_X86_REG_CX, 0xCCCC), (X.UC_X86_REG_DX, 0xDDDD),
              (X.UC_X86_REG_SI, 0x5151), (X.UC_X86_REG_DI, 0xD1D1), (X.UC_X86_REG_ES, 0))
 
@@ -96,7 +97,12 @@ class Machine:
                            (X.UC_X86_REG_CS, LOAD_SEGMENT + seg)):
             uc.reg_write(reg, value)
         self.writes, self.interrupts, self.ports, self.stopped = [], [], [], False
-        uc.emu_start(16 * (LOAD_SEGMENT + seg) + off, 16 * RETURN[0] + RETURN[1], timeout=limit)     # a count would slow every instruction
+        watch = threading.Timer(limit, uc.emu_stop)     # an instruction count would slow everything, uc's own timeout may not fire
+        watch.start()
+        try:
+            uc.emu_start(16 * (LOAD_SEGMENT + seg) + off, 16 * RETURN[0] + RETURN[1])
+        finally:
+            watch.cancel()
         at = (uc.reg_read(X.UC_X86_REG_CS), uc.reg_read(X.UC_X86_REG_IP))
         if self.interrupts or not self.stopped and 16 * at[0] + at[1] != 16 * RETURN[0] + RETURN[1]:
             raise RuntimeError(f"No return: stopped at {at[0]:04X}:{at[1]:04X}, interrupts {self.interrupts}")

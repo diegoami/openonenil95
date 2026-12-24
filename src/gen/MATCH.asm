@@ -40,7 +40,7 @@ extern COMPET_0E02
 extern DrawClubName
 extern MoneyText
 extern CompetitionText
-extern COMPET_16F8
+extern IsGroupWeek
 extern COMPET_1722
 extern COMPET_1759
 extern COMPET_197C
@@ -52,15 +52,15 @@ extern COMPET_27AE
 extern NextClubView
 extern COMPET_3283
 extern DrawClubView
-extern COMPET_3615
+extern IsOverdrawn
 extern COMPET_37D5
 extern COMPET_417A
 extern PlayerName
 extern COMPET_46B9
-extern COMPET_46EC
-extern COMPET_479C
-extern COMPET_47BD
-extern COMPET_4937
+extern DrawPlayerRecord
+extern WageOf
+extern PriceOf
+extern SkillGuess
 extern COMPET_4997
 extern COMPET_4AAA
 extern COMPET_4BAA
@@ -77,10 +77,10 @@ extern COMPET_5326
 extern SetPlayerInstructions
 extern SquadSlot
 extern COMPET_5DBA
-extern COMPET_6388
+extern CheckRecords
 extern COMPET_6448
 extern COMPET_662F
-extern COMPET_66FE
+extern DropPlayer
 extern NameColour
 extern COMPET_7316
 extern PickTeam
@@ -129,7 +129,7 @@ extern STUDIO_0C58
 extern Studio_OneIn
 extern Studio_CoinFlip
 extern STUDIO_126D
-extern STUDIO_1485
+extern ReserveMemory
 extern STUDIO_19A6
 extern System_Halt
 extern SYSTEM_0A12
@@ -301,7 +301,7 @@ extern g_93E4
 extern g_93F8
 extern g_957E
 extern g_96B2
-extern g_9A2A
+extern OtherPlayerView
 extern NationNames
 extern g_A26A
 extern SwitchMarks
@@ -334,7 +334,7 @@ extern g_CF72
 extern g_D072
 extern g_D074
 extern g_D075
-extern g_D076
+extern ReserveByPosition
 extern g_D084
 extern pad_D085
 extern g_D086
@@ -396,10 +396,10 @@ extern g_D1CA
 extern g_D1CB
 extern g_D1CC
 extern g_D1CE
-extern g_D4FC
+extern Entrants
 extern g_D674
 extern g_D684
-extern g_D686
+extern TransferCount
 extern Competitive
 extern g_D6DE
 extern g_D6E0
@@ -420,7 +420,7 @@ extern ClubOrder
 extern ClubFormations
 extern g_DA96
 extern ManagerClubs
-extern ClubForms
+extern ClubHistories
 extern Managers
 extern g_DD56
 extern VisiblePage
@@ -436,15 +436,15 @@ extern FileHandle
 segment MATCH align=16 class=GAME use16
 global MATCH_BASE
 MATCH_BASE:
-global MATCH_95B3
+global DrawPlayerPanel
 global EditTactics
 global DrawTeamSheet
-global MATCH_9882
+global FindReserve
 global ShowSkills
-global MATCH_C0A3
+global MakeContract
 global ManageSquad
 global MATCH_EAB0
-global MATCH_ED89
+global InitMatchPages
 
 MATCH_0000:
     enter 0x2, 0                                ; 0000
@@ -14972,9 +14972,9 @@ MATCH_7EF0:
     push di                                     ; 7F20
     push strict word 0xFA0                      ; 7F21
     call far SYSTEM_0A12                        ; 7F24
-    mov al, byte [g_9A2A]                       ; 7F29
+    mov al, byte [OtherPlayerView]              ; 7F29
     mov byte [byte bp-0x6], al                  ; 7F2C
-    mov byte [g_9A2A], 0x1                      ; 7F2F
+    mov byte [OtherPlayerView], 0x1             ; 7F2F
     mov byte [byte bp-0x5], 0x1                 ; 7F34
     mov word [byte bp-0x4], strict word 0xB     ; 7F38
     mov word [byte bp-0x2], strict word 0x1     ; 7F3D
@@ -15042,7 +15042,7 @@ MATCH_7FB9:
     RR add, di, ax                              ; 7FD2
     push word [es:byte di-0x2]                  ; 7FD4
     push cs                                     ; 7FD8
-    call near MATCH_95B3                        ; 7FD9
+    call near DrawPlayerPanel                   ; 7FD9
     mov word [byte bp-0x2], strict word 0x1     ; 7FDC
     jmp short MATCH_7FE6                        ; 7FE1
 MATCH_7FE3:
@@ -15245,12 +15245,12 @@ MATCH_8154:
 MATCH_81C6:
     cmp byte [LastKey], 0xD                     ; 81C6
     jne short MATCH_81DC                        ; 81CB
-    cmp byte [g_9A2A], 0x0                      ; 81CD
+    cmp byte [OtherPlayerView], 0x0             ; 81CD
     mov al, 0x0                                 ; 81D2
     jne short MATCH_81D7                        ; 81D4
     inc ax                                      ; 81D6
 MATCH_81D7:
-    mov byte [g_9A2A], al                       ; 81D7
+    mov byte [OtherPlayerView], al              ; 81D7
     jmp short MATCH_8208                        ; 81DA
 MATCH_81DC:
     cmp byte [LastKey], 0x1                     ; 81DC
@@ -15289,7 +15289,7 @@ MATCH_8223:
     push strict word 0xFA0                      ; 822F
     call far SYSTEM_0A12                        ; 8232
     mov al, byte [byte bp-0x6]                  ; 8237
-    mov byte [g_9A2A], al                       ; 823A
+    mov byte [OtherPlayerView], al              ; 823A
 MATCH_823D:
     call far STUDIO_0C58                        ; 823D
     or al, al                                   ; 8242
@@ -15783,7 +15783,7 @@ MATCH_86C0:
 
 MATCH_86E9:
     enter 0x4, 0                                ; 86E9
-    les di, [ClubForms]                         ; 86ED
+    les di, [ClubHistories]                     ; 86ED
     lea ax, [es:byte di+0x17]                   ; 86F1
     mov dx, es                                  ; 86F5
     mov word [g_D0C0], ax                       ; 86F7
@@ -16555,10 +16555,10 @@ MATCH_8E61:
     push ss                                     ; 8E8B
     push di                                     ; 8E8C
     les di, [byte bp-0xC]                       ; 8E8D
-    mov al, byte [es:byte di+TPlayerRecord.Unknown09]; 8E90
+    mov al, byte [es:byte di+TPlayerRecord.Wage]; 8E90
     xor ah, ah                                  ; 8E94
     push ax                                     ; 8E96
-    call far COMPET_479C                        ; 8E97
+    call far WageOf                             ; 8E97
     push dx                                     ; 8E9C
     push ax                                     ; 8E9D
     call far NumberString                       ; 8E9E
@@ -16606,7 +16606,7 @@ MATCH_8E61:
     push di                                     ; 8F04
     call far DrawRight                          ; 8F05
     les di, [byte bp-0x8]                       ; 8F0A
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 8F0D
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 8F0D
     xor ah, ah                                  ; 8F11
     add ax, strict word 0x5                     ; 8F13
     RR mov, dx, ax                              ; 8F16
@@ -17066,7 +17066,7 @@ MATCH_9244:
     push ss                                     ; 936A
     push di                                     ; 936B
     push word [byte bp+0x4]                     ; 936C
-    call far COMPET_47BD                        ; 936F
+    call far PriceOf                            ; 936F
     push dx                                     ; 9374
     push ax                                     ; 9375
     call far MoneyText                          ; 9376
@@ -17314,13 +17314,13 @@ MATCH_95AF:
     leave                                       ; 95AF
     ret 0x2                                     ; 95B0
 
-MATCH_95B3:
+DrawPlayerPanel:
     push bp                                     ; 95B3
     mov bp, sp                                  ; 95B4
-    cmp byte [g_9A2A], 0x0                      ; 95B6
+    cmp byte [OtherPlayerView], 0x0             ; 95B6
     je short MATCH_95C7                         ; 95BB
     push word [byte bp+0x6]                     ; 95BD
-    call far COMPET_46EC                        ; 95C0
+    call far DrawPlayerRecord                   ; 95C0
     jmp short MATCH_95CD                        ; 95C5
 MATCH_95C7:
     push word [byte bp+0x6]                     ; 95C7
@@ -17350,7 +17350,7 @@ MATCH_95D1:
 MATCH_9601:
     push word [g_D684]                          ; 9601
     push cs                                     ; 9605
-    call near MATCH_95B3                        ; 9606
+    call near DrawPlayerPanel                   ; 9606
     mov di, Screen_2EF0                         ; 9609
     push ds                                     ; 960C
     push di                                     ; 960D
@@ -17379,12 +17379,12 @@ MATCH_9601:
     call far ShowAndStep                        ; 9643
     cmp byte [LastKey], 0xD                     ; 9648
     jne short MATCH_965C                        ; 964D
-    cmp byte [g_9A2A], 0x0                      ; 964F
+    cmp byte [OtherPlayerView], 0x0             ; 964F
     mov al, 0x0                                 ; 9654
     jne short MATCH_9659                        ; 9656
     inc ax                                      ; 9658
 MATCH_9659:
-    mov byte [g_9A2A], al                       ; 9659
+    mov byte [OtherPlayerView], al              ; 9659
 MATCH_965C:
     cmp byte [LastKey], 0x2                     ; 965C
     jne short MATCH_9601                        ; 9661
@@ -17618,7 +17618,7 @@ MATCH_9874:
     leave                                       ; 9880
     ret                                         ; 9881
 
-MATCH_9882:
+FindReserve:
     enter 0x112, 0                              ; 9882
     mov ax, word [byte bp+0xA]                  ; 9886
     shl ax, 0x3                                 ; 9889
@@ -17676,7 +17676,7 @@ MATCH_9904:
     mov al, byte [es:di]                        ; 990C
     xor ah, ah                                  ; 990F
     RR mov, di, ax                              ; 9911
-    cmp byte [word di+g_D076], 0x0              ; 9913
+    cmp byte [word di+ReserveByPosition], 0x0   ; 9913
     je short MATCH_995C                         ; 9918
     mov ax, word [byte bp-0x8]                  ; 991A
     les di, [byte bp-0x6]                       ; 991D
@@ -17684,7 +17684,7 @@ MATCH_9904:
     mov al, byte [es:di]                        ; 9922
     xor ah, ah                                  ; 9925
     RR mov, di, ax                              ; 9927
-    mov al, byte [word di+g_D076]               ; 9929
+    mov al, byte [word di+ReserveByPosition]    ; 9929
     xor ah, ah                                  ; 992D
     shl ax, 0x1                                 ; 992F
     les di, [byte bp+0x6]                       ; 9931
@@ -17699,7 +17699,7 @@ MATCH_9904:
     mov al, byte [es:di]                        ; 994C
     xor ah, ah                                  ; 994F
     RR mov, di, ax                              ; 9951
-    mov al, byte [word di+g_D076]               ; 9953
+    mov al, byte [word di+ReserveByPosition]    ; 9953
     xor ah, ah                                  ; 9957
     mov word [byte bp-0xA], ax                  ; 9959
 MATCH_995C:
@@ -17727,7 +17727,7 @@ MATCH_9981:
     mov al, byte [es:di]                        ; 9989
     xor ah, ah                                  ; 998C
     RR mov, di, ax                              ; 998E
-    cmp byte [word di+g_D076], 0x0              ; 9990
+    cmp byte [word di+ReserveByPosition], 0x0   ; 9990
     je short MATCH_99AF                         ; 9995
     mov ax, word [byte bp-0x8]                  ; 9997
     les di, [byte bp-0x6]                       ; 999A
@@ -17735,7 +17735,7 @@ MATCH_9981:
     mov al, byte [es:di]                        ; 999F
     xor ah, ah                                  ; 99A2
     RR mov, di, ax                              ; 99A4
-    mov al, byte [word di+g_D076]               ; 99A6
+    mov al, byte [word di+ReserveByPosition]    ; 99A6
     xor ah, ah                                  ; 99AA
     mov word [byte bp-0xA], ax                  ; 99AC
 MATCH_99AF:
@@ -17777,13 +17777,13 @@ MATCH_99C4:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 9A0F
     xor ah, ah                                  ; 9A13
     RR mov, di, ax                              ; 9A15
-    cmp byte [word di+g_D076], 0x0              ; 9A17
+    cmp byte [word di+ReserveByPosition], 0x0   ; 9A17
     je short MATCH_9A51                         ; 9A1C
     les di, [byte bp-0xA]                       ; 9A1E
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 9A21
     xor ah, ah                                  ; 9A25
     RR mov, di, ax                              ; 9A27
-    mov al, byte [word di+g_D076]               ; 9A29
+    mov al, byte [word di+ReserveByPosition]    ; 9A29
     xor ah, ah                                  ; 9A2D
     shl ax, 0x1                                 ; 9A2F
     les di, [byte bp-0x6]                       ; 9A31
@@ -17804,7 +17804,7 @@ MATCH_9A51:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 9A57
     xor ah, ah                                  ; 9A5B
     RR mov, di, ax                              ; 9A5D
-    mov byte [word di+g_D076], dl               ; 9A5F
+    mov byte [word di+ReserveByPosition], dl    ; 9A5F
 MATCH_9A63:
     leave                                       ; 9A63
     ret 0x4                                     ; 9A64
@@ -17830,7 +17830,7 @@ MATCH_9A67:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 9A9E
     xor ah, ah                                  ; 9AA2
     RR mov, di, ax                              ; 9AA4
-    mov byte [word di+g_D076], 0x0              ; 9AA6
+    mov byte [word di+ReserveByPosition], 0x0   ; 9AA6
     mov di, word [byte bp+0x4]                  ; 9AAB
     mov ax, word [ss:byte di-0x2]               ; 9AAE
     shl ax, 0x1                                 ; 9AB2
@@ -17910,7 +17910,7 @@ MATCH_9B68:
     push es                                     ; 9B7F
     push di                                     ; 9B80
     push cs                                     ; 9B81
-    call near MATCH_9882                        ; 9B82
+    call near FindReserve                       ; 9B82
     mov di, word [byte bp+0x4]                  ; 9B85
     mov word [ss:byte di-0x2], ax               ; 9B88
     cmp word [ss:byte di-0x2], strict byte 0x0  ; 9B8C
@@ -18030,7 +18030,7 @@ MATCH_9CAC:
     add di, strict word 0xFFC2                  ; 9CBA
     mov word [byte bp-0xA], di                  ; 9CBE
     mov word [byte bp-0x8], es                  ; 9CC1
-    mov di, g_D076                              ; 9CC4
+    mov di, ReserveByPosition                   ; 9CC4
     push ds                                     ; 9CC7
     push di                                     ; 9CC8
     push strict byte 0xE                        ; 9CC9
@@ -18309,7 +18309,7 @@ MATCH_9F6E:
     RR add, di, ax                              ; 9F7C
     mov word [byte bp-0xA], di                  ; 9F7E
     mov word [byte bp-0x8], es                  ; 9F81
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 9F84
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 9F84
     xor ah, ah                                  ; 9F88
     mov word [byte bp-0x6], ax                  ; 9F8A
     inc word [byte bp-0x6]                      ; 9F8D
@@ -18463,7 +18463,7 @@ MATCH_A123:
     mov al, byte [es:byte di+0x9]               ; A123
     xor ah, ah                                  ; A127
     push ax                                     ; A129
-    call far COMPET_479C                        ; A12A
+    call far WageOf                             ; A12A
     mov word [byte bp-0x4], ax                  ; A12F
     mov word [byte bp-0x2], dx                  ; A132
     les di, [byte bp-0xA]                       ; A135
@@ -18527,8 +18527,8 @@ MATCH_A1C7:
     imul ax, word [byte bp-0x6], strict byte 0x5E; A1CD
     les di, [Managers]                          ; A1D1
     RR add, di, ax                              ; A1D5
-    add word [es:byte di+TManager.Money+56-TManager_size], cx; A1D7
-    adc word [es:byte di+TManager.Money+58-TManager_size], bx; A1DB
+    add word [es:byte di+TManager.Contracts-TManager_size], cx; A1D7
+    adc word [es:byte di+TManager.Contracts+2-TManager_size], bx; A1DB
 MATCH_A1DF:
     mov ax, word [byte bp+0x4]                  ; A1DF
     shl ax, 0x1                                 ; A1E2
@@ -18545,12 +18545,12 @@ MATCH_A1DF:
     push strict byte 0x0                        ; A200
     push word [byte bp-0x6]                     ; A202
     push strict byte 0x0                        ; A205
-    call far COMPET_6388                        ; A207
+    call far CheckRecords                       ; A207
     les di, [byte bp+0x6]                       ; A20C
     push es                                     ; A20F
     push di                                     ; A210
     push word [byte bp+0x4]                     ; A211
-    call far COMPET_66FE                        ; A214
+    call far DropPlayer                         ; A214
     les di, [GameState]                         ; A219
     mov al, byte [es:byte di+TGameState.ActiveManager]; A21D
     xor ah, ah                                  ; A221
@@ -19304,7 +19304,7 @@ MATCH_A8BF:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; A930
     xor ah, ah                                  ; A934
     RR mov, di, ax                              ; A936
-    mov byte [word di+g_D076], dl               ; A938
+    mov byte [word di+ReserveByPosition], dl    ; A938
 MATCH_A93C:
     mov ax, word [byte bp-0x2]                  ; A93C
     cmp ax, word [byte bp-0x4]                  ; A93F
@@ -19384,7 +19384,7 @@ MATCH_A9D7:
     jg short MATCH_A9F3                         ; A9EE
     jmp near MATCH_ABB2                         ; A9F0
 MATCH_A9F3:
-    mov di, g_D076                              ; A9F3
+    mov di, ReserveByPosition                   ; A9F3
     push ds                                     ; A9F6
     push di                                     ; A9F7
     push strict byte 0xE                        ; A9F8
@@ -19398,7 +19398,7 @@ MATCH_A9F3:
     push es                                     ; AA10
     push di                                     ; AA11
     push cs                                     ; AA12
-    call near MATCH_9882                        ; AA13
+    call near FindReserve                       ; AA13
     mov word [byte bp-0x2], ax                  ; AA16
     cmp word [byte bp-0x2], strict byte 0x0     ; AA19
     jne short MATCH_AA75                        ; AA1D
@@ -19657,7 +19657,7 @@ MATCH_AC87:
     RR add, di, ax                              ; ACAD
     push word [es:byte di-0x2]                  ; ACAF
     push cs                                     ; ACB3
-    call near MATCH_95B3                        ; ACB4
+    call near DrawPlayerPanel                   ; ACB4
     cmp byte [byte bp+0x6], 0x0                 ; ACB7
     jne short MATCH_ACCE                        ; ACBB
     mov di, Screen_6322                         ; ACBD
@@ -19773,12 +19773,12 @@ MATCH_AD9F:
 MATCH_ADAF:
     cmp byte [LastKey], 0xD                     ; ADAF
     jne short MATCH_ADC3                        ; ADB4
-    cmp byte [g_9A2A], 0x0                      ; ADB6
+    cmp byte [OtherPlayerView], 0x0             ; ADB6
     mov al, 0x0                                 ; ADBB
     jne short MATCH_ADC0                        ; ADBD
     inc ax                                      ; ADBF
 MATCH_ADC0:
-    mov byte [g_9A2A], al                       ; ADC0
+    mov byte [OtherPlayerView], al              ; ADC0
 MATCH_ADC3:
     cmp byte [byte bp-0x1], 0x0                 ; ADC3
     jne short MATCH_ADCC                        ; ADC7
@@ -20264,7 +20264,7 @@ MATCH_B271:
     RR add, di, ax                              ; B27D
     mov word [byte bp-0x6], di                  ; B27F
     mov word [byte bp-0x4], es                  ; B282
-    mov byte [g_9A2A], 0x0                      ; B285
+    mov byte [OtherPlayerView], 0x0             ; B285
     mov di, Screen_176C                         ; B28A
     push ds                                     ; B28D
     push di                                     ; B28E
@@ -20308,7 +20308,7 @@ MATCH_B2DB:
 MATCH_B2F0:
     push word [byte bp+0x6]                     ; B2F0
     push cs                                     ; B2F3
-    call near MATCH_95B3                        ; B2F4
+    call near DrawPlayerPanel                   ; B2F4
     mov al, byte [g_0C74]                       ; B2F7
     xor ah, ah                                  ; B2FA
     add ax, strict word 0xD                     ; B2FC
@@ -20429,12 +20429,12 @@ MATCH_B408:
 MATCH_B416:
     cmp byte [LastKey], 0xD                     ; B416
     jne short MATCH_B42A                        ; B41B
-    cmp byte [g_9A2A], 0x0                      ; B41D
+    cmp byte [OtherPlayerView], 0x0             ; B41D
     mov al, 0x0                                 ; B422
     jne short MATCH_B427                        ; B424
     inc ax                                      ; B426
 MATCH_B427:
-    mov byte [g_9A2A], al                       ; B427
+    mov byte [OtherPlayerView], al              ; B427
 MATCH_B42A:
     leave                                       ; B42A
     ret 0x4                                     ; B42B
@@ -20762,14 +20762,14 @@ MATCH_B73D:
     push di                                     ; B748
     push strict word 0xFA0                      ; B749
     call far SYSTEM_0A12                        ; B74C
-    mov al, byte [g_9A2A]                       ; B751
+    mov al, byte [OtherPlayerView]              ; B751
     mov byte [byte bp-0x9], al                  ; B754
     cmp byte [byte bp+0x4], 0x1                 ; B757
     mov al, 0x0                                 ; B75B
     je short MATCH_B760                         ; B75D
     inc ax                                      ; B75F
 MATCH_B760:
-    mov byte [g_9A2A], al                       ; B760
+    mov byte [OtherPlayerView], al              ; B760
     mov byte [byte bp-0x4], 0x0                 ; B763
     cmp byte [byte bp+0x4], 0x1                 ; B767
     jne short MATCH_B7AE                        ; B76B
@@ -20948,7 +20948,7 @@ MATCH_B8D9:
     RR add, di, ax                              ; B903
     push word [es:byte di-0x2]                  ; B905
     push cs                                     ; B909
-    call near MATCH_95B3                        ; B90A
+    call near DrawPlayerPanel                   ; B90A
     mov al, byte [byte bp-0x4]                  ; B90D
     xor ah, ah                                  ; B910
     inc ax                                      ; B912
@@ -21023,12 +21023,12 @@ MATCH_B9B3:
 MATCH_B9B6:
     cmp byte [LastKey], 0xD                     ; B9B6
     jne short MATCH_B9CD                        ; B9BB
-    cmp byte [g_9A2A], 0x0                      ; B9BD
+    cmp byte [OtherPlayerView], 0x0             ; B9BD
     mov al, 0x0                                 ; B9C2
     jne short MATCH_B9C7                        ; B9C4
     inc ax                                      ; B9C6
 MATCH_B9C7:
-    mov byte [g_9A2A], al                       ; B9C7
+    mov byte [OtherPlayerView], al              ; B9C7
     jmp near MATCH_BA9F                         ; B9CA
 MATCH_B9CD:
     cmp byte [LastKey], 0x20                    ; B9CD
@@ -21136,7 +21136,7 @@ MATCH_BAB4:
     mov ax, word [byte bp-0x6]                  ; BAC8
     mov word [byte bp-0x2], ax                  ; BACB
     mov al, byte [byte bp-0x9]                  ; BACE
-    mov byte [g_9A2A], al                       ; BAD1
+    mov byte [OtherPlayerView], al              ; BAD1
 MATCH_BAD4:
     mov ax, word [byte bp-0x2]                  ; BAD4
     leave                                       ; BAD7
@@ -21332,7 +21332,7 @@ MATCH_BC98:
     mov al, byte [ss:byte di-0xF]               ; BCA9
     xor ah, ah                                  ; BCAD
     push ax                                     ; BCAF
-    call far COMPET_479C                        ; BCB0
+    call far WageOf                             ; BCB0
     push dx                                     ; BCB5
     push ax                                     ; BCB6
     call far NumberString                       ; BCB7
@@ -21559,7 +21559,7 @@ MATCH_BF22:
     push ax                                     ; BF35
     mov di, word [byte bp+0x4]                  ; BF36
     push word [ss:byte di-0x14]                 ; BF39
-    call far COMPET_479C                        ; BF3D
+    call far WageOf                             ; BF3D
     mov cx, 0x3A                                ; BF42
     xor bx, bx                                  ; BF45
     call far SYSTEM_0A2A                        ; BF47
@@ -21584,7 +21584,7 @@ MATCH_BF22:
     mov al, byte [ss:byte di-0xF]               ; BF75
     xor ah, ah                                  ; BF79
     push ax                                     ; BF7B
-    call far COMPET_479C                        ; BF7C
+    call far WageOf                             ; BF7C
     mov cx, 0x3A                                ; BF81
     xor bx, bx                                  ; BF84
     call far SYSTEM_0A2A                        ; BF86
@@ -21613,7 +21613,7 @@ MATCH_BFA3:
     or al, al                                   ; BFAE
     jne short MATCH_C027                        ; BFB0
     les di, [byte bp-0xA]                       ; BFB2
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; BFB5
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; BFB5
     jbe short MATCH_BFD0                        ; BFBA
     mov di, word [byte bp+0x4]                  ; BFBC
     cmp byte [ss:byte di-0x2], 0x0              ; BFBF
@@ -21642,7 +21642,7 @@ MATCH_BFD6:
     mov al, byte [ss:byte di-0xF]               ; BFF3
     xor ah, ah                                  ; BFF7
     push ax                                     ; BFF9
-    call far COMPET_479C                        ; BFFA
+    call far WageOf                             ; BFFA
     mov cx, 0x3A                                ; BFFF
     xor bx, bx                                  ; C002
     call far SYSTEM_0A2A                        ; C004
@@ -21710,7 +21710,7 @@ MATCH_C056:
 MATCH_C094:
     db 0x0E,' is not 18 yet'  ; C094
 
-MATCH_C0A3:
+MakeContract:
     enter 0x118, 0                              ; C0A3
     cmp word [byte bp+0xA], strict byte 0x0     ; C0A7
     jne short MATCH_C0B0                        ; C0AB
@@ -21743,13 +21743,13 @@ MATCH_C0D0:
     je short MATCH_C0F5                         ; C0F0
     jmp near MATCH_C335                         ; C0F2
 MATCH_C0F5:
-    mov byte [g_9A2A], 0x0                      ; C0F5
+    mov byte [OtherPlayerView], 0x0             ; C0F5
     push word [byte bp+0xA]                     ; C0FA
     push cs                                     ; C0FD
-    call near MATCH_95B3                        ; C0FE
+    call near DrawPlayerPanel                   ; C0FE
     les di, [byte bp-0x18]                      ; C101
     mov al, byte [es:byte di+TPlayer.Age]       ; C104
-    cmp al, byte [es:byte di+TPlayer.Unknown02] ; C108
+    cmp al, byte [es:byte di+TPlayer.PeakAge]   ; C108
     jbe short MATCH_C114                        ; C10C
     mov byte [byte bp-0xE], 0x1                 ; C10E
     jmp short MATCH_C11E                        ; C112
@@ -21766,13 +21766,13 @@ MATCH_C11E:
     imul ax, word [byte bp+0xA], strict byte 0xF; C12F
     les di, [PlayerRecords]                     ; C133
     RR add, di, ax                              ; C137
-    mov al, byte [es:byte di+TPlayerRecord.Unknown09]; C139
+    mov al, byte [es:byte di+TPlayerRecord.Wage]; C139
     xor ah, ah                                  ; C13D
     xor dx, dx                                  ; C13F
     push dx                                     ; C141
     push ax                                     ; C142
     les di, [byte bp-0x18]                      ; C143
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; C146
+    mov al, byte [es:byte di+TPlayer.Skill]     ; C146
     xor ah, ah                                  ; C14A
     xor dx, dx                                  ; C14C
     push dx                                     ; C14E
@@ -21782,7 +21782,7 @@ MATCH_C11E:
     jmp short MATCH_C164                        ; C158
 MATCH_C15A:
     les di, [byte bp-0x18]                      ; C15A
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; C15D
+    mov al, byte [es:byte di+TPlayer.Skill]     ; C15D
     mov byte [byte bp-0xF], al                  ; C161
 MATCH_C164:
     imul ax, word [byte bp+0xA], strict byte 0xF; C164
@@ -21791,7 +21791,7 @@ MATCH_C164:
     cmp byte [es:byte di+TPlayerRecord.ContractWeeks], 0xA; C16E
     jbe short MATCH_C196                        ; C173
     push word [byte bp+0xA]                     ; C175
-    call far COMPET_4937                        ; C178
+    call far SkillGuess                         ; C178
     xor ah, ah                                  ; C17D
     xor dx, dx                                  ; C17F
     push dx                                     ; C181
@@ -21806,7 +21806,7 @@ MATCH_C164:
     jmp short MATCH_C1A3                        ; C194
 MATCH_C196:
     push word [byte bp+0xA]                     ; C196
-    call far COMPET_4937                        ; C199
+    call far SkillGuess                         ; C199
     xor ah, ah                                  ; C19E
     mov word [byte bp-0x14], ax                 ; C1A0
 MATCH_C1A3:
@@ -21841,7 +21841,7 @@ MATCH_C1A3:
     jmp short MATCH_C21C                        ; C1F7
 MATCH_C1F9:
     les di, [byte bp-0x18]                      ; C1F9
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; C1FC
+    mov al, byte [es:byte di+TPlayer.Skill]     ; C1FC
     xor ah, ah                                  ; C200
     push ax                                     ; C202
     call far PriceStep                          ; C203
@@ -21876,15 +21876,15 @@ MATCH_C233:
     mov al, byte [LastKey]                      ; C250
     cmp al, 0xD                                 ; C253
     jne short MATCH_C26D                        ; C255
-    cmp byte [g_9A2A], 0x0                      ; C257
+    cmp byte [OtherPlayerView], 0x0             ; C257
     mov al, 0x0                                 ; C25C
     jne short MATCH_C261                        ; C25E
     inc ax                                      ; C260
 MATCH_C261:
-    mov byte [g_9A2A], al                       ; C261
+    mov byte [OtherPlayerView], al              ; C261
     push word [byte bp+0xA]                     ; C264
     push cs                                     ; C267
-    call near MATCH_95B3                        ; C268
+    call near DrawPlayerPanel                   ; C268
     jmp short MATCH_C2B0                        ; C26B
 MATCH_C26D:
     cmp al, 0x2                                 ; C26D
@@ -21974,8 +21974,8 @@ MATCH_C2F0:
     imul ax, ax, strict byte 0x5E               ; C324
     les di, [Managers]                          ; C327
     RR add, di, ax                              ; C32B
-    add word [es:byte di+TManager.Money+56-TManager_size], cx; C32D
-    adc word [es:byte di+TManager.Money+58-TManager_size], bx; C331
+    add word [es:byte di+TManager.Contracts-TManager_size], cx; C32D
+    adc word [es:byte di+TManager.Contracts+2-TManager_size], bx; C331
 MATCH_C335:
     mov al, byte [byte bp-0x1]                  ; C335
     leave                                       ; C338
@@ -22002,7 +22002,7 @@ MATCH_C358:
     mov al, byte [es:byte di+TGameState.ActiveManager]; C389
     xor ah, ah                                  ; C38D
     push ax                                     ; C38F
-    call far COMPET_3615                        ; C390
+    call far IsOverdrawn                        ; C390
     push ax                                     ; C395
     mov di, MATCH_C33C                          ; C396
     push cs                                     ; C399
@@ -22023,7 +22023,7 @@ MATCH_C3B7:
     push strict byte 0x0                        ; C3BA
     push strict byte 0x0                        ; C3BC
     push cs                                     ; C3BE
-    call near MATCH_C0A3                        ; C3BF
+    call near MakeContract                      ; C3BF
 MATCH_C3C2:
     leave                                       ; C3C2
     ret 0x2                                     ; C3C3
@@ -22134,7 +22134,7 @@ MATCH_C4CB:
 
 MATCH_C4CD:
     enter 0x20C, 0                              ; C4CD
-    mov byte [g_9A2A], 0x0                      ; C4D1
+    mov byte [OtherPlayerView], 0x0             ; C4D1
     mov byte [byte bp-0x1], 0x0                 ; C4D6
 MATCH_C4DA:
     lea di, [byte bp-0xA]                       ; C4DA
@@ -22214,7 +22214,7 @@ MATCH_C57D:
     call far DrawScreen                         ; C596
     push word [byte bp+0x6]                     ; C59B
     push cs                                     ; C59E
-    call near MATCH_95B3                        ; C59F
+    call near DrawPlayerPanel                   ; C59F
     push word [byte bp+0x6]                     ; C5A2
     mov ax, word [byte bp+0x6]                  ; C5A5
     shl ax, 0x3                                 ; C5A8
@@ -22362,12 +22362,12 @@ MATCH_C6E2:
 MATCH_C6F0:
     cmp byte [LastKey], 0xD                     ; C6F0
     jne short MATCH_C707                        ; C6F5
-    cmp byte [g_9A2A], 0x0                      ; C6F7
+    cmp byte [OtherPlayerView], 0x0             ; C6F7
     mov al, 0x0                                 ; C6FC
     jne short MATCH_C701                        ; C6FE
     inc ax                                      ; C700
 MATCH_C701:
-    mov byte [g_9A2A], al                       ; C701
+    mov byte [OtherPlayerView], al              ; C701
     jmp near MATCH_C7B3                         ; C704
 MATCH_C707:
     cmp byte [LastKey], 0x2                     ; C707
@@ -22427,7 +22427,7 @@ MATCH_C773:
     push strict byte 0x0                        ; C77A
     push strict byte 0x0                        ; C77C
     push cs                                     ; C77E
-    call near MATCH_C0A3                        ; C77F
+    call near MakeContract                      ; C77F
     jmp short MATCH_C7B3                        ; C782
 MATCH_C784:
     cmp al, 0x7                                 ; C784
@@ -23335,17 +23335,17 @@ MATCH_D0B7:
     push strict byte 0x0                        ; D0D7
     push strict byte 0x0                        ; D0D9
     push cs                                     ; D0DB
-    call near MATCH_C0A3                        ; D0DC
+    call near MakeContract                      ; D0DC
     jmp short MATCH_D119                        ; D0DF
 MATCH_D0E1:
     cmp al, 0xD                                 ; D0E1
     jne short MATCH_D0F4                        ; D0E3
-    cmp byte [g_9A2A], 0x0                      ; D0E5
+    cmp byte [OtherPlayerView], 0x0             ; D0E5
     mov al, 0x0                                 ; D0EA
     jne short MATCH_D0EF                        ; D0EC
     inc ax                                      ; D0EE
 MATCH_D0EF:
-    mov byte [g_9A2A], al                       ; D0EF
+    mov byte [OtherPlayerView], al              ; D0EF
     jmp short MATCH_D119                        ; D0F2
 MATCH_D0F4:
     cmp byte [g_0D18], 0x0                      ; D0F4
@@ -25454,9 +25454,9 @@ MATCH_E53A:
     RR sub, ax, dx                              ; E546
     mov byte [byte bp-0x1], al                  ; E548
     imul ax, word [byte bp+0x6], strict byte 0x2E; E54B
-    les di, [ClubForms]                         ; E54F
+    les di, [ClubHistories]                     ; E54F
     RR add, di, ax                              ; E553
-    mov al, byte [es:byte di-0x18]              ; E555
+    mov al, byte [es:byte di+TClubHistory.RecordWin+2-TClubHistory_size]; E555
     push ax                                     ; E559
     lea di, [byte bp-0x4]                       ; E55A
     push ss                                     ; E55D
@@ -25475,7 +25475,7 @@ MATCH_E53A:
     cmp byte [byte bp-0x1], 0x0                 ; E57D
     jle short MATCH_E599                        ; E581
     imul ax, word [byte bp+0x6], strict byte 0x2E; E583
-    les di, [ClubForms]                         ; E587
+    les di, [ClubHistories]                     ; E587
     RR add, di, ax                              ; E58B
     add di, strict word 0xFFE6                  ; E58D
     push es                                     ; E591
@@ -25485,9 +25485,9 @@ MATCH_E53A:
     jmp short MATCH_E5E5                        ; E597
 MATCH_E599:
     imul ax, word [byte bp+0x6], strict byte 0x2E; E599
-    les di, [ClubForms]                         ; E59D
+    les di, [ClubHistories]                     ; E59D
     RR add, di, ax                              ; E5A1
-    mov al, byte [es:byte di-0x14]              ; E5A3
+    mov al, byte [es:byte di+TClubHistory.RecordDefeat+2-TClubHistory_size]; E5A3
     push ax                                     ; E5A7
     lea di, [byte bp-0x4]                       ; E5A8
     push ss                                     ; E5AB
@@ -25506,7 +25506,7 @@ MATCH_E599:
     cmp byte [byte bp-0x1], 0x0                 ; E5CB
     jge short MATCH_E5E5                        ; E5CF
     imul ax, word [byte bp+0x6], strict byte 0x2E; E5D1
-    les di, [ClubForms]                         ; E5D5
+    les di, [ClubHistories]                     ; E5D5
     RR add, di, ax                              ; E5D9
     add di, strict word 0xFFEA                  ; E5DB
     push es                                     ; E5DF
@@ -25526,7 +25526,7 @@ MATCH_E5E9:
     add ax, si                                  ; E5F8
     RR mov, dx, ax                              ; E5FA
     mov di, word [ss:byte di-0x2]               ; E5FC
-    mov al, byte [word di+g_D4FC-1]             ; E600
+    mov al, byte [word di+Entrants-1]           ; E600
     xor ah, ah                                  ; E604
     imul ax, ax, strict word 0xAE               ; E606
     les di, [Fixtures]                          ; E60A
@@ -25554,7 +25554,7 @@ MATCH_E634:
     mov di, word [byte bp+0x4]                  ; E63F
     mov byte [ss:byte di-0x7], al               ; E642
     mov di, word [ss:byte di-0x2]               ; E646
-    mov al, byte [word di+g_D4FC-1]             ; E64A
+    mov al, byte [word di+Entrants-1]           ; E64A
     xor ah, ah                                  ; E64E
     mov word [MatchClubs+2], ax                 ; E650
     les di, [byte bp-0x4]                       ; E653
@@ -25581,7 +25581,7 @@ MATCH_E673:
     add ax, si                                  ; E682
     RR mov, dx, ax                              ; E684
     mov di, word [ss:byte di-0x2]               ; E686
-    mov al, byte [word di+g_D4FC-1]             ; E68A
+    mov al, byte [word di+Entrants-1]           ; E68A
     xor ah, ah                                  ; E68E
     imul ax, ax, strict word 0xAE               ; E690
     les di, [Fixtures]                          ; E694
@@ -25594,7 +25594,7 @@ MATCH_E673:
     mov di, word [byte bp+0x4]                  ; E6AA
     mov dx, word [ss:byte di+0x6]               ; E6AD
     mov di, word [ss:byte di-0x2]               ; E6B1
-    mov al, byte [word di+g_D4FC-1]             ; E6B5
+    mov al, byte [word di+Entrants-1]           ; E6B5
     xor ah, ah                                  ; E6B9
     imul ax, ax, strict byte 0x3A               ; E6BB
     les di, [Results]                           ; E6BE
@@ -25645,7 +25645,7 @@ MATCH_E6F3:
 MATCH_E73A:
     mov di, word [byte bp+0x4]                  ; E73A
     mov di, word [ss:byte di-0x2]               ; E73D
-    mov al, byte [word di+g_D4FC-1]             ; E741
+    mov al, byte [word di+Entrants-1]           ; E741
     xor ah, ah                                  ; E745
     push ax                                     ; E747
     mov di, word [byte bp+0x4]                  ; E748
@@ -25653,7 +25653,7 @@ MATCH_E73A:
     call near MATCH_E52C                        ; E74C
     mov di, word [byte bp+0x4]                  ; E74F
     mov di, word [ss:byte di-0x2]               ; E752
-    mov al, byte [word di+g_D4FC-1]             ; E756
+    mov al, byte [word di+Entrants-1]           ; E756
     xor ah, ah                                  ; E75A
     push ax                                     ; E75C
     les di, [byte bp-0x4]                       ; E75D
@@ -25702,7 +25702,7 @@ MATCH_E7CA:
 MATCH_E7D4:
     mov di, word [byte bp+0x4]                  ; E7D4
     mov di, word [ss:byte di-0x2]               ; E7D7
-    mov al, byte [word di+g_D4FC-1]             ; E7DB
+    mov al, byte [word di+Entrants-1]           ; E7DB
     xor ah, ah                                  ; E7DF
     push ax                                     ; E7E1
     mov di, word [byte bp+0x4]                  ; E7E2
@@ -25730,7 +25730,7 @@ MATCH_E7D4:
     jne short MATCH_E83D                        ; E81F
     mov di, word [byte bp+0x4]                  ; E821
     mov di, word [ss:byte di-0x2]               ; E824
-    mov al, byte [word di+g_D4FC-1]             ; E828
+    mov al, byte [word di+Entrants-1]           ; E828
     xor ah, ah                                  ; E82C
     push ax                                     ; E82E
     mov di, word [byte bp+0x4]                  ; E82F
@@ -25743,12 +25743,12 @@ MATCH_E83D:
     jne short MATCH_E870                        ; E844
     mov di, word [byte bp+0x4]                  ; E846
     push word [ss:byte di+0x6]                  ; E849
-    call far COMPET_16F8                        ; E84D
+    call far IsGroupWeek                        ; E84D
     or al, al                                   ; E852
     je short MATCH_E870                         ; E854
     mov di, word [byte bp+0x4]                  ; E856
     mov di, word [ss:byte di-0x2]               ; E859
-    mov al, byte [word di+g_D4FC-1]             ; E85D
+    mov al, byte [word di+Entrants-1]           ; E85D
     xor ah, ah                                  ; E861
     push ax                                     ; E863
     mov di, word [byte bp+0x4]                  ; E864
@@ -25760,7 +25760,7 @@ MATCH_E870:
 
 MATCH_E874:
     enter 0x8, 0                                ; E874
-    mov ax, word [g_D686]                       ; E878
+    mov ax, word [TransferCount]                ; E878
     mov word [byte bp-0x4], ax                  ; E87B
     mov ax, 0x1                                 ; E87E
     cmp ax, word [byte bp-0x4]                  ; E881
@@ -25777,7 +25777,7 @@ MATCH_E88E:
     add ax, si                                  ; E899
     RR mov, dx, ax                              ; E89B
     mov di, word [byte bp-0x2]                  ; E89D
-    mov al, byte [word di+g_D4FC-1]             ; E8A0
+    mov al, byte [word di+Entrants-1]           ; E8A0
     xor ah, ah                                  ; E8A4
     imul ax, ax, strict word 0xAE               ; E8A6
     les di, [Fixtures]                          ; E8AA
@@ -25793,7 +25793,7 @@ MATCH_E88E:
     cmp ax, word [ss:byte di+0x6]               ; E8C5
     jne short MATCH_E8E1                        ; E8C9
     mov di, word [byte bp-0x2]                  ; E8CB
-    mov al, byte [word di+g_D4FC-1]             ; E8CE
+    mov al, byte [word di+Entrants-1]           ; E8CE
     xor ah, ah                                  ; E8D2
     push ax                                     ; E8D4
     mov di, word [byte bp+0x4]                  ; E8D5
@@ -25816,7 +25816,7 @@ MATCH_E8ED:
     add ax, si                                  ; E8FC
     RR mov, dx, ax                              ; E8FE
     mov di, word [ss:byte di-0x2]               ; E900
-    mov al, byte [word di+g_D4FC-1]             ; E904
+    mov al, byte [word di+Entrants-1]           ; E904
     xor ah, ah                                  ; E908
     imul ax, ax, strict word 0xAE               ; E90A
     les di, [Fixtures]                          ; E90E
@@ -25827,7 +25827,7 @@ MATCH_E8ED:
     mov word [byte bp-0x2], es                  ; E91D
     mov di, word [byte bp+0x4]                  ; E920
     mov di, word [ss:byte di-0x2]               ; E923
-    mov al, byte [word di+g_D4FC-1]             ; E927
+    mov al, byte [word di+Entrants-1]           ; E927
     xor ah, ah                                  ; E92B
     push ax                                     ; E92D
     push strict byte 0x0                        ; E92E
@@ -25852,7 +25852,7 @@ MATCH_E940:
     call near MATCH_D97D                        ; E95B
     mov di, word [byte bp+0x4]                  ; E95E
     mov di, word [ss:byte di-0x2]               ; E961
-    mov al, byte [word di+g_D4FC-1]             ; E965
+    mov al, byte [word di+Entrants-1]           ; E965
     xor ah, ah                                  ; E969
     imul ax, ax, strict byte 0x3E               ; E96B
     les di, [Clubs]                             ; E96E
@@ -25878,7 +25878,7 @@ MATCH_E9AA:
     mov di, word [byte bp+0x4]                  ; E9AE
     mov dx, word [ss:byte di+0x6]               ; E9B1
     mov di, word [ss:byte di-0x2]               ; E9B5
-    mov al, byte [word di+g_D4FC-1]             ; E9B9
+    mov al, byte [word di+Entrants-1]           ; E9B9
     xor ah, ah                                  ; E9BD
     imul ax, ax, strict byte 0x3A               ; E9BF
     les di, [Results]                           ; E9C2
@@ -25899,7 +25899,7 @@ MATCH_E9AA:
 MATCH_E9EB:
     mov di, word [byte bp+0x4]                  ; E9EB
     mov di, word [ss:byte di-0x2]               ; E9EE
-    mov al, byte [word di+g_D4FC-1]             ; E9F2
+    mov al, byte [word di+Entrants-1]           ; E9F2
     xor ah, ah                                  ; E9F6
     push ax                                     ; E9F8
     mov di, word [byte bp+0x4]                  ; E9F9
@@ -25915,7 +25915,7 @@ MATCH_EA0A:
     mov di, word [byte bp+0x4]                  ; EA13
     mov dx, word [ss:byte di+0x6]               ; EA16
     mov di, word [ss:byte di-0x2]               ; EA1A
-    mov al, byte [word di+g_D4FC-1]             ; EA1E
+    mov al, byte [word di+Entrants-1]           ; EA1E
     xor ah, ah                                  ; EA22
     imul ax, ax, strict byte 0x3A               ; EA24
     les di, [Results]                           ; EA27
@@ -25927,7 +25927,7 @@ MATCH_EA0A:
     call far PackNibbles                        ; EA35
     mov di, word [byte bp+0x4]                  ; EA3A
     mov di, word [ss:byte di-0x2]               ; EA3D
-    mov al, byte [word di+g_D4FC-1]             ; EA41
+    mov al, byte [word di+Entrants-1]           ; EA41
     xor ah, ah                                  ; EA45
     push ax                                     ; EA47
     mov di, word [byte bp+0x4]                  ; EA48
@@ -25978,7 +25978,7 @@ MATCH_EAB0:
     mov word [g_D146], ax                       ; EABE
     push word [byte bp+0x6]                     ; EAC1
     call far COMPET_417A                        ; EAC4
-    mov ax, word [g_D686]                       ; EAC9
+    mov ax, word [TransferCount]                ; EAC9
     mov word [byte bp-0xA], ax                  ; EACC
     mov ax, 0x1                                 ; EACF
     cmp ax, word [byte bp-0xA]                  ; EAD2
@@ -25994,7 +25994,7 @@ MATCH_EADF:
     add ax, si                                  ; EAE6
     RR mov, dx, ax                              ; EAE8
     mov di, word [byte bp-0x2]                  ; EAEA
-    mov al, byte [word di+g_D4FC-1]             ; EAED
+    mov al, byte [word di+Entrants-1]           ; EAED
     xor ah, ah                                  ; EAF1
     imul ax, ax, strict word 0xAE               ; EAF3
     les di, [Fixtures]                          ; EAF7
@@ -26004,7 +26004,7 @@ MATCH_EADF:
     mov word [byte bp-0xE], di                  ; EB03
     mov word [byte bp-0xC], es                  ; EB06
     mov di, word [byte bp-0x2]                  ; EB09
-    mov al, byte [word di+g_D4FC-1]             ; EB0C
+    mov al, byte [word di+Entrants-1]           ; EB0C
     xor ah, ah                                  ; EB10
     push ax                                     ; EB12
     push word [byte bp+0x6]                     ; EB13
@@ -26012,7 +26012,7 @@ MATCH_EADF:
     or al, al                                   ; EB19
     je short MATCH_EB44                         ; EB1B
     mov di, word [byte bp-0x2]                  ; EB1D
-    mov al, byte [word di+g_D4FC-1]             ; EB20
+    mov al, byte [word di+Entrants-1]           ; EB20
     xor ah, ah                                  ; EB24
     push ax                                     ; EB26
     les di, [byte bp-0xE]                       ; EB27
@@ -26023,14 +26023,14 @@ MATCH_EADF:
     or al, al                                   ; EB36
     je short MATCH_EB44                         ; EB38
     mov di, word [byte bp-0x2]                  ; EB3A
-    mov al, byte [word di+g_D4FC-1]             ; EB3D
+    mov al, byte [word di+Entrants-1]           ; EB3D
     mov byte [g_D084], al                       ; EB41
 MATCH_EB44:
     mov ax, word [byte bp-0x2]                  ; EB44
     cmp ax, word [byte bp-0xA]                  ; EB47
     jne short MATCH_EADC                        ; EB4A
 MATCH_EB4C:
-    mov ax, word [g_D686]                       ; EB4C
+    mov ax, word [TransferCount]                ; EB4C
     mov word [byte bp-0xA], ax                  ; EB4F
     mov ax, 0x1                                 ; EB52
     cmp ax, word [byte bp-0xA]                  ; EB55
@@ -26048,7 +26048,7 @@ MATCH_EB65:
     add ax, si                                  ; EB6C
     RR mov, dx, ax                              ; EB6E
     mov di, word [byte bp-0x2]                  ; EB70
-    mov al, byte [word di+g_D4FC-1]             ; EB73
+    mov al, byte [word di+Entrants-1]           ; EB73
     xor ah, ah                                  ; EB77
     imul ax, ax, strict word 0xAE               ; EB79
     les di, [Fixtures]                          ; EB7D
@@ -26058,7 +26058,7 @@ MATCH_EB65:
     mov word [byte bp-0xE], di                  ; EB89
     mov word [byte bp-0xC], es                  ; EB8C
     mov di, word [byte bp-0x2]                  ; EB8F
-    mov al, byte [word di+g_D4FC-1]             ; EB92
+    mov al, byte [word di+Entrants-1]           ; EB92
     xor ah, ah                                  ; EB96
     push ax                                     ; EB98
     push word [byte bp+0x6]                     ; EB99
@@ -26066,7 +26066,7 @@ MATCH_EB65:
     or al, al                                   ; EB9F
     je short MATCH_EBE0                         ; EBA1
     mov di, word [byte bp-0x2]                  ; EBA3
-    mov al, byte [word di+g_D4FC-1]             ; EBA6
+    mov al, byte [word di+Entrants-1]           ; EBA6
     xor ah, ah                                  ; EBAA
     push ax                                     ; EBAC
     les di, [byte bp-0xE]                       ; EBAD
@@ -26082,7 +26082,7 @@ MATCH_EB65:
     cmp byte [byte bp-0x7], 0x0                 ; EBC6
     je short MATCH_EBE0                         ; EBCA
     mov di, word [byte bp-0x2]                  ; EBCC
-    mov al, byte [word di+g_D4FC-1]             ; EBCF
+    mov al, byte [word di+Entrants-1]           ; EBCF
     xor ah, ah                                  ; EBD3
     push ax                                     ; EBD5
     push word [byte bp+0x6]                     ; EBD6
@@ -26095,7 +26095,7 @@ MATCH_EBE0:
     je short MATCH_EBEB                         ; EBE6
     jmp near MATCH_EB62                         ; EBE8
 MATCH_EBEB:
-    mov ax, word [g_D686]                       ; EBEB
+    mov ax, word [TransferCount]                ; EBEB
     mov word [byte bp-0xA], ax                  ; EBEE
     mov ax, 0x1                                 ; EBF1
     cmp ax, word [byte bp-0xA]                  ; EBF4
@@ -26113,7 +26113,7 @@ MATCH_EC04:
     add ax, si                                  ; EC0B
     RR mov, dx, ax                              ; EC0D
     mov di, word [byte bp-0x2]                  ; EC0F
-    mov al, byte [word di+g_D4FC-1]             ; EC12
+    mov al, byte [word di+Entrants-1]           ; EC12
     xor ah, ah                                  ; EC16
     imul ax, ax, strict word 0xAE               ; EC18
     les di, [Fixtures]                          ; EC1C
@@ -26123,7 +26123,7 @@ MATCH_EC04:
     mov word [byte bp-0xE], di                  ; EC28
     mov word [byte bp-0xC], es                  ; EC2B
     mov di, word [byte bp-0x2]                  ; EC2E
-    mov al, byte [word di+g_D4FC-1]             ; EC31
+    mov al, byte [word di+Entrants-1]           ; EC31
     xor ah, ah                                  ; EC35
     push ax                                     ; EC37
     push word [byte bp+0x6]                     ; EC38
@@ -26136,7 +26136,7 @@ MATCH_EC45:
     push bp                                     ; EC47
     call near MATCH_E5E9                        ; EC48
     mov di, word [byte bp-0x2]                  ; EC4B
-    mov al, byte [word di+g_D4FC-1]             ; EC4E
+    mov al, byte [word di+Entrants-1]           ; EC4E
     xor ah, ah                                  ; EC52
     push ax                                     ; EC54
     call near MATCH_9CAC                        ; EC55
@@ -26163,7 +26163,7 @@ MATCH_EC45:
     push strict byte 0x70                       ; EC86
     imul ax, word [byte bp-0x2], strict byte 0x50; EC88
     xor dx, dx                                  ; EC8C
-    div word [g_D686]                           ; EC8E
+    div word [TransferCount]                    ; EC8E
     push ax                                     ; EC92
     call far STUDIO_034B                        ; EC93
     les di, [WorkPage]                          ; EC98
@@ -26261,7 +26261,7 @@ MATCH_ED85:
     leave                                       ; ED85
     retf 0x2                                    ; ED86
 
-MATCH_ED89:
+InitMatchPages:
     push bp                                     ; ED89
     mov bp, sp                                  ; ED8A
     les di, [VisiblePage]                       ; ED8C
@@ -26283,7 +26283,7 @@ MATCH_ED89:
     push ds                                     ; EDBC
     push di                                     ; EDBD
     push strict word 0xFA0                      ; EDBE
-    call far STUDIO_1485                        ; EDC1
+    call far ReserveMemory                      ; EDC1
     les di, [g_DD60]                            ; EDC6
     mov ax, di                                  ; EDCA
     mov dx, es                                  ; EDCC

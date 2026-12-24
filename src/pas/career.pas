@@ -16,7 +16,7 @@ procedure MainMenu;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, GameUnits;
 
 type
   string12 = string[12];
@@ -532,7 +532,7 @@ begin
   DrawTextIn(7, StaffNames^[GameState^.ManagerStaff[GameState^.ActiveManager]], 5, 3, WorkPage);
   if Club = 0 then
     Exit;
-  GetMoneyText(S, Managers^[GameState^.ActiveManager].Money[21]);
+  GetMoneyText(S, Managers^[GameState^.ActiveManager].Funds);
   DrawText(S, 7, 3, WorkPage);
   DrawClubName(Club, 3, 3);
   NumberText(S, Clubs^[Club].Place);

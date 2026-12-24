@@ -28,7 +28,7 @@ extern STUDIO_126D
 extern STUDIO_1304
 extern STUDIO_1341
 extern STUDIO_1389
-extern STUDIO_1485
+extern ReserveMemory
 extern STUDIO_1AD5
 extern DOSUNIT_00B2
 extern System_Halt
@@ -2309,7 +2309,7 @@ InitHelpers:
     push ds                                     ; 12E2
     push di                                     ; 12E3
     push strict word 0xFA0                      ; 12E4
-    call far STUDIO_1485                        ; 12E7
+    call far ReserveMemory                      ; 12E7
     call near LoadFont                          ; 12EC
     call near LoadPalette                       ; 12EF
     leave                                       ; 12F2

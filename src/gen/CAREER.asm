@@ -368,7 +368,7 @@ AcceptJob:
     mov al, byte [es:byte di+TGameState.ActiveManager]; 01E2
     xor ah, ah                                  ; 01E6
     RR add, di, ax                              ; 01E8
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 01EA
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 01EA
     xor ah, ah                                  ; 01EE
     cmp ax, word [byte bp+0x4]                  ; 01F0
     je short CAREER_0212                        ; 01F3
@@ -436,14 +436,14 @@ CAREER_0285:
     mov ax, word [byte bp-0x4]                  ; 0285
     les di, [byte bp-0x8]                       ; 0288
     RR add, di, ax                              ; 028B
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 028D
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 028D
     xor ah, ah                                  ; 0291
     cmp ax, word [byte bp+0x4]                  ; 0293
     jne short CAREER_02A5                       ; 0296
     mov ax, word [byte bp-0x4]                  ; 0298
     les di, [byte bp-0x8]                       ; 029B
     RR add, di, ax                              ; 029E
-    mov byte [es:byte di+TGameState.Unknown09+15], 0x0; 02A0
+    mov byte [es:byte di+TGameState.ExtraPlaces+5], 0x0; 02A0
 CAREER_02A5:
     cmp word [byte bp-0x4], strict byte 0x2     ; 02A5
     jne short CAREER_0282                       ; 02A9
@@ -2119,8 +2119,8 @@ CAREER_1207:
     imul ax, ax, strict byte 0x5E               ; 1216
     les di, [Managers]                          ; 1219
     RR add, di, ax                              ; 121D
-    push word [es:byte di+TManager.Money+82-TManager_size]; 121F
-    push word [es:byte di+TManager.Money+80-TManager_size]; 1223
+    push word [es:byte di+TManager.Funds+2-TManager_size]; 121F
+    push word [es:byte di+TManager.Funds-TManager_size]; 1223
     call far MoneyText                          ; 1227
     push strict byte 0x7                        ; 122C
     push strict byte 0x3                        ; 122E
@@ -2355,7 +2355,7 @@ DrawUnemployed:
     mov al, byte [es:byte di+TGameState.ActiveManager]; 146B
     xor ah, ah                                  ; 146F
     RR add, di, ax                              ; 1471
-    cmp byte [es:byte di+TGameState.Unknown09+15], 0x0; 1473
+    cmp byte [es:byte di+TGameState.ExtraPlaces+5], 0x0; 1473
     jne short CAREER_148B                       ; 1478
     mov di, Screen_516E                         ; 147A
     push ds                                     ; 147D
@@ -2377,7 +2377,7 @@ CAREER_148B:
     mov al, byte [es:byte di+TGameState.ActiveManager]; 149D
     xor ah, ah                                  ; 14A1
     RR add, di, ax                              ; 14A3
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 14A5
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 14A5
     xor ah, ah                                  ; 14A9
     push ax                                     ; 14AB
     push strict byte 0xE                        ; 14AC

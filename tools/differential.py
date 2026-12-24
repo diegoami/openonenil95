@@ -28,16 +28,18 @@ import career_cases  # noqa: E402
 import datatypes  # noqa: E402
 import devices  # noqa: E402
 import emu  # noqa: E402
+import finance_cases  # noqa: E402
 import helper_cases  # noqa: E402
 import match_cases  # noqa: E402
 import mz  # noqa: E402
 import savefile  # noqa: E402
+import start_cases  # noqa: E402
 import stubs  # noqa: E402
 import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x0005: (0x1E90, career_cases), 0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
+UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x06E4: (0x3D10, finance_cases), 0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
 UNREACHABLE = {0x0005: {
     0x0018: "a new name longer than 12; the one caller passes an empty one",
@@ -46,7 +48,9 @@ UNREACHABLE = {0x0005: {
     0x0355: "the first week behind the last one of its page", 0x087C: "behind a constant False", 0x0881: "behind a constant False",
     0x08FD: "a flag that is never set", 0x0902: "a flag that is never set", 0x0904: "a flag that is never set",
     0x0C66: "the first line behind the last one of its page", 0x0C88: "a line number above 65535",
-    0x14F8: "a file name longer than 12; its parts have 8, 1 and 2 characters"}, 0x231A: {
+    0x14F8: "a file name longer than 12; its parts have 8, 1 and 2 characters"}, 0x06E4: {
+    0x010B: "the high word of a counter up to 20", 0x069D: "no managers", 0x260A: "no managers",
+    0x33AB: "the squad he just joined is empty", 0x3A3E: "a count of 0, tested before"}, 0x231A: {
     0x0820: "follows StopProgram, which ends the program", 0x0821: "follows StopProgram",
     0x08C7: "an empty range of rows; the one caller of PrintScreen passes 1..24",
     0x11D6: "follows Halt",
@@ -102,8 +106,7 @@ def run(s, world, case):
     vectors = bytearray(VECTORS.ljust(0x500, b"\0"))
     struct.pack_into("<I", vectors, 0x46C, options.get("ticks", 0x12345))
     s.reset(world, pokes, bytes(vectors))
-    pool = world.blocks["PlayerNamePool"][0]
-    far = lambda space, at: (s.machine.ds, at) if space == "ds" else (pool, at - 16 * (pool - worlds.HEAP))
+    far = lambda space, at: (s.machine.ds, at) if space == "ds" else (worlds.HEAP + at // 16, at % 16)
     words = [w for a in args for w in (far(*a) if isinstance(a, tuple) else (a,))]
     script = options.get("devices")
     s.devices = None if script is None else devices.Devices(**script)
@@ -114,7 +117,10 @@ def run(s, world, case):
         r = s.machine.call(*s.at[name], *words, interrupt=interrupt,
                            flags=0x602 if options.get("df") else 0x202)
     except (RuntimeError, emu.UcError) as error:
+        s.damaged()
         return dict(crashed=str(error))
+    if s.damaged():
+        return dict(crashed="It wrote over its own code")
     low, high = MASK[options.get("result")]
     out = {k: r[k] for k in ("sp", "bp", "ds", "ss", "df")}
     out.update(ax=r["ax"] & low, dx=r["dx"] & high, kept=r["kept"] if interrupt else None, **s.state(world))
@@ -204,7 +210,7 @@ def main():
     ap.add_argument("--save", type=Path)
     ap.add_argument("--league", type=Path)
     a = ap.parse_args()
-    if not a.unit:                      # each unit in a process of its own
+    if a.unit is None:                      # each unit in a process of its own
         jobs = [subprocess.Popen([sys.executable, __file__, *sys.argv[1:], "--unit", f"{unit:X}"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
                 for unit in sorted(UNITS)]
         shown, failed = set(), False

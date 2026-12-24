@@ -6,12 +6,12 @@ cpu 386
 %include "records.inc"
 extern StartManagers
 extern MainMenu
-extern SEASON_3CDA
-extern MATCH_ED89
-extern COMPET_0CBB
-extern COMPET_7B1F
-extern EMPTYU_0000
-extern SMALLU_0000
+extern SetUpNewGame
+extern InitMatchPages
+extern OpenGame
+extern InitGameFiles
+extern EmptyUnit
+extern ReserveRecords
 extern ShowHangOn
 extern InitHelpers
 extern Crt_Init
@@ -28,17 +28,17 @@ Program_Entry:
     call far Studio_Init                        ; 0005
     call far Crt_Init                           ; 000A
     call far InitHelpers                        ; 000F
-    call far SMALLU_0000                        ; 0014
-    call far EMPTYU_0000                        ; 0019
-    call far COMPET_7B1F                        ; 001E
-    call far MATCH_ED89                         ; 0023
+    call far ReserveRecords                     ; 0014
+    call far EmptyUnit                          ; 0019
+    call far InitGameFiles                      ; 001E
+    call far InitMatchPages                     ; 0023
     push bp                                     ; 0028
     mov bp, sp                                  ; 0029
-    call far COMPET_0CBB                        ; 002B
+    call far OpenGame                           ; 002B
     or al, al                                   ; 0030
     jne short MAIN_0043                         ; 0032
     call far ShowHangOn                         ; 0034
-    call far SEASON_3CDA                        ; 0039
+    call far SetUpNewGame                       ; 0039
     call far StartManagers                      ; 003E
 MAIN_0043:
     call far MainMenu                           ; 0043

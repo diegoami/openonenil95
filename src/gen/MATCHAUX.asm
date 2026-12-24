@@ -2090,7 +2090,7 @@ LimitFitness:
     mov byte [byte bp+0x4], 0x1                 ; 1208
 MATCHAUX_120C:
     les di, [byte bp-0x8]                       ; 120C
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 120F
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 120F
     xor ah, ah                                  ; 1213
     add ax, strict word 0x3                     ; 1215
     RR mov, dx, ax                              ; 1218
@@ -2111,7 +2111,7 @@ MATCHAUX_1227:
     RR cmp, ax, dx                              ; 1236
     jle short MATCHAUX_125F                     ; 1238
     les di, [byte bp-0x8]                       ; 123A
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 123D
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 123D
     xor ah, ah                                  ; 1241
     add ax, strict word 0x3                     ; 1243
     RR mov, dx, ax                              ; 1246
@@ -2139,7 +2139,7 @@ MATCHAUX_125F:
     shl ax, 0x2                                 ; 127B
     les di, [Staff]                             ; 127E
     RR add, di, ax                              ; 1282
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 1284
+    mov al, byte [es:byte di+TStaff.Ability]    ; 1284
     xor ah, ah                                  ; 1288
     shr ax, 0x5                                 ; 128A
     add ax, strict word 0x1B                    ; 128D
@@ -2327,7 +2327,7 @@ Recover:
     shl ax, 0x2                                 ; 1462
     les di, [Staff]                             ; 1465
     RR add, di, ax                              ; 1469
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 146B
+    mov al, byte [es:byte di+TStaff.Ability]    ; 146B
     xor ah, ah                                  ; 146F
     shr ax, 0x5                                 ; 1471
     inc ax                                      ; 1474
@@ -2440,13 +2440,13 @@ StepSkill:
     je short MATCHAUX_15D0                      ; 158A
 MATCHAUX_158C:
     les di, [byte bp-0x6]                       ; 158C
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 158F
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 158F
     xor ah, ah                                  ; 1593
     mov word [byte bp-0x2], ax                  ; 1595
     push word [byte bp+0x6]                     ; 1598
     call far MoveSkill                          ; 159B
     les di, [byte bp-0x6]                       ; 15A0
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 15A3
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 15A3
     xor ah, ah                                  ; 15A7
     cmp ax, word [byte bp-0x2]                  ; 15A9
     jbe short MATCHAUX_15B3                     ; 15AC
@@ -2454,7 +2454,7 @@ MATCHAUX_158C:
     jmp short MATCHAUX_15C4                     ; 15B1
 MATCHAUX_15B3:
     les di, [byte bp-0x6]                       ; 15B3
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 15B6
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 15B6
     xor ah, ah                                  ; 15BA
     cmp ax, word [byte bp-0x2]                  ; 15BC
     jae short MATCHAUX_15C4                     ; 15BF
@@ -2462,21 +2462,21 @@ MATCHAUX_15B3:
 MATCHAUX_15C4:
     mov al, byte [byte bp-0x2]                  ; 15C4
     les di, [byte bp-0x6]                       ; 15C7
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 15CA
+    mov byte [es:byte di+TPlayer.Skill], al     ; 15CA
     jmp short MATCHAUX_15F6                     ; 15CE
 MATCHAUX_15D0:
     les di, [byte bp-0xA]                       ; 15D0
     cmp byte [es:byte di+TPlayerRecord.ContractWeeks], 0x0; 15D3
     jbe short MATCHAUX_15F6                     ; 15D8
     les di, [byte bp-0x6]                       ; 15DA
-    cmp byte [es:byte di+TPlayer.Unknown04], 0x51; 15DD
+    cmp byte [es:byte di+TPlayer.Skill], 0x51   ; 15DD
     jbe short MATCHAUX_15F6                     ; 15E2
     push strict byte 0x4                        ; 15E4
     call far Studio_OneIn                       ; 15E6
     or al, al                                   ; 15EB
     je short MATCHAUX_15F6                      ; 15ED
     les di, [byte bp-0x6]                       ; 15EF
-    dec byte [es:byte di+TPlayer.Unknown04]     ; 15F2
+    dec byte [es:byte di+TPlayer.Skill]         ; 15F2
 MATCHAUX_15F6:
     leave                                       ; 15F6
     ret 0x4                                     ; 15F7

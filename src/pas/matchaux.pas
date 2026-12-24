@@ -649,17 +649,17 @@ end;
 { The physio of the player's club, in steps of 32. }
 function PhysioStep(Player: Word): Word;
 begin
-  PhysioStep := Staff^[Clubs^[Players^[Player].Club].Staff[2]].Unknown02 shr 5;
+  PhysioStep := Staff^[Clubs^[Players^[Player].Club].Staff[2]].Ability shr 5;
 end;
 
-{ 11EC. The age bound is g_0D72[1] from three years after TPlayer.Unknown02 on. }
+{ 11EC. The age bound is g_0D72[1] from three years after TPlayer.PeakAge on. }
 function LimitFitness(Player: Word; Value: ShortInt): ShortInt;
 var
   Bound: Word;
 begin
   if Value < 1 then
     Value := 1;
-  Bound := g_0D72[Ord(Players^[Player].Age > Players^[Player].Unknown02 + 3)];
+  Bound := g_0D72[Ord(Players^[Player].Age > Players^[Player].PeakAge + 3)];
   if Value > Integer(Bound) then
     Value := ShortInt(Bound);
   if Players^[Player].Age > 19 then
@@ -751,18 +751,18 @@ begin
   P := @Players^[Player];
   if Always or BitSet(2, PlayerRecords^[Player].Unknown0B) then
   begin
-    Old := P^.Unknown04;
+    Old := P^.Skill;
     MoveSkill(Player);
-    if P^.Unknown04 > Old then
+    if P^.Skill > Old then
       Inc(Old)
-    else if P^.Unknown04 < Old then
+    else if P^.Skill < Old then
       Dec(Old);
-    P^.Unknown04 := Byte(Old);
+    P^.Skill := Byte(Old);
   end
   else if PlayerRecords^[Player].ContractWeeks > 0 then
-    if P^.Unknown04 > $51 then
+    if P^.Skill > $51 then
       if OneIn(4) then
-        Dec(P^.Unknown04);
+        Dec(P^.Skill);
 end;
 
 { 15FA }
@@ -911,7 +911,7 @@ begin
     if P^.OwnPosition <> 0 then
     begin
       Chance := Integer(RandomNumber(g_0D76[P^.Position]));
-      if Integer(RandomNumber(P^.Unknown04)) > Chance then
+      if Integer(RandomNumber(P^.Skill)) > Chance then
       begin
         R := @PlayerRecords^[Player];
         Inc(R^.SeasonGoals);

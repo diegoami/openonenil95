@@ -5,7 +5,7 @@
 bits 16
 cpu 286
 segment TPGLUE align=16 class=CODE use16
-extern NumberText, PlayerName, PercentString, ShortYear, MoneyText, CompetitionText, BaseName, SYSTEM_0B91, System_Halt
+extern NumberText, PlayerName, PercentString, ShortYear, MoneyText, CompetitionText, CupTitle, BaseName, SYSTEM_0B91, System_Halt
 extern SYSTEM_0A67, SYSTEM_12C6, SYSTEM_12D8, SYSTEM_12DE, SYSTEM_12EC, SYSTEM_12F8, SYSTEM_149C, SYSTEM_1545
 
 ; function NumberString(Value: LongInt): string; the original's 231A:07C9, for the original's callers:
@@ -96,6 +96,7 @@ global %1
 STRING_FUNCTION GetShortYear, ShortYear, 1
 STRING_FUNCTION GetMoneyText, MoneyText, 2
 STRING_FUNCTION GetCompetitionText, CompetitionText, 2
+STRING_FUNCTION GetCupTitle, CupTitle, 2
 STRING_FUNCTION GetBaseName, BaseName, 0
 
 ; function NoteDivisor(Octave, Note: Word): Word;

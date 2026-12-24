@@ -34,7 +34,7 @@ def cases(world, rng, rounds):
             nations[order[i] - 1] = 1 if rng.random() < 0.9 else 2
         clubs = clubs or (rng.choice((0, 17, order[rng.randrange(176)])), rng.choice((0, 33, order[rng.randrange(80)])))
         count = rng.choice((1, 2))
-        out = [poke(rng.choice((25, 24)), "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"),
+        out = [poke(rng.choice((25, 24)), "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"), poke(rng.randrange(65536), "g_DE8A"),
                ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0])),
                ("data", data["ClubOrder"], bytes(order)), poke(1, "LeagueNation"), poke(1994, "LeagueYear"),
                ("heap", 16 * (world.blocks["ClubNations"][0] - worlds.HEAP), bytes(nations)),
@@ -45,7 +45,7 @@ def cases(world, rng, rounds):
                poke(rng.choice((0, order[3])), "GameState", "JobOffers", 1), poke(rng.choice((0, order[5])), "GameState", "JobOffers", 2),
                poke(rng.choice((0, 0, 0, 1)), "ArchiveOpen"), poke(rng.choice((2, 3, 9)), "g_DCE0"), poke(rng.randrange(1, 4), "ClubView")]
         for m in (1, 2):
-            out += [poke(rng.randrange(1, 1000), "GameState", "ManagerStaff", m), poke(rng.randrange(-10 ** 7, 10 ** 7), "Managers", m, "Money", 21)]
+            out += [poke(rng.randrange(1, 1000), "GameState", "ManagerStaff", m), poke(rng.randrange(-10 ** 7, 10 ** 7), "Managers", m, "Funds")]
         out += [poke(rng.randrange(2), "GameState", "Options", i) for i in range(1, 5)] + [poke(rng.randrange(2), "GameState", "WatchMatch")]
         path = b"\x09GAME1.1-0"
         return out + [("data", data["GamePath"] + 69, path)]
@@ -110,14 +110,18 @@ def cases(world, rng, rounds):
         club = order[16 * first + line - 1]
         s += [poke(rng.choice((club, 0)), "GameState", "JobOffers", m) for m in (1, 2)]
         yield case("BrowseClubs", (5,), s + [poke(0, "ArchiveOpen")], *([HOME] + [RIGHT] * first + [PAGE_UP] + [DOWN] * (line - 1)), ENTER, rng.choice("yn"), "x", ESC)
+        yield case("BrowseClubs", (5,), s + [poke(0, "ArchiveOpen"), poke(club, "GameState", "Unknown1B", 0)], ENTER, "y", "x", ESC)
     s = state(1, (99, 33), 5)
+    for place in (1, 2, 16, 17, 176):
+        yield case("BrowseClubs", (0,), s + [("data", data["ClubOrder"], bytes([1] * (place - 1) + [99] + [1] * (176 - place))),
+                                             ("heap", 16 * (world.blocks["ClubNations"][0] - worlds.HEAP), bytes([1] * 176))], ESC)
     yield case("BrowseClubs", (0,), s + [("data", data["ClubOrder"], bytes([1] * 176))], ESC)
     yield case("BrowseClubs", (0,), s + [poke(77, "LeagueNation")], ESC)
     yield case("BrowseClubs", (0,), s + [("heap", 16 * (world.blocks["ClubNations"][0] - worlds.HEAP), bytes([1] * 176))], ESC)
 
     # ---- the start of a game ----
     for count in (1, 2):
-        for name in ("a manager", "Bob Q", " x", "J", "no  blank"):
+        for name in ("a manager", "Bob Q", " x", "J", "no  blank", "thirteen long"):
             yield case("StartManagers", (), state(1, (0, 0)) + [poke(count, "GameState", "ManagerCount")],
                        ENTER, *name, ENTER, DOWN, ENTER, *name, ENTER)
     yield case("StartManagers", (), state(1, (0, 0)), ESC, ESC)

@@ -27,11 +27,12 @@ class MatchUnit(unittest.TestCase):
         self.assertIn("COVERAGE: 2660 of 2660", done.stdout)
         self.assertIn("COVERAGE: 1947 of 1952", done.stdout)
         self.assertIn("COVERAGE: 2877 of 2901", done.stdout)
+        self.assertIn("COVERAGE: 5679 of 5684", done.stdout)
         self.assertNotIn("GAP", done.stdout)
 
     def test_the_generated_units_are_not_linked(self):
         table = (ROOT / "build/1-095-mixed.map").read_text()
-        for name in ("MATCHAUX", "HELPERS", "CAREER"):
+        for name in ("MATCHAUX", "HELPERS", "CAREER", "FINANCE"):
             self.assertNotIn(f"{name}.obj", table)
             self.assertIn(f"{name}_TEXT {name.lower()}.o", table)
 

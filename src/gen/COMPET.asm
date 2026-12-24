@@ -48,7 +48,7 @@ extern Studio_OneIn
 extern Studio_CoinFlip
 extern CloseFile
 extern STUDIO_13FA
-extern STUDIO_1485
+extern ReserveMemory
 extern STUDIO_14EE
 extern DOSUNIT_0000
 extern DOSUNIT_003E
@@ -178,18 +178,18 @@ extern g_96B2
 extern g_9828
 extern NationNames
 extern DivisionColours
-extern g_A262
+extern SquadLimits
 extern g_A26A
 extern g_D1D4
 extern g_D1D6
 extern g_D1D8
 extern g_D1DA
-extern g_D1DC
-extern g_D4FC
+extern TransferList
+extern Entrants
 extern TopScorers
 extern g_D674
 extern g_D684
-extern g_D686
+extern TransferCount
 extern g_D68C
 extern Competitive
 extern g_D6DE
@@ -219,12 +219,12 @@ extern ClubFormations
 extern g_D936
 extern g_D9E6
 extern g_DA96
-extern g_DCA6
-extern g_DCAE
+extern GroupClubs
+extern GroupOrder
 extern GroupTables
 extern ManagerClubs
 extern SeasonRecords
-extern ClubForms
+extern ClubHistories
 extern Managers
 extern Staff
 extern StaffNames
@@ -249,7 +249,7 @@ global COMPET_BASE
 COMPET_BASE:
 global COMPET_0000
 global ShortYear
-global COMPET_0CBB
+global OpenGame
 global SaveGame
 global QuitGame
 global IsManaged
@@ -257,18 +257,18 @@ global COMPET_0E02
 global DrawClubName
 global COMPET_0E9B
 global MoneyText
-global COMPET_0F7E
-global COMPET_1211
+global DrawMoney
+global CupTitle
 global CompetitionText
 global DrawResult
-global COMPET_15DD
-global COMPET_1695
-global COMPET_16F8
+global DrawGame
+global IsWinner
+global IsGroupWeek
 global COMPET_1722
 global COMPET_1759
-global COMPET_181B
+global DrawTwoLegs
 global COMPET_197C
-global COMPET_1A3A
+global IsAggregateWinner
 global InLeagueNation
 global ChooseNation
 global COMPET_1CDE
@@ -279,23 +279,23 @@ global COMPET_2261
 global COMPET_2423
 global Strength
 global COMPET_261D
-global COMPET_2660
+global GroundCosts
 global COMPET_27AE
 global COMPET_29DC
 global NextClubView
 global COMPET_3283
 global DrawClubView
-global COMPET_3411
+global PayCupPrize
 global COMPET_34DB
-global COMPET_35AE
-global COMPET_3615
+global OverdraftLimit
+global IsOverdrawn
 global COMPET_36EA
 global COMPET_37D5
-global COMPET_382A
+global DirectorsGift
 global ShowCashflow
 global DrawWeekDate
-global COMPET_3AF9
-global COMPET_3CCD
+global SetGame
+global ArrangeFriendlies
 global COMPET_3F79
 global IsFreeWeek
 global ToggleMarked
@@ -305,13 +305,13 @@ global PlayerName
 global COMPET_449D
 global COMPET_45F4
 global COMPET_46B9
-global COMPET_46EC
-global COMPET_479C
-global COMPET_47BD
-global COMPET_4937
+global DrawPlayerRecord
+global WageOf
+global PriceOf
+global SkillGuess
 global COMPET_4997
 global ChangeStaffRatings
-global COMPET_4A7C
+global RaiseRating
 global COMPET_4AAA
 global COMPET_4BAA
 global COMPET_4C6C
@@ -326,22 +326,22 @@ global COMPET_504B
 global MoveSkill
 global COMPET_5326
 global SetPlayerInstructions
-global COMPET_5406
+global RestPlayer
 global PercentString
 global SquadSlot
 global COMPET_5BEA
 global COMPET_5C3C
 global COMPET_5D08
 global COMPET_5DBA
-global COMPET_60B1
+global CreatePlayer
 global COMPET_61C5
 global COMPET_6291
-global COMPET_6388
+global CheckRecords
 global COMPET_6448
-global COMPET_6498
+global SetContract
 global COMPET_662F
-global COMPET_66CB
-global COMPET_66FE
+global ErasePlayer
+global DropPlayer
 global COMPET_682C
 global WouldEmploy
 global COMPET_6DB5
@@ -349,7 +349,7 @@ global COMPET_6EC0
 global COMPET_70A5
 global NameColour
 global COMPET_7316
-global COMPET_73F0
+global MarkEuropeanClubs
 global PickTeam
 global COMPET_785F
 global BaseName
@@ -357,7 +357,7 @@ global COMPET_78D2
 global LoadSeason
 global COMPET_7A5A
 global COMPET_7AA4
-global COMPET_7B1F
+global InitGameFiles
 
 COMPET_0000:
     enter 0x2, 0                                ; 0000
@@ -1208,7 +1208,7 @@ COMPET_0752:
     mov ax, word [PlayerNamePoolLast]           ; 07F1
     inc ax                                      ; 07F4
     push ax                                     ; 07F5
-    call far STUDIO_1485                        ; 07F6
+    call far ReserveMemory                      ; 07F6
     les di, [PlayerNamePool]                    ; 07FB
     push es                                     ; 07FF
     push di                                     ; 0800
@@ -1415,13 +1415,13 @@ COMPET_0987:
     push strict word 0xB0                       ; 09E7
     push bp                                     ; 09EA
     call near COMPET_08D9                       ; 09EB
-    mov di, g_DCA6                              ; 09EE
+    mov di, GroupClubs                          ; 09EE
     push ds                                     ; 09F1
     push di                                     ; 09F2
     push strict byte 0x8                        ; 09F3
     push bp                                     ; 09F5
     call near COMPET_08D9                       ; 09F6
-    mov di, g_DCAE                              ; 09F9
+    mov di, GroupOrder                          ; 09F9
     push ds                                     ; 09FC
     push di                                     ; 09FD
     push strict byte 0x8                        ; 09FE
@@ -1451,7 +1451,7 @@ COMPET_0987:
     push strict word 0x6EA                      ; 0A2D
     push bp                                     ; 0A30
     call near COMPET_08D9                       ; 0A31
-    les di, [ClubForms]                         ; 0A34
+    les di, [ClubHistories]                     ; 0A34
     push es                                     ; 0A38
     push di                                     ; 0A39
     push strict word 0x1FA0                     ; 0A3A
@@ -1731,7 +1731,7 @@ COMPET_0C8C:
 COMPET_0C9A:
     db ' Do you want to load a saved game'  ; 0C9A
 
-COMPET_0CBB:
+OpenGame:
     enter 0x4, 0                                ; 0CBB
     mov di, Screen_6734                         ; 0CBF
     push ds                                     ; 0CC2
@@ -2046,7 +2046,7 @@ COMPET_0F69:
     leave                                       ; 0F7A
     retf 0x4                                    ; 0F7B
 
-COMPET_0F7E:
+DrawMoney:
     enter 0x11A, 0                              ; 0F7E
     mov al, byte [TextColour]                   ; 0F82
     mov byte [g_0F20], al                       ; 0F85
@@ -2338,7 +2338,7 @@ COMPET_120B:
 COMPET_120F:
     db 0x01,' '  ; 120F
 
-COMPET_1211:
+CupTitle:
     enter 0x200, 0                              ; 1211
     lea di, [word bp+0xFF00]                    ; 1215
     push ss                                     ; 1219
@@ -2774,7 +2774,7 @@ COMPET_15D7:
 COMPET_15DB:
     db 0x01,'v'  ; 15DB
 
-COMPET_15DD:
+DrawGame:
     push bp                                     ; 15DD
     mov bp, sp                                  ; 15DE
     push word [byte bp+0xC]                     ; 15E0
@@ -2851,7 +2851,7 @@ COMPET_1691:
     leave                                       ; 1691
     retf 0x8                                    ; 1692
 
-COMPET_1695:
+IsWinner:
     enter 0x4, 0                                ; 1695
     mov dx, word [byte bp+0x6]                  ; 1699
     imul ax, word [byte bp+0x8], strict byte 0x3A; 169C
@@ -2892,7 +2892,7 @@ COMPET_16EE:
     leave                                       ; 16F4
     retf 0x4                                    ; 16F5
 
-COMPET_16F8:
+IsGroupWeek:
     enter 0x2, 0                                ; 16F8
     mov di, word [byte bp+0x6]                  ; 16FC
     cmp byte [word di+g_A26A], 0x5              ; 16FF
@@ -3007,7 +3007,7 @@ COMPET_1803:
 COMPET_180F:
     db 0x0B,'2nd leg:  v'  ; 180F
 
-COMPET_181B:
+DrawTwoLegs:
     enter 0x4, 0                                ; 181B
     mov ax, word [byte bp+0xE]                  ; 181F
     RR mov, si, ax                              ; 1822
@@ -3231,7 +3231,7 @@ COMPET_1A33:
     leave                                       ; 1A36
     ret 0x4                                     ; 1A37
 
-COMPET_1A3A:
+IsAggregateWinner:
     enter 0x4, 0                                ; 1A3A
     push word [byte bp+0xA]                     ; 1A3E
     push word [byte bp+0x8]                     ; 1A41
@@ -3541,7 +3541,7 @@ COMPET_1CDE:
     call far STUDIO_04C0                        ; 1D02
     mov byte [byte bp-0x1], al                  ; 1D07
     les di, [byte bp-0x18]                      ; 1D0A
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 1D0D
+    mov al, byte [es:byte di+TStaff.Ability]    ; 1D0D
     xor ah, ah                                  ; 1D11
     mov word [byte bp-0x4], ax                  ; 1D13
     cmp word [byte bp-0x4], strict word 0xB0    ; 1D16
@@ -3904,37 +3904,37 @@ COMPET_2011:
 COMPET_206F:
     enter 0xC, 0                                ; 206F
     imul ax, word [byte bp+0x6], strict byte 0x2E; 2073
-    les di, [ClubForms]                         ; 2077
+    les di, [ClubHistories]                     ; 2077
     RR add, di, ax                              ; 207B
     add di, strict word 0xFFD2                  ; 207D
     mov word [byte bp-0x4], di                  ; 2081
     mov word [byte bp-0x2], es                  ; 2084
-    mov al, byte [es:byte di+0xD]               ; 2087
-    cmp al, byte [es:byte di+0xC]               ; 208B
+    mov al, byte [es:byte di+TClubHistory.Wins+1]; 2087
+    cmp al, byte [es:byte di+TClubHistory.Wins] ; 208B
     jbe short COMPET_2099                       ; 208F
-    mov al, byte [es:byte di+0xD]               ; 2091
-    mov byte [es:byte di+0xC], al               ; 2095
+    mov al, byte [es:byte di+TClubHistory.Wins+1]; 2091
+    mov byte [es:byte di+TClubHistory.Wins], al ; 2095
 COMPET_2099:
     les di, [byte bp-0x4]                       ; 2099
-    mov al, byte [es:byte di+0xF]               ; 209C
-    cmp al, byte [es:byte di+0xE]               ; 20A0
+    mov al, byte [es:byte di+TClubHistory.Defeats+1]; 209C
+    cmp al, byte [es:byte di+TClubHistory.Defeats]; 20A0
     jbe short COMPET_20AE                       ; 20A4
-    mov al, byte [es:byte di+0xF]               ; 20A6
-    mov byte [es:byte di+0xE], al               ; 20AA
+    mov al, byte [es:byte di+TClubHistory.Defeats+1]; 20A6
+    mov byte [es:byte di+TClubHistory.Defeats], al; 20AA
 COMPET_20AE:
     les di, [byte bp-0x4]                       ; 20AE
-    mov al, byte [es:byte di+0x11]              ; 20B1
-    cmp al, byte [es:byte di+0x10]              ; 20B5
+    mov al, byte [es:byte di+TClubHistory.WithoutWin+1]; 20B1
+    cmp al, byte [es:byte di+TClubHistory.WithoutWin]; 20B5
     jbe short COMPET_20C3                       ; 20B9
-    mov al, byte [es:byte di+0x11]              ; 20BB
-    mov byte [es:byte di+0x10], al              ; 20BF
+    mov al, byte [es:byte di+TClubHistory.WithoutWin+1]; 20BB
+    mov byte [es:byte di+TClubHistory.WithoutWin], al; 20BF
 COMPET_20C3:
     les di, [byte bp-0x4]                       ; 20C3
-    mov al, byte [es:byte di+0x13]              ; 20C6
-    cmp al, byte [es:byte di+0x12]              ; 20CA
+    mov al, byte [es:byte di+TClubHistory.WithoutDefeat+1]; 20C6
+    cmp al, byte [es:byte di+TClubHistory.WithoutDefeat]; 20CA
     jbe short COMPET_20D8                       ; 20CE
-    mov al, byte [es:byte di+0x13]              ; 20D0
-    mov byte [es:byte di+0x12], al              ; 20D4
+    mov al, byte [es:byte di+TClubHistory.WithoutDefeat+1]; 20D0
+    mov byte [es:byte di+TClubHistory.WithoutDefeat], al; 20D4
 COMPET_20D8:
     les di, [GameState]                         ; 20D8
     mov word [byte bp-0x8], di                  ; 20DC
@@ -3952,9 +3952,9 @@ COMPET_20D8:
     RR add, di, ax                              ; 2101
     mov al, byte [es:byte di+TGameState.Unknown1B+41]; 2103
     les di, [byte bp-0x4]                       ; 2107
-    cmp al, byte [es:byte di+0xD]               ; 210A
+    cmp al, byte [es:byte di+TClubHistory.Wins+1]; 210A
     jae short COMPET_211D                       ; 210E
-    mov al, byte [es:byte di+0xD]               ; 2110
+    mov al, byte [es:byte di+TClubHistory.Wins+1]; 2110
     xor ah, ah                                  ; 2114
     push ax                                     ; 2116
     push strict byte 0x1                        ; 2117
@@ -3969,9 +3969,9 @@ COMPET_211D:
     RR add, di, ax                              ; 212B
     mov al, byte [es:byte di+TGameState.Unknown1B+42]; 212D
     les di, [byte bp-0x4]                       ; 2131
-    cmp al, byte [es:byte di+0xF]               ; 2134
+    cmp al, byte [es:byte di+TClubHistory.Defeats+1]; 2134
     jae short COMPET_2147                       ; 2138
-    mov al, byte [es:byte di+0xF]               ; 213A
+    mov al, byte [es:byte di+TClubHistory.Defeats+1]; 213A
     xor ah, ah                                  ; 213E
     push ax                                     ; 2140
     push strict byte 0x2                        ; 2141
@@ -3986,9 +3986,9 @@ COMPET_2147:
     RR add, di, ax                              ; 2155
     mov al, byte [es:byte di+TGameState.Unknown1B+43]; 2157
     les di, [byte bp-0x4]                       ; 215B
-    cmp al, byte [es:byte di+0x11]              ; 215E
+    cmp al, byte [es:byte di+TClubHistory.WithoutWin+1]; 215E
     jae short COMPET_2171                       ; 2162
-    mov al, byte [es:byte di+0x11]              ; 2164
+    mov al, byte [es:byte di+TClubHistory.WithoutWin+1]; 2164
     xor ah, ah                                  ; 2168
     push ax                                     ; 216A
     push strict byte 0x3                        ; 216B
@@ -4003,9 +4003,9 @@ COMPET_2171:
     RR add, di, ax                              ; 217F
     mov al, byte [es:byte di+TGameState.Unknown1B+44]; 2181
     les di, [byte bp-0x4]                       ; 2185
-    cmp al, byte [es:byte di+0x13]              ; 2188
+    cmp al, byte [es:byte di+TClubHistory.WithoutDefeat+1]; 2188
     jae short COMPET_219B                       ; 218C
-    mov al, byte [es:byte di+0x13]              ; 218E
+    mov al, byte [es:byte di+TClubHistory.WithoutDefeat+1]; 218E
     xor ah, ah                                  ; 2192
     push ax                                     ; 2194
     push strict byte 0x4                        ; 2195
@@ -4019,48 +4019,48 @@ COMPET_219F:
     push bp                                     ; 219F
     mov bp, sp                                  ; 21A0
     imul ax, word [byte bp+0xC], strict byte 0x2E; 21A2
-    les di, [ClubForms]                         ; 21A6
+    les di, [ClubHistories]                     ; 21A6
     RR add, di, ax                              ; 21AA
-    inc byte [es:byte di-0x21]                  ; 21AC
+    inc byte [es:byte di+TClubHistory.Wins+1-TClubHistory_size]; 21AC
     imul ax, word [byte bp+0xC], strict byte 0x2E; 21B0
-    les di, [ClubForms]                         ; 21B4
+    les di, [ClubHistories]                     ; 21B4
     RR add, di, ax                              ; 21B8
-    inc byte [es:byte di-0x1B]                  ; 21BA
+    inc byte [es:byte di+TClubHistory.WithoutDefeat+1-TClubHistory_size]; 21BA
     imul ax, word [byte bp+0xC], strict byte 0x2E; 21BE
-    les di, [ClubForms]                         ; 21C2
+    les di, [ClubHistories]                     ; 21C2
     RR add, di, ax                              ; 21C6
-    mov byte [es:byte di-0x1D], 0x0             ; 21C8
+    mov byte [es:byte di+TClubHistory.WithoutWin+1-TClubHistory_size], 0x0; 21C8
     imul ax, word [byte bp+0xC], strict byte 0x2E; 21CD
-    les di, [ClubForms]                         ; 21D1
+    les di, [ClubHistories]                     ; 21D1
     RR add, di, ax                              ; 21D5
-    mov byte [es:byte di-0x1F], 0x0             ; 21D7
+    mov byte [es:byte di+TClubHistory.Defeats+1-TClubHistory_size], 0x0; 21D7
     imul ax, word [byte bp+0xA], strict byte 0x2E; 21DC
-    les di, [ClubForms]                         ; 21E0
+    les di, [ClubHistories]                     ; 21E0
     RR add, di, ax                              ; 21E4
-    inc byte [es:byte di-0x1F]                  ; 21E6
+    inc byte [es:byte di+TClubHistory.Defeats+1-TClubHistory_size]; 21E6
     imul ax, word [byte bp+0xA], strict byte 0x2E; 21EA
-    les di, [ClubForms]                         ; 21EE
+    les di, [ClubHistories]                     ; 21EE
     RR add, di, ax                              ; 21F2
-    inc byte [es:byte di-0x1D]                  ; 21F4
+    inc byte [es:byte di+TClubHistory.WithoutWin+1-TClubHistory_size]; 21F4
     imul ax, word [byte bp+0xA], strict byte 0x2E; 21F8
-    les di, [ClubForms]                         ; 21FC
+    les di, [ClubHistories]                     ; 21FC
     RR add, di, ax                              ; 2200
-    mov byte [es:byte di-0x21], 0x0             ; 2202
+    mov byte [es:byte di+TClubHistory.Wins+1-TClubHistory_size], 0x0; 2202
     imul ax, word [byte bp+0xA], strict byte 0x2E; 2207
-    les di, [ClubForms]                         ; 220B
+    les di, [ClubHistories]                     ; 220B
     RR add, di, ax                              ; 220F
-    mov byte [es:byte di-0x1B], 0x0             ; 2211
+    mov byte [es:byte di+TClubHistory.WithoutDefeat+1-TClubHistory_size], 0x0; 2211
     mov dx, word [byte bp+0x8]                  ; 2216
     imul ax, word [byte bp+0xC], strict byte 0xC; 2219
     les di, [LeagueTable]                       ; 221D
     RR add, di, ax                              ; 2221
     RR add, di, dx                              ; 2223
-    inc byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 2225
+    inc byte [es:byte di+TTableRow.Points-TTableRow_size]; 2225
     mov dl, byte [g_DCE0]                       ; 2229
     imul ax, word [byte bp+0xC], strict byte 0xC; 222D
     les di, [LeagueTable]                       ; 2231
     RR add, di, ax                              ; 2235
-    add byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size], dl; 2237
+    add byte [es:byte di+TTableRow.Points-TTableRow_size], dl; 2237
     imul ax, word [byte bp+0xC], strict byte 0x3E; 223B
     les di, [Clubs]                             ; 223F
     RR add, di, ax                              ; 2243
@@ -4070,7 +4070,7 @@ COMPET_219F:
     les di, [LeagueTable]                       ; 2251
     RR add, di, ax                              ; 2255
     RR add, di, dx                              ; 2257
-    inc byte [es:byte di+TTableRow.Unknown00+5-TTableRow_size]; 2259
+    inc byte [es:byte di+TTableRow.Unknown02+3-TTableRow_size]; 2259
     leave                                       ; 225D
     ret 0xA                                     ; 225E
 
@@ -4113,7 +4113,7 @@ COMPET_2261:
     imul ax, word [byte bp+0x8], strict byte 0xC; 22C8
     les di, [LeagueTable]                       ; 22CC
     RR add, di, ax                              ; 22D0
-    add word [es:byte di+TTableRow.Unknown08-TTableRow_size], dx; 22D2
+    add word [es:byte di+TTableRow.GoalsFor-TTableRow_size], dx; 22D2
     mov al, byte [byte bp-0x2]                  ; 22D6
     xor ah, ah                                  ; 22D9
     RR mov, dx, ax                              ; 22DB
@@ -4134,7 +4134,7 @@ COMPET_2261:
     imul ax, word [byte bp-0x4], strict byte 0xC; 2307
     les di, [LeagueTable]                       ; 230B
     RR add, di, ax                              ; 230F
-    add word [es:byte di+TTableRow.Unknown08-TTableRow_size], dx; 2311
+    add word [es:byte di+TTableRow.GoalsFor-TTableRow_size], dx; 2311
     mov al, byte [byte bp-0x2]                  ; 2315
     cmp al, byte [byte bp-0x1]                  ; 2318
     jbe short COMPET_232E                       ; 231B
@@ -4152,45 +4152,45 @@ COMPET_232E:
     jmp near COMPET_2403                        ; 2336
 COMPET_2339:
     imul ax, word [byte bp+0x8], strict byte 0x2E; 2339
-    les di, [ClubForms]                         ; 233D
+    les di, [ClubHistories]                     ; 233D
     RR add, di, ax                              ; 2341
-    inc byte [es:byte di-0x1B]                  ; 2343
+    inc byte [es:byte di+TClubHistory.WithoutDefeat+1-TClubHistory_size]; 2343
     imul ax, word [byte bp-0x4], strict byte 0x2E; 2347
-    les di, [ClubForms]                         ; 234B
+    les di, [ClubHistories]                     ; 234B
     RR add, di, ax                              ; 234F
-    inc byte [es:byte di-0x1B]                  ; 2351
+    inc byte [es:byte di+TClubHistory.WithoutDefeat+1-TClubHistory_size]; 2351
     imul ax, word [byte bp+0x8], strict byte 0x2E; 2355
-    les di, [ClubForms]                         ; 2359
+    les di, [ClubHistories]                     ; 2359
     RR add, di, ax                              ; 235D
-    inc byte [es:byte di-0x1D]                  ; 235F
+    inc byte [es:byte di+TClubHistory.WithoutWin+1-TClubHistory_size]; 235F
     imul ax, word [byte bp-0x4], strict byte 0x2E; 2363
-    les di, [ClubForms]                         ; 2367
+    les di, [ClubHistories]                     ; 2367
     RR add, di, ax                              ; 236B
-    inc byte [es:byte di-0x1D]                  ; 236D
+    inc byte [es:byte di+TClubHistory.WithoutWin+1-TClubHistory_size]; 236D
     imul ax, word [byte bp+0x8], strict byte 0x2E; 2371
-    les di, [ClubForms]                         ; 2375
+    les di, [ClubHistories]                     ; 2375
     RR add, di, ax                              ; 2379
-    mov byte [es:byte di-0x1F], 0x0             ; 237B
+    mov byte [es:byte di+TClubHistory.Defeats+1-TClubHistory_size], 0x0; 237B
     imul ax, word [byte bp-0x4], strict byte 0x2E; 2380
-    les di, [ClubForms]                         ; 2384
+    les di, [ClubHistories]                     ; 2384
     RR add, di, ax                              ; 2388
-    mov byte [es:byte di-0x1F], 0x0             ; 238A
+    mov byte [es:byte di+TClubHistory.Defeats+1-TClubHistory_size], 0x0; 238A
     imul ax, word [byte bp+0x8], strict byte 0x2E; 238F
-    les di, [ClubForms]                         ; 2393
+    les di, [ClubHistories]                     ; 2393
     RR add, di, ax                              ; 2397
-    mov byte [es:byte di-0x21], 0x0             ; 2399
+    mov byte [es:byte di+TClubHistory.Wins+1-TClubHistory_size], 0x0; 2399
     imul ax, word [byte bp-0x4], strict byte 0x2E; 239E
-    les di, [ClubForms]                         ; 23A2
+    les di, [ClubHistories]                     ; 23A2
     RR add, di, ax                              ; 23A6
-    mov byte [es:byte di-0x21], 0x0             ; 23A8
+    mov byte [es:byte di+TClubHistory.Wins+1-TClubHistory_size], 0x0; 23A8
     imul ax, word [byte bp+0x8], strict byte 0xC; 23AD
     les di, [LeagueTable]                       ; 23B1
     RR add, di, ax                              ; 23B5
-    inc byte [es:byte di+TTableRow.Unknown00+4-TTableRow_size]; 23B7
+    inc byte [es:byte di+TTableRow.Unknown02+2-TTableRow_size]; 23B7
     imul ax, word [byte bp+0x8], strict byte 0xC; 23BB
     les di, [LeagueTable]                       ; 23BF
     RR add, di, ax                              ; 23C3
-    inc byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 23C5
+    inc byte [es:byte di+TTableRow.Points-TTableRow_size]; 23C5
     imul ax, word [byte bp+0x8], strict byte 0x3E; 23C9
     les di, [Clubs]                             ; 23CD
     RR add, di, ax                              ; 23D1
@@ -4198,11 +4198,11 @@ COMPET_2339:
     imul ax, word [byte bp-0x4], strict byte 0xC; 23D7
     les di, [LeagueTable]                       ; 23DB
     RR add, di, ax                              ; 23DF
-    inc byte [es:byte di+TTableRow.Unknown00+5-TTableRow_size]; 23E1
+    inc byte [es:byte di+TTableRow.Unknown02+3-TTableRow_size]; 23E1
     imul ax, word [byte bp-0x4], strict byte 0xC; 23E5
     les di, [LeagueTable]                       ; 23E9
     RR add, di, ax                              ; 23ED
-    inc byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 23EF
+    inc byte [es:byte di+TTableRow.Points-TTableRow_size]; 23EF
     imul ax, word [byte bp-0x4], strict byte 0x3E; 23F3
     les di, [Clubs]                             ; 23F7
     RR add, di, ax                              ; 23FB
@@ -4244,7 +4244,7 @@ COMPET_244C:
     inc word [byte bp-0x4]                      ; 244C
 COMPET_244F:
     mov di, word [byte bp-0x4]                  ; 244F
-    mov al, byte [word di+g_DCA6-1]             ; 2452
+    mov al, byte [word di+GroupClubs-1]         ; 2452
     xor ah, ah                                  ; 2456
     cmp ax, word [byte bp+0x8]                  ; 2458
     jne short COMPET_2463                       ; 245B
@@ -4269,7 +4269,7 @@ COMPET_2473:
     RR add, di, dx                              ; 2489
     mov al, byte [es:word di+0xFF50]            ; 248B
     mov di, word [byte bp-0x4]                  ; 2490
-    cmp al, byte [word di+g_DCA6-1]             ; 2493
+    cmp al, byte [word di+GroupClubs-1]         ; 2493
     jne short COMPET_249F                       ; 2497
     mov ax, word [byte bp-0x4]                  ; 2499
     mov word [byte bp-0x6], ax                  ; 249C
@@ -4290,7 +4290,7 @@ COMPET_249F:
     imul ax, word [byte bp-0x8], strict byte 0xC; 24C8
     les di, [GroupTables]                       ; 24CC
     RR add, di, ax                              ; 24D0
-    add word [es:byte di+TTableRow.Unknown08-TTableRow_size], dx; 24D2
+    add word [es:byte di+TTableRow.GoalsFor-TTableRow_size], dx; 24D2
     mov al, byte [byte bp-0x2]                  ; 24D6
     xor ah, ah                                  ; 24D9
     RR mov, dx, ax                              ; 24DB
@@ -4311,22 +4311,22 @@ COMPET_249F:
     imul ax, word [byte bp-0x6], strict byte 0xC; 2507
     les di, [GroupTables]                       ; 250B
     RR add, di, ax                              ; 250F
-    add word [es:byte di+TTableRow.Unknown08-TTableRow_size], dx; 2511
+    add word [es:byte di+TTableRow.GoalsFor-TTableRow_size], dx; 2511
     mov al, byte [byte bp-0x2]                  ; 2515
     cmp al, byte [byte bp-0x1]                  ; 2518
     jbe short COMPET_254A                       ; 251B
     imul ax, word [byte bp-0x8], strict byte 0xC; 251D
     les di, [GroupTables]                       ; 2521
     RR add, di, ax                              ; 2525
-    inc byte [es:byte di+TTableRow.Unknown00+2-TTableRow_size]; 2527
+    inc byte [es:byte di+TTableRow.Unknown02-TTableRow_size]; 2527
     imul ax, word [byte bp-0x8], strict byte 0xC; 252B
     les di, [GroupTables]                       ; 252F
     RR add, di, ax                              ; 2533
-    add byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size], 0x2; 2535
+    add byte [es:byte di+TTableRow.Points-TTableRow_size], 0x2; 2535
     imul ax, word [byte bp-0x6], strict byte 0xC; 253A
     les di, [GroupTables]                       ; 253E
     RR add, di, ax                              ; 2542
-    inc byte [es:byte di+TTableRow.Unknown00+7-TTableRow_size]; 2544
+    inc byte [es:byte di+TTableRow.Unknown02+5-TTableRow_size]; 2544
     jmp short COMPET_25B7                       ; 2548
 COMPET_254A:
     mov al, byte [byte bp-0x2]                  ; 254A
@@ -4335,33 +4335,33 @@ COMPET_254A:
     imul ax, word [byte bp-0x8], strict byte 0xC; 2552
     les di, [GroupTables]                       ; 2556
     RR add, di, ax                              ; 255A
-    inc byte [es:byte di+TTableRow.Unknown00+4-TTableRow_size]; 255C
+    inc byte [es:byte di+TTableRow.Unknown02+2-TTableRow_size]; 255C
     imul ax, word [byte bp-0x8], strict byte 0xC; 2560
     les di, [GroupTables]                       ; 2564
     RR add, di, ax                              ; 2568
-    inc byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 256A
+    inc byte [es:byte di+TTableRow.Points-TTableRow_size]; 256A
     imul ax, word [byte bp-0x6], strict byte 0xC; 256E
     les di, [GroupTables]                       ; 2572
     RR add, di, ax                              ; 2576
-    inc byte [es:byte di+TTableRow.Unknown00+5-TTableRow_size]; 2578
+    inc byte [es:byte di+TTableRow.Unknown02+3-TTableRow_size]; 2578
     imul ax, word [byte bp-0x6], strict byte 0xC; 257C
     les di, [GroupTables]                       ; 2580
     RR add, di, ax                              ; 2584
-    inc byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 2586
+    inc byte [es:byte di+TTableRow.Points-TTableRow_size]; 2586
     jmp short COMPET_25B7                       ; 258A
 COMPET_258C:
     imul ax, word [byte bp-0x8], strict byte 0xC; 258C
     les di, [GroupTables]                       ; 2590
     RR add, di, ax                              ; 2594
-    inc byte [es:byte di+TTableRow.Unknown00+6-TTableRow_size]; 2596
+    inc byte [es:byte di+TTableRow.Unknown02+4-TTableRow_size]; 2596
     imul ax, word [byte bp-0x6], strict byte 0xC; 259A
     les di, [GroupTables]                       ; 259E
     RR add, di, ax                              ; 25A2
-    inc byte [es:byte di+TTableRow.Unknown00+3-TTableRow_size]; 25A4
+    inc byte [es:byte di+TTableRow.Unknown02+1-TTableRow_size]; 25A4
     imul ax, word [byte bp-0x6], strict byte 0xC; 25A8
     les di, [GroupTables]                       ; 25AC
     RR add, di, ax                              ; 25B0
-    add byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size], 0x2; 25B2
+    add byte [es:byte di+TTableRow.Points-TTableRow_size], 0x2; 25B2
 COMPET_25B7:
     leave                                       ; 25B7
     retf 0x4                                    ; 25B8
@@ -4391,7 +4391,7 @@ COMPET_25F1:
     mov word [byte bp-0x4], ax                  ; 25FA
 COMPET_25FD:
     les di, [byte bp-0x8]                       ; 25FD
-    mov al, byte [es:byte di+TClub.Unknown33]   ; 2600
+    mov al, byte [es:byte di+TClub.Rank]        ; 2600
     xor ah, ah                                  ; 2604
     RR mov, dx, ax                              ; 2606
     mov ax, 0xB1                                ; 2608
@@ -4429,7 +4429,7 @@ COMPET_261D:
     leave                                       ; 265C
     retf 0x2                                    ; 265D
 
-COMPET_2660:
+GroundCosts:
     enter 0x8, 0                                ; 2660
     mov di, word [byte bp+0x6]                  ; 2664
     mov al, byte [word di+g_D9E6-1]             ; 2667
@@ -4591,7 +4591,7 @@ COMPET_27AE:
     jne short COMPET_2843                       ; 2803
     push word [MatchClubs+2]                    ; 2805
     push cs                                     ; 2809
-    call near COMPET_2660                       ; 280A
+    call near GroundCosts                       ; 280A
     cmp dx, word [g_D6EA]                       ; 280D
     jl short COMPET_281B                        ; 2811
     jg short COMPET_2840                        ; 2813
@@ -4605,7 +4605,7 @@ COMPET_281B:
     push ax                                     ; 2824
     push word [MatchClubs+2]                    ; 2825
     push cs                                     ; 2829
-    call near COMPET_2660                       ; 282A
+    call near GroundCosts                       ; 282A
     add ax, strict word 0x1                     ; 282D
     adc dx, strict byte 0x0                     ; 2830
     pop cx                                      ; 2833
@@ -4747,8 +4747,8 @@ COMPET_28FB:
     xor bx, bx                                  ; 297E
     call far SYSTEM_0A67                        ; 2980
     les di, [byte bp-0xE]                       ; 2985
-    mov word [es:byte di+TManager.Money+24], ax ; 2988
-    mov word [es:byte di+TManager.Money+26], dx ; 298C
+    mov word [es:byte di+TManager.Gate], ax     ; 2988
+    mov word [es:byte di+TManager.Gate+2], dx   ; 298C
     mov di, word [byte bp-0x6]                  ; 2990
     mov al, byte [word di+ManagerClubs-1]       ; 2993
     les di, [byte bp-0x12]                      ; 2997
@@ -4878,7 +4878,7 @@ COMPET_2AF5:
     xor ah, ah                                  ; 2B00
     push ax                                     ; 2B02
     push cs                                     ; 2B03
-    call near COMPET_35AE                       ; 2B04
+    call near OverdraftLimit                    ; 2B04
     not dx                                      ; 2B07
     neg ax                                      ; 2B09
     sbb dx, strict byte -0x1                    ; 2B0B
@@ -5018,25 +5018,25 @@ COMPET_2C38:
     mov bx, 0x7                                 ; 2C54
     call far SYSTEM_0A2A                        ; 2C57
     les di, [byte bp-0xA]                       ; 2C5C
-    sub word [es:byte di+TManager.Money+80], ax ; 2C5F
-    sbb word [es:byte di+TManager.Money+82], dx ; 2C63
+    sub word [es:byte di+TManager.Funds], ax    ; 2C5F
+    sbb word [es:byte di+TManager.Funds+2], dx  ; 2C63
     mov ax, word [byte bp-0x4]                  ; 2C67
     mov dx, word [byte bp-0x2]                  ; 2C6A
     mov cx, 0xA120                              ; 2C6D
     mov bx, 0x7                                 ; 2C70
     call far SYSTEM_0A2A                        ; 2C73
     les di, [byte bp-0xA]                       ; 2C78
-    add word [es:byte di+TManager.Money+68], ax ; 2C7B
-    adc word [es:byte di+TManager.Money+70], dx ; 2C7F
+    add word [es:byte di+TManager.GroundMaintenance], ax; 2C7B
+    adc word [es:byte di+TManager.GroundMaintenance+2], dx; 2C7F
     mov ax, word [byte bp-0x4]                  ; 2C83
     mov dx, word [byte bp-0x2]                  ; 2C86
     mov cx, 0xA120                              ; 2C89
     mov bx, 0x7                                 ; 2C8C
     call far SYSTEM_0A2A                        ; 2C8F
     les di, [byte bp-0xA]                       ; 2C94
-    add word [es:byte di+TManager.Money+88], ax ; 2C97
-    adc word [es:byte di+TManager.Money+90], dx ; 2C9B
-    mov word [es:byte di+TManager.Money], strict word 0x1D; 2C9F
+    add word [es:byte di+TManager.TotalOut], ax ; 2C97
+    adc word [es:byte di+TManager.TotalOut+2], dx; 2C9B
+    mov word [es:byte di+TManager.Unknown00+2], strict word 0x1D; 2C9F
 COMPET_2CA5:
     leave                                       ; 2CA5
     ret 0x2                                     ; 2CA6
@@ -5065,7 +5065,7 @@ COMPET_2D19:
 COMPET_2D42:
     call far STUDIO_0568                        ; 2D42
     les di, [byte bp-0x4]                       ; 2D47
-    cmp word [es:byte di+TManager.Money], strict byte 0x0; 2D4A
+    cmp word [es:byte di+TManager.Unknown00+2], strict byte 0x0; 2D4A
     ja short COMPET_2D54                        ; 2D4F
     jmp near COMPET_2DDB                        ; 2D51
 COMPET_2D54:
@@ -5108,7 +5108,7 @@ COMPET_2D98:
     push ss                                     ; 2DB3
     push di                                     ; 2DB4
     les di, [byte bp-0x4]                       ; 2DB5
-    mov ax, word [es:byte di+TManager.Money]    ; 2DB8
+    mov ax, word [es:byte di+TManager.Unknown00+2]; 2DB8
     xor dx, dx                                  ; 2DBC
     push dx                                     ; 2DBE
     push ax                                     ; 2DBF
@@ -5145,7 +5145,7 @@ COMPET_2DF7:
     xor ah, ah                                  ; 2E0D
     push ax                                     ; 2E0F
     push cs                                     ; 2E10
-    call near COMPET_35AE                       ; 2E11
+    call near OverdraftLimit                    ; 2E11
     not dx                                      ; 2E14
     neg ax                                      ; 2E16
     sbb dx, strict byte -0x1                    ; 2E18
@@ -5283,7 +5283,7 @@ COMPET_2E8B:
     push di                                     ; 2F3C
     push word [byte bp+0x8]                     ; 2F3D
     push cs                                     ; 2F40
-    call near COMPET_2660                       ; 2F41
+    call near GroundCosts                       ; 2F41
     push dx                                     ; 2F44
     push ax                                     ; 2F45
     call far NumberString                       ; 2F46
@@ -5385,12 +5385,12 @@ COMPET_3024:
     imul ax, ax, strict byte 0x5E               ; 3027
     les di, [Managers]                          ; 302A
     RR add, di, ax                              ; 302E
-    push word [es:byte di+TManager.Money+82-TManager_size]; 3030
-    push word [es:byte di+TManager.Money+80-TManager_size]; 3034
+    push word [es:byte di+TManager.Funds+2-TManager_size]; 3030
+    push word [es:byte di+TManager.Funds-TManager_size]; 3034
     push strict byte 0x14                       ; 3038
     push strict byte 0x36                       ; 303A
     push cs                                     ; 303C
-    call near COMPET_0F7E                       ; 303D
+    call near DrawMoney                         ; 303D
     jmp short COMPET_3053                       ; 3040
 COMPET_3042:
     push word [byte bp+0x8]                     ; 3042
@@ -5401,17 +5401,17 @@ COMPET_3042:
     push strict byte 0x14                       ; 304B
     push strict byte 0x36                       ; 304D
     push cs                                     ; 304F
-    call near COMPET_0F7E                       ; 3050
+    call near DrawMoney                         ; 3050
 COMPET_3053:
     push word [byte bp+0x8]                     ; 3053
     push cs                                     ; 3056
-    call near COMPET_35AE                       ; 3057
+    call near OverdraftLimit                    ; 3057
     push dx                                     ; 305A
     push ax                                     ; 305B
     push strict byte 0x16                       ; 305C
     push strict byte 0x36                       ; 305E
     push cs                                     ; 3060
-    call near COMPET_0F7E                       ; 3061
+    call near DrawMoney                         ; 3061
 COMPET_3064:
     leave                                       ; 3064
     retf 0x4                                    ; 3065
@@ -5610,7 +5610,7 @@ COMPET_320D:
     RR add, di, ax                              ; 3255
     push word [es:byte di-0x2]                  ; 3257
     push cs                                     ; 325B
-    call near COMPET_47BD                       ; 325C
+    call near PriceOf                           ; 325C
     add word [byte bp-0x6], ax                  ; 325F
     adc word [byte bp-0x4], dx                  ; 3262
 COMPET_3265:
@@ -5622,7 +5622,7 @@ COMPET_3265:
     push strict byte 0xE                        ; 3277
     push strict byte 0x36                       ; 3279
     push cs                                     ; 327B
-    call near COMPET_0F7E                       ; 327C
+    call near DrawMoney                         ; 327C
     leave                                       ; 327F
     retf 0x2                                    ; 3280
 
@@ -5795,7 +5795,7 @@ COMPET_340D:
     leave                                       ; 340D
     retf 0x4                                    ; 340E
 
-COMPET_3411:
+PayCupPrize:
     enter 0x4, 0                                ; 3411
     mov di, word [byte bp+0xA]                  ; 3415
     cmp byte [word di+ManagerClubs-1], 0x0      ; 3418
@@ -5864,8 +5864,8 @@ COMPET_3473:
     imul ax, word [byte bp+0xA], strict byte 0x5E; 34C5
     les di, [Managers]                          ; 34C9
     RR add, di, ax                              ; 34CD
-    add word [es:byte di+TManager.Money+32-TManager_size], cx; 34CF
-    adc word [es:byte di+TManager.Money+34-TManager_size], bx; 34D3
+    add word [es:byte di+TManager.PrizeMoney-TManager_size], cx; 34CF
+    adc word [es:byte di+TManager.PrizeMoney+2-TManager_size], bx; 34D3
 COMPET_34D7:
     leave                                       ; 34D7
     retf 0x6                                    ; 34D8
@@ -5879,7 +5879,7 @@ COMPET_34DB:
     shl ax, 0x2                                 ; 34ED
     les di, [Staff]                             ; 34F0
     RR add, di, ax                              ; 34F4
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 34F6
+    mov al, byte [es:byte di+TStaff.Ability]    ; 34F6
     xor ah, ah                                  ; 34FA
     xor dx, dx                                  ; 34FC
     mov word [byte bp-0x8], ax                  ; 34FE
@@ -5927,7 +5927,7 @@ COMPET_3555:
     shl ax, 0x2                                 ; 3570
     les di, [Staff]                             ; 3573
     RR add, di, ax                              ; 3577
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 3579
+    mov al, byte [es:byte di+TStaff.Ability]    ; 3579
     xor ah, ah                                  ; 357D
     RR add, ax, dx                              ; 357F
     cwd                                         ; 3581
@@ -5948,7 +5948,7 @@ COMPET_3555:
     leave                                       ; 35AA
     retf 0x2                                    ; 35AB
 
-COMPET_35AE:
+OverdraftLimit:
     enter 0x4, 0                                ; 35AE
     push word [byte bp+0x6]                     ; 35B2
     push cs                                     ; 35B5
@@ -5969,14 +5969,14 @@ COMPET_35D3:
     les di, [Managers]                          ; 35DB
     RR add, di, ax                              ; 35DF
     add di, strict word 0xFFA2                  ; 35E1
-    mov ax, word [es:byte di+TManager.Money+80] ; 35E5
-    mov dx, word [es:byte di+TManager.Money+82] ; 35E9
-    sub ax, word [es:byte di+TManager.Money+48] ; 35ED
-    sbb dx, word [es:byte di+TManager.Money+50] ; 35F1
-    sub ax, word [es:byte di+TManager.Money+56] ; 35F5
-    sbb dx, word [es:byte di+TManager.Money+58] ; 35F9
-    add ax, word [es:byte di+TManager.Money+40] ; 35FD
-    adc dx, word [es:byte di+TManager.Money+42] ; 3601
+    mov ax, word [es:byte di+TManager.Funds]    ; 35E5
+    mov dx, word [es:byte di+TManager.Funds+2]  ; 35E9
+    sub ax, word [es:byte di+TManager.PlayersBought]; 35ED
+    sbb dx, word [es:byte di+TManager.PlayersBought+2]; 35F1
+    sub ax, word [es:byte di+TManager.Contracts]; 35F5
+    sbb dx, word [es:byte di+TManager.Contracts+2]; 35F9
+    add ax, word [es:byte di+TManager.PlayersSold]; 35FD
+    adc dx, word [es:byte di+TManager.PlayersSold+2]; 3601
     mov word [byte bp-0x4], ax                  ; 3605
     mov word [byte bp-0x2], dx                  ; 3608
     mov ax, word [byte bp-0x4]                  ; 360B
@@ -5984,7 +5984,7 @@ COMPET_35D3:
     leave                                       ; 3611
     retf 0x2                                    ; 3612
 
-COMPET_3615:
+IsOverdrawn:
     enter 0x2, 0                                ; 3615
     mov di, word [byte bp+0x6]                  ; 3619
     cmp byte [word di+ManagerClubs-1], 0x0      ; 361C
@@ -6003,7 +6003,7 @@ COMPET_3636:
     xor ah, ah                                  ; 363D
     push ax                                     ; 363F
     push cs                                     ; 3640
-    call near COMPET_35AE                       ; 3641
+    call near OverdraftLimit                    ; 3641
     push dx                                     ; 3644
     push ax                                     ; 3645
     push word [byte bp+0x6]                     ; 3646
@@ -6165,7 +6165,7 @@ COMPET_37D5:
     xor ah, ah                                  ; 37E0
     push ax                                     ; 37E2
     push cs                                     ; 37E3
-    call near COMPET_35AE                       ; 37E4
+    call near OverdraftLimit                    ; 37E4
     not dx                                      ; 37E7
     neg ax                                      ; 37E9
     sbb dx, strict byte -0x1                    ; 37EB
@@ -6201,7 +6201,7 @@ COMPET_3815:
     leave                                       ; 3826
     retf 0x6                                    ; 3827
 
-COMPET_382A:
+DirectorsGift:
     enter 0x4, 0                                ; 382A
     push word [byte bp+0x6]                     ; 382E
     push cs                                     ; 3831
@@ -6256,127 +6256,127 @@ COMPET_386F:
     mov word [byte bp-0x8], di                  ; 38AE
     mov word [byte bp-0x6], es                  ; 38B1
     mov word [TextColour], strict word 0x70     ; 38B4
-    push word [es:byte di+TManager.Money+30]    ; 38BA
-    push word [es:byte di+TManager.Money+28]    ; 38BE
+    push word [es:byte di+TManager.GateShown+2] ; 38BA
+    push word [es:byte di+TManager.GateShown]   ; 38BE
     push strict byte 0x6                        ; 38C2
     push strict byte 0x26                       ; 38C4
     push cs                                     ; 38C6
-    call near COMPET_0F7E                       ; 38C7
+    call near DrawMoney                         ; 38C7
     les di, [byte bp-0x8]                       ; 38CA
-    push word [es:byte di+TManager.Money+38]    ; 38CD
-    push word [es:byte di+TManager.Money+36]    ; 38D1
+    push word [es:byte di+TManager.PrizeMoneyShown+2]; 38CD
+    push word [es:byte di+TManager.PrizeMoneyShown]; 38D1
     push strict byte 0x8                        ; 38D5
     push strict byte 0x26                       ; 38D7
     push cs                                     ; 38D9
-    call near COMPET_0F7E                       ; 38DA
+    call near DrawMoney                         ; 38DA
     les di, [byte bp-0x8]                       ; 38DD
-    push word [es:byte di+TManager.Money+6]     ; 38E0
-    push word [es:byte di+TManager.Money+4]     ; 38E4
+    push word [es:byte di+TManager.TVCoverage+2]; 38E0
+    push word [es:byte di+TManager.TVCoverage]  ; 38E4
     push strict byte 0xA                        ; 38E8
     push strict byte 0x26                       ; 38EA
     push cs                                     ; 38EC
-    call near COMPET_0F7E                       ; 38ED
+    call near DrawMoney                         ; 38ED
     les di, [byte bp-0x8]                       ; 38F0
-    push word [es:byte di+TManager.Money+10]    ; 38F3
-    push word [es:byte di+TManager.Money+8]     ; 38F7
+    push word [es:byte di+TManager.RadioCoverage+2]; 38F3
+    push word [es:byte di+TManager.RadioCoverage]; 38F7
     push strict byte 0xC                        ; 38FB
     push strict byte 0x26                       ; 38FD
     push cs                                     ; 38FF
-    call near COMPET_0F7E                       ; 3900
+    call near DrawMoney                         ; 3900
     les di, [byte bp-0x8]                       ; 3903
-    push word [es:byte di+TManager.Money+46]    ; 3906
-    push word [es:byte di+TManager.Money+44]    ; 390A
+    push word [es:byte di+TManager.PlayersSoldShown+2]; 3906
+    push word [es:byte di+TManager.PlayersSoldShown]; 390A
     push strict byte 0xE                        ; 390E
     push strict byte 0x26                       ; 3910
     push cs                                     ; 3912
-    call near COMPET_0F7E                       ; 3913
+    call near DrawMoney                         ; 3913
     les di, [byte bp-0x8]                       ; 3916
-    push word [es:byte di+TManager.Money+14]    ; 3919
-    push word [es:byte di+TManager.Money+12]    ; 391D
+    push word [es:byte di+TManager.Sponsorship+2]; 3919
+    push word [es:byte di+TManager.Sponsorship] ; 391D
     push strict byte 0x10                       ; 3921
     push strict byte 0x26                       ; 3923
     push cs                                     ; 3925
-    call near COMPET_0F7E                       ; 3926
+    call near DrawMoney                         ; 3926
     les di, [byte bp-0x8]                       ; 3929
-    push word [es:byte di+TManager.Money+18]    ; 392C
-    push word [es:byte di+TManager.Money+16]    ; 3930
+    push word [es:byte di+TManager.HandOut+2]   ; 392C
+    push word [es:byte di+TManager.HandOut]     ; 3930
     push strict byte 0x12                       ; 3934
     push strict byte 0x26                       ; 3936
     push cs                                     ; 3938
-    call near COMPET_0F7E                       ; 3939
+    call near DrawMoney                         ; 3939
     les di, [byte bp-0x8]                       ; 393C
-    push word [es:byte di+TManager.Money+86]    ; 393F
-    push word [es:byte di+TManager.Money+84]    ; 3943
+    push word [es:byte di+TManager.TotalIn+2]   ; 393F
+    push word [es:byte di+TManager.TotalIn]     ; 3943
     push strict byte 0x14                       ; 3947
     push strict byte 0x26                       ; 3949
     push cs                                     ; 394B
-    call near COMPET_0F7E                       ; 394C
+    call near DrawMoney                         ; 394C
     mov word [TextColour], strict word 0x40     ; 394F
     les di, [byte bp-0x8]                       ; 3955
-    push word [es:byte di+TManager.Money+74]    ; 3958
-    push word [es:byte di+TManager.Money+72]    ; 395C
+    push word [es:byte di+TManager.PlayerSalaries+2]; 3958
+    push word [es:byte di+TManager.PlayerSalaries]; 395C
     push strict byte 0x4                        ; 3960
     push strict byte 0x4F                       ; 3962
     push cs                                     ; 3964
-    call near COMPET_0F7E                       ; 3965
+    call near DrawMoney                         ; 3965
     les di, [byte bp-0x8]                       ; 3968
-    push word [es:byte di+TManager.Money+78]    ; 396B
-    push word [es:byte di+TManager.Money+76]    ; 396F
+    push word [es:byte di+TManager.WinBonuses+2]; 396B
+    push word [es:byte di+TManager.WinBonuses]  ; 396F
     push strict byte 0x6                        ; 3973
     push strict byte 0x4F                       ; 3975
     push cs                                     ; 3977
-    call near COMPET_0F7E                       ; 3978
+    call near DrawMoney                         ; 3978
     les di, [byte bp-0x8]                       ; 397B
-    mov ax, word [es:byte di+TManager.Money+2]  ; 397E
+    mov ax, word [es:byte di+TManager.StaffSalaries]; 397E
     xor dx, dx                                  ; 3982
     push dx                                     ; 3984
     push ax                                     ; 3985
     push strict byte 0x8                        ; 3986
     push strict byte 0x4F                       ; 3988
     push cs                                     ; 398A
-    call near COMPET_0F7E                       ; 398B
+    call near DrawMoney                         ; 398B
     les di, [byte bp-0x8]                       ; 398E
-    push word [es:byte di+TManager.Money+70]    ; 3991
-    push word [es:byte di+TManager.Money+68]    ; 3995
+    push word [es:byte di+TManager.GroundMaintenance+2]; 3991
+    push word [es:byte di+TManager.GroundMaintenance]; 3995
     push strict byte 0xA                        ; 3999
     push strict byte 0x4F                       ; 399B
     push cs                                     ; 399D
-    call near COMPET_0F7E                       ; 399E
+    call near DrawMoney                         ; 399E
     les di, [byte bp-0x8]                       ; 39A1
-    push word [es:byte di+TManager.Money+54]    ; 39A4
-    push word [es:byte di+TManager.Money+52]    ; 39A8
+    push word [es:byte di+TManager.PlayersBoughtShown+2]; 39A4
+    push word [es:byte di+TManager.PlayersBoughtShown]; 39A8
     push strict byte 0xC                        ; 39AC
     push strict byte 0x4F                       ; 39AE
     push cs                                     ; 39B0
-    call near COMPET_0F7E                       ; 39B1
+    call near DrawMoney                         ; 39B1
     les di, [byte bp-0x8]                       ; 39B4
-    push word [es:byte di+TManager.Money+62]    ; 39B7
-    push word [es:byte di+TManager.Money+60]    ; 39BB
+    push word [es:byte di+TManager.ContractsShown+2]; 39B7
+    push word [es:byte di+TManager.ContractsShown]; 39BB
     push strict byte 0xE                        ; 39BF
     push strict byte 0x4F                       ; 39C1
     push cs                                     ; 39C3
-    call near COMPET_0F7E                       ; 39C4
+    call near DrawMoney                         ; 39C4
     les di, [byte bp-0x8]                       ; 39C7
-    push word [es:byte di+TManager.Money+66]    ; 39CA
-    push word [es:byte di+TManager.Money+64]    ; 39CE
+    push word [es:byte di+TManager.Interest+2]  ; 39CA
+    push word [es:byte di+TManager.Interest]    ; 39CE
     push strict byte 0x10                       ; 39D2
     push strict byte 0x4F                       ; 39D4
     push cs                                     ; 39D6
-    call near COMPET_0F7E                       ; 39D7
+    call near DrawMoney                         ; 39D7
     les di, [byte bp-0x8]                       ; 39DA
-    push word [es:byte di+TManager.Money+22]    ; 39DD
-    push word [es:byte di+TManager.Money+20]    ; 39E1
+    push word [es:byte di+TManager.Sundries+2]  ; 39DD
+    push word [es:byte di+TManager.Sundries]    ; 39E1
     push strict byte 0x12                       ; 39E5
     push strict byte 0x4F                       ; 39E7
     push cs                                     ; 39E9
-    call near COMPET_0F7E                       ; 39EA
+    call near DrawMoney                         ; 39EA
     les di, [byte bp-0x8]                       ; 39ED
-    push word [es:byte di+TManager.Money+90]    ; 39F0
-    push word [es:byte di+TManager.Money+88]    ; 39F4
+    push word [es:byte di+TManager.TotalOut+2]  ; 39F0
+    push word [es:byte di+TManager.TotalOut]    ; 39F4
     push strict byte 0x14                       ; 39F8
     push strict byte 0x4F                       ; 39FA
     push cs                                     ; 39FC
-    call near COMPET_0F7E                       ; 39FD
+    call near DrawMoney                         ; 39FD
     mov word [TextColour], strict word 0x50     ; 3A00
     les di, [byte bp-0x4]                       ; 3A06
     mov al, byte [es:byte di+TGameState.ActiveManager]; 3A09
@@ -6386,20 +6386,20 @@ COMPET_386F:
     xor ah, ah                                  ; 3A15
     push ax                                     ; 3A17
     push cs                                     ; 3A18
-    call near COMPET_35AE                       ; 3A19
+    call near OverdraftLimit                    ; 3A19
     push dx                                     ; 3A1C
     push ax                                     ; 3A1D
     push strict byte 0x17                       ; 3A1E
     push strict byte 0x4F                       ; 3A20
     push cs                                     ; 3A22
-    call near COMPET_0F7E                       ; 3A23
+    call near DrawMoney                         ; 3A23
     les di, [byte bp-0x8]                       ; 3A26
-    push word [es:byte di+TManager.Money+82]    ; 3A29
-    push word [es:byte di+TManager.Money+80]    ; 3A2D
+    push word [es:byte di+TManager.Funds+2]     ; 3A29
+    push word [es:byte di+TManager.Funds]       ; 3A2D
     push strict byte 0x17                       ; 3A31
     push strict byte 0x26                       ; 3A33
     push cs                                     ; 3A35
-    call near COMPET_0F7E                       ; 3A36
+    call near DrawMoney                         ; 3A36
     les di, [WorkPage]                          ; 3A39
     push es                                     ; 3A3D
     push di                                     ; 3A3E
@@ -6487,7 +6487,7 @@ COMPET_3AF5:
     leave                                       ; 3AF5
     retf 0x6                                    ; 3AF6
 
-COMPET_3AF9:
+SetGame:
     enter 0x6, 0                                ; 3AF9
     cmp byte [byte bp+0x8], 0x3                 ; 3AFD
     jne short COMPET_3B09                       ; 3B01
@@ -6677,7 +6677,7 @@ COMPET_3CC6:
     leave                                       ; 3CC9
     ret 0x6                                     ; 3CCA
 
-COMPET_3CCD:
+ArrangeFriendlies:
     enter 0xBC, 0                               ; 3CCD
     mov di, ClubOrder                           ; 3CD1
     push ds                                     ; 3CD4
@@ -6700,7 +6700,7 @@ COMPET_3CEE:
     imul ax, ax, strict byte 0x3E               ; 3CFE
     les di, [Clubs]                             ; 3D01
     RR add, di, ax                              ; 3D05
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 3D07
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 3D07
     xor ah, ah                                  ; 3D0B
     RR mov, di, ax                              ; 3D0D
     mov byte [word di+ClubOrder-1], dl          ; 3D0F
@@ -6819,7 +6819,7 @@ COMPET_3E29:
     push strict byte 0x2                        ; 3E35
     push strict byte 0x0                        ; 3E37
     push cs                                     ; 3E39
-    call near COMPET_3AF9                       ; 3E3A
+    call near SetGame                           ; 3E3A
 COMPET_3E3D:
     cmp word [byte bp-0x6], strict byte 0xB     ; 3E3D
     je short COMPET_3E46                        ; 3E41
@@ -6867,7 +6867,7 @@ COMPET_3E90:
     imul ax, ax, strict byte 0x3E               ; 3EA0
     les di, [Clubs]                             ; 3EA3
     RR add, di, ax                              ; 3EA7
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 3EA9
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 3EA9
     xor ah, ah                                  ; 3EAD
     RR mov, di, ax                              ; 3EAF
     mov byte [word di+ClubOrder-1], dl          ; 3EB1
@@ -6930,7 +6930,7 @@ COMPET_3F18:
     push strict byte 0x1                        ; 3F42
     push strict byte 0x0                        ; 3F44
     push cs                                     ; 3F46
-    call near COMPET_3AF9                       ; 3F47
+    call near SetGame                           ; 3F47
     cmp word [byte bp-0x6], strict byte 0xB     ; 3F4A
     jne short COMPET_3F15                       ; 3F4E
 COMPET_3F50:
@@ -7004,7 +7004,7 @@ COMPET_3FB1:
     push strict byte 0x0                        ; 3FEF
     push strict byte 0x0                        ; 3FF1
     push cs                                     ; 3FF3
-    call near COMPET_3AF9                       ; 3FF4
+    call near SetGame                           ; 3FF4
     cmp word [byte bp-0x6], strict byte 0x5     ; 3FF7
     jne short COMPET_3FAE                       ; 3FFB
 COMPET_3FFD:
@@ -7172,7 +7172,7 @@ COMPET_4176:
 COMPET_417A:
     enter 0xB6, 0                               ; 417A
     xor ax, ax                                  ; 417E
-    mov word [g_D686], ax                       ; 4180
+    mov word [TransferCount], ax                ; 4180
     lea di, [word bp+0xFF50]                    ; 4183
     push ss                                     ; 4187
     push di                                     ; 4188
@@ -7221,11 +7221,11 @@ COMPET_419F:
     xor ah, ah                                  ; 4209
     RR mov, di, ax                              ; 420B
     mov byte [word bp+di+0xFF4F], 0x1           ; 420D
-    inc word [g_D686]                           ; 4212
+    inc word [TransferCount]                    ; 4212
     mov di, word [word bp+0xFF4E]               ; 4216
     mov al, byte [word di+ClubOrder-1]          ; 421A
-    mov di, word [g_D686]                       ; 421E
-    mov byte [word di+g_D4FC-1], al             ; 4222
+    mov di, word [TransferCount]                ; 421E
+    mov byte [word di+Entrants-1], al           ; 4222
 COMPET_4226:
     cmp word [word bp+0xFF4E], strict word 0xB0 ; 4226
     je short COMPET_4231                        ; 422C
@@ -7256,7 +7256,7 @@ COMPET_425A:
     push cs                                     ; 425D
     call near COMPET_417A                       ; 425E
 COMPET_4261:
-    cmp word [g_D686], strict byte 0x0          ; 4261
+    cmp word [TransferCount], strict byte 0x0   ; 4261
     jne short COMPET_426B                       ; 4266
     jmp near COMPET_4438                        ; 4268
 COMPET_426B:
@@ -7312,7 +7312,7 @@ COMPET_42DE:
     inc word [byte bp-0x4]                      ; 42DE
 COMPET_42E1:
     mov ax, word [byte bp-0x4]                  ; 42E1
-    cmp ax, word [g_D686]                       ; 42E4
+    cmp ax, word [TransferCount]                ; 42E4
     jbe short COMPET_42ED                       ; 42E8
     jmp near COMPET_43AB                        ; 42EA
 COMPET_42ED:
@@ -7338,7 +7338,7 @@ COMPET_42ED:
     add ax, si                                  ; 4318
     RR mov, dx, ax                              ; 431A
     mov di, word [byte bp-0x4]                  ; 431C
-    mov al, byte [word di+g_D4FC-1]             ; 431F
+    mov al, byte [word di+Entrants-1]           ; 431F
     xor ah, ah                                  ; 4323
     imul ax, ax, strict word 0xAE               ; 4325
     les di, [Fixtures]                          ; 4329
@@ -7348,7 +7348,7 @@ COMPET_42ED:
     mov word [byte bp-0x10], di                 ; 4335
     mov word [byte bp-0xE], es                  ; 4338
     mov di, word [byte bp-0x4]                  ; 433B
-    mov al, byte [word di+g_D4FC-1]             ; 433E
+    mov al, byte [word di+Entrants-1]           ; 433E
     xor ah, ah                                  ; 4342
     imul ax, ax, strict byte 0x3E               ; 4344
     les di, [Clubs]                             ; 4347
@@ -7368,14 +7368,14 @@ COMPET_42ED:
     call far DrawTextIn                         ; 4366
 COMPET_436B:
     mov di, word [byte bp-0x4]                  ; 436B
-    mov al, byte [word di+g_D4FC-1]             ; 436E
+    mov al, byte [word di+Entrants-1]           ; 436E
     xor ah, ah                                  ; 4372
     push ax                                     ; 4374
     push word [byte bp+0x6]                     ; 4375
     push word [byte bp-0x6]                     ; 4378
     push strict byte 0x27                       ; 437B
     push cs                                     ; 437D
-    call near COMPET_15DD                       ; 437E
+    call near DrawGame                          ; 437E
     push strict byte 0x5                        ; 4381
     lea di, [word bp+0xFEF0]                    ; 4383
     push ss                                     ; 4387
@@ -7417,7 +7417,7 @@ COMPET_43B6:
     call far Highlight                          ; 43D2
     push word [byte bp-0xA]                     ; 43D7
     push strict byte 0x1                        ; 43DA
-    push word [g_D686]                          ; 43DC
+    push word [TransferCount]                   ; 43DC
     push strict byte 0x17                       ; 43E0
     push strict byte 0x16                       ; 43E2
     call far ShowMoreMarks                      ; 43E4
@@ -7434,7 +7434,7 @@ COMPET_43B6:
     cmp al, 0x2                                 ; 4405
     jne short COMPET_4419                       ; 4407
     mov di, word [byte bp-0xA]                  ; 4409
-    mov al, byte [word di+g_D4FC-1]             ; 440C
+    mov al, byte [word di+Entrants-1]           ; 440C
     xor ah, ah                                  ; 4410
     push ax                                     ; 4412
     push cs                                     ; 4413
@@ -7448,7 +7448,7 @@ COMPET_4419:
     push ss                                     ; 4421
     push di                                     ; 4422
     push strict byte 0x10                       ; 4423
-    push word [g_D686]                          ; 4425
+    push word [TransferCount]                   ; 4425
     call far ScrollList                         ; 4429
 COMPET_442E:
     cmp byte [LastKey], 0x1                     ; 442E
@@ -7502,13 +7502,13 @@ PlayerName:
 COMPET_449D:
     push bp                                     ; 449D
     mov bp, sp                                  ; 449E
-    cmp word [g_D686], strict word 0x190        ; 44A0
+    cmp word [TransferCount], strict word 0x190 ; 44A0
     jae short COMPET_44B9                       ; 44A6
-    inc word [g_D686]                           ; 44A8
+    inc word [TransferCount]                    ; 44A8
     mov ax, word [byte bp+0x6]                  ; 44AC
-    mov di, word [g_D686]                       ; 44AF
+    mov di, word [TransferCount]                ; 44AF
     shl di, 0x1                                 ; 44B3
-    mov word [word di+g_D1DC-2], ax             ; 44B5
+    mov word [word di+TransferList-2], ax       ; 44B5
 COMPET_44B9:
     leave                                       ; 44B9
     retf 0x2                                    ; 44BA
@@ -7524,7 +7524,7 @@ COMPET_44BD:
     shr ax, 0x1                                 ; 44D3
     RR mov, di, ax                              ; 44D5
     shl di, 0x1                                 ; 44D7
-    imul ax, word [word di+g_D1DC-2], strict byte 0xF; 44D9
+    imul ax, word [word di+TransferList-2], strict byte 0xF; 44D9
     les di, [PlayerRecords]                     ; 44DE
     RR add, di, ax                              ; 44E2
     mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 44E4
@@ -7533,7 +7533,7 @@ COMPET_44BD:
 COMPET_44ED:
     mov di, word [byte bp-0x2]                  ; 44ED
     shl di, 0x1                                 ; 44F0
-    imul ax, word [word di+g_D1DC-2], strict byte 0xF; 44F2
+    imul ax, word [word di+TransferList-2], strict byte 0xF; 44F2
     les di, [PlayerRecords]                     ; 44F7
     RR add, di, ax                              ; 44FB
     mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 44FD
@@ -7545,7 +7545,7 @@ COMPET_44ED:
 COMPET_450D:
     mov di, word [byte bp-0x4]                  ; 450D
     shl di, 0x1                                 ; 4510
-    imul ax, word [word di+g_D1DC-2], strict byte 0xF; 4512
+    imul ax, word [word di+TransferList-2], strict byte 0xF; 4512
     les di, [PlayerRecords]                     ; 4517
     RR add, di, ax                              ; 451B
     mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 451D
@@ -7560,18 +7560,18 @@ COMPET_452D:
     ja short COMPET_4565                        ; 4533
     mov di, word [byte bp-0x2]                  ; 4535
     shl di, 0x1                                 ; 4538
-    mov ax, word [word di+g_D1DC-2]             ; 453A
+    mov ax, word [word di+TransferList-2]       ; 453A
     mov word [byte bp-0x6], ax                  ; 453E
     mov di, word [byte bp-0x4]                  ; 4541
     shl di, 0x1                                 ; 4544
-    mov ax, word [word di+g_D1DC-2]             ; 4546
+    mov ax, word [word di+TransferList-2]       ; 4546
     mov di, word [byte bp-0x2]                  ; 454A
     shl di, 0x1                                 ; 454D
-    mov word [word di+g_D1DC-2], ax             ; 454F
+    mov word [word di+TransferList-2], ax       ; 454F
     mov ax, word [byte bp-0x6]                  ; 4553
     mov di, word [byte bp-0x4]                  ; 4556
     shl di, 0x1                                 ; 4559
-    mov word [word di+g_D1DC-2], ax             ; 455B
+    mov word [word di+TransferList-2], ax       ; 455B
     inc word [byte bp-0x2]                      ; 455F
     dec word [byte bp-0x4]                      ; 4562
 COMPET_4565:
@@ -7638,7 +7638,7 @@ COMPET_45EA:
 COMPET_45F4:
     enter 0xA, 0                                ; 45F4
     xor ax, ax                                  ; 45F8
-    mov word [g_D686], ax                       ; 45FA
+    mov word [TransferCount], ax                ; 45FA
     les di, [byte bp+0x6]                       ; 45FD
     mov ax, word [es:di]                        ; 4600
     add ax, strict word 0xF                     ; 4603
@@ -7690,10 +7690,10 @@ COMPET_466D:
     jne short COMPET_4616                       ; 4673
 COMPET_4675:
     push strict byte 0x1                        ; 4675
-    push word [g_D686]                          ; 4677
+    push word [TransferCount]                   ; 4677
     push bp                                     ; 467B
     call near COMPET_44BD                       ; 467C
-    mov di, g_D1DC                              ; 467F
+    mov di, TransferList                        ; 467F
     push ds                                     ; 4682
     push di                                     ; 4683
     les di, [byte bp+0x6]                       ; 4684
@@ -7739,7 +7739,7 @@ COMPET_46B9:
     leave                                       ; 46E8
     retf 0x2                                    ; 46E9
 
-COMPET_46EC:
+DrawPlayerRecord:
     enter 0xA, 0                                ; 46EC
     mov di, Screen_1D5E                         ; 46F0
     push ds                                     ; 46F3
@@ -7759,7 +7759,7 @@ COMPET_4708:
     mov word [byte bp-0xA], di                  ; 4714
     mov word [byte bp-0x8], es                  ; 4717
     mov word [TextColour], strict word 0x70     ; 471A
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 4720
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 4720
     xor ah, ah                                  ; 4724
     mov word [byte bp-0x2], ax                  ; 4726
     inc word [byte bp-0x2]                      ; 4729
@@ -7807,7 +7807,7 @@ COMPET_4798:
     leave                                       ; 4798
     retf 0x2                                    ; 4799
 
-COMPET_479C:
+WageOf:
     enter 0x4, 0                                ; 479C
     mov di, word [byte bp+0x6]                  ; 47A0
     shl di, 0x1                                 ; 47A3
@@ -7821,7 +7821,7 @@ COMPET_479C:
     leave                                       ; 47B9
     retf 0x2                                    ; 47BA
 
-COMPET_47BD:
+PriceOf:
     enter 0x1A, 0                               ; 47BD
     mov ax, word [byte bp+0x6]                  ; 47C1
     shl ax, 0x3                                 ; 47C4
@@ -7875,7 +7875,7 @@ COMPET_4838:
     mov word [byte bp-0xE], strict word 0x10    ; 4838
 COMPET_483D:
     les di, [byte bp-0x12]                      ; 483D
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 4840
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 4840
     xor ah, ah                                  ; 4844
     xor dx, dx                                  ; 4846
     mov word [byte bp-0xC], ax                  ; 4848
@@ -7913,7 +7913,7 @@ COMPET_4885:
     les di, [byte bp-0x12]                      ; 489A
     cmp byte [es:byte di+TPlayer.OwnPosition], 0x0; 489D
     je short COMPET_48CE                        ; 48A2
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 48A4
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 48A4
     xor ah, ah                                  ; 48A8
     inc ax                                      ; 48AA
     inc ax                                      ; 48AB
@@ -7968,7 +7968,7 @@ COMPET_48CE:
     leave                                       ; 4933
     retf 0x2                                    ; 4934
 
-COMPET_4937:
+SkillGuess:
     enter 0x8, 0                                ; 4937
     mov ax, word [byte bp+0x6]                  ; 493B
     shl ax, 0x3                                 ; 493E
@@ -7984,7 +7984,7 @@ COMPET_4937:
     neg ax                                      ; 495C
     RR mov, dx, ax                              ; 495E
     les di, [byte bp-0x8]                       ; 4960
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 4963
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 4963
     xor ah, ah                                  ; 4967
     RR add, ax, dx                              ; 4969
     pop dx                                      ; 496B
@@ -8017,7 +8017,7 @@ COMPET_4997:
     shl ax, 0x2                                 ; 49B3
     les di, [Staff]                             ; 49B6
     RR add, di, ax                              ; 49BA
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 49BC
+    mov al, byte [es:byte di+TStaff.Ability]    ; 49BC
     xor ah, ah                                  ; 49C0
     shr ax, 0x4                                 ; 49C2
     RR mov, dx, ax                              ; 49C5
@@ -8026,7 +8026,7 @@ COMPET_4997:
     shl ax, 0x2                                 ; 49CE
     les di, [Staff]                             ; 49D1
     RR add, di, ax                              ; 49D5
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 49D7
+    mov al, byte [es:byte di+TStaff.Ability]    ; 49D7
     xor ah, ah                                  ; 49DB
     shr ax, 0x5                                 ; 49DD
     add ax, strict word 0x10                    ; 49E0
@@ -8067,7 +8067,7 @@ COMPET_4A10:
     RR add, di, ax                              ; 4A38
     mov word [byte bp-0xC], di                  ; 4A3A
     mov word [byte bp-0xA], es                  ; 4A3D
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 4A40
+    mov al, byte [es:byte di+TStaff.Ability]    ; 4A40
     xor ah, ah                                  ; 4A44
     mov word [byte bp-0x2], ax                  ; 4A46
     mov ax, word [byte bp+0x6]                  ; 4A49
@@ -8083,14 +8083,14 @@ COMPET_4A5C:
 COMPET_4A68:
     mov al, byte [byte bp-0x2]                  ; 4A68
     les di, [byte bp-0xC]                       ; 4A6B
-    mov byte [es:byte di+TStaff.Unknown02], al  ; 4A6E
+    mov byte [es:byte di+TStaff.Ability], al    ; 4A6E
 COMPET_4A72:
     cmp byte [byte bp-0x3], 0x1                 ; 4A72
     jne short COMPET_4A0D                       ; 4A76
     leave                                       ; 4A78
     retf 0x4                                    ; 4A79
 
-COMPET_4A7C:
+RaiseRating:
     enter 0x4, 0                                ; 4A7C
     imul ax, word [byte bp+0x8], strict byte 0x3E; 4A80
     les di, [Clubs]                             ; 4A84
@@ -8134,7 +8134,7 @@ COMPET_4AE3:
     cbw                                         ; 4AEA
     RR mov, dx, ax                              ; 4AEB
     les di, [byte bp-0xA]                       ; 4AED
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 4AF0
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 4AF0
     xor ah, ah                                  ; 4AF4
     add ax, strict word 0xFFC2                  ; 4AF6
     RR add, ax, dx                              ; 4AF9
@@ -8873,9 +8873,9 @@ MoveSkill:
     mov word [byte bp-0x8], di                  ; 51F4
     mov word [byte bp-0x6], es                  ; 51F7
     mov al, byte [es:byte di+TPlayer.Age]       ; 51FA
-    cmp al, byte [es:byte di+TPlayer.Unknown02] ; 51FE
+    cmp al, byte [es:byte di+TPlayer.PeakAge]   ; 51FE
     jb short COMPET_5224                        ; 5202
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 5204
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 5204
     xor ah, ah                                  ; 5208
     add ax, strict word 0x3                     ; 520A
     RR mov, dx, ax                              ; 520D
@@ -8884,14 +8884,14 @@ MoveSkill:
     RR cmp, ax, dx                              ; 5215
     jg short COMPET_5224                        ; 5217
     mov al, byte [es:byte di+TPlayer.Unknown03] ; 5219
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 521D
+    mov byte [es:byte di+TPlayer.Skill], al     ; 521D
     jmp near COMPET_52B7                        ; 5221
 COMPET_5224:
     les di, [byte bp-0x8]                       ; 5224
     mov al, byte [es:byte di+TPlayer.Unknown03] ; 5227
     xor ah, ah                                  ; 522B
     mov word [byte bp-0x4], ax                  ; 522D
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 5230
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 5230
     xor ah, ah                                  ; 5234
     add ax, strict word 0x3                     ; 5236
     RR mov, dx, ax                              ; 5239
@@ -8901,7 +8901,7 @@ COMPET_5224:
     jle short COMPET_5276                       ; 5243
     push strict byte 0x0                        ; 5245
     push strict byte 0xF                        ; 5247
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 5249
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 5249
     xor ah, ah                                  ; 524D
     add ax, strict word 0x3                     ; 524F
     RR mov, dx, ax                              ; 5252
@@ -8927,7 +8927,7 @@ COMPET_5276:
     mov al, byte [es:byte di+TPlayer.Age]       ; 527D
     xor ah, ah                                  ; 5281
     RR mov, dx, ax                              ; 5283
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 5285
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 5285
     xor ah, ah                                  ; 5289
     RR sub, ax, dx                              ; 528B
     shr ax, 0x1                                 ; 528D
@@ -8947,7 +8947,7 @@ COMPET_52A7:
     mul word [byte bp-0x2]                      ; 52AA
     shr ax, 0x4                                 ; 52AD
     les di, [byte bp-0x8]                       ; 52B0
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 52B3
+    mov byte [es:byte di+TPlayer.Skill], al     ; 52B3
 COMPET_52B7:
     leave                                       ; 52B7
     retf 0x2                                    ; 52B8
@@ -8980,18 +8980,18 @@ COMPET_52EF:
     pop dx                                      ; 52FA
     RR sub, ax, dx                              ; 52FB
     les di, [byte bp-0x4]                       ; 52FD
-    mov byte [es:byte di+TPlayer.Unknown02], al ; 5300
+    mov byte [es:byte di+TPlayer.PeakAge], al   ; 5300
 COMPET_5304:
     les di, [byte bp-0x4]                       ; 5304
     mov al, byte [es:byte di+TPlayer.Age]       ; 5307
     xor ah, ah                                  ; 530B
     RR mov, dx, ax                              ; 530D
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 530F
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 530F
     xor ah, ah                                  ; 5313
     add ax, strict word 0x6                     ; 5315
     RR cmp, ax, dx                              ; 5318
     jge short COMPET_5322                       ; 531A
-    inc byte [es:byte di+TPlayer.Unknown02]     ; 531C
+    inc byte [es:byte di+TPlayer.PeakAge]       ; 531C
     jmp short COMPET_5304                       ; 5320
 COMPET_5322:
     leave                                       ; 5322
@@ -9088,7 +9088,7 @@ COMPET_5402:
     leave                                       ; 5402
     retf 0x2                                    ; 5403
 
-COMPET_5406:
+RestPlayer:
     enter 0x8, 0                                ; 5406
     mov ax, word [byte bp+0x6]                  ; 540A
     shl ax, 0x3                                 ; 540D
@@ -9102,7 +9102,7 @@ COMPET_5406:
     mov word [byte bp-0x8], di                  ; 5426
     mov word [byte bp-0x6], es                  ; 5429
     les di, [byte bp-0x4]                       ; 542C
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 542F
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 542F
     xor ah, ah                                  ; 5433
     add ax, strict word 0x4                     ; 5435
     RR mov, dx, ax                              ; 5438
@@ -9430,7 +9430,7 @@ COMPET_575C:
     cmp byte [g_0DA4], 0x0                      ; 576E
     je short COMPET_578F                        ; 5773
     les di, [byte bp-0x6]                       ; 5775
-    mov al, byte [es:byte di+TClub.Unknown33]   ; 5778
+    mov al, byte [es:byte di+TClub.Rank]        ; 5778
     xor ah, ah                                  ; 577C
     RR mov, dx, ax                              ; 577E
     mov ax, 0xB0                                ; 5780
@@ -9447,7 +9447,7 @@ COMPET_578F:
     push cs                                     ; 579D
     call near MoveSkill                         ; 579E
     les di, [byte bp-0xC]                       ; 57A1
-    mov dl, byte [es:byte di+TPlayer.Unknown04] ; 57A4
+    mov dl, byte [es:byte di+TPlayer.Skill]     ; 57A4
     mov ax, word [byte bp-0x2]                  ; 57A8
     shl ax, 0x1                                 ; 57AB
     les di, [byte bp-0x6]                       ; 57AD
@@ -9455,7 +9455,7 @@ COMPET_578F:
     imul ax, word [es:byte di-0x2], strict byte 0xF; 57B2
     les di, [PlayerRecords]                     ; 57B7
     RR add, di, ax                              ; 57BB
-    mov byte [es:byte di+TPlayerRecord.Unknown09], dl; 57BD
+    mov byte [es:byte di+TPlayerRecord.Wage], dl; 57BD
     push strict byte 0x20                       ; 57C1
     call far RandomNumber                       ; 57C3
     RR mov, dl, al                              ; 57C8
@@ -9490,7 +9490,7 @@ COMPET_5812:
     RR add, di, ax                              ; 581A
     push word [es:byte di-0x2]                  ; 581C
     push cs                                     ; 5820
-    call near COMPET_6498                       ; 5821
+    call near SetContract                       ; 5821
 COMPET_5824:
     push strict byte 0x39                       ; 5824
     call far RandomNumber                       ; 5826
@@ -9504,7 +9504,7 @@ COMPET_5824:
     RR add, di, ax                              ; 5840
     sub byte [es:byte di+TPlayerRecord.ContractWeeks], dl; 5842
     les di, [byte bp-0xC]                       ; 5846
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; 5849
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; 5849
     jbe short COMPET_5872                       ; 584E
     push strict byte 0x1                        ; 5850
     mov ax, word [byte bp-0x2]                  ; 5852
@@ -9532,7 +9532,7 @@ COMPET_5872:
     RR add, di, ax                              ; 588C
     push word [es:byte di-0x2]                  ; 588E
     push cs                                     ; 5892
-    call near COMPET_5406                       ; 5893
+    call near RestPlayer                        ; 5893
     mov ax, word [byte bp-0x2]                  ; 5896
     shl ax, 0x1                                 ; 5899
     les di, [byte bp-0x6]                       ; 589B
@@ -10015,7 +10015,7 @@ COMPET_5D08:
     shl ax, 0x2                                 ; 5D5C
     les di, [Staff]                             ; 5D5F
     RR add, di, ax                              ; 5D63
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 5D65
+    mov al, byte [es:byte di+TStaff.Ability]    ; 5D65
     xor ah, ah                                  ; 5D69
     add ax, strict word 0xFFFF                  ; 5D6B
     cwd                                         ; 5D6E
@@ -10290,7 +10290,7 @@ COMPET_5FF9:
     shl ax, 0x2                                 ; 6007
     les di, [Staff]                             ; 600A
     RR add, di, ax                              ; 600E
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 6010
+    mov al, byte [es:byte di+TStaff.Ability]    ; 6010
     xor ah, ah                                  ; 6014
     push ax                                     ; 6016
     call far RandomNumber                       ; 6017
@@ -10298,7 +10298,7 @@ COMPET_5FF9:
     imul ax, word [byte bp+0x6], strict byte 0x3E; 601D
     les di, [Clubs]                             ; 6021
     RR add, di, ax                              ; 6025
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 6027
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 6027
     xor ah, ah                                  ; 602B
     RR mov, dx, ax                              ; 602D
     mov ax, 0xB1                                ; 602F
@@ -10334,7 +10334,7 @@ COMPET_6040:
     imul ax, word [byte bp-0x2], strict byte 0xF; 607E
     les di, [PlayerRecords]                     ; 6082
     RR add, di, ax                              ; 6086
-    mov byte [es:byte di+TPlayerRecord.Unknown09], 0x14; 6088
+    mov byte [es:byte di+TPlayerRecord.Wage], 0x14; 6088
     mov byte [es:byte di+TPlayerRecord.ContractStatus], 0x3; 608D
     push word [byte bp-0x2]                     ; 6092
     push cs                                     ; 6095
@@ -10349,7 +10349,7 @@ COMPET_60AD:
     leave                                       ; 60AD
     retf 0x4                                    ; 60AE
 
-COMPET_60B1:
+CreatePlayer:
     enter 0x6, 0                                ; 60B1
     push word [byte bp+0xA]                     ; 60B5
     call near COMPET_5ABF                       ; 60B8
@@ -10429,7 +10429,7 @@ COMPET_6169:
     imul ax, word [byte bp+0xA], strict byte 0x3E; 6185
     les di, [Clubs]                             ; 6189
     RR add, di, ax                              ; 618D
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 618F
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 618F
     xor ah, ah                                  ; 6193
     RR mov, dx, ax                              ; 6195
     mov ax, 0xB0                                ; 6197
@@ -10444,7 +10444,7 @@ COMPET_6169:
     call near COMPET_5B70                       ; 61B0
     push word [byte bp-0x2]                     ; 61B3
     push cs                                     ; 61B6
-    call near COMPET_6498                       ; 61B7
+    call near SetContract                       ; 61B7
     push word [byte bp-0x2]                     ; 61BA
     push cs                                     ; 61BD
     call near SetPlayerInstructions             ; 61BE
@@ -10469,7 +10469,7 @@ COMPET_61D8:
     mov al, byte [es:byte di+TClub.Division]    ; 61EC
     cbw                                         ; 61F0
     RR mov, di, ax                              ; 61F1
-    mov al, byte [word di+g_A262]               ; 61F3
+    mov al, byte [word di+SquadLimits]          ; 61F3
     les di, [byte bp-0xC]                       ; 61F7
     mov byte [es:byte di+TClub.SquadCount], al  ; 61FA
     mov al, byte [es:byte di+TClub.SquadCount]  ; 61FE
@@ -10610,10 +10610,10 @@ COMPET_6320:
     leave                                       ; 6384
     retf 0x8                                    ; 6385
 
-COMPET_6388:
+CheckRecords:
     enter 0x8, 0                                ; 6388
     imul ax, word [byte bp+0xC], strict byte 0x2E; 638C
-    les di, [ClubForms]                         ; 6390
+    les di, [ClubHistories]                     ; 6390
     RR add, di, ax                              ; 6394
     add di, strict word 0xFFD2                  ; 6396
     mov word [byte bp-0x4], di                  ; 639A
@@ -10625,7 +10625,7 @@ COMPET_6388:
     mov word [byte bp-0x6], es                  ; 63AD
     mov ax, word [es:di]                        ; 63B0
     les di, [byte bp-0x4]                       ; 63B3
-    cmp ax, word [es:byte di+0x2A]              ; 63B6
+    cmp ax, word [es:byte di+TClubHistory.MostGames+2]; 63B6
     jbe short COMPET_63CE                       ; 63BA
     add di, strict word 0x28                    ; 63BC
     push es                                     ; 63C0
@@ -10656,7 +10656,7 @@ COMPET_63F9:
     mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 63FC
     xor ah, ah                                  ; 6400
     les di, [byte bp-0x4]                       ; 6402
-    cmp ax, word [es:byte di+0x1E]              ; 6405
+    cmp ax, word [es:byte di+TClubHistory.TopSeason+2]; 6405
     jbe short COMPET_6421                       ; 6409
     add di, strict word 0x1C                    ; 640B
     push es                                     ; 640F
@@ -10671,7 +10671,7 @@ COMPET_6421:
     les di, [byte bp-0x8]                       ; 6421
     mov ax, word [es:byte di+TPlayerRecord.CareerGoals]; 6424
     les di, [byte bp-0x4]                       ; 6428
-    cmp ax, word [es:byte di+0x24]              ; 642B
+    cmp ax, word [es:byte di+TClubHistory.TopTotal+2]; 642B
     jbe short COMPET_6444                       ; 642F
     add di, strict word 0x22                    ; 6431
     push es                                     ; 6435
@@ -10695,7 +10695,7 @@ COMPET_6448:
     mov al, byte [byte bp+0xA]                  ; 6461
     mov byte [es:byte di+TPlayerRecord.ContractWeeks], al; 6464
     mov al, byte [byte bp+0x8]                  ; 6468
-    mov byte [es:byte di+TPlayerRecord.Unknown09], al; 646B
+    mov byte [es:byte di+TPlayerRecord.Wage], al; 646B
     cmp byte [byte bp+0x6], 0x0                 ; 646F
     je short COMPET_6484                        ; 6473
     push strict byte 0x1                        ; 6475
@@ -10715,7 +10715,7 @@ COMPET_6494:
     leave                                       ; 6494
     retf 0x8                                    ; 6495
 
-COMPET_6498:
+SetContract:
     enter 0x8, 0                                ; 6498
     mov ax, word [byte bp+0x6]                  ; 649C
     shl ax, 0x3                                 ; 649F
@@ -10727,7 +10727,7 @@ COMPET_6498:
     les di, [PlayerRecords]                     ; 64B2
     RR add, di, ax                              ; 64B6
     les di, [byte bp-0x4]                       ; 64B8
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 64BB
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 64BB
     xor ah, ah                                  ; 64BF
     inc ax                                      ; 64C1
     inc ax                                      ; 64C2
@@ -10740,10 +10740,10 @@ COMPET_6498:
     mov al, byte [g_1314]                       ; 64D2
     xor ah, ah                                  ; 64D5
     push ax                                     ; 64D7
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 64D8
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 64D8
     xor ah, ah                                  ; 64DC
     push ax                                     ; 64DE
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; 64DF
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; 64DF
     mov al, 0x0                                 ; 64E4
     jbe short COMPET_64E9                       ; 64E6
     inc ax                                      ; 64E8
@@ -10766,10 +10766,10 @@ COMPET_64F1:
     xor ah, ah                                  ; 650D
     push ax                                     ; 650F
     les di, [byte bp-0x4]                       ; 6510
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 6513
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 6513
     xor ah, ah                                  ; 6517
     push ax                                     ; 6519
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; 651A
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; 651A
     mov al, 0x0                                 ; 651F
     jbe short COMPET_6524                       ; 6521
     inc ax                                      ; 6523
@@ -10791,10 +10791,10 @@ COMPET_652C:
     xor ah, ah                                  ; 6547
     push ax                                     ; 6549
     les di, [byte bp-0x4]                       ; 654A
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 654D
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 654D
     xor ah, ah                                  ; 6551
     push ax                                     ; 6553
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; 6554
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; 6554
     mov al, 0x0                                 ; 6559
     jbe short COMPET_655E                       ; 655B
     inc ax                                      ; 655D
@@ -10806,9 +10806,9 @@ COMPET_655E:
 COMPET_6565:
     les di, [byte bp-0x4]                       ; 6565
     mov al, byte [es:byte di+TPlayer.Age]       ; 6568
-    cmp al, byte [es:byte di+TPlayer.Unknown02] ; 656C
+    cmp al, byte [es:byte di+TPlayer.PeakAge]   ; 656C
     jbe short COMPET_6585                       ; 6570
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 6572
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 6572
     xor ah, ah                                  ; 6576
     inc ax                                      ; 6578
     RR mov, dx, ax                              ; 6579
@@ -10826,10 +10826,10 @@ COMPET_6585:
     xor ah, ah                                  ; 6596
     push ax                                     ; 6598
     les di, [byte bp-0x4]                       ; 6599
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 659C
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 659C
     xor ah, ah                                  ; 65A0
     push ax                                     ; 65A2
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; 65A3
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; 65A3
     mov al, 0x0                                 ; 65A8
     jbe short COMPET_65AD                       ; 65AA
     inc ax                                      ; 65AC
@@ -10847,10 +10847,10 @@ COMPET_65B4:
     xor ah, ah                                  ; 65C4
     push ax                                     ; 65C6
     les di, [byte bp-0x4]                       ; 65C7
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 65CA
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 65CA
     xor ah, ah                                  ; 65CE
     push ax                                     ; 65D0
-    cmp byte [es:byte di+TPlayer.Unknown04], 0xB4; 65D1
+    cmp byte [es:byte di+TPlayer.Skill], 0xB4   ; 65D1
     mov al, 0x0                                 ; 65D6
     jbe short COMPET_65DB                       ; 65D8
     inc ax                                      ; 65DA
@@ -10932,7 +10932,7 @@ COMPET_66C7:
     leave                                       ; 66C7
     retf 0x2                                    ; 66C8
 
-COMPET_66CB:
+ErasePlayer:
     push bp                                     ; 66CB
     mov bp, sp                                  ; 66CC
     mov ax, word [byte bp+0x6]                  ; 66CE
@@ -10955,7 +10955,7 @@ COMPET_66CB:
     leave                                       ; 66FA
     retf 0x2                                    ; 66FB
 
-COMPET_66FE:
+DropPlayer:
     push bp                                     ; 66FE
     mov bp, sp                                  ; 66FF
     mov ax, word [byte bp+0x6]                  ; 6701
@@ -10964,7 +10964,7 @@ COMPET_66FE:
     RR add, di, ax                              ; 6709
     push word [es:byte di-0x2]                  ; 670B
     push cs                                     ; 670F
-    call near COMPET_66CB                       ; 6710
+    call near ErasePlayer                       ; 6710
     mov ax, word [byte bp+0x6]                  ; 6713
     shl ax, 0x1                                 ; 6716
     les di, [byte bp+0x8]                       ; 6718
@@ -10982,7 +10982,7 @@ COMPET_6727:
     push di                                     ; 672E
     push word [byte bp+0x6]                     ; 672F
     push cs                                     ; 6732
-    call near COMPET_66FE                       ; 6733
+    call near DropPlayer                        ; 6733
     mov di, word [byte bp+0x4]                  ; 6736
     imul ax, word [ss:byte di-0x2], strict byte 0x3E; 6739
     les di, [Clubs]                             ; 673E
@@ -10999,7 +10999,7 @@ COMPET_674C:
     push word [byte bp+0x8]                     ; 6756
     push word [byte bp+0x6]                     ; 6759
     push cs                                     ; 675C
-    call near COMPET_60B1                       ; 675D
+    call near CreatePlayer                      ; 675D
     mov di, word [byte bp+0x4]                  ; 6760
     imul ax, word [ss:byte di-0x2], strict byte 0x3E; 6763
     les di, [Clubs]                             ; 6768
@@ -11026,7 +11026,7 @@ COMPET_679C:
     mov al, byte [es:byte di+TClub.Division]    ; 679F
     cbw                                         ; 67A3
     RR mov, di, ax                              ; 67A4
-    mov al, byte [word di+g_A262]               ; 67A6
+    mov al, byte [word di+SquadLimits]          ; 67A6
     les di, [byte bp-0x6]                       ; 67AA
     cmp al, byte [es:byte di+TClub.SquadCount]  ; 67AD
     ja short COMPET_681F                        ; 67B1
@@ -11265,7 +11265,7 @@ COMPET_69E6:
     mov al, byte [es:byte di+TClub.Division]    ; 69EF
     cbw                                         ; 69F3
     RR mov, di, ax                              ; 69F4
-    mov al, byte [word di+g_A262]               ; 69F6
+    mov al, byte [word di+SquadLimits]          ; 69F6
     xor ah, ah                                  ; 69FA
     mov word [byte bp-0x12], ax                 ; 69FC
     mov ax, 0xE                                 ; 69FF
@@ -11428,7 +11428,7 @@ COMPET_6B77:
     RR add, di, ax                              ; 6B93
     push word [es:byte di-0x2]                  ; 6B95
     push cs                                     ; 6B99
-    call near COMPET_6498                       ; 6B9A
+    call near SetContract                       ; 6B9A
 COMPET_6B9D:
     mov ax, word [byte bp-0x4]                  ; 6B9D
     cmp ax, word [byte bp-0x12]                 ; 6BA0
@@ -11461,7 +11461,7 @@ WouldEmploy:
     cmp byte [es:byte di+TClub.Place], 0x3      ; 6BE7
     jbe short COMPET_6C35                       ; 6BEC
     les di, [byte bp-0x6]                       ; 6BEE
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 6BF1
+    mov al, byte [es:byte di+TStaff.Ability]    ; 6BF1
     xor ah, ah                                  ; 6BF5
     xor dx, dx                                  ; 6BF7
     push dx                                     ; 6BF9
@@ -11476,7 +11476,7 @@ WouldEmploy:
     shl ax, 0x2                                 ; 6C0F
     les di, [Staff]                             ; 6C12
     RR add, di, ax                              ; 6C16
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 6C18
+    mov al, byte [es:byte di+TStaff.Ability]    ; 6C18
     xor ah, ah                                  ; 6C1C
     xor dx, dx                                  ; 6C1E
     RR cmp, dx, bx                              ; 6C20
@@ -11556,7 +11556,7 @@ COMPET_6C74:
     add ax, strict word 0xB4                    ; 6CD3
     RR mov, dx, ax                              ; 6CD6
     les di, [byte bp-0x6]                       ; 6CD8
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 6CDB
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 6CDB
     xor ah, ah                                  ; 6CDF
     RR cmp, ax, dx                              ; 6CE1
     jle short COMPET_6D18                       ; 6CE3
@@ -11796,7 +11796,7 @@ COMPET_6EC0:
     mov al, byte [es:di]                        ; 6F0E
     push ax                                     ; 6F11
     push cs                                     ; 6F12
-    call near COMPET_1211                       ; 6F13
+    call near CupTitle                          ; 6F13
     call far SYSTEM_0BD2                        ; 6F16
     push bp                                     ; 6F1B
     call near COMPET_6E20                       ; 6F1C
@@ -12123,7 +12123,7 @@ COMPET_7217:
     push strict byte 0x30                       ; 7228
     push strict byte 0x35                       ; 722A
     push cs                                     ; 722C
-    call near COMPET_1A3A                       ; 722D
+    call near IsAggregateWinner                 ; 722D
     or al, al                                   ; 7230
     je short COMPET_7240                        ; 7232
     mov di, word [byte bp+0x4]                  ; 7234
@@ -12151,7 +12151,7 @@ COMPET_7269:
     push word [ss:byte di+0x8]                  ; 726C
     push word [ss:byte di+0x6]                  ; 7270
     push cs                                     ; 7274
-    call near COMPET_1695                       ; 7275
+    call near IsWinner                          ; 7275
     or al, al                                   ; 7278
     je short COMPET_7288                        ; 727A
     mov di, word [byte bp+0x4]                  ; 727C
@@ -12176,13 +12176,13 @@ COMPET_72AF:
     push word [byte bp-0x2]                     ; 72AF
     push word [byte bp+0x6]                     ; 72B2
     push cs                                     ; 72B5
-    call near COMPET_4A7C                       ; 72B6
+    call near RaiseRating                       ; 72B6
     imul ax, word [byte bp-0x2], strict byte 0x3E; 72B9
     les di, [Clubs]                             ; 72BD
     RR add, di, ax                              ; 72C1
     add di, strict word 0xFFC2                  ; 72C3
     mov al, byte [byte bp+0x8]                  ; 72C7
-    mov byte [es:byte di+TClub.Unknown38], al   ; 72CA
+    mov byte [es:byte di+TClub.EuropeanCup], al ; 72CA
     push word [byte bp-0x2]                     ; 72CE
     push cs                                     ; 72D1
     call near IsManaged                         ; 72D2
@@ -12217,7 +12217,7 @@ COMPET_72FF:
     mov al, byte [byte bp+0xA]                  ; 730A
     push ax                                     ; 730D
     push cs                                     ; 730E
-    call near COMPET_3411                       ; 730F
+    call near PayCupPrize                       ; 730F
 COMPET_7312:
     leave                                       ; 7312
     ret 0x8                                     ; 7313
@@ -12283,7 +12283,7 @@ COMPET_737C:
     imul ax, ax, strict byte 0x3E               ; 7385
     les di, [Clubs]                             ; 7388
     RR add, di, ax                              ; 738C
-    mov al, byte [es:byte di+TClub.Unknown38-TClub_size]; 738E
+    mov al, byte [es:byte di+TClub.EuropeanCup-TClub_size]; 738E
     cmp al, byte [byte bp+0x6]                  ; 7392
     jg short COMPET_739C                        ; 7395
     inc word [byte bp-0x2]                      ; 7397
@@ -12296,7 +12296,7 @@ COMPET_739C:
     imul ax, ax, strict byte 0x3E               ; 73A8
     les di, [Clubs]                             ; 73AB
     RR add, di, ax                              ; 73AF
-    mov byte [es:byte di+TClub.Unknown38-TClub_size], dl; 73B1
+    mov byte [es:byte di+TClub.EuropeanCup-TClub_size], dl; 73B1
     leave                                       ; 73B5
     ret 0x4                                     ; 73B6
 
@@ -12313,16 +12313,16 @@ COMPET_73B9:
     les di, [Clubs]                             ; 73D2
     RR add, di, ax                              ; 73D6
     add di, strict word 0xFFC2                  ; 73D8
-    mov al, byte [es:byte di+TClub.Unknown38]   ; 73DC
+    mov al, byte [es:byte di+TClub.EuropeanCup] ; 73DC
     cmp al, byte [byte bp+0x6]                  ; 73E0
     jle short COMPET_73EC                       ; 73E3
     mov al, byte [byte bp+0x6]                  ; 73E5
-    mov byte [es:byte di+TClub.Unknown38], al   ; 73E8
+    mov byte [es:byte di+TClub.EuropeanCup], al ; 73E8
 COMPET_73EC:
     leave                                       ; 73EC
     ret 0x6                                     ; 73ED
 
-COMPET_73F0:
+MarkEuropeanClubs:
     enter 0xA, 0                                ; 73F0
     les di, [SeasonRecords]                     ; 73F4
     mov word [byte bp-0x6], di                  ; 73F8
@@ -12334,7 +12334,7 @@ COMPET_73F0:
     les di, [Clubs]                             ; 740B
     RR add, di, ax                              ; 740F
     add di, strict word 0xFFC2                  ; 7411
-    cmp byte [es:byte di+TClub.Unknown38], 0x6  ; 7415
+    cmp byte [es:byte di+TClub.EuropeanCup], 0x6; 7415
     je short COMPET_7426                        ; 741A
     mov al, byte [ClubOrder+16]                 ; 741C
     xor ah, ah                                  ; 741F
@@ -12354,7 +12354,7 @@ COMPET_742E:
     les di, [Clubs]                             ; 743E
     RR add, di, ax                              ; 7442
     add di, strict word 0xFFC2                  ; 7444
-    cmp byte [es:byte di+TClub.Unknown38], 0x8  ; 7448
+    cmp byte [es:byte di+TClub.EuropeanCup], 0x8; 7448
     jl short COMPET_7459                        ; 744D
     mov al, byte [ClubOrder+16]                 ; 744F
     xor ah, ah                                  ; 7452
@@ -12372,7 +12372,7 @@ COMPET_7461:
     les di, [Clubs]                             ; 7469
     RR add, di, ax                              ; 746D
     add di, strict word 0xFFC2                  ; 746F
-    cmp byte [es:byte di+TClub.Unknown38], 0x8  ; 7473
+    cmp byte [es:byte di+TClub.EuropeanCup], 0x8; 7473
     jg short COMPET_7480                        ; 7478
     push strict byte 0x8                        ; 747A
     push bp                                     ; 747C
@@ -12687,7 +12687,7 @@ COMPET_7767:
     add ax, word [byte bp+0x6]                  ; 777A
     shr ax, 0x1                                 ; 777D
     RR mov, di, ax                              ; 777F
-    mov al, byte [word di+g_D4FC-1]             ; 7781
+    mov al, byte [word di+Entrants-1]           ; 7781
     xor ah, ah                                  ; 7785
     shl ax, 0x4                                 ; 7787
     les di, [ClubNames]                         ; 778A
@@ -12702,7 +12702,7 @@ COMPET_7767:
     call far SYSTEM_0B6D                        ; 779D
 COMPET_77A2:
     mov di, word [byte bp-0x2]                  ; 77A2
-    mov al, byte [word di+g_D4FC-1]             ; 77A5
+    mov al, byte [word di+Entrants-1]           ; 77A5
     xor ah, ah                                  ; 77A9
     shl ax, 0x4                                 ; 77AB
     les di, [ClubNames]                         ; 77AE
@@ -12722,7 +12722,7 @@ COMPET_77CB:
     push ds                                     ; 77CE
     push di                                     ; 77CF
     mov di, word [byte bp-0x4]                  ; 77D0
-    mov al, byte [word di+g_D4FC-1]             ; 77D3
+    mov al, byte [word di+Entrants-1]           ; 77D3
     xor ah, ah                                  ; 77D7
     shl ax, 0x4                                 ; 77D9
     les di, [ClubNames]                         ; 77DC
@@ -12739,16 +12739,16 @@ COMPET_77F4:
     cmp ax, word [byte bp-0x4]                  ; 77F7
     ja short COMPET_7826                        ; 77FA
     mov di, word [byte bp-0x2]                  ; 77FC
-    mov al, byte [word di+g_D4FC-1]             ; 77FF
+    mov al, byte [word di+Entrants-1]           ; 77FF
     xor ah, ah                                  ; 7803
     mov word [byte bp-0x6], ax                  ; 7805
     mov di, word [byte bp-0x4]                  ; 7808
-    mov al, byte [word di+g_D4FC-1]             ; 780B
+    mov al, byte [word di+Entrants-1]           ; 780B
     mov di, word [byte bp-0x2]                  ; 780F
-    mov byte [word di+g_D4FC-1], al             ; 7812
+    mov byte [word di+Entrants-1], al           ; 7812
     mov al, byte [byte bp-0x6]                  ; 7816
     mov di, word [byte bp-0x4]                  ; 7819
-    mov byte [word di+g_D4FC-1], al             ; 781C
+    mov byte [word di+Entrants-1], al           ; 781C
     inc word [byte bp-0x2]                      ; 7820
     dec word [byte bp-0x4]                      ; 7823
 COMPET_7826:
@@ -13029,7 +13029,7 @@ COMPET_7A5A:
     call near Strength                          ; 7A82
     RR mov, dx, ax                              ; 7A85
     les di, [byte bp-0x6]                       ; 7A87
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 7A8A
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 7A8A
     xor ah, ah                                  ; 7A8E
     add ax, strict word 0xFFB0                  ; 7A90
     RR cmp, ax, dx                              ; 7A93
@@ -13053,14 +13053,14 @@ COMPET_7AA4:
     imul ax, word [byte bp+0x6], strict byte 0x3E; 7ABA
     les di, [Clubs]                             ; 7ABE
     RR add, di, ax                              ; 7AC2
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 7AC4
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 7AC4
     xor ah, ah                                  ; 7AC8
     RR mov, dx, ax                              ; 7ACA
     mov ax, 0xB1                                ; 7ACC
     RR sub, ax, dx                              ; 7ACF
     RR mov, dx, ax                              ; 7AD1
     les di, [byte bp-0x6]                       ; 7AD3
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 7AD6
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 7AD6
     xor ah, ah                                  ; 7ADA
     add ax, strict word 0xFFA0                  ; 7ADC
     RR cmp, ax, dx                              ; 7ADF
@@ -13077,7 +13077,7 @@ COMPET_7AF0:
 COMPET_7AFA:
     db '$Type install to install to hard disk'  ; 7AFA
 
-COMPET_7B1F:
+InitGameFiles:
     push bp                                     ; 7B1F
     mov bp, sp                                  ; 7B20
     mov di, COMPET_7AF0                         ; 7B22
