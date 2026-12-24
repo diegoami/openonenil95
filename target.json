@@ -4,5 +4,9 @@
   "image_size": 207472,
   "image_sha256": "aaa8e0dcb46ac1d3ec934d4c2a57185f14247cecaa063497a12a85aaad780a55",
   "entry": "0000:0000",
-  "stack": "380C:4000"
+  "stack": "380C:4000",
+  "relocations": 2649,
+  "relocations_sha256": "bd60f9ad6d84d73fc01d8bde71009bf0d2df12838af81bebd46bb6b909a30dee",
+  "minalloc": 2405,
+  "maxalloc": 43365
 }

@@ -1,0 +1,19 @@
+# The module's segments in file order. kind: game, studio, runtime, data, stack.
+# Evidence is established on 1-095.EXE itself; names are descriptive, not original.
+# segment	name	kind	evidence
+0000	MAIN	game	entry point: eight unit initialisations, then PUSH BP / MOV BP,SP and the program body
+0005	CAREER	game	strings: "No history available...", "No game this week", "Cannot find seasonal info..."
+01EE	SEASON	game	strings: chairman, scout, assistant, "Unemployed", "No league results to see"
+06E4	FINANCE	game	strings: " PAY ", "Your chairman overrules you", "Not enough"
+0AB5	MATCH	game	strings: match commentary, "penalty shoot out", "NO MORE SUBS", "HANG ON"
+1994	MATCHAUX	game	timer handler at 1994:0000 and match helpers; no message strings
+1B51	COMPET	game	strings: "Quarter Finals", "1st leg", saved-game messages, stadium
+2306	EMPTYU	game	an empty unit initialisation only (PUSH BP, MOV BP,SP, LEAVE, RETF)
+2307	SMALLU	game	an initialisation that stores far pointers
+231A	HELPERS	game	strings: "1-0.tfn", "1-0.pal", "(Y/N)"
+244A	CRT	runtime	Borland Crt: INT 10h/16h, port 43h/42h/61h Sound/NoSound, the INT 1Bh break handler
+24AC	STUDIO	studio	string "(c) new era software"; screen, keyboard, printer, random numbers
+26A8	DOSUNIT	runtime	Borland Dos: MsDos/Intr-style register block, FindFirst/FindNext
+26B9	SYSTEM	runtime	Borland System: first initialiser, "Runtime error ", "Portions Copyright (c) 1983,92 Borland"
+2854	DATA	data	MOV DX,2854 / MOV DS,DX at the System entry; initialised part ends the file
+380C	STACK	stack	e_ss of the packed program; e_sp 4000h

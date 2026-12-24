@@ -1,8 +1,12 @@
+.cache
 .cache/
+build/
 private/
 __pycache__/
 *.bin
 *.[Ee][Xx][Ee]
 *.[Dd][Aa][Tt]
+*.[Oo][Bb][Jj]
 *.sav
+*.1-0
 .env*
