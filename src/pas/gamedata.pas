@@ -21,9 +21,9 @@ type
     Club: Byte;                      { 0 = none; equals the club whose squad lists him }
     Age: Byte;                       { from the league file }
     PeakAge: Byte;                   { 22..32; he retires six years later, 06E4:3199 }
-    Unknown03: Byte;                 { from the league file }
+    PeakSkill: Byte;                 { from the league file; Skill at the peak age, 1B51:51E4 }
     Skill: Byte;                     { one number for the price and the wage, 1B51:47BD }
-    Unknown05: Byte;
+    Nature: Byte;                    { 1..16, drawn once; hardness, leadership and skills come from it, 1B51:4D6C }
     Position: Byte;                  { index of PositionNames; 0 = goalkeeper }
     OwnPosition: Byte;               { index of PositionNames; equal to Position in the 95 save }
   end;
@@ -35,13 +35,14 @@ type
     SeasonGoals: Byte;               { counted with CareerGoals, 1994:1B5F }
     Confidence: ShortInt;            { 1..32; above 16 confident on the scout screen, 01EE:11C0 }
     Fitness: ShortInt;               { 1..32; above 8 fit on the scout screen, 01EE:1243 }
-    Unknown08: ShortInt;             { 0 while Unknown0E runs down, 1994:1394 }
+    Energy: ShortInt;                { 0..32, on the details screen; 0 = injured, 0AB5:8D6F }
     Wage: Byte;                      { a step of the wage table, 06E4:3C49 and 1B51:479C }
-    Unknown0A: Byte;
-    Unknown0B: Byte;
+    Orders: Byte;                    { bits 1..4 his own instructions, 5..8 that they are his own, 0AB5:8B0B }
+    Flags: Byte;                     { by bit: 1 international class, 2 away for his country, 3 substituted, 4 yellow card before,
+                                       5 booked, 6 sent off, 7 marks a man, 8 suspended, 0AB5:8D6F }
     ContractWeeks: Byte;             { one less after each week played }
     ContractStatus: Byte;            { index of ContractStatusNames; 2 = listed }
-    Unknown0E: ShortInt;
+    Injury: ShortInt;                { counts down while Energy is 0, 1994:1394 }
   end;
 
   TSquad = array[1..20] of Word;     { player numbers; 0 = empty }
@@ -54,11 +55,11 @@ type
     SquadCount: Byte;
     Rank: Byte;                      { 1..176, the strongest first, 1B51:3CEC }
     Rating: Byte;                    { the higher, the better the rank; 0 after ranking, 01EE:21F0 }
-    Unknown35: Byte;
+    RecentPoints: Byte;              { since the managers of the month were chosen, 1B51:70A5 }
     Place: Byte;                     { in its division, from 1 }
     Division: ShortInt;              { index of DivisionNames }
     EuropeanCup: Byte;               { 6, 7 or 8: qualified for it, 06E4:0C87 }
-    Unknown39: Byte;
+    Tactics: Byte;                   { a bit for each of TacticsWords }
     Marked: Byte;                    { its games stand out in the lists; the managers' clubs and next opponents }
     Feeders: array[1..3] of Byte;    { clubs of the same nation, 01EE:2B18; new players take their numbers, 1B51:5ABF }
   end;
@@ -106,7 +107,8 @@ type
     ExtraPlaces: array[1..6] of Byte;             { places in ClubOrder the finalists move to, 06E4:1C24 }
     JobOffers: array[1..2] of Byte;  { club that offers a manager a job; 0 = none, 0005:01EA }
     Targets: array[1..2] of TManagerTarget;
-    Unknown21: array[0..14] of Byte;
+    MonthClubs: array[0..4] of Byte;              { managers of the month by division, 1B51:70A5 }
+    MonthManagers: array[0..4] of Word;
     { Current form, 01EE:1BCA: by division, consecutive wins, defeats, games without a win, without defeat. }
     FormClubs: array[0..4, 1..4] of Byte;
     FormGames: array[0..4, 1..4] of Byte;
@@ -117,7 +119,8 @@ type
   end;
 
   TManager = packed record           { 94 bytes }
-    Unknown00: array[0..1] of Word;
+    GroundExtension: Word;           { thousands being built, 1B51:2AA3 }
+    ExtensionWeeks: Word;
     { The lines of the cash flow screen, 1B51:384F. A week's money is collected in the first field of a
       pair and moved to the second, the one shown, when the week closes, 06E4:0657. }
     StaffSalaries: Word;
@@ -241,7 +244,10 @@ type
     Shape, Colour: Byte;
   end;
   TScreenPage = array[1..25, 1..80] of TCell;     { the 80x25 text page }
-  TPathRecord = array[0..81] of Byte;             { a DOS path split by the studio library }
+  TPathRecord = packed record        { a DOS path split by the studio library }
+    Folder: string[68];
+    Name: string[12];
+  end;
 
   { The blocks Allocate_World reserves and the save writes; sizes checked in both places. }
   TPlayers = array[0..PlayerCount] of TPlayer;

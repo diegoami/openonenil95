@@ -103,7 +103,7 @@ def cases(world, rng, rounds):
     for cup in (3, 4, 6, 7, 8):
         for week in (0, 11, 12, 13, 14, 18, 21, 22, 23, 29, 31, 32, 33, 34, 41, 42, 43, 46, 52, 53, 57, 58):
             clubs = {rng.randrange(1, 177) for _ in range(20)}
-            s = state(week=week) + [poke(rng.choice((0, 1)), "DrawingCup"), poke(rng.choice((0, 5)), "g_A26A", week)]
+            s = state(week=week) + [poke(rng.choice((0, 1)), "DrawingCup"), poke(rng.choice((0, 5)), "WeekKinds", week)]
             for c in range(1, 177):
                 for w in (14, 18, 20, 25, 27, 29, 31, 35, 37, 39, 41, 46, 48, 51, 57):
                     s += fixture(c, w, cup if c in clubs else 1)

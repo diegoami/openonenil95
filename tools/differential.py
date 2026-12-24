@@ -8,15 +8,15 @@ both programs stand in the same world (tools/world.py); after it these must be e
 BP, DS, SS and DF; the whole data segment, the heap with the screen pages, the interrupt vectors and
 the BIOS clock; the ports used and the polls for a key, in order. Equal random seeds mean equally many draws.
 
-The units are compared one after the other. Replaced by the harness for unit 1994: reading a key returns at once,
+Large units are shared out to several processes. Replaced by the harness for unit 1994: reading a key returns at once,
 and the timer interrupt is one step of the delay at each poll for a key. For unit 231A: keyboard, clock, display BIOS,
 printer and DOS files are scripted (tools/devices.py), everything asked of them is compared in order with the bytes
 passed, and the display at each poll for a key; after a Halt the registers are not compared. Exempt: the address of the timer handler itself, which each program has its own.
 """
 import argparse
+import multiprocessing
 import random
 import struct
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import analyze  # noqa: E402
 import career_cases  # noqa: E402
+import compet_cases  # noqa: E402
 import datatypes  # noqa: E402
 import devices  # noqa: E402
 import emu  # noqa: E402
@@ -40,7 +41,7 @@ import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
+UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
 UNREACHABLE = {0x0005: {
     0x0018: "a new name longer than 12; the one caller passes an empty one",
@@ -53,7 +54,11 @@ UNREACHABLE = {0x0005: {
     0x010B: "the high word of a counter up to 20", 0x069D: "no managers", 0x260A: "no managers",
     0x33AB: "the squad he just joined is empty", 0x3A3E: "a count of 0, tested before"}, 0x01EE: {
     0x1851: "behind the jump out of the loop", **dict.fromkeys((0x1A03, 0x1EC1, 0x3B76, 0x40B4, 0x40CD, 0x4318, 0x4331), "an empty range between constants"),
-    0x3A85: "no managers"}, 0x231A: {
+    0x3A85: "no managers"}, 0x1B51: {
+    0x006B: "a file name longer than 20; it has 11 characters", 0x02BF: "a pattern longer than 12; it is a constant", 0x0557: "a pattern longer than 12; it is a constant",
+    0x03DF: "follows Halt", 0x061F: "follows Halt", 0x0649: "the first line behind the last one of its page", 0x42D6: "the first line behind the last one of its page",
+    0x2D3F: "no club; the one caller has tested it", 0x4BC3: "a sixteenth of at most 256 above 16", 0x5670: "a squad of none; SquadLimits has no zero",
+    0x6E36: "a text longer than 80", 0x75DC: "an empty range between constants", 0x75F5: "an empty range"}, 0x231A: {
     0x0820: "follows StopProgram, which ends the program", 0x0821: "follows StopProgram",
     0x08C7: "an empty range of rows; the one caller of PrintScreen passes 1..24",
     0x11D6: "follows Halt",
@@ -162,11 +167,13 @@ def difference(world, a, b):
     return out
 
 
-def compare_unit(unit, old, new, world, rounds, seed=95):
-    """(calls by routine, first mismatch or None)"""
+def compare_unit(unit, old, new, world, rounds, seed=95, part=0, parts=1):
+    """(calls by routine, first mismatch or None). Of all cases, those whose number leaves `part` when divided by `parts`."""
     calls = Counter()
     table = stubs.make(getattr(UNITS[unit][1], "STUBS", {}))
-    for case in UNITS[unit][1].cases(world, random.Random(seed), rounds):
+    for number, case in enumerate(UNITS[unit][1].cases(world, random.Random(seed), rounds)):
+        if number % parts != part:
+            continue
         if case[3].get("stubs") is True:
             case[3]["stubs"] = table
         results = [run(s, world, case) for s in (old, new)]
@@ -178,7 +185,7 @@ def compare_unit(unit, old, new, world, rounds, seed=95):
         else:
             found = dict(outcome=[r.get("crashed") or ("halted" if "ended" in r else "returned") for r in results])
         if found:
-            return calls, dict(routine=case[0], call=sum(calls.values()), arguments=case[1], difference=found)
+            return calls, dict(routine=case[0], call=number + 1, arguments=case[1], difference=found)
     return calls, None
 
 
@@ -203,6 +210,26 @@ def load(path):
     return unpack.recover(data) if data[28:32] == b"LZ91" else mz.parse(data)
 
 
+PARTS = {0x1B51: 4, 0x01EE: 3, 0x06E4: 2, 0x1994: 2, 0x231A: 2}         # processes a large unit's calls are shared out to
+
+
+def compare_part(job):
+    """One process's share: (calls by routine, first mismatch or None, basic blocks of the original that ran)."""
+    a, unit, source, part, parts = job
+    module, built = load(a.original), a.built
+    old, new = stage(module, original_symbols()), stage(mz.parse(built.read_bytes()), built_symbols(built.with_suffix(".map")))
+    seen = watch(old, unit)
+    world = worlds.World(0x2854)
+    if source != "random world":
+        world = worlds.World(0x2854, seed=1)
+        world.load(savefile.blocks(analyze.load_program(a.original)), a.save.read_bytes(), a.league.read_bytes())
+    try:
+        calls, bad = compare_unit(unit, old, new, world, a.rounds, part=part, parts=parts)
+    except SystemExit as error:
+        calls, bad = Counter(), dict(crash=str(error))
+    return calls, bad, seen
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("original", type=Path)
@@ -213,17 +240,6 @@ def main():
     ap.add_argument("--save", type=Path)
     ap.add_argument("--league", type=Path)
     a = ap.parse_args()
-    if a.unit is None:                      # each unit in a process of its own
-        jobs = [subprocess.Popen([sys.executable, __file__, *sys.argv[1:], "--unit", f"{unit:X}"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-                for unit in sorted(UNITS)]
-        shown, failed = set(), False
-        for job in jobs:
-            for line in job.communicate()[0].splitlines():
-                if line not in shown:
-                    print(line)
-                shown.add(line)
-            failed |= job.returncode != 0
-        raise SystemExit(failed)
     module, built, at = load(a.original), mz.parse(a.built.read_bytes()), built_symbols(a.built.with_suffix(".map"))
     home = original_symbols()
     calls, bad = studio_cases.compare(emu.Machine(module, 0x2854), emu.Machine(built, at["DATA_BASE"][0]), home, at)
@@ -233,31 +249,38 @@ def main():
         calls, bad = compare_unit(a.unit, stage(module, home), stage(built, at), worlds.World(0x2854), a.rounds)
         raise SystemExit(f"FIRST MISMATCH {bad}" if bad else 0)
     print(f"EQUAL: {calls} calls of the studio library's random numbers")
-    old, new = stage(module, home), stage(built, at)
-    units = [a.unit]
-    seen = {unit: watch(old, unit) for unit in units}
-    world = worlds.World(0x2854)
-    sources = [("random world", world, a.rounds)]
+    sources = ["random world"]
     if a.save and a.league and a.save.exists():
-        real = worlds.World(0x2854, seed=1)
-        real.load(savefile.blocks(analyze.load_program(a.original)), a.save.read_bytes(), a.league.read_bytes())
-        sources.append(("the owner's save", real, a.rounds))
-    gaps = 0
+        sources.append("the owner's save")
+    units = sorted(UNITS) if a.unit is None else [a.unit]
+    jobs = [(a, unit, source, part, PARTS.get(unit, 1)) for unit in units for source in sources for part in range(PARTS.get(unit, 1))]
+    jobs.sort(key=lambda job: -UNITS[job[1]][0] // job[4])
+    with multiprocessing.Pool() as pool:
+        results = dict(zip([job[1:4] for job in jobs], pool.map(compare_part, jobs, chunksize=1)))
+    failed = False
     for unit in units:
-        for label, w, rounds in sources:
-            calls, bad = compare_unit(unit, old, new, w, rounds)
+        seen = set()
+        for source in sources:
+            parts = [results[unit, source, part] for part in range(PARTS.get(unit, 1))]
+            calls = Counter()
+            for by_routine, bad, ran in parts:
+                calls.update(by_routine)
+                seen |= ran
+            bad = min((bad for _, bad, _ in parts if bad), key=lambda b: b.get("call", 0), default=None)
             if bad:
-                raise SystemExit(f"FIRST MISMATCH in the {label}: {bad}")
-            print(f"EQUAL: {sum(calls.values())} calls of {len(calls)} routines of unit {unit:04X}, {label}")
-        total, rest = missed(module, unit, seen[unit])
+                print(f"FIRST MISMATCH in {source}, unit {unit:04X}: {bad}")
+                failed = True
+            else:
+                print(f"EQUAL: {sum(calls.values())} calls of {len(calls)} routines of unit {unit:04X}, {source}")
+        total, rest = missed(module, unit, seen)
         known = UNREACHABLE.get(unit, {})
-        gaps += {o for o, _ in rest} != set(known)
+        failed |= {o for o, _ in rest} != set(known)
         print(f"COVERAGE: {total - len(rest)} of {total} instructions of the original unit {unit:04X} ran")
         for o, text in rest:
             print(f"  not reached {unit:04X}:{o:04X} {text}: {known.get(o, 'A GAP IN THE CASES')}")
         for o in known.keys() - {o for o, _ in rest}:
             print(f"  {unit:04X}:{o:04X} ran, although it is listed as unreachable")
-    if gaps:
+    if failed:
         raise SystemExit(1)
 
 

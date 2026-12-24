@@ -29,6 +29,7 @@ class MatchUnit(unittest.TestCase):
         self.assertIn("COVERAGE: 2877 of 2901", done.stdout)
         self.assertIn("COVERAGE: 5679 of 5684", done.stdout)
         self.assertIn("COVERAGE: 7194 of 7203", done.stdout)
+        self.assertIn("COVERAGE: 11528 of 11541", done.stdout)
         self.assertNotIn("GAP", done.stdout)
 
     def test_the_generated_units_are_not_linked(self):

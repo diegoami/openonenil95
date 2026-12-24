@@ -107,7 +107,7 @@ extern OtherPlayerView
 extern DivisionColours
 extern GroupWeeks
 extern SquadLimits
-extern g_A26A
+extern WeekKinds
 extern YesNoKeys
 extern ReserveByPosition
 extern TransferList
@@ -305,7 +305,7 @@ FINANCE_00B3:
     imul ax, ax, strict byte 0x28               ; 00C3
     RR add, di, ax                              ; 00C6
     RR add, di, dx                              ; 00C8
-    cmp word [es:byte di+TGameState.Unknown21+13], strict byte 0x0; 00CA
+    cmp word [es:byte di+TGameState.MonthManagers+8], strict byte 0x0; 00CA
     je short FINANCE_0105                       ; 00CF
     mov ax, word [byte bp-0x8]                  ; 00D1
     shl ax, 0x1                                 ; 00D4
@@ -316,7 +316,7 @@ FINANCE_00B3:
     imul ax, ax, strict byte 0x28               ; 00E1
     RR add, di, ax                              ; 00E4
     RR add, di, dx                              ; 00E6
-    imul ax, word [es:byte di+TGameState.Unknown21+13], strict byte 0xF; 00E8
+    imul ax, word [es:byte di+TGameState.MonthManagers+8], strict byte 0xF; 00E8
     les di, [PlayerRecords]                     ; 00ED
     RR add, di, ax                              ; 00F1
     mov al, byte [es:byte di+TPlayerRecord.Wage]; 00F3
@@ -1722,7 +1722,7 @@ FINANCE_0EF7:
     inc word [byte bp-0x4]                      ; 0EF7
 FINANCE_0EFA:
     mov di, word [byte bp-0x4]                  ; 0EFA
-    mov cl, byte [word di+g_A26A]               ; 0EFD
+    mov cl, byte [word di+WeekKinds]            ; 0EFD
     mov ax, word [byte bp-0x4]                  ; 0F01
     RR mov, si, ax                              ; 0F04
     shl ax, 0x1                                 ; 0F06
@@ -6180,7 +6180,7 @@ FINANCE_399B:
     RR add, di, ax                              ; 39BF
     RR add, di, dx                              ; 39C1
     xor ax, ax                                  ; 39C3
-    mov word [es:byte di+TGameState.Unknown21+13], ax; 39C5
+    mov word [es:byte di+TGameState.MonthManagers+8], ax; 39C5
 FINANCE_39C9:
     mov di, word [byte bp+0x4]                  ; 39C9
     imul ax, word [ss:byte di-0x8], strict byte 0x3E; 39CC

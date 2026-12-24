@@ -15,7 +15,7 @@ procedure ProgramEntry;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, Career, Season, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, Career, Season, Compet, GameUnits;
 
 procedure InitSystem; external name 'System_Init';
 procedure InitStudio; external name 'Studio_Init';

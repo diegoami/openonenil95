@@ -15,12 +15,13 @@ MOST_KEYS, MOST_POLLS = 1200, 20000     # a program that asks for more is lost
 class Devices:
     """keys: [(polls before it is there, code)], then Escape for ever. files: {name: contents}.
     faults: {DOS function: error code}. printer: status in AH of INT 17h/2. short: bytes missing from each
-    write. break_at: this write and all later ones fail. end: stop the program when the keys are used up."""
+    write. break_at: this write and all later ones fail. end: stop the program when the keys are used up. drive: 0 = A.
+    opens: later attempts to open a file fail."""
 
-    def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False):
+    def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False, drive=2, opens=99):
         self.keys, self.files, self.faults = list(keys), dict(files or {}), dict(faults or {})
         self.printer, self.step, self.short, self.break_at = printer, step, short, break_at
-        self.written, self.end = 0, end
+        self.written, self.end, self.drive, self.opens = 0, end, drive, opens
         self.log, self.open, self.polls, self.taken = [], {}, 0, 0
         self.wait = self.keys[0][0] if self.keys else 0
         self.lost = False
@@ -77,7 +78,7 @@ class Devices:
         elif number == 0x17 and ah == 2:
             self.log.append(("printer", dx))
             put("AX", self.printer << 8)
-        elif number == 0x21 and ah in (0x3C, 0x3D, 0x3E, 0x3F, 0x40):
+        elif number == 0x21 and ah in (0x19, 0x1A, 0x3C, 0x3D, 0x3E, 0x3F, 0x40, 0x47, 0x4E, 0x4F):
             self.dos(m, ah, ax, bx, cx, memory, put)
         else:
             return False
@@ -85,11 +86,33 @@ class Devices:
 
     def dos(self, m, ah, ax, bx, cx, memory, put):
         error, result = self.faults.get(ah, 0), 0
-        if ah in (0x3C, 0x3D):
+        reg = lambda name: m.uc.reg_read(getattr(X, f"UC_X86_REG_{name}"))
+        if ah == 0x19:
+            result = self.drive
+            put("AX", ah << 8 | result)
+            return
+        if ah == 0x1A:                                  # where a search puts what it finds
+            self.transfer = 16 * reg("DS") + reg("DX")
+            return
+        if ah == 0x47:
+            m.uc.mem_write(16 * reg("DS") + reg("SI"), b"GAMES\0")
+        elif ah in (0x4E, 0x4F):
+            if ah == 0x4E:
+                pattern = memory("DS", "DX", 80).split(b"\0")[0].decode("latin-1").upper()
+                self.log.append(("find", cx, pattern))
+                self.found = [n for n in self.files if "\\" not in n and n.endswith(pattern.lstrip("*"))]
+            if self.found:
+                m.uc.mem_write(self.transfer + 21, bytes(9) + self.found.pop(0).encode().ljust(13, b"\0"))
+            else:
+                error = 18
+        elif ah in (0x3C, 0x3D):
             name = memory("DS", "DX", 80).split(b"\0")[0].decode("latin-1").upper()
             self.log.append(("open", ax if ah == 0x3D else 0x3C00, cx if ah == 0x3C else 0, name))
             if not error and ah == 0x3D and name not in self.files:
                 error = 2
+            self.opens -= 1
+            if self.opens < 0:
+                error = 5
             result = 5 + len(self.open)
             if not error:
                 self.open[result] = self.files.get(name, b"")

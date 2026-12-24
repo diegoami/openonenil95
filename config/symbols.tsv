@@ -404,3 +404,99 @@
 1B51:78D2	SaveSeason	95-direct	read at 1B51:78D2: the file of a finished season
 1B51:7AA4	IsTooGood	95-direct	read at 1B51:7AA4: a player for his club
 0AB5:EAB0	PlayGames	95-direct	read at 0AB5:EAB0: all games of a week
+1B51:1722	IsDraw	95-direct	read at 1B51:1722: a draw
+1B51:1759	AddLegs	95-direct	read at 1B51:1759: goals of both legs
+1B51:197C	IsLevelOnAwayGoals	95-direct	read at 1B51:197C: level over two legs, away goals too
+1B51:1EA6	ShowClubStaff	95-direct	read at 1B51:1EA6: the club panel's second view
+1B51:2261	CountLeagueGame	95-direct	read at 1B51:2261: a result into the league table and the runs of form
+1B51:2423	CountGroupGame	95-direct	read at 1B51:2423: a result into the group table
+1B51:27AE	CountCrowd	95-direct	read at 1B51:27AE: spectators and the gate money
+1B51:2D19	StepGroundWork	95-direct	read at 1B51:2D19: stadium improvements, a week or an order
+1B51:2E5A	ShowClubDetails	95-direct	read at 1B51:2E5A: the club panel's first view
+1B51:307E	AverageTeam	95-direct	read at 1B51:307E: averages of the eleven
+1B51:317F	ShowTeamStrength	95-direct	read at 1B51:317F: bars and the value of the team
+1B51:3283	ShowTeamView	95-direct	read at 1B51:3283: the club panel's third view: tactics and strength
+1B51:3555	ClubValue	95-direct	read at 1B51:3555: from chairman and strength
+1B51:35D3	AvailableMoney	95-direct	read at 1B51:35D3: funds with the week's transfers
+1B51:417A	ListGames	95-direct	read at 1B51:417A: home clubs of a week into Entrants
+1B51:46B9	ReplacementsLeft	95-direct	read at 1B51:46B9: substitutes, with the goalkeeper's extra one
+1B51:4997	CoachingBonus	95-direct	read at 1B51:4997: from manager and assistant
+1B51:4AAA	PlayerStrength	95-direct	read at 1B51:4AAA: on the day, 0..256
+1B51:4BAA	DrawStrength	95-direct	read at 1B51:4BAA: the line RATING of a player
+1B51:4C6C	DrawPerformance	95-direct	read at 1B51:4C6C: a word and a bar for his match
+1B51:4D22	HeightOf	95-direct	read at 1B51:4D22: inches, 0AB5:8E99
+1B51:4DE1	IsRightFooted	95-direct	read at 1B51:4DE1: index of FootWords, 0AB5:922D
+1B51:4E1F	Leadership	95-direct	read at 1B51:4E1F: the line leadership of the details screen, 0AB5:923F
+1B51:4E65	IsOutOfPosition	95-direct	read at 1B51:4E65: wrong side, or a goalkeeper outfield
+1B51:4EE9	CannotPlay	95-direct	read at 1B51:4EE9: injured, suspended, sent off, away or substituted
+1B51:4F6B	BestReserve	95-direct	read at 1B51:4F6B: the best of the bench for a position
+1B51:504B	AddUpTeam	95-direct	read at 1B51:504B: a side's line strengths
+1B51:52BB	SetPeakAge	95-direct	read at 1B51:52BB: drawn, with his age in mind
+1B51:5326	GiveSafeOrders	95-direct	read at 1B51:5326: sets one instruction, clears another
+1B51:5647	SetUpSquad	95-direct	read at 1B51:5647: the players of a club in a new game
+1B51:59A1	ChoosePosition	95-direct	read at 1B51:59A1: list of positions for a trialist
+1B51:5DBA	TakeTrialist	95-direct	read at 1B51:5DBA: a youth player on trial
+1B51:6448	GiveContract	95-direct	read at 1B51:6448: weeks, wage and class
+1B51:662F	OfferForSale	95-direct	read at 1B51:662F: puts a player on the transfer list
+1B51:7316	AwardCup	95-direct	read at 1B51:7316: the winner of a final
+1B51:7A5A	IsAboveClub	95-direct	read at 1B51:7A5A: a player for his club
+1B51:0055	OpenLeagueFile	95-direct	read at 1B51:0055: or the end of the program
+1B51:013C	NameLeagueFile	95-direct	read at 1B51:013C: four letters of the nation and the year
+1B51:0258	AddSavedName	95-direct	read at 1B51:0258: a name without its extension
+1B51:02A9	FindSavedGames	95-direct	read at 1B51:02A9: by a pattern
+1B51:030C	SetSavePath	95-direct	read at 1B51:030C: from a line of the list
+1B51:03A5	ChooseSavedGame	95-direct	read at 1B51:03A5: the list of saved games
+1B51:04BB	AddLeague	95-direct	read at 1B51:04BB: nation and year of a league file
+1B51:050B	SetLeague	95-direct	read at 1B51:050B: from a line of the list
+1B51:0541	FindLeagues	95-direct	read at 1B51:0541: by a pattern
+1B51:05D8	ChooseLeague	95-direct	read at 1B51:05D8: the list of league files
+1B51:0730	LoadLeague	95-direct	read at 1B51:0730: the whole league file
+1B51:08D9	TransferBlock	95-direct	read at 1B51:08D9: reads or writes one block
+1B51:091D	TransferGame	95-direct	read at 1B51:091D: all blocks of a saved game
+1B51:0AE5	AskGameName	95-direct	read at 1B51:0AE5: the name of a new game
+1B51:0BA1	AskPlayerCount	95-direct	read at 1B51:0BA1: one or two managers
+1B51:0C3A	OpenAndTransfer	95-direct	read at 1B51:0C3A: opens the file of the saved game, then 091D
+1B51:100F	FormationText	95-direct	read at 1B51:100F: lines of the eleven, a string function
+1B51:1122	CupRound	95-direct	read at 1B51:1122: name of a round by week, a string function
+1B51:1294	EuropeanRound	95-direct	read at 1B51:1294: short name of a round, a string function
+1B51:152F	DrawWinnerMark	95-direct	read at 1B51:152F: a tick at the winner
+1B51:17BD	DrawAggregate	95-direct	read at 1B51:17BD: both legs added up
+1B51:192D	LegAt_197C	95-direct	read at 1B51:192D: the leg at home or away
+1B51:19EB	LegAt_1A3A	95-direct	read at 1B51:19EB: the same for the other caller
+1B51:1B12	FindNationPage	95-direct	read at 1B51:1B12: the page of a nation
+1B51:1B5B	DrawNationPage	95-direct	read at 1B51:1B5B: sixteen nations
+1B51:2011	KeepRun	95-direct	read at 1B51:2011: a division's longest run
+1B51:206F	KeepRuns	95-direct	read at 1B51:206F: a club's longest runs
+1B51:219F	CountWin	95-direct	read at 1B51:219F: for both clubs
+1B51:2695	FollowersOf	95-direct	read at 1B51:2695: spectators for the sake of a club
+1B51:2A2F	ShowGroundNotice	95-direct	read at 1B51:2A2F: the ground is ready
+1B51:2AA3	OrderGround	95-direct	read at 1B51:2AA3: thousands and costs
+1B51:3674	ListAllForSale	95-direct	read at 1B51:3674: a squad with contracts
+1B51:3BE2	ShuffleGroups	95-direct	read at 1B51:3BE2: six groups of ClubOrder change places
+1B51:3C45	AcceptsFriendly	95-direct	read at 1B51:3C45: shows the game of a manager's club
+1B51:3E6F	SetUpFriendlies	95-direct	read at 1B51:3E6F: four weeks before the season
+1B51:44BD	SortByGoals	95-direct	read at 1B51:44BD: TransferList, most first
+1B51:459B	ListOutfield	95-direct	read at 1B51:459B: a squad's players but goalkeepers
+1B51:5476	MakeUpCareer	95-direct	read at 1B51:5476: games and goals of earlier years
+1B51:58B6	CountTrialists	95-direct	read at 1B51:58B6: in a squad
+1B51:5902	HasEnoughTrialists	95-direct	read at 1B51:5902: eleven or more
+1B51:5A7D	FreeTrialist	95-direct	read at 1B51:5A7D: an unused number above 3520
+1B51:5ABF	FreePlayer	95-direct	read at 1B51:5ABF: an unused number of a feeder club
+1B51:5B70	SetNewForm	95-direct	read at 1B51:5B70: confidence, fitness and energy
+1B51:5C9E	CountPlayers	95-direct	read at 1B51:5C9E: professionals with a contract
+1B51:5D9D	NewInitial	95-direct	read at 1B51:5D9D: drawn from a list
+1B51:6249	KeepRecordPlayer	95-direct	read at 1B51:6249: a line of the club history
+1B51:6727	DropOne	95-direct	read at 1B51:6727: and counts him
+1B51:674C	AddOne	95-direct	read at 1B51:674C: and counts him
+1B51:6776	ThinSquad	95-direct	read at 1B51:6776: while there are too many
+1B51:6C45	CallUp	95-direct	read at 1B51:6C45: players of other nations
+1B51:6D25	ShuffleSquad	95-direct	read at 1B51:6D25: after keeping a copy
+1B51:6D81	CallUpAtRandom	95-direct	read at 1B51:6D81: in random order
+1B51:6E20	Congratulate	95-direct	read at 1B51:6E20: a manager's success
+1B51:6FD1	ShowMonthManagers	95-direct	read at 1B51:6FD1: one for each division
+1B51:7217	AwardWinner	95-direct	read at 1B51:7217: rating, next cup, prize
+1B51:7373	MarkNextClub	95-direct	read at 1B51:7373: the best without a European place
+1B51:73B9	MarkFinalist	95-direct	read at 1B51:73B9: the loser of a final
+1B51:7482	SortTeam	95-direct	read at 1B51:7482: by position, quick
+1B51:75C9	SortTeamInOrder	95-direct	read at 1B51:75C9: by position, equals stay
+1B51:7767	SortEntrants	95-direct	read at 1B51:7767: by name

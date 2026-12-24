@@ -5,7 +5,8 @@
 bits 16
 cpu 286
 segment TPGLUE align=16 class=CODE use16
-extern NumberText, PlayerName, PercentString, ShortYear, MoneyText, CompetitionText, CupTitle, BaseName, SYSTEM_0B91, System_Halt
+extern NumberText, GetShortYear, GetMoneyText, GetCompetitionText, GetCupTitle, GetBaseName, Surname, PercentText
+extern STUDIO_005A, SYSTEM_0B91, System_Halt
 extern SYSTEM_0A67, SYSTEM_12C6, SYSTEM_12D8, SYSTEM_12DE, SYSTEM_12EC, SYSTEM_12F8, SYSTEM_149C, SYSTEM_1545
 
 ; function NumberString(Value: LongInt): string; the original's 231A:07C9, for the original's callers:
@@ -47,35 +48,6 @@ HaltProgram:
     mov ax, [bp+6]
     call far System_Halt
 
-; procedure Surname(var S: string; Player: Word);
-global Surname
-Surname:
-    push bp
-    mov bp, sp
-    push word [bp+10]
-    push word [bp+8]
-    push word [bp+6]
-    call far PlayerName
-    mov sp, bp
-    pop bp
-    retf 6
-
-; procedure PercentText(var S: string; Part, Whole: LongInt);
-global PercentText
-PercentText:
-    push bp
-    mov bp, sp
-    push word [bp+16]
-    push word [bp+14]
-    push word [bp+12]
-    push word [bp+10]
-    push word [bp+8]
-    push word [bp+6]
-    call far PercentString
-    mov sp, bp
-    pop bp
-    retf 12
-
 ; %1(var S: string; %3 words of arguments) for the original's string function %2.
 %macro STRING_FUNCTION 3
 global %1
@@ -93,11 +65,33 @@ global %1
     retf 4 + 2 * %3
 %endmacro
 
-STRING_FUNCTION GetShortYear, ShortYear, 1
-STRING_FUNCTION GetMoneyText, MoneyText, 2
-STRING_FUNCTION GetCompetitionText, CompetitionText, 2
-STRING_FUNCTION GetCupTitle, CupTitle, 2
-STRING_FUNCTION GetBaseName, BaseName, 0
+STRING_FUNCTION GetUpperText, STUDIO_005A, 2
+
+; The other way round, for the original's callers: string function %1 with %3 words of arguments, the work
+; done by procedure %2(var S: string; ...). The address of the result stays on the stack, as in NumberString.
+%macro ORIGINAL_FUNCTION 3
+global %1
+%1:
+    push bp
+    mov bp, sp
+%assign %%at 8 + 2 * %3
+%rep %3 + 2
+    push word [bp+%%at]
+%assign %%at %%at - 2
+%endrep
+    call far %2
+    mov sp, bp
+    pop bp
+    retf 2 * %3
+%endmacro
+
+ORIGINAL_FUNCTION ShortYear, GetShortYear, 1
+ORIGINAL_FUNCTION MoneyText, GetMoneyText, 2
+ORIGINAL_FUNCTION CompetitionText, GetCompetitionText, 2
+ORIGINAL_FUNCTION CupTitle, GetCupTitle, 2
+ORIGINAL_FUNCTION BaseName, GetBaseName, 0
+ORIGINAL_FUNCTION PlayerName, Surname, 1
+ORIGINAL_FUNCTION PercentString, PercentText, 4
 
 ; function NoteDivisor(Octave, Note: Word): Word;
 ; Round(Exp(Ln(2.0) * ((15 - Octave) + (11 - Note) / 12.0))); the differences are unsigned words.

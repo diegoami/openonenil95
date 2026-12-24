@@ -213,79 +213,83 @@
 0D76	g_0D76	array[1..13] of word	95-direct	2	indexed by Position at 1994:1B31; extent to the next item
 0D90	ClubView	byte	95-direct	0	1..3, stepped at 1B51:3068
 0D91	g_0D91	byte	95-direct	0	byte access at 0AB5:8A12
-0D92	g_0D92	array[14..20] of byte	95-direct	14	indexed by squad slot at 1B51:56E1 and 6A26; extent to the next item
+0D92	BenchPlaces	array[14..20] of byte	95-direct	14	the formation place whose position a player beyond the first 13 gets, 1B51:56E1 and 6A26
 0D99	pad_0D99	raw[1]	95-direct	0	alignment
-0D9A	g_0D9A	array[0..7] of byte	95-direct	0	indexed at 0AB5:98C7; extent to the next item
+0D9A	SidedPositions	string[7]	95-direct	0	positions of the left (first three) and the right side, searched at 1B51:4F92
 0DA2	g_0DA2	array[0..1] of byte	95-direct	0	indexed at 0005:0452; extent to the next item
-0DA4	g_0DA4	byte	95-direct	0	byte access at 1B51:576E
+0DA4	ResetSkills	byte	95-direct	0	0 in the file; else new players' peak skill comes from the club's rank, 1B51:576E
 0DA5	pad_0DA5	raw[1]	95-direct	0	alignment
-0DA6	g_0DA6	array[0..13, 0..13] of byte	95-direct	0	size and stride in the code
-0E6A	g_0E6A	array[1..32] of byte	95-direct	1	size and stride in the code
-0E8A	g_0E8A	array[0..27] of byte	95-direct	0	indexed at 1B51:0075; extent to the next item
-0EA6	g_0EA6	byte	95-direct	0	byte access at 1B51:045F
+0DA6	PositionSuits	array[0..13, 0..13] of byte	95-direct	0	how well a player of the second position plays the first, 1B51:4FB9
+0E6A	NationRatings	array[1..32] of byte	95-direct	1	1B51:0000
+0E8A	Screen_0E8A	screen	95-direct	0	- loading -; drawn at 1B51:0075
+0EA5	pad_0EA5	raw[1]	95-direct	0	alignment
+0EA6	SavesLine	byte	95-direct	0	line of the list of saved games, 1B51:045F
 0EA7	pad_0EA7	raw[1]	95-direct	0	alignment
-0EA8	g_0EA8	word	95-direct	0	word access at 1B51:0414
-0EAA	g_0EAA	byte	95-direct	0	byte access at 1B51:050E
+0EA8	SavesTop	word	95-direct	0	first entry shown, 1B51:0414
+0EAA	LeaguesLine	byte	95-direct	0	line of the list of league files, 1B51:050E
 0EAB	pad_0EAB	raw[1]	95-direct	0	alignment
-0EAC	g_0EAC	word	95-direct	0	word access at 1B51:0513
+0EAC	LeaguesTop	word	95-direct	0	first entry shown, 1B51:0513
 0EAE	SaveLoadWords	array[0..1] of string[10]	95-direct	0	text and stride
-0EC4	g_0EC4	byte	95-direct	0	byte access at 1B51:096D
+0EC4	HeaderOnly	byte	95-direct	0	1 until the league of the first loaded game is known, 1B51:096D
 0EC5	pad_0EC5	raw[1]	95-direct	0	alignment
-0EC6	g_0EC6	array[0..61] of byte	95-direct	0	indexed at 1B51:0AE9; extent to the next item
-0F04	g_0F04	byte	95-direct	0	byte access at 1B51:0BC0
+0EC6	Screen_0EC6	screen	95-direct	0	Please enter name of new game; drawn at 1B51:0AE9
+0F03	pad_0F03	raw[1]	95-direct	0	alignment
+0F04	PlayersAsked	byte	95-direct	0	1 or 2 managers in a new game, 1B51:0BC0
 0F05	pad_0F05	raw[1]	95-direct	0	alignment
-0F06	g_0F06	array[0..1] of byte	95-direct	0	indexed at 1B51:0BF3; extent to the next item
+0F06	PlayersAskedColumns	array[0..1] of byte	95-direct	0	1B51:0BF3
 0F08	PlayerCountWords	array[0..1] of string[3]	95-direct	0	text and stride
 0F10	DashLine	string[15]	95-direct	0	text and stride
-0F20	g_0F20	byte	95-direct	0	byte access at 1B51:0F85
-0F21	raw_0F21	raw[1]	95-direct	0	no reference found
-0F22	g_0F22	array[2..15] of byte	95-direct	2	indexed at 1B51:106E; extent to the next item
+0F20	MoneyColours	array[0..1] of byte	95-direct	0	of a digit and a comma, 1B51:0F85
+0F22	PositionRows	array[0..13] of byte	95-direct	0	0 goalkeeper, 1 defence, 2 midfield, 3 attack, 1B51:106E
 0F30	CompetitionNames	array[0..10] of string[15]	95-direct	0	text and stride
-0FE0	g_0FE0	array[0..1] of byte	95-direct	0	indexed at 1B51:14CA; extent to the next item
-0FE2	g_0FE2	array[1..58] of byte	95-direct	1	indexed at 1B51:1DAC; extent to the next item
-101C	g_101C	array[0..5] of byte	95-direct	0	indexed at 1B51:263C; extent to the next item
-1022	g_1022	array[0..81] of byte	95-direct	0	indexed at 1B51:2747; extent to the next item
-1074	g_1074	array[0..7] of byte	95-direct	0	indexed at 1B51:2946; extent to the next item
-107C	g_107C	array[0..9] of shortint	95-direct	0	indexed at 1B51:295D; extent to the next item
-1086	g_1086	array[0..1] of byte	95-direct	0	indexed at 1B51:286F; extent to the next item
-1088	g_1088	array[0..1] of byte	95-direct	0	indexed at 1B51:2A11; extent to the next item
-108A	g_108A	word	95-direct	0	access at 1B51:349D
-108C	g_108C	array[1..12] of byte	95-direct	1	indexed at 1B51:2EA8; extent to the next item
-1098	g_1098	array[0..3] of byte	95-direct	0	indexed at 1B51:3AA6; extent to the next item
+0FE0	ResultColours	array[0..1] of byte	95-direct	0	lost and won, 1B51:14CA
+0FE2	AssistantGrades	array[1..22] of byte	95-direct	1	index of RatingWords by ability, also of managers, 1B51:1DAC
+0FF8	StaffGrades	array[2..4, 0..11] of byte	95-direct	24	index of RatingWords by kind and ability, 1B51:1D6C
+101C	TargetBases	array[0..5] of byte	95-direct	0	by division, 1B51:263C
+1022	CrowdFactors	array[0..1, 0..11] of byte	95-direct	0	by venue and the club's Support, 1B51:2747
+103A	raw_103A	raw[58]	95-direct	0	no reference found
+1074	TicketPrices	array[0..7] of byte	95-direct	0	by division, 1B51:2946
+107C	TicketExtras	array[0..9] of shortint	95-direct	0	by competition, 1B51:295D
+1086	NeutralCrowds	array[0..1] of byte	95-direct	0	most spectators in thousands; 1 for the domestic cups, 1B51:286F
+1088	GroundTargets	array[0..2] of byte	95-direct	0	size in thousands by division, 1B51:2A11
+108B	pad_108B	raw[1]	95-direct	0	alignment
+108C	KitColumns	array[1..3] of byte	95-direct	1	1B51:2EA8
+108F	pad_108F	raw[1]	95-direct	0	alignment
+1090	CupPrizes	array[3..8] of word	95-direct	6	thousands by competition, 1B51:349D
 109C	MonthNames	array[1..10] of string[3]	95-direct	4	text and stride
 10C4	raw_10C4	raw[4]	95-direct	0	no reference found
-10C8	g_10C8	array[1..58] of byte	95-direct	1	indexed at 1B51:3A9B; extent to the next item
-1102	g_1102	array[1..56] of byte	95-direct	1	indexed at 1B51:3AC4; extent to the next item
-113A	g_113A	array[1..2] of byte	95-direct	1	indexed at 1B51:3C0A; extent to the next item
-113C	g_113C	array[0..1] of byte	95-direct	0	indexed at 1B51:3B7B; extent to the next item
-113E	g_113E	array[0..13] of byte	95-direct	0	indexed at 1B51:3BCF; extent to the next item
-114C	g_114C	array[1..8] of byte	95-direct	1	indexed at 1B51:3C28; extent to the next item
-1154	g_1154	array[0..16, 1..16] of byte	95-direct	1	size and stride in the code
-1264	g_1264	array[1..12] of byte	95-direct	1	indexed at 1B51:3D76; extent to the next item
-1270	g_1270	array[1..4] of byte	95-direct	1	indexed at 1B51:3F08; extent to the next item
-1274	g_1274	array[0..15] of shortint	95-direct	0	indexed at 1B51:4863; extent to the next item
-1284	g_1284	array[0..1] of byte	95-direct	0	indexed at 1B51:47F3; extent to the next item
-1286	g_1286	array[0..1] of byte	95-direct	0	indexed at 1B51:4B2F; extent to the next item
-1288	g_1288	array[1..8] of byte	95-direct	1	indexed at 1B51:4CD7; extent to the next item
-1290	g_1290	array[0..13] of byte	95-direct	0	indexed at 1B51:4D5A; extent to the next item
-129E	g_129E	array[0..1, 0..13] of byte	95-direct	0	size and stride in the code
-12BA	g_12BA	array[0..3] of byte	95-direct	0	indexed at 1B51:4E06; extent to the next item
-12BE	g_12BE	array[0..13] of byte	95-direct	0	indexed at 1B51:50F9; extent to the next item
-12CC	g_12CC	array[0..1] of byte	95-direct	0	indexed at 1B51:51AA; extent to the next item
-12CE	g_12CE	array[0..1] of byte	95-direct	0	indexed at 1B51:52F2; extent to the next item
-12D0	g_12D0	array[1..14] of byte	95-direct	1	indexed at 1B51:5548; extent to the next item
-12DE	g_12DE	array[0..1] of byte	95-direct	0	indexed at 1B51:574A; extent to the next item
-12E0	g_12E0	byte	95-direct	0	byte access at 1B51:5A22
+10C8	WeekMonths	array[1..58] of byte	95-direct	1	index of MonthNames, 1B51:3A9B
+1102	WeekDays	array[1..58] of byte	95-direct	1	day of the month; 0 = none, 1B51:3AC4
+113C	HomeMarks	array[0..1] of byte	95-direct	0	Venue of the first club; 1 on neutral ground, 1B51:3B7B
+113E	AwayMarks	array[0..1] of byte	95-direct	0	Venue of the second club, 1B51:3BCF
+1140	ShuffleFrom	array[1..3, 1..6] of byte	95-direct	7	places in ClubOrder that change with ShuffleTo, 1B51:3C0A
+1152	ShuffleTo	array[1..3, 1..6] of byte	95-direct	7	1B51:3C28
+1164	Meetings	array[1..16, 1..16] of byte	95-direct	17	the round in which place a is at home to place b, 1B51:3D35
+1264	GroupStarts	array[1..12] of byte	95-direct	1	places in ClubOrder before each group of sixteen, 1B51:3D76
+1270	FriendlyRounds	array[1..4] of byte	95-direct	1	rounds of Meetings played before the season, 1B51:3F08
+1274	DivisionValues	array[0..5] of shortint	95-direct	0	added to a player's skill for his price, 1B51:4863
+127A	raw_127A	raw[10]	95-direct	0	no reference found
+1284	PriceAges	array[0..1] of byte	95-direct	0	age from which the price falls; 1 for goalkeepers, 1B51:47F3
+1286	ConfidentLosses	array[0..1] of byte	95-direct	0	part an over-confident player loses, 1B51:4B2F
+1288	PerformanceGrades	array[1..8] of byte	95-direct	1	index of RatingWords, 1B51:4CD7
+1290	Heights	array[0..13] of byte	95-direct	0	inches by position, 1B51:4D5A
+129E	RightFeet	array[0..1, 0..13] of byte	95-direct	0	1 = right-footed, by position, 1B51:4E0C
+12BA	FootKinds	array[0..3] of byte	95-direct	0	row of RightFeet, by the player's number, 1B51:4E06
+12BE	PositionLines	array[0..13] of byte	95-direct	0	0..3 a line of LineStrengths; 4 and 5 half in two lines, 1B51:50F9
+12CC	HomeParts	array[0..1] of byte	95-direct	0	the part a home side gains; 1 for the first division, 1B51:51AA
+12CE	PeakAges	array[0..1] of byte	95-direct	0	1 for goalkeepers, 1B51:52F2
+12D0	GamesPerGoal	array[1..14] of byte	95-direct	1	by position, 1B51:5548
+12DE	TypicalAges	array[0..1] of byte	95-direct	0	1 for goalkeepers, 1B51:574A
+12E0	TrialistLine	byte	95-direct	0	line of the list of positions, 1B51:5A22
 12E1	pad_12E1	raw[1]	95-direct	0	alignment
-12E2	g_12E2	byte	95-direct	0	byte access at 1B51:5DA1
-12E3	raw_12E3	raw[1]	95-direct	0	no reference found
-12E4	g_12E4	array[2..39] of byte	95-direct	2	indexed at 1B51:5DA1; extent to the next item
-130A	g_130A	array[0..7] of byte	95-direct	0	indexed at 1B51:5FDC; extent to the next item
-1312	g_1312	array[0..1] of byte	95-direct	0	indexed at 1B51:616C; extent to the next item
-1314	g_1314	byte	95-direct	0	byte access at 1B51:64D2
-1315	raw_1315	raw[3]	95-direct	0	no reference found
+12E2	InitialCount	byte	95-direct	0	letters in InitialLetters, 1B51:5DA1
+12E3	InitialLetters	array[1..21] of byte	95-direct	1	initials of new players, 1B51:5DA9
+12F8	raw_12F8	raw[18]	95-direct	0	no reference found
+130A	SurpriseOdds	array[0..7] of byte	95-direct	0	by division: one in so many trialists is of any quality, 1B51:5FDC
+1312	NewAges	array[0..1] of byte	95-direct	0	1 for goalkeepers, 1B51:616C
+1314	ContractLengths	array[1..4] of byte	95-direct	1	weeks, one to four seasons, 1B51:64D2
 1318	OnWinningText	string[15]	95-direct	0	text and stride
-1328	g_1328	array[1..6] of byte	95-direct	1	indexed at 1B51:7877; extent to the next item
+1328	LeagueStarts	array[1..6] of byte	95-direct	1	first entry of a division in Entrants, 1B51:7877
 132E	Screen_132E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 136A	Screen_136A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 145D	pad_145D	raw[1]	95-direct	0	alignment
@@ -496,23 +500,23 @@
 8607	pad_8607	raw[1]	95-direct	0	alignment
 8608	TacticsWords	array[1..8, 0..1] of string[15]	95-direct	32	text and stride
 8708	PositionColours	array[0..13] of byte	95-direct	0	colour of a player name by Position, 1994:0688
-8716	g_8716	array[0..13] of byte	95-direct	0	indexed at 01EE:1CB3; extent to the next item
+8716	PositionLetters	array[0..13] of byte	95-direct	0	01EE:1CB3
 8724	PositionNames	array[0..13] of string[18]	95-direct	0	text and stride
 882E	WeekLabels	array[1..58] of string[7]	95-direct	8	one per week of the season
-89FE	g_89FE	array[1..30] of byte	95-direct	1	size and stride in the code
+89FE	LeagueWeeks	array[1..30] of byte	95-direct	1	week of each round, 1B51:3FC9
 8A1C	RatingWords	array[1..148] of string[15]	95-direct	16	text and stride
-935C	g_935C	array[1..32] of byte	95-direct	1	size and stride in the code
-937C	g_937C	array[0..17] of byte	95-direct	0	indexed at 0AB5:8FFA; extent to the next item
-938E	g_938E	array[0..17] of byte	95-direct	0	indexed at 1B51:4C21; extent to the next item
-93A0	g_93A0	array[0..33] of byte	95-direct	0	indexed at 0AB5:8F7B; extent to the next item
-93C2	g_93C2	array[0..33] of byte	95-direct	0	indexed at 0AB5:8FCF; extent to the next item
-93E4	g_93E4	array[0..7] of byte	95-direct	0	indexed at 0AB5:92C2; extent to the next item
-93EC	g_93EC	array[0..11] of byte	95-direct	0	indexed at 1B51:2F76; extent to the next item
-93F8	g_93F8	array[1..26] of byte	95-direct	1	size and stride in the code
+935C	ConfidenceGrades	array[1..32] of byte	95-direct	1	index of RatingWords, 1B51:334E
+937C	HardnessGrades	array[0..17] of byte	95-direct	0	index of RatingWords, 0AB5:8FFA
+938E	StrengthGrades	array[0..17] of byte	95-direct	0	index of RatingWords, 1B51:4C21
+93A0	FitnessGrades	array[0..33] of byte	95-direct	0	index of RatingWords, 0AB5:8F7B
+93C2	EnergyGrades	array[0..33] of byte	95-direct	0	index of RatingWords, 0AB5:8FCF
+93E4	LeadershipGrades	array[0..7] of byte	95-direct	0	index of RatingWords, 0AB5:9247
+93EC	SupportGrades	array[0..11] of byte	95-direct	0	index of RatingWords, 1B51:2F76
+93F8	FormationTactics	array[1..26] of byte	95-direct	1	TClub.Tactics by formation, 1994:0D4B
 9412	FormationPositions	array[1..26, 0..13] of byte	95-direct	14	stride 14, position numbers 0..13
-957E	g_957E	array[0..13, 1..22] of byte	95-direct	1	size and stride in the code
-96B2	g_96B2	array[0..16, 1..22] of byte	95-direct	1	size and stride in the code
-9828	g_9828	array[0..256] of word	95-direct	0	size and stride in the code
+957E	SkillsByPosition	array[0..13, 1..22] of byte	95-direct	1	column of SkillShapes for each of 22 skills, 1B51:4747
+96B2	SkillShapes	array[0..16, 1..22] of byte	95-direct	1	by TPlayer.Nature, 1B51:475C
+9828	MoneySteps	array[0..256] of word	95-direct	0	prices and wages, 1B51:479C
 9A2A	OtherPlayerView	byte	95-direct	0	switches the player panel, 1 or 0
 9A2B	pad_9A2B	raw[1]	95-direct	0	alignment
 9A2C	NationNames	array[0..128] of string[15]	95-direct	0	text and stride
@@ -520,7 +524,7 @@ A23C	DivisionColours	array[0..7] of byte	95-direct	0	0005:18CF; extent to the ne
 A244	VenueNames	array[0..2] of string[7]	95-direct	0	text and stride
 A25C	GroupWeeks	array[1..6] of byte	95-direct	1	by round, 06E4:131C; extent to the next item
 A262	SquadLimits	array[0..7] of byte	95-direct	0	by division, 06E4:2C01; extent to the next item
-A26A	g_A26A	array[0..59] of byte	95-direct	0	indexed at 0005:0445; extent to the next item
+A26A	WeekKinds	array[0..59] of byte	95-direct	0	competition of a week; 5 = European cups, 0005:0445
 A2A6	g_A2A6	byte	95-direct	0	byte access at 231A:0633
 A2A7	g_A2A7	byte	95-direct	0	byte access at 231A:06A0
 A2A8	raw_A2A8	raw[34]	95-direct	0	no reference found
@@ -692,28 +696,28 @@ D1CC	g_D1CC	byte	95-direct	0	byte access at 0AB5:79D5
 D1CD	pad_D1CD	raw[1]	95-direct	0	alignment
 D1CE	g_D1CE	array[0..1] of byte	95-direct	0	indexed at 0AB5:1B2D; extent to the next item
 D1D0	OldTimerVector	pointer	95-direct	0	INT 1Ch vector saved at 1994:0088 and restored at 1994:0072
-D1D4	g_D1D4	word	95-direct	0	word access at 1B51:3098
-D1D6	g_D1D6	word	95-direct	0	word access at 1B51:309D
-D1D8	g_D1D8	word	95-direct	0	word access at 1B51:30A7
-D1DA	g_D1DA	word	95-direct	0	word access at 01EE:03D9
+D1D4	TeamConfidence	word	95-direct	0	averages of the eleven, 1B51:307E
+D1D6	TeamFitness	word	95-direct	0	1B51:307E
+D1D8	TeamEnergy	word	95-direct	0	1B51:307E
+D1DA	TeamHardness	word	95-direct	0	1B51:307E
 D1DC	TransferList	array[1..400] of word	95-direct	2	players offered
 D4FC	Entrants	TClubBytes	95-direct	1	clubs of a cup round, or a copy of ClubOrder
 D5AC	TopScorers	array[0..4, 1..20] of word	95-direct	2	five divisions of twenty words; stride 40
-D674	g_D674	array[0..3, 0..1] of word	95-direct	0	size and stride in the code
-D684	g_D684	word	95-direct	0	word access at 0AB5:95D5
+D674	LineStrengths	array[0..3, 0..1] of word	95-direct	0	of the two sides, 1B51:504B
+D684	NewTrialist	word	95-direct	0	the trialist just taken; 0 = none, 1B51:5DBA
 D686	TransferCount	word	95-direct	0	entries of TransferList
 D688	raw_D688	raw[4]	95-direct	0	no reference found
-D68C	g_D68C	string[80]	95-direct	0	text and stride
+D68C	LeaguePath	string[80]	95-direct	0	name of the league file, 1B51:013C
 D6DD	Competitive	byte	95-direct	0	0 in the friendly of the test week; then games and goals are not counted, 1994:1880, 1A78
-D6DE	g_D6DE	array[0..1] of byte	95-direct	0	indexed at 0AB5:8805; extent to the next item
-D6E0	g_D6E0	array[0..1] of byte	95-direct	0	indexed at 0AB5:6925; extent to the next item
+D6DE	KeeperReplaced	array[0..1] of byte	95-direct	0	by side, 0AB5:B041
+D6E0	SubstitutesLeft	array[0..1] of byte	95-direct	0	by side, 0AB5:B053
 D6E2	g_D6E2	byte	95-direct	0	byte access at 0AB5:67C7
 D6E3	pad_D6E3	raw[1]	95-direct	0	alignment
 D6E4	MatchClubs	array[0..1] of word	95-direct	0	the two club numbers of the match
-D6E8	g_D6E8	word	95-direct	0	word access at 0AB5:DB2C
-D6EA	g_D6EA	word	95-direct	0	word access at 0AB5:DB28
+D6E8	Crowd	longint	95-direct	0	1B51:27AE
 D6EC	GamePath	TPathRecord	95-direct	0	82-byte record of the path splitter
-D73E	g_D73E	TPathRecord	95-direct	0	82-byte record of the path splitter
+D73E	SavePath	string[80]	95-direct	0	the file of the saved game, 1B51:030C
+D78F	pad_D78F	raw[1]	95-direct	0	alignment
 D790	PlayerNamePoolLast	word	95-direct	0	block 4 of the league file: size of the pool less one
 D792	GameName	string[15]	95-direct	0	stride 16 and text
 D7A2	PlayerNamePool	pointer	95-direct	0	surnames without lengths, read by the league loader 1B51:0730
@@ -732,8 +736,8 @@ D7D2	GameState	^TGameState	95-direct	0	allocated at 2307:0092; the size is also 
 D7D6	ClubOrder	TClubBytes	95-direct	1	a permutation of 1..176 in the 95 save
 D886	ClubFormations	TClubBytes	95-direct	1	row of FormationPositions for each club, 1994:0D3E
 D936	Support	TClubBytes	95-direct	1	by club, 01EE:2394
-D9E6	g_D9E6	TClubBytes	95-direct	1	size and stride in the code
-DA96	g_DA96	array[1..176, 0..2] of byte	95-direct	4	size and stride in the code
+D9E6	GroundSizes	TClubBytes	95-direct	1	thousands, 1B51:2660
+DA96	KitColours	array[1..176, 0..2] of byte	95-direct	4	three colours by club, 1B51:2E93
 DCA6	GroupClubs	array[1..8] of byte	95-direct	1	the eight clubs of the group stage, 06E4:126A
 DCAE	GroupOrder	array[1..8] of byte	95-direct	1	places in GroupClubs in table order, 06E4:117C
 DCB6	GroupTables	^TGroupTables	95-direct	0	allocated at 2307:009F; the size is also written by the save routine 1B51:091D
@@ -749,7 +753,7 @@ DCD8	LeagueNation	byte	95-direct	0	indexes NationNames: 9 ENGLAND in ENGL-9x.DAT
 DCD9	pad_DCD9	raw[1]	95-direct	0	alignment
 DCDA	LeagueYear	word	95-direct	0	1994 and 1995 in the league files
 DCDC	ManagerLogs	^TManagerLogs	95-direct	0	allocated at 2307:0106; the size is also written by the save routine 1B51:091D
-DCE0	g_DCE0	byte	95-direct	0	size and stride in the code
+DCE0	PointsForWin	byte	95-direct	0	2 or 3, 0005:00A6
 DCE1	pad_DCE1	raw[1]	95-direct	0	alignment
 DCE2	ManagerBlocks	^TManagerBlocks	95-direct	0	allocated at 2307:0113; the size is also written by the save routine 1B51:091D
 DCE6	DivisionNames	array[0..6] of string[15]	95-direct	0	112 bytes read by the league loader
@@ -837,7 +841,7 @@ F878	g_F878	array[0..159] of byte	95-direct	0	indexed at 24AC:058A; extent to th
 F918	g_F918	array[0..7] of byte	95-direct	0	indexed at 24AC:0C5C; extent to the next item
 F920	g_F920	word	95-direct	0	word access at 24AC:1EC5
 F922	g_F922	word	95-direct	0	word access at 24AC:1EC8
-F924	g_F924	word	95-direct	0	word access at 1B51:02DE
+F924	DosError	word	95-direct	0	set by FindFirst and FindNext, 1B51:02DE
 F926	InputFile	raw[256]	95-direct	0	opened at 26B9:0088 with 26B9:0263
 FA26	OutputFile	raw[256]	95-direct	0	opened at 26B9:009C with 26B9:0263
 FB26	SavedVectors	array[0..18] of pointer	95-direct	0	19 interrupt vectors saved at 26B9:0049

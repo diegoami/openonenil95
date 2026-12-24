@@ -15,7 +15,7 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, Compet, GameUnits;
 
 type
   PWord = ^Word;
@@ -466,7 +466,7 @@ var
   C: ^TClub;
 begin
   C := @Clubs^[Club];
-  C^.Unknown39 := Instructions;
+  C^.Tactics := Instructions;
   for Slot := 1 to 20 do
     if C^.Squad[Slot] <> 0 then
       SetPlayerInstructions(C^.Squad[Slot]);
@@ -484,8 +484,8 @@ begin
     begin
       C := @Clubs^[MatchClubs[Side]];
       for Slot := 1 to 20 do
-        PlayerRecords^[C^.Squad[Slot]].Unknown0A := 0;
-      SetTeamInstructions(MatchClubs[Side], g_93F8[ClubFormations[MatchClubs[Side]]]);
+        PlayerRecords^[C^.Squad[Slot]].Orders := 0;
+      SetTeamInstructions(MatchClubs[Side], FormationTactics[ClubFormations[MatchClubs[Side]]]);
       PickTeam(C^, MatchClubs[Side]);
       for Slot := 1 to 11 do
         Players^[C^.Squad[Slot]].Position := FormationPositions[ClubFormations[MatchClubs[Side]], Slot];
@@ -495,7 +495,7 @@ end;
 { 0D79 }
 function PriceStep(Step: Word): LongInt; [public, alias: 'PriceStep'];
 begin
-  PriceStep := LongInt(g_9828[Step]) * 100;
+  PriceStep := LongInt(MoneySteps[Step]) * 100;
 end;
 
 { 0DAE }
@@ -561,7 +561,7 @@ var
 begin
   if Player = 0 then
     Exit;
-  if (Slot >= 12) and not BitSet(3, PlayerRecords^[Player].Unknown0B) then
+  if (Slot >= 12) and not BitSet(3, PlayerRecords^[Player].Flags) then
     Exit;
   if (Players^[Player].OwnPosition = 0) and
     (MatchGoals[Ord(Players^[Player].Club = MatchClubs[0])] = 0) then
@@ -677,27 +677,27 @@ var
   R: ^TPlayerRecord;
 begin
   R := @PlayerRecords^[Player];
-  ClearBit(2, R^.Unknown0B);
-  ClearBit(8, R^.Unknown0B);
-  if BitSet(6, R^.Unknown0B) then
-    SetBit(8, R^.Unknown0B);
-  ClearBit(6, R^.Unknown0B);
-  if BitSet(5, R^.Unknown0B) then
-    if not BitSet(4, R^.Unknown0B) then
-      SetBit(4, R^.Unknown0B)
+  ClearBit(2, R^.Flags);
+  ClearBit(8, R^.Flags);
+  if BitSet(6, R^.Flags) then
+    SetBit(8, R^.Flags);
+  ClearBit(6, R^.Flags);
+  if BitSet(5, R^.Flags) then
+    if not BitSet(4, R^.Flags) then
+      SetBit(4, R^.Flags)
     else
     begin
-      SetBit(8, R^.Unknown0B);
-      ClearBit(4, R^.Unknown0B);
+      SetBit(8, R^.Flags);
+      ClearBit(4, R^.Flags);
     end;
-  ClearBit(5, R^.Unknown0B);
+  ClearBit(5, R^.Flags);
 end;
 
 { 1394 }
 procedure Injure(Player: Word); [public, alias: 'Injure'];
 begin
-  PlayerRecords^[Player].Unknown08 := 0;
-  PlayerRecords^[Player].Unknown0E := ShortInt(RandomNumber(Word(20 - Hardness(Player))));
+  PlayerRecords^[Player].Energy := 0;
+  PlayerRecords^[Player].Injury := ShortInt(RandomNumber(Word(20 - Hardness(Player))));
 end;
 
 { 13F9 }
@@ -710,10 +710,10 @@ begin
   Gain := RandomNumber(2);
   Loss := RandomNumber(8);
   R^.Fitness := LimitFitness(Player, ShortInt(R^.Fitness + Gain - Loss));
-  R^.Unknown0E := ShortInt(R^.Unknown0E - RandomNumber(PhysioStep(Player) + 1));
-  if R^.Unknown0E < 0 then
-    R^.Unknown0E := 0;
-  Recover := R^.Unknown0E = 0;
+  R^.Injury := ShortInt(R^.Injury - RandomNumber(PhysioStep(Player) + 1));
+  if R^.Injury < 0 then
+    R^.Injury := 0;
+  Recover := R^.Injury = 0;
 end;
 
 { 14A5 }
@@ -723,7 +723,7 @@ var
   R: ^TPlayerRecord;
 begin
   R := @PlayerRecords^[Player];
-  if R^.Unknown08 > 0 then
+  if R^.Energy > 0 then
     if Active then
     begin
       Loss := RandomNumber(2);
@@ -738,8 +738,8 @@ begin
       if R^.Fitness < 25 then
         Inc(R^.Fitness);
     end;
-  if (R^.Unknown08 > 0) or Recover(Player) then
-    R^.Unknown08 := R^.Fitness;
+  if (R^.Energy > 0) or Recover(Player) then
+    R^.Energy := R^.Fitness;
 end;
 
 { 154E }
@@ -749,7 +749,7 @@ var
   P: ^TPlayer;
 begin
   P := @Players^[Player];
-  if Always or BitSet(2, PlayerRecords^[Player].Unknown0B) then
+  if Always or BitSet(2, PlayerRecords^[Player].Flags) then
   begin
     Old := P^.Skill;
     MoveSkill(Player);
@@ -783,9 +783,9 @@ begin
         if Player <> 0 then
         begin
           R := @PlayerRecords^[Player];
-          if R^.Unknown08 = 0 then
+          if R^.Energy = 0 then
             if Recover(Player) then
-              R^.Unknown08 := R^.Fitness;
+              R^.Energy := R^.Fitness;
         end;
       end;
     end;
@@ -811,7 +811,7 @@ begin
     begin
       R := @PlayerRecords^[Player];
       Young := Players^[Player].Age < 18;
-      if R^.Unknown08 = 0 then
+      if R^.Energy = 0 then
         R^.Confidence := Clamp1To32(ShortInt(R^.Confidence - 1))
       else
       begin
@@ -861,20 +861,20 @@ begin
     begin
       R := @PlayerRecords^[Player];
       P := @Players^[Player];
-      if (Slot < 12) or BitSet(3, R^.Unknown0B) then
+      if (Slot < 12) or BitSet(3, R^.Flags) then
       begin
         if Scored <> 255 then
           CountGame(Player);
         StepFitness(Player, True);
         if Managed then
         begin
-          if (P^.Age < 18) and (P^.Unknown03 < 255) then
-            Inc(P^.Unknown03);
+          if (P^.Age < 18) and (P^.PeakSkill < 255) then
+            Inc(P^.PeakSkill);
           StepSkill(Player, True);
         end;
         if Slot > 11 then
         begin
-          ClearBit(3, R^.Unknown0B);
+          ClearBit(3, R^.Flags);
           Loss := RandomNumber(2);
           Gain := RandomNumber(2);
           R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Gain - Loss));

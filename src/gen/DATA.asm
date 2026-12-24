@@ -193,68 +193,68 @@ global g_0D74
 global g_0D76
 global ClubView
 global g_0D91
-global g_0D92
-global g_0D9A
+global BenchPlaces
+global SidedPositions
 global g_0DA2
-global g_0DA4
-global g_0DA6
-global g_0E6A
-global g_0E8A
-global g_0EA6
-global g_0EA8
-global g_0EAA
-global g_0EAC
+global ResetSkills
+global PositionSuits
+global NationRatings
+global Screen_0E8A
+global SavesLine
+global SavesTop
+global LeaguesLine
+global LeaguesTop
 global SaveLoadWords
-global g_0EC4
-global g_0EC6
-global g_0F04
-global g_0F06
+global HeaderOnly
+global Screen_0EC6
+global PlayersAsked
+global PlayersAskedColumns
 global PlayerCountWords
 global DashLine
-global g_0F20
-global g_0F22
+global MoneyColours
+global PositionRows
 global CompetitionNames
-global g_0FE0
-global g_0FE2
-global g_101C
-global g_1022
-global g_1074
-global g_107C
-global g_1086
-global g_1088
-global g_108A
-global g_108C
-global g_1098
+global ResultColours
+global AssistantGrades
+global StaffGrades
+global TargetBases
+global CrowdFactors
+global TicketPrices
+global TicketExtras
+global NeutralCrowds
+global GroundTargets
+global KitColumns
+global CupPrizes
 global MonthNames
-global g_10C8
-global g_1102
-global g_113A
-global g_113C
-global g_113E
-global g_114C
-global g_1154
-global g_1264
-global g_1270
-global g_1274
-global g_1284
-global g_1286
-global g_1288
-global g_1290
-global g_129E
-global g_12BA
-global g_12BE
-global g_12CC
-global g_12CE
-global g_12D0
-global g_12DE
-global g_12E0
-global g_12E2
-global g_12E4
-global g_130A
-global g_1312
-global g_1314
+global WeekMonths
+global WeekDays
+global HomeMarks
+global AwayMarks
+global ShuffleFrom
+global ShuffleTo
+global Meetings
+global GroupStarts
+global FriendlyRounds
+global DivisionValues
+global PriceAges
+global ConfidentLosses
+global PerformanceGrades
+global Heights
+global RightFeet
+global FootKinds
+global PositionLines
+global HomeParts
+global PeakAges
+global GamesPerGoal
+global TypicalAges
+global TrialistLine
+global InitialCount
+global InitialLetters
+global SurpriseOdds
+global NewAges
+global ContractLengths
 global OnWinningText
-global g_1328
+global LeagueStarts
 global Screen_132E
 global Screen_136A
 global Screen_145E
@@ -387,30 +387,30 @@ global Screen_8324
 global ArchiveOpen
 global TacticsWords
 global PositionColours
-global g_8716
+global PositionLetters
 global PositionNames
 global WeekLabels
-global g_89FE
+global LeagueWeeks
 global RatingWords
-global g_935C
-global g_937C
-global g_938E
-global g_93A0
-global g_93C2
-global g_93E4
-global g_93EC
-global g_93F8
+global ConfidenceGrades
+global HardnessGrades
+global StrengthGrades
+global FitnessGrades
+global EnergyGrades
+global LeadershipGrades
+global SupportGrades
+global FormationTactics
 global FormationPositions
-global g_957E
-global g_96B2
-global g_9828
+global SkillsByPosition
+global SkillShapes
+global MoneySteps
 global OtherPlayerView
 global NationNames
 global DivisionColours
 global VenueNames
 global GroupWeeks
 global SquadLimits
-global g_A26A
+global WeekKinds
 global g_A2A6
 global g_A2A7
 global YesNoKeys
@@ -557,26 +557,25 @@ global g_D1CB
 global g_D1CC
 global g_D1CE
 global OldTimerVector
-global g_D1D4
-global g_D1D6
-global g_D1D8
-global g_D1DA
+global TeamConfidence
+global TeamFitness
+global TeamEnergy
+global TeamHardness
 global TransferList
 global Entrants
 global TopScorers
-global g_D674
-global g_D684
+global LineStrengths
+global NewTrialist
 global TransferCount
-global g_D68C
+global LeaguePath
 global Competitive
-global g_D6DE
-global g_D6E0
+global KeeperReplaced
+global SubstitutesLeft
 global g_D6E2
 global MatchClubs
-global g_D6E8
-global g_D6EA
+global Crowd
 global GamePath
-global g_D73E
+global SavePath
 global PlayerNamePoolLast
 global GameName
 global PlayerNamePool
@@ -595,8 +594,8 @@ global GameState
 global ClubOrder
 global ClubFormations
 global Support
-global g_D9E6
-global g_DA96
+global GroundSizes
+global KitColours
 global GroupClubs
 global GroupOrder
 global GroupTables
@@ -611,7 +610,7 @@ global StaffInitials
 global LeagueNation
 global LeagueYear
 global ManagerLogs
-global g_DCE0
+global PointsForWin
 global ManagerBlocks
 global DivisionNames
 global g_DD56
@@ -682,7 +681,7 @@ global g_F878
 global g_F918
 global g_F920
 global g_F922
-global g_F924
+global DosError
 global InputFile
 global OutputFile
 global SavedVectors
@@ -1250,19 +1249,19 @@ ClubView:  ; 0D90 byte
     db 3
 g_0D91:  ; 0D91 byte
     db 0
-g_0D92:  ; 0D92 array[14..20] of byte
+BenchPlaces:  ; 0D92 array[14..20] of byte
     db 6, 3, 11, 5, 1, 9, 12
 pad_0D99:  ; 0D99 raw[1]
     db 0x00
-g_0D9A:  ; 0D9A array[0..7] of byte
-    db 6, 3, 7, 10, 4, 8, 11, 0
+SidedPositions:  ; 0D9A string[7]
+    PSTR 7, 3,7,0x0A,4,8,0x0B
 g_0DA2:  ; 0DA2 array[0..1] of byte
     db 5, 7
-g_0DA4:  ; 0DA4 byte
+ResetSkills:  ; 0DA4 byte
     db 0
 pad_0DA5:  ; 0DA5 raw[1]
     db 0x00
-g_0DA6:  ; 0DA6 array[0..13, 0..13] of byte
+PositionSuits:  ; 0DA6 array[0..13, 0..13] of byte
     db 14, 11, 13, 12, 12, 9, 8, 7, 6, 5, 4, 4, 3, 2
     db 2, 14, 13, 11, 11, 12, 10, 9, 9, 6, 5, 4, 3, 3
     db 2, 13, 14, 11, 11, 12, 10, 9, 9, 6, 5, 4, 3, 3
@@ -1277,52 +1276,52 @@ g_0DA6:  ; 0DA6 array[0..13, 0..13] of byte
     db 2, 8, 3, 3, 10, 5, 6, 3, 11, 12, 7, 14, 4, 13
     db 2, 8, 11, 6, 6, 3, 4, 5, 5, 13, 3, 3, 14, 13
     db 2, 4, 3, 5, 5, 6, 7, 8, 8, 13, 12, 12, 11, 14
-g_0E6A:  ; 0E6A array[1..32] of byte
+NationRatings:  ; 0E6A array[1..32] of byte
     db 50, 89, 108, 97, 50, 97, 84, 75, 100, 75, 115, 117, 89, 97, 65, 119
     db 50, 50, 65, 105, 65, 97, 106, 100, 97, 110, 97, 89, 97, 113, 60, 105
-g_0E8A:  ; 0E8A array[0..27] of byte
-    db 129, 7, 1, 80, 255, 7, 45, 0, 34, 255, 2, 32, 255, 130, 108, 111
-    db 97, 100, 105, 110, 103, 32, 255, 7, 45, 0, 35, 0
-g_0EA6:  ; 0EA6 byte
+Screen_0E8A:  ; 0E8A screen
+    SCREEN 24, 0, 1, 80
+    db ATTR 0x07,'-',REP 34,ATTR 0x02,' ',ATTR 0x82,'loading ',ATTR 0x07,'-',REP 35  ; |----------------------------------- loading ------------------------------------|
+pad_0EA5:  ; 0EA5 raw[1]
+    db 0x00
+SavesLine:  ; 0EA6 byte
     db 1
 pad_0EA7:  ; 0EA7 raw[1]
     db 0x00
-g_0EA8:  ; 0EA8 word
+SavesTop:  ; 0EA8 word
     dw 1
-g_0EAA:  ; 0EAA byte
+LeaguesLine:  ; 0EAA byte
     db 1
 pad_0EAB:  ; 0EAB raw[1]
     db 0x00
-g_0EAC:  ; 0EAC word
+LeaguesTop:  ; 0EAC word
     dw 1
 SaveLoadWords:  ; 0EAE array[0..1] of string[10]
     PSTR 10, 'Saving'
     PSTR 10, 'Loading'
-g_0EC4:  ; 0EC4 byte
+HeaderOnly:  ; 0EC4 byte
     db 1
 pad_0EC5:  ; 0EC5 raw[1]
     db 0x00
-g_0EC6:  ; 0EC6 array[0..61] of byte
-    db 129, 7, 1, 80, 255, 3, 80, 108, 101, 97, 115, 101, 32, 101, 110, 116
-    db 101, 114, 32, 110, 97, 109, 101, 32, 111, 102, 32, 110, 101, 119, 32, 103
-    db 97, 109, 101, 32, 0, 2, 58, 255, 2, 32, 0, 10, 255, 5, 46, 49
-    db 45, 48, 255, 2, 32, 0, 3, 255, 3, 32, 254, 0, 26, 0
-g_0F04:  ; 0F04 byte
+Screen_0EC6:  ; 0EC6 screen
+    SCREEN 24, 0, 1, 80
+    db ATTR 0x03,'Please enter name of new game ',REP 2,':',ATTR 0x02,' ',REP 10,ATTR 0x05,'.1-0',ATTR 0x02,' ',REP 3,ATTR 0x03,' ',0xFE,REP 26  ; |Please enter name of new game   :           .1-0     ■■■■■■■■■■■■■■■■■■■■■■■■■■■|
+pad_0F03:  ; 0F03 raw[1]
+    db 0x00
+PlayersAsked:  ; 0F04 byte
     db 1
 pad_0F05:  ; 0F05 raw[1]
     db 0x00
-g_0F06:  ; 0F06 array[0..1] of byte
+PlayersAskedColumns:  ; 0F06 array[0..1] of byte
     db 33, 41
 PlayerCountWords:  ; 0F08 array[0..1] of string[3]
     PSTR 3, 'ONE'
     PSTR 3, 'TWO'
 DashLine:  ; 0F10 string[15]
     PSTR 15, '---------------'
-g_0F20:  ; 0F20 byte
-    db 1
-raw_0F21:  ; 0F21 raw[1]
-    db 0x07
-g_0F22:  ; 0F22 array[2..15] of byte
+MoneyColours:  ; 0F20 array[0..1] of byte
+    db 1, 7
+PositionRows:  ; 0F22 array[0..13] of byte
     db 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3
 CompetitionNames:  ; 0F30 array[0..10] of string[15]
     PSTR 15, 'League match'
@@ -1336,36 +1335,41 @@ CompetitionNames:  ; 0F30 array[0..10] of string[15]
     PSTR 15, 'UEFA Cup'
     PSTR 15, 'Testimonial'
     PSTR 15, 'End of season'
-g_0FE0:  ; 0FE0 array[0..1] of byte
+ResultColours:  ; 0FE0 array[0..1] of byte
     db 2, 15
-g_0FE2:  ; 0FE2 array[1..58] of byte
+AssistantGrades:  ; 0FE2 array[1..22] of byte
     db 1, 48, 75, 65, 136, 61, 62, 49, 137, 51, 52, 63, 77, 102, 53, 69
-    db 54, 55, 56, 71, 30, 64, 46, 65, 66, 67, 51, 16, 67, 69, 70, 55
-    db 71, 72, 73, 74, 75, 76, 52, 77, 78, 79, 80, 81, 82, 83, 84, 51
-    db 85, 86, 87, 88, 89, 90, 91, 92, 93, 94
-g_101C:  ; 101C array[0..5] of byte
+    db 54, 55, 56, 71, 30, 64
+StaffGrades:  ; 0FF8 array[2..4, 0..11] of byte
+    db 46, 65, 66, 67, 51, 16, 67, 69, 70, 55, 71, 72
+    db 73, 74, 75, 76, 52, 77, 78, 79, 80, 81, 82, 83
+    db 84, 51, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94
+TargetBases:  ; 101C array[0..5] of byte
     db 64, 48, 32, 16, 0, 0
-g_1022:  ; 1022 array[0..81] of byte
-    db 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 10, 11, 12, 13
-    db 14, 15, 16, 17, 18, 19, 20, 20, 8, 8, 9, 9, 15, 12, 12, 13
-    db 12, 20, 12, 20, 12, 15, 12, 12, 12, 20, 12, 25, 12, 25, 15, 12
-    db 20, 12, 25, 12, 20, 12, 40, 12, 25, 12, 16, 12, 70, 12, 50, 12
-    db 25, 12, 50, 12, 12, 50, 12, 80, 12, 12, 80, 12, 80, 12, 12, 12
-    db 100, 0
-g_1074:  ; 1074 array[0..7] of byte
+CrowdFactors:  ; 1022 array[0..1, 0..11] of byte
+    db 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4
+    db 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20
+raw_103A:  ; 103A raw[58]
+    db 0x08,0x08,0x09,0x09,0x0F,0x0C,0x0C,0x0D,0x0C,0x14,0x0C,0x14,0x0C,0x0F,0x0C,0x0C
+    db 0x0C,0x14,0x0C,0x19,0x0C,0x19,0x0F,0x0C,0x14,0x0C,0x19,0x0C,0x14,0x0C,0x28,0x0C
+    db 0x19,0x0C,0x10,0x0C,0x46,0x0C,0x32,0x0C,0x19,0x0C,0x32,0x0C,0x0C,0x32,0x0C,0x50
+    db 0x0C,0x0C,0x50,0x0C,0x50,0x0C,0x0C,0x0C,0x64,0x00
+TicketPrices:  ; 1074 array[0..7] of byte
     db 6, 5, 5, 5, 5, 5, 6, 0
-g_107C:  ; 107C array[0..9] of shortint
+TicketExtras:  ; 107C array[0..9] of shortint
     db -1, -2, -2, 0, 0, 0, 2, 1, 1, 0
-g_1086:  ; 1086 array[0..1] of byte
+NeutralCrowds:  ; 1086 array[0..1] of byte
     db 110, 75
-g_1088:  ; 1088 array[0..1] of byte
-    db 40, 12
-g_108A:  ; 108A word
-    dw 8
-g_108C:  ; 108C array[1..12] of byte
-    db 49, 51, 53, 0, 25, 0, 40, 0, 0, 0, 100, 0
-g_1098:  ; 1098 array[0..3] of byte
-    db 75, 0, 75, 0
+GroundTargets:  ; 1088 array[0..2] of byte
+    db 40, 12, 8
+pad_108B:  ; 108B raw[1]
+    db 0x00
+KitColumns:  ; 108C array[1..3] of byte
+    db 49, 51, 53
+pad_108F:  ; 108F raw[1]
+    db 0x00
+CupPrizes:  ; 1090 array[3..8] of word
+    dw 25, 40, 0, 100, 75, 75
 MonthNames:  ; 109C array[1..10] of string[3]
     PSTR 3, 'Aug'
     PSTR 3, 'Spt'
@@ -1379,26 +1383,29 @@ MonthNames:  ; 109C array[1..10] of string[3]
     PSTR 3, 'May'
 raw_10C4:  ; 10C4 raw[4]
     db 0x00,0x00,0x00,0x00
-g_10C8:  ; 10C8 array[1..58] of byte
+WeekMonths:  ; 10C8 array[1..58] of byte
     db 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2
     db 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5
     db 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7
     db 8, 8, 8, 8, 8, 9, 9, 9, 9, 11
-g_1102:  ; 1102 array[1..56] of byte
+WeekDays:  ; 1102 array[1..58] of byte
     db 3, 7, 10, 14, 17, 21, 24, 27, 31, 4, 7, 11, 14, 18, 21, 25
     db 28, 30, 5, 9, 12, 16, 19, 26, 30, 2, 6, 9, 16, 23, 30, 7
     db 11, 14, 18, 21, 26, 4, 8, 11, 18, 25, 29, 1, 8, 15, 22, 26
-    db 6, 13, 20, 27, 31, 3, 10, 17
-g_113A:  ; 113A array[1..2] of byte
-    db 24, 0
-g_113C:  ; 113C array[0..1] of byte
+    db 6, 13, 20, 27, 31, 3, 10, 17, 24, 0
+HomeMarks:  ; 113C array[0..1] of byte
     db 1, 2
-g_113E:  ; 113E array[0..13] of byte
-    db 0, 2, 1, 33, 73, 89, 121, 169, 9, 41, 65, 97, 129, 161
-g_114C:  ; 114C array[1..8] of byte
-    db 1, 17, 49, 73, 105, 137, 17, 49
-g_1154:  ; 1154 array[0..16, 1..16] of byte
-    db 41, 105, 137, 129, 25, 57, 33, 113, 145, 137, 33, 41, 65, 97, 121, 153
+AwayMarks:  ; 113E array[0..1] of byte
+    db 0, 2
+ShuffleFrom:  ; 1140 array[1..3, 1..6] of byte
+    db 1, 33, 73, 89, 121, 169
+    db 9, 41, 65, 97, 129, 161
+    db 1, 17, 49, 73, 105, 137
+ShuffleTo:  ; 1152 array[1..3, 1..6] of byte
+    db 17, 49, 41, 105, 137, 129
+    db 25, 57, 33, 113, 145, 137
+    db 33, 41, 65, 97, 121, 153
+Meetings:  ; 1164 array[1..16, 1..16] of byte
     db 0, 7, 1, 5, 9, 13, 27, 21, 30, 3, 14, 11, 17, 23, 25, 19
     db 22, 0, 24, 28, 2, 6, 20, 14, 8, 26, 30, 4, 10, 16, 18, 12
     db 16, 9, 0, 7, 11, 15, 29, 23, 2, 5, 18, 13, 19, 25, 27, 21
@@ -1415,58 +1422,58 @@ g_1154:  ; 1154 array[0..16, 1..16] of byte
     db 8, 1, 10, 14, 18, 22, 6, 30, 24, 12, 17, 20, 26, 0, 4, 28
     db 10, 3, 12, 1, 5, 24, 8, 17, 26, 14, 6, 22, 28, 19, 0, 30
     db 4, 27, 6, 25, 29, 18, 2, 11, 20, 8, 24, 16, 22, 13, 15, 0
-g_1264:  ; 1264 array[1..12] of byte
+GroupStarts:  ; 1264 array[1..12] of byte
     db 0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 0
-g_1270:  ; 1270 array[1..4] of byte
+FriendlyRounds:  ; 1270 array[1..4] of byte
     db 28, 15, 4, 12
-g_1274:  ; 1274 array[0..15] of shortint
-    db 0, 0, 0, -10, -20, -30, 0, 0, 1, 1, 2, 3, 4, 5, 1, 0
-g_1284:  ; 1284 array[0..1] of byte
+DivisionValues:  ; 1274 array[0..5] of shortint
+    db 0, 0, 0, -10, -20, -30
+raw_127A:  ; 127A raw[10]
+    db 0x00,0x00,0x01,0x01,0x02,0x03,0x04,0x05,0x01,0x00
+PriceAges:  ; 1284 array[0..1] of byte
     db 28, 31
-g_1286:  ; 1286 array[0..1] of byte
+ConfidentLosses:  ; 1286 array[0..1] of byte
     db 8, 16
-g_1288:  ; 1288 array[1..8] of byte
+PerformanceGrades:  ; 1288 array[1..8] of byte
     db 48, 51, 16, 18, 53, 54, 56, 60
-g_1290:  ; 1290 array[0..13] of byte
+Heights:  ; 1290 array[0..13] of byte
     db 71, 68, 71, 67, 67, 67, 68, 67, 67, 67, 65, 65, 71, 67
-g_129E:  ; 129E array[0..1, 0..13] of byte
+RightFeet:  ; 129E array[0..1, 0..13] of byte
     db 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1
     db 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0
-g_12BA:  ; 12BA array[0..3] of byte
+FootKinds:  ; 12BA array[0..3] of byte
     db 0, 1, 0, 0
-g_12BE:  ; 12BE array[0..13] of byte
+PositionLines:  ; 12BE array[0..13] of byte
     db 0, 1, 1, 4, 4, 2, 2, 2, 2, 5, 5, 5, 3, 3
-g_12CC:  ; 12CC array[0..1] of byte
+HomeParts:  ; 12CC array[0..1] of byte
     db 16, 64
-g_12CE:  ; 12CE array[0..1] of byte
+PeakAges:  ; 12CE array[0..1] of byte
     db 26, 29
-g_12D0:  ; 12D0 array[1..14] of byte
+GamesPerGoal:  ; 12D0 array[1..14] of byte
     db 10, 8, 9, 9, 6, 6, 6, 6, 4, 4, 4, 3, 3, 0
-g_12DE:  ; 12DE array[0..1] of byte
+TypicalAges:  ; 12DE array[0..1] of byte
     db 25, 28
-g_12E0:  ; 12E0 byte
+TrialistLine:  ; 12E0 byte
     db 1
 pad_12E1:  ; 12E1 raw[1]
     db 0x00
-g_12E2:  ; 12E2 byte
+InitialCount:  ; 12E2 byte
     db 21
-raw_12E3:  ; 12E3 raw[1]
-    db 0x41
-g_12E4:  ; 12E4 array[2..39] of byte
-    db 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 82
-    db 83, 84, 86, 87, 0, 3, 8, 130, 0, 0, 0, 0, 0, 0, 0, 0
-    db 0, 0, 0, 0, 0, 0
-g_130A:  ; 130A array[0..7] of byte
+InitialLetters:  ; 12E3 array[1..21] of byte
+    db 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80
+    db 82, 83, 84, 86, 87
+raw_12F8:  ; 12F8 raw[18]
+    db 0x00,0x03,0x08,0x82,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+    db 0x00,0x00
+SurpriseOdds:  ; 130A array[0..7] of byte
     db 255, 32, 8, 4, 3, 3, 255, 0
-g_1312:  ; 1312 array[0..1] of byte
+NewAges:  ; 1312 array[0..1] of byte
     db 21, 24
-g_1314:  ; 1314 byte
-    db 58
-raw_1315:  ; 1315 raw[3]
-    db 0x74,0xAE,0xE8
+ContractLengths:  ; 1314 array[1..4] of byte
+    db 58, 116, 174, 232
 OnWinningText:  ; 1318 string[15]
     PSTR 15, 'ON WINNING '
-g_1328:  ; 1328 array[1..6] of byte
+LeagueStarts:  ; 1328 array[1..6] of byte
     db 1, 9, 17, 25, 33, 0
 Screen_132E:  ; 132E screen
     SCREEN 24, 0, 1, 80
@@ -3307,7 +3314,7 @@ TacticsWords:  ; 8608 array[1..8, 0..1] of string[15]
     PSTR 15, 'man to man'
 PositionColours:  ; 8708 array[0..13] of byte
     db 2, 12, 12, 12, 12, 3, 3, 3, 3, 3, 3, 3, 14, 14
-g_8716:  ; 8716 array[0..13] of byte
+PositionLetters:  ; 8716 array[0..13] of byte
     db 71, 83, 67, 98, 66, 68, 128, 109, 77, 70, 119, 87, 155, 36
 PositionNames:  ; 8724 array[0..13] of string[18]
     PSTR 18, 'goalkeeper'
@@ -3383,7 +3390,7 @@ WeekLabels:  ; 882E array[1..58] of string[7]
     PSTR 7, '#30'
     PSTR 7
     PSTR 7
-g_89FE:  ; 89FE array[1..30] of byte
+LeagueWeeks:  ; 89FE array[1..30] of byte
     db 5, 6, 7, 9, 11, 13, 15, 16, 17, 19, 21, 24, 26, 28, 30, 32
     db 34, 36, 38, 40, 42, 44, 45, 47, 49, 50, 52, 54, 55, 56
 RatingWords:  ; 8A1C array[1..148] of string[15]
@@ -3535,28 +3542,28 @@ RatingWords:  ; 8A1C array[1..148] of string[15]
     PSTR 15, 'big'
     PSTR 15, 'very big'
     PSTR 15, 'small'
-g_935C:  ; 935C array[1..32] of byte
+ConfidenceGrades:  ; 935C array[1..32] of byte
     db 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16
     db 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32
-g_937C:  ; 937C array[0..17] of byte
+HardnessGrades:  ; 937C array[0..17] of byte
     db 1, 33, 34, 35, 36, 37, 38, 39, 18, 40, 41, 42, 43, 44, 45, 46
     db 47, 0
-g_938E:  ; 938E array[0..17] of byte
+StrengthGrades:  ; 938E array[0..17] of byte
     db 48, 49, 50, 51, 52, 16, 17, 19, 18, 53, 54, 55, 56, 57, 58, 59
     db 60, 0
-g_93A0:  ; 93A0 array[0..33] of byte
+FitnessGrades:  ; 93A0 array[0..33] of byte
     db 95, 96, 97, 98, 49, 50, 51, 14, 12, 15, 17, 99, 20, 18, 18, 18
     db 19, 78, 16, 100, 101, 102, 103, 104, 105, 106, 107, 56, 57, 108, 71, 109
     db 109, 0
-g_93C2:  ; 93C2 array[0..33] of byte
+EnergyGrades:  ; 93C2 array[0..33] of byte
     db 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 14, 63, 16, 18
     db 17, 18, 19, 100, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134
     db 135, 0
-g_93E4:  ; 93E4 array[0..7] of byte
+LeadershipGrades:  ; 93E4 array[0..7] of byte
     db 1, 136, 12, 137, 138, 139, 140, 141
-g_93EC:  ; 93EC array[0..11] of byte
+SupportGrades:  ; 93EC array[0..11] of byte
     db 142, 143, 148, 50, 51, 52, 53, 54, 146, 147, 145, 144
-g_93F8:  ; 93F8 array[1..26] of byte
+FormationTactics:  ; 93F8 array[1..26] of byte
     db 163, 220, 247, 136, 210, 173, 71, 75, 54, 204, 225, 83, 75, 141, 215, 92
     db 133, 150, 201, 212, 236, 133, 199, 206, 169, 234
 FormationPositions:  ; 9412 array[1..26, 0..13] of byte
@@ -3586,7 +3593,7 @@ FormationPositions:  ; 9412 array[1..26, 0..13] of byte
     db 13, 0, 1, 2, 2, 3, 4, 5, 7, 8, 9, 13, 2, 13
     db 13, 0, 1, 2, 2, 3, 4, 6, 9, 10, 11, 12, 6, 12
     db 13, 0, 1, 2, 2, 3, 4, 5, 6, 6, 9, 13, 4, 13
-g_957E:  ; 957E array[0..13, 1..22] of byte
+SkillsByPosition:  ; 957E array[0..13, 1..22] of byte
     db 1, 3, 2, 4, 5, 9, 8, 13, 7, 6, 12, 17, 16, 18, 19, 22
     db 10, 21, 11, 20, 15, 14
     db 22, 20, 21, 8, 19, 4, 7, 11, 6, 10, 5, 3, 9, 2, 1, 13
@@ -3615,7 +3622,7 @@ g_957E:  ; 957E array[0..13, 1..22] of byte
     db 6, 13, 2, 1, 8, 9
     db 22, 22, 22, 21, 22, 15, 14, 12, 13, 21, 8, 11, 10, 3, 5, 2
     db 9, 1, 16, 6, 4, 7
-g_96B2:  ; 96B2 array[0..16, 1..22] of byte
+SkillShapes:  ; 96B2 array[0..16, 1..22] of byte
     db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     db 0, 0, 0, 0, 0, 0
     db 32, 30, 30, 28, 27, 26, 24, 23, 22, 20, 20, 20, 20, 20, 20, 20
@@ -3650,7 +3657,7 @@ g_96B2:  ; 96B2 array[0..16, 1..22] of byte
     db 14, 14, 14, 12, 10, 14
     db 28, 32, 30, 31, 31, 31, 32, 18, 24, 22, 20, 20, 18, 18, 16, 16
     db 14, 14, 16, 8, 14, 12
-g_9828:  ; 9828 array[0..256] of word
+MoneySteps:  ; 9828 array[0..256] of word
     dw 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
     dw 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
     dw 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47
@@ -3812,7 +3819,7 @@ GroupWeeks:  ; A25C array[1..6] of byte
     db 27, 33, 39, 43, 48, 53
 SquadLimits:  ; A262 array[0..7] of byte
     db 19, 18, 17, 16, 15, 14, 18, 0
-g_A26A:  ; A26A array[0..59] of byte
+WeekKinds:  ; A26A array[0..59] of byte
     db 10, 1, 1, 1, 1, 0, 0, 0, 3, 0, 5, 0, 5, 0, 3, 0
     db 0, 0, 3, 0, 5, 0, 5, 4, 0, 3, 0, 5, 0, 4, 0, 3
     db 0, 5, 0, 4, 0, 3, 0, 5, 0, 4, 0, 5, 0, 0, 4, 0
@@ -4099,28 +4106,28 @@ g_D1CC: resb 1  ; D1CC byte
 pad_D1CD: resb 1  ; D1CD raw[1]
 g_D1CE: resb 2  ; D1CE array[0..1] of byte
 OldTimerVector: resb 4  ; D1D0 pointer
-g_D1D4: resb 2  ; D1D4 word
-g_D1D6: resb 2  ; D1D6 word
-g_D1D8: resb 2  ; D1D8 word
-g_D1DA: resb 2  ; D1DA word
+TeamConfidence: resb 2  ; D1D4 word
+TeamFitness: resb 2  ; D1D6 word
+TeamEnergy: resb 2  ; D1D8 word
+TeamHardness: resb 2  ; D1DA word
 TransferList: resb 800  ; D1DC array[1..400] of word
 Entrants: resb 176  ; D4FC TClubBytes
 TopScorers: resb 200  ; D5AC array[0..4, 1..20] of word
-g_D674: resb 16  ; D674 array[0..3, 0..1] of word
-g_D684: resb 2  ; D684 word
+LineStrengths: resb 16  ; D674 array[0..3, 0..1] of word
+NewTrialist: resb 2  ; D684 word
 TransferCount: resb 2  ; D686 word
 raw_D688: resb 4  ; D688 raw[4]
-g_D68C: resb 81  ; D68C string[80]
+LeaguePath: resb 81  ; D68C string[80]
 Competitive: resb 1  ; D6DD byte
-g_D6DE: resb 2  ; D6DE array[0..1] of byte
-g_D6E0: resb 2  ; D6E0 array[0..1] of byte
+KeeperReplaced: resb 2  ; D6DE array[0..1] of byte
+SubstitutesLeft: resb 2  ; D6E0 array[0..1] of byte
 g_D6E2: resb 1  ; D6E2 byte
 pad_D6E3: resb 1  ; D6E3 raw[1]
 MatchClubs: resb 4  ; D6E4 array[0..1] of word
-g_D6E8: resb 2  ; D6E8 word
-g_D6EA: resb 2  ; D6EA word
+Crowd: resb 4  ; D6E8 longint
 GamePath: resb 82  ; D6EC TPathRecord
-g_D73E: resb 82  ; D73E TPathRecord
+SavePath: resb 81  ; D73E string[80]
+pad_D78F: resb 1  ; D78F raw[1]
 PlayerNamePoolLast: resb 2  ; D790 word
 GameName: resb 16  ; D792 string[15]
 PlayerNamePool: resb 4  ; D7A2 pointer
@@ -4139,8 +4146,8 @@ GameState: resb 4  ; D7D2 ^TGameState
 ClubOrder: resb 176  ; D7D6 TClubBytes
 ClubFormations: resb 176  ; D886 TClubBytes
 Support: resb 176  ; D936 TClubBytes
-g_D9E6: resb 176  ; D9E6 TClubBytes
-g_DA96: resb 528  ; DA96 array[1..176, 0..2] of byte
+GroundSizes: resb 176  ; D9E6 TClubBytes
+KitColours: resb 528  ; DA96 array[1..176, 0..2] of byte
 GroupClubs: resb 8  ; DCA6 array[1..8] of byte
 GroupOrder: resb 8  ; DCAE array[1..8] of byte
 GroupTables: resb 4  ; DCB6 ^TGroupTables
@@ -4156,7 +4163,7 @@ LeagueNation: resb 1  ; DCD8 byte
 pad_DCD9: resb 1  ; DCD9 raw[1]
 LeagueYear: resb 2  ; DCDA word
 ManagerLogs: resb 4  ; DCDC ^TManagerLogs
-g_DCE0: resb 1  ; DCE0 byte
+PointsForWin: resb 1  ; DCE0 byte
 pad_DCE1: resb 1  ; DCE1 raw[1]
 ManagerBlocks: resb 4  ; DCE2 ^TManagerBlocks
 DivisionNames: resb 112  ; DCE6 array[0..6] of string[15]
@@ -4244,7 +4251,7 @@ g_F878: resb 160  ; F878 array[0..159] of byte
 g_F918: resb 8  ; F918 array[0..7] of byte
 g_F920: resb 2  ; F920 word
 g_F922: resb 2  ; F922 word
-g_F924: resb 2  ; F924 word
+DosError: resb 2  ; F924 word
 InputFile: resb 256  ; F926 raw[256]
 OutputFile: resb 256  ; FA26 raw[256]
 SavedVectors: resb 76  ; FB26 array[0..18] of pointer

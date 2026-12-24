@@ -167,15 +167,15 @@ extern Screen_76E6
 extern Screen_7766
 extern ArchiveOpen
 extern PositionColours
-extern g_8716
+extern PositionLetters
 extern PositionNames
 extern WeekLabels
-extern g_93F8
+extern FormationTactics
 extern OtherPlayerView
 extern NationNames
 extern DivisionColours
 extern SquadLimits
-extern g_A26A
+extern WeekKinds
 extern DownUp
 extern MenOfTheMatch
 extern TransferList
@@ -347,7 +347,7 @@ SEASON_0022:
 SEASON_0072:
     RR mov, dl, al                              ; 0072
     les di, [byte bp-0xA]                       ; 0074
-    mov al, byte [es:byte di+TPlayer.Unknown05] ; 0077
+    mov al, byte [es:byte di+TPlayer.Nature]    ; 0077
     shr al, 0x1                                 ; 007B
     mov al, 0x0                                 ; 007D
     jae short SEASON_0082                       ; 007F
@@ -374,7 +374,7 @@ SEASON_0092:
     RR cmp, ax, dx                              ; 00AB
     je short SEASON_00CC                        ; 00AD
     les di, [byte bp-0x6]                       ; 00AF
-    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 00B2
+    cmp byte [es:byte di+TPlayerRecord.Energy], 0x0; 00B2
     jle short SEASON_00CC                       ; 00B7
     mov ax, word [byte bp-0x2]                  ; 00B9
     shl ax, 0x1                                 ; 00BC
@@ -585,7 +585,7 @@ SEASON_02C6:
     mov word [word bp+0xFF44], es               ; 02E0
     cmp byte [es:byte di+TPlayerRecord.ContractStatus], 0x2; 02E4
     jne short SEASON_033D                       ; 02E9
-    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 02EB
+    cmp byte [es:byte di+TPlayerRecord.Energy], 0x0; 02EB
     jle short SEASON_033D                       ; 02F0
     les di, [GameState]                         ; 02F2
     mov al, byte [es:di]                        ; 02F6
@@ -603,7 +603,7 @@ SEASON_0300:
     shl ax, 0x3                                 ; 0311
     les di, [Players]                           ; 0314
     RR add, di, ax                              ; 0318
-    mov al, byte [es:byte di+TPlayer.Unknown05] ; 031A
+    mov al, byte [es:byte di+TPlayer.Nature]    ; 031A
     shr al, 0x1                                 ; 031E
     mov al, 0x0                                 ; 0320
     jae short SEASON_0325                       ; 0322
@@ -1363,7 +1363,7 @@ SEASON_0AC7:
     RR add, di, ax                              ; 0B01
     RR add, di, dx                              ; 0B03
     xor ax, ax                                  ; 0B05
-    mov word [es:byte di+TGameState.Unknown21+13], ax; 0B07
+    mov word [es:byte di+TGameState.MonthManagers+8], ax; 0B07
 SEASON_0B0B:
     les di, [byte bp-0x10]                      ; 0B0B
     dec byte [es:byte di+TClub.SquadCount]      ; 0B0E
@@ -2071,7 +2071,7 @@ FitsFitness:
     cmp byte [es:byte di+TGameState.SecondSquad+76-131], 0x0; 123C
     je short SEASON_1254                        ; 1241
     les di, [byte bp-0x6]                       ; 1243
-    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 1246
+    cmp byte [es:byte di+TPlayerRecord.Energy], 0x0; 1246
     je short SEASON_126C                        ; 124B
     cmp byte [es:byte di+TPlayerRecord.Fitness], 0x9; 124D
     jl short SEASON_126C                        ; 1252
@@ -3055,7 +3055,7 @@ SEASON_1BD0:
     shl ax, 0x2                                 ; 1BE1
     RR add, di, ax                              ; 1BE4
     RR add, di, dx                              ; 1BE6
-    cmp byte [es:byte di+TGameState.Unknown21+14], 0x0; 1BE8
+    cmp byte [es:byte di+TGameState.MonthManagers+9], 0x0; 1BE8
     je short SEASON_1C4E                        ; 1BED
     mov dx, word [byte bp-0x2]                  ; 1BEF
     mov al, byte [byte bp-0x25]                 ; 1BF2
@@ -3139,7 +3139,7 @@ SEASON_1C69:
     mov al, byte [es:byte di+TPlayer.Position]  ; 1CAB
     xor ah, ah                                  ; 1CAF
     RR mov, di, ax                              ; 1CB1
-    mov al, byte [word di+g_8716]               ; 1CB3
+    mov al, byte [word di+PositionLetters]      ; 1CB3
     push ax                                     ; 1CB7
     call far SYSTEM_0C6F                        ; 1CB8
     mov ax, word [byte bp-0x2]                  ; 1CBD
@@ -6426,7 +6426,7 @@ SEASON_3D3E:
     mov al, byte [word di+ClubFormations-1]     ; 3D65
     xor ah, ah                                  ; 3D69
     RR mov, di, ax                              ; 3D6B
-    mov al, byte [word di+g_93F8-1]             ; 3D6D
+    mov al, byte [word di+FormationTactics-1]   ; 3D6D
     les di, [byte bp-0x6]                       ; 3D71
     mov byte [es:byte di+0x39], al              ; 3D74
     cmp word [byte bp-0x2], strict word 0xB0    ; 3D78
@@ -6564,7 +6564,7 @@ SEASON_3ECA:
 ShowLeagueResults:
     enter 0x2, 0                                ; 3EE3
     mov di, word [byte bp+0x8]                  ; 3EE7
-    cmp byte [word di+g_A26A], 0x0              ; 3EEA
+    cmp byte [word di+WeekKinds], 0x0           ; 3EEA
     mov al, 0x0                                 ; 3EEF
     je short SEASON_3EF4                        ; 3EF1
     inc ax                                      ; 3EF3
@@ -7829,7 +7829,7 @@ ShowWeekResults:
     mov al, byte [es:di]                        ; 4ADB
     xor ah, ah                                  ; 4ADE
     RR mov, di, ax                              ; 4AE0
-    cmp byte [word di+g_A26A], 0x0              ; 4AE2
+    cmp byte [word di+WeekKinds], 0x0           ; 4AE2
     je short SEASON_4AEC                        ; 4AE7
     jmp near SEASON_4B6C                        ; 4AE9
 SEASON_4AEC:
@@ -7899,7 +7899,7 @@ SEASON_4B81:
     mov al, byte [es:di]                        ; 4B84
     xor ah, ah                                  ; 4B87
     RR mov, di, ax                              ; 4B89
-    cmp byte [word di+g_A26A], 0x3              ; 4B8B
+    cmp byte [word di+WeekKinds], 0x3           ; 4B8B
     jne short SEASON_4BB8                       ; 4B90
     les di, [byte bp-0x8]                       ; 4B92
     cmp byte [es:di], 0xE                       ; 4B95
@@ -7922,7 +7922,7 @@ SEASON_4BB8:
     mov al, byte [es:di]                        ; 4BBB
     xor ah, ah                                  ; 4BBE
     RR mov, di, ax                              ; 4BC0
-    cmp byte [word di+g_A26A], 0x4              ; 4BC2
+    cmp byte [word di+WeekKinds], 0x4           ; 4BC2
     jne short SEASON_4BEF                       ; 4BC7
     les di, [byte bp-0x8]                       ; 4BC9
     cmp byte [es:di], 0x1D                      ; 4BCC
@@ -7945,7 +7945,7 @@ SEASON_4BEF:
     mov al, byte [es:di]                        ; 4BF2
     xor ah, ah                                  ; 4BF5
     RR mov, di, ax                              ; 4BF7
-    cmp byte [word di+g_A26A], 0x5              ; 4BF9
+    cmp byte [word di+WeekKinds], 0x5           ; 4BF9
     je short SEASON_4C03                        ; 4BFE
     jmp near SEASON_4C82                        ; 4C00
 SEASON_4C03:
@@ -8022,7 +8022,7 @@ PlayWeek:
     mov al, byte [es:di]                        ; 4CF6
     xor ah, ah                                  ; 4CF9
     RR mov, di, ax                              ; 4CFB
-    cmp byte [word di+g_A26A], 0x0              ; 4CFD
+    cmp byte [word di+WeekKinds], 0x0           ; 4CFD
     jne short SEASON_4D28                       ; 4D02
     les di, [byte bp-0x8]                       ; 4D04
     add di, strict word 0x30                    ; 4D07
@@ -8050,7 +8050,7 @@ SEASON_4D28:
     mov al, byte [es:di]                        ; 4D3D
     xor ah, ah                                  ; 4D40
     RR mov, di, ax                              ; 4D42
-    mov al, byte [word di+g_A26A]               ; 4D44
+    mov al, byte [word di+WeekKinds]            ; 4D44
     cmp al, 0x3                                 ; 4D48
     jb short SEASON_4D81                        ; 4D4A
     cmp al, 0x4                                 ; 4D4C
@@ -8069,7 +8069,7 @@ SEASON_4D28:
     mov al, byte [es:di]                        ; 4D6E
     xor ah, ah                                  ; 4D71
     RR mov, di, ax                              ; 4D73
-    mov al, byte [word di+g_A26A]               ; 4D75
+    mov al, byte [word di+WeekKinds]            ; 4D75
     push ax                                     ; 4D79
     call far DrawDomesticCup                    ; 4D7A
     jmp short SEASON_4DDF                       ; 4D7F
