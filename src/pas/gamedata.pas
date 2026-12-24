@@ -20,9 +20,9 @@ type
   TPlayer = packed record            { 8 bytes }
     Club: Byte;                      { 0 = none; equals the club whose squad lists him }
     Age: Byte;                       { from the league file }
-    Unknown02: Byte;
+    PeakAge: Byte;                   { 22..32; he retires six years later, 06E4:3199 }
     Unknown03: Byte;                 { from the league file }
-    Unknown04: Byte;
+    Skill: Byte;                     { one number for the price and the wage, 1B51:47BD }
     Unknown05: Byte;
     Position: Byte;                  { index of PositionNames; 0 = goalkeeper }
     OwnPosition: Byte;               { index of PositionNames; equal to Position in the 95 save }
@@ -33,10 +33,10 @@ type
     CareerGoals: Word;               { conceded, for a goalkeeper }
     SeasonGames: Byte;               { counted with CareerGames, 1994:186C }
     SeasonGoals: Byte;               { counted with CareerGoals, 1994:1B5F }
-    Unknown06: ShortInt;             { 1..32 }
-    Unknown07: ShortInt;             { 1..32 }
+    Confidence: ShortInt;            { 1..32; above 16 confident on the scout screen, 01EE:11C0 }
+    Fitness: ShortInt;               { 1..32; above 8 fit on the scout screen, 01EE:1243 }
     Unknown08: ShortInt;             { 0 while Unknown0E runs down, 1994:1394 }
-    Unknown09: Byte;
+    Wage: Byte;                      { a step of the wage table, 06E4:3C49 and 1B51:479C }
     Unknown0A: Byte;
     Unknown0B: Byte;
     ContractWeeks: Byte;             { one less after each week played }
@@ -44,25 +44,36 @@ type
     Unknown0E: ShortInt;
   end;
 
+  TSquad = array[1..20] of Word;     { player numbers; 0 = empty }
+
+  PSquad = ^TSquad;
+
   TClub = packed record              { 62 bytes }
-    Squad: array[1..20] of Word;     { player numbers; 0 = empty }
+    Squad: TSquad;
     Staff: array[0..4] of Word;      { manager, assistant, physio, scout, chairman }
     SquadCount: Byte;
-    Unknown33: Byte;
-    Unknown34: Byte;
+    Rank: Byte;                      { 1..176, the strongest first, 1B51:3CEC }
+    Rating: Byte;                    { the higher, the better the rank; 0 after ranking, 01EE:21F0 }
     Unknown35: Byte;
     Place: Byte;                     { in its division, from 1 }
     Division: ShortInt;              { index of DivisionNames }
-    Unknown38: Byte;
+    EuropeanCup: Byte;               { 6, 7 or 8: qualified for it, 06E4:0C87 }
     Unknown39: Byte;
-    Unknown3A: Byte;
-    Unknown3B: array[0..2] of Byte;
+    Marked: Byte;                    { its games stand out in the lists; the managers' clubs and next opponents }
+    Feeders: array[1..3] of Byte;    { clubs of the same nation, 01EE:2B18; new players take their numbers, 1B51:5ABF }
   end;
 
+  PClub = ^TClub;
+
   TTableRow = packed record          { 12 bytes: a club's row in a league or group table }
-    Unknown00: array[0..7] of Byte;
-    Unknown08: Word;
-    Unknown0A: Word;
+    { The columns of the league table, 01EE:44D1. }
+    Played: Byte;
+    Points: Byte;
+    HomeWins, AwayWins: Byte;
+    HomeDraws, AwayDraws: Byte;
+    HomeLosses, AwayLosses: Byte;
+    GoalsFor: Word;
+    GoalsAgainst: Word;
   end;
 
   TFixture = packed record           { 3 bytes }
@@ -70,39 +81,136 @@ type
     Opponent: Byte;                  { club number; the opponent's entry for the week names this club }
     Venue: Byte;                     { low nibble 0 away, 1 home; high nibble 4 once played }
   end;
+  PFixture = ^TFixture;
   TClubFixtures = array[1..WeekCount] of TFixture;
   TClubResults = array[1..WeekCount] of Byte;     { goals for in the low nibble, against in the high }
 
+  TManagerTarget = packed record     { 3 bytes: what a manager started with, 01EE:29CE }
+    Value: Byte;
+    Weeks: Byte;                     { up to 20 }
+    Week: Byte;                      { when he came }
+  end;
+  { The switches of the scout screen by its line: 1..8 price, 9..22 position, 23..28 age, 29 search,
+    30, 31 hardness, 32, 33 confidence, 34, 35 fitness, 36, 37 nation. }
+  TScoutLines = array[1..37] of Byte;
+
   TGameState = packed record         { 247 bytes }
     Week: Byte;                      { weeks played }
-    Unknown01: Byte;
+    Season: Byte;                    { the year shown is LeagueYear + Season - 2, 0005:1267 }
     Unknown02: Byte;
-    Unknown03: Byte;
+    ManagerCount: Byte;              { 1 or 2 human managers }
     ActiveManager: Byte;             { 1 or 2 }
     ManagerStaff: array[1..2] of Word;            { staff numbers }
-    Unknown09: array[0..78] of Byte;
-    SecondSquad: array[1..2, 1..20] of Word;      { a manager's further player list }
-    ScoutSearch: array[1..2] of array[0..36] of Byte;
+    EuroFinalists: array[1..6] of Byte;           { clubs, two each for the cups 6, 7 and 8 }
+    CupFinalists: array[1..4] of Byte;            { two each for the cups 3 and 4 }
+    ExtraPlaces: array[1..6] of Byte;             { places in ClubOrder the finalists move to, 06E4:1C24 }
+    JobOffers: array[1..2] of Byte;  { club that offers a manager a job; 0 = none, 0005:01EA }
+    Targets: array[1..2] of TManagerTarget;
+    Unknown21: array[0..14] of Byte;
+    { Current form, 01EE:1BCA: by division, consecutive wins, defeats, games without a win, without defeat. }
+    FormClubs: array[0..4, 1..4] of Byte;
+    FormGames: array[0..4, 1..4] of Byte;
+    SecondSquad: array[1..2] of TSquad;           { a manager's further player list }
+    ScoutSearch: array[1..2] of TScoutLines;
     WatchMatch: Boolean;
-    Options: array[1..4] of Boolean; { the other switches of the Game configuration menu }
+    Options: array[1..4] of Boolean; { sacking, auto save, friendlies, auto player select }
   end;
 
   TManager = packed record           { 94 bytes }
-    Unknown00: Word;
-    Money: array[1..23] of LongInt;  { 21 is the cash the main screen shows }
+    Unknown00: array[0..1] of Word;
+    { The lines of the cash flow screen, 1B51:384F. A week's money is collected in the first field of a
+      pair and moved to the second, the one shown, when the week closes, 06E4:0657. }
+    StaffSalaries: Word;
+    TVCoverage: LongInt;
+    RadioCoverage: LongInt;
+    Sponsorship: LongInt;
+    HandOut: LongInt;                { from the directors }
+    Sundries: LongInt;
+    Gate, GateShown: LongInt;
+    PrizeMoney, PrizeMoneyShown: LongInt;
+    PlayersSold, PlayersSoldShown: LongInt;
+    PlayersBought, PlayersBoughtShown: LongInt;
+    Contracts, ContractsShown: LongInt;
+    Interest: LongInt;
+    GroundMaintenance: LongInt;
+    PlayerSalaries: LongInt;
+    WinBonuses: LongInt;
+    Funds: LongInt;
+    TotalIn: LongInt;
+    TotalOut: LongInt;
   end;
 
   TStaff = packed record             { 4 bytes }
     Club: Byte;
-    Unknown01: Byte;
-    Unknown02: Byte;
+    LastClub: Byte;                  { 0 = none, 01EE:3098 }
+    Ability: Byte;                   { times a rate by Kind is the salary, 06E4:01DF }
     Kind: Byte;                      { 0 manager, 1 assistant, 2 physio, 3 scout, 4 chairman }
   end;
 
-  TClubForm = array[0..45] of Byte;
-  TSeasonRecord = array[0..58] of Byte;
-  TManagerLog = array[0..231] of Byte;
-  TManagerBlock = array[0..9017] of Byte;
+  TRecordGame = packed record        { 4 bytes }
+    Opponent: Byte;                  { 0 = none }
+    Division: Byte;
+    Score: Byte;                     { two nibbles }
+    Unknown03: Byte;
+  end;
+  TRecordPlayer = packed record      { 6 bytes }
+    Player: Word;
+    Count: Word;                     { 0 = none }
+    Initial: Char;
+    Position: Byte;
+  end;
+  { The lines of the club history screen, 06E4:1E98. In pairs, 0 is the most ever and 1 is now. }
+  TClubHistory = packed record       { 46 bytes }
+    Titles: array[0..4] of Byte;     { by division }
+    DomesticCups: array[0..1] of Byte;            { lost finals, wins }
+    EuropeanCups: array[0..1] of Byte;
+    MostPoints: Byte;
+    MostGoals: Word;
+    Wins: array[0..1] of Byte;       { consecutive }
+    Defeats: array[0..1] of Byte;
+    WithoutWin: array[0..1] of Byte;
+    WithoutDefeat: array[0..1] of Byte;
+    RecordWin: TRecordGame;
+    RecordDefeat: TRecordGame;
+    TopSeason: TRecordPlayer;        { goals in a season }
+    TopTotal: TRecordPlayer;         { goals }
+    MostGames: TRecordPlayer;
+  end;
+  { A manager's own season: one of the two in TSeasonRecord. }
+  TOwnSeason = packed record         { 9 bytes }
+    Division: ShortInt;
+    Place: Byte;
+    Club: Byte;                      { 0 = no club }
+    CupStages: array[3..8] of Byte;  { round reached by competition; 0 = did not play }
+  end;
+  { The honours of a finished season, as 0005:17DC shows them. Cups have the numbers of CompetitionNames. }
+  TSeasonRecord = packed record      { 59 bytes }
+    Finalists: array[3..8, 0..1] of Byte;         { clubs; 1 is the winner }
+    FinalColours: array[3..8, 0..1] of Byte;
+    TopThree: array[0..4, 1..3] of Byte;          { clubs by division; [0, 1] = 0: season not finished }
+    Year: Word;                      { of the league file, plus the season's number }
+    Own: array[1..2] of TOwnSeason;
+  end;
+  TWeekLog = packed record           { 4 bytes: a manager's game of a week }
+    Thousands: Byte;                 { an amount, Thousands * 1000 + Rest }
+    Rest: Word;
+    Club: Byte;
+  end;
+  TManagerLog = array[1..WeekCount] of TWeekLog;
+  TTransfer = packed record          { 18 bytes: a line of a manager's transfer history }
+    Initial: Char;
+    Player: Word;
+    Kind: ShortInt;                  { index of SaleWords }
+    Club: Byte;
+    Age: Byte;                       { below 15: not shown }
+    Position: Byte;
+    Price: LongInt;
+    Games: Word;
+    Goals: Word;                     { conceded, for a goalkeeper }
+    Season: Word;                    { 0 = empty line }
+    Week: Byte;
+  end;
+  TManagerBlock = array[0..500] of TTransfer;
   TClubName = string[15];
   TStaffName = string[10];
 
@@ -144,7 +252,7 @@ type
   TResults = array[1..ClubCount] of TClubResults;
   TGroupTables = array[1..8] of TTableRow;
   TSeasonRecords = array[1..30] of TSeasonRecord;
-  TClubForms = array[1..ClubCount] of TClubForm;
+  TClubHistories = array[1..ClubCount] of TClubHistory;
   TManagers = array[1..2] of TManager;
   TStaffTable = array[0..StaffCount] of TStaff;
   TStaffNames = array[0..StaffCount] of TStaffName;
@@ -168,6 +276,10 @@ implementation
 {$if SizeOf(TScorer) <> 3} {$fatal TScorer} {$endif}
 {$if SizeOf(TMarker) <> 15} {$fatal TMarker} {$endif}
 {$if SizeOf(TScreenPage) <> 4000} {$fatal TScreenPage} {$endif}
+{$if SizeOf(TClubHistory) <> 46} {$fatal TClubHistory} {$endif}
+{$if SizeOf(TSeasonRecord) <> 59} {$fatal TSeasonRecord} {$endif}
+{$if SizeOf(TManagerLog) <> 232} {$fatal TManagerLog} {$endif}
+{$if SizeOf(TManagerBlock) <> 9018} {$fatal TManagerBlock} {$endif}
 {$if SizeOf(TStaff) <> 4} {$fatal TStaff} {$endif}
 
 end.

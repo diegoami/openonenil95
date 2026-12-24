@@ -18,7 +18,7 @@ class Records(unittest.TestCase):
     def test_sizes_the_code_uses_as_strides(self):
         types = records.game_types()
         for name, size in dict(TPlayer=8, TPlayerRecord=15, TClub=62, TTableRow=12, TFixture=3, TClubFixtures=174,
-                               TClubResults=58, TGameState=247, TManager=94, TStaff=4, TClubForm=46,
+                               TClubResults=58, TGameState=247, TManager=94, TStaff=4, TClubHistory=46,
                                TMatchPlayer=25).items():
             self.assertEqual(types.size(("name", name.lower())), size, name)
         self.assertEqual({f: at for f, at, _ in types.layout("TClub")}["Division"], 0x37)

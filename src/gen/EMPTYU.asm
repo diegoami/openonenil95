@@ -7,9 +7,9 @@ cpu 386
 segment EMPTYU align=16 class=GAME use16
 global EMPTYU_BASE
 EMPTYU_BASE:
-global EMPTYU_0000
+global EmptyUnit
 
-EMPTYU_0000:
+EmptyUnit:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
     leave                                       ; 0003

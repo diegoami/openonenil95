@@ -4,76 +4,76 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern FINANCE_0000
-extern FINANCE_01DF
-extern FINANCE_067E
-extern FINANCE_0AD1
-extern FINANCE_0E75
-extern FINANCE_106A
-extern FINANCE_1384
-extern FINANCE_15E2
-extern FINANCE_1615
-extern FINANCE_1B31
-extern FINANCE_26C3
-extern FINANCE_2B01
-extern FINANCE_2CEA
-extern FINANCE_2DC6
-extern FINANCE_3082
-extern FINANCE_32E3
-extern FINANCE_342F
-extern FINANCE_3A1D
-extern FINANCE_3B6B
-extern MATCH_95B3
-extern MATCH_AD43
-extern MATCH_C0A3
-extern MATCH_EAB0
+extern ReadPageKey
+extern StaffSalary
+extern CloseWeek
+extern DrawDomesticCup
+extern StartFixtures
+extern NextCupWeek
+extern DrawEuropeanCup
+extern ShowWeekGames
+extern ShowTwoWeeks
+extern ShowCup
+extern RecordSeason
+extern StartNewOrder
+extern SignPlayer
+extern RemovePlayer
+extern AskAboutPlayer
+extern AgePlayers
+extern RaisePrice
+extern SellListed
+extern OfferTrialContract
+extern DrawPlayerPanel
+extern ShowSkills
+extern MakeContract
+extern PlayGames
 extern RecoverIdleClubs
 extern StepSecondSquad
-extern COMPET_0000
-extern COMPET_0DDA
-extern COMPET_0E02
-extern COMPET_0E43
-extern COMPET_0E9B
-extern COMPET_0F7E
-extern COMPET_15DD
-extern COMPET_16F8
-extern COMPET_1AEE
-extern COMPET_1CDE
-extern COMPET_1DF0
-extern COMPET_1E54
-extern COMPET_1F51
-extern COMPET_25BB
-extern COMPET_261D
-extern COMPET_29DC
-extern COMPET_34DB
-extern COMPET_3615
-extern COMPET_36EA
-extern COMPET_37D5
-extern COMPET_3CCD
-extern COMPET_3F79
-extern COMPET_443C
-extern COMPET_449D
-extern COMPET_45F4
-extern COMPET_47BD
-extern COMPET_4937
-extern COMPET_4D6C
-extern COMPET_5BAF
-extern COMPET_5BEA
-extern COMPET_5C3C
-extern COMPET_5D08
-extern COMPET_61C5
-extern COMPET_6291
-extern COMPET_6388
-extern COMPET_6498
-extern COMPET_66FE
-extern COMPET_682C
-extern COMPET_6BAC
-extern COMPET_6DB5
-extern COMPET_6EC0
-extern COMPET_70A5
-extern COMPET_785F
-extern COMPET_78D2
-extern COMPET_7AA4
+extern NationRating
+extern IsManaged
+extern ClubColour
+extern DrawClubName
+extern DrawClubRight
+extern DrawMoney
+extern DrawGame
+extern IsGroupWeek
+extern InLeagueNation
+extern DrawStaffRating
+extern DrawStaffRight
+extern DrawStaffName
+extern DrawListedPlayer
+extern Strength
+extern ClubTarget
+extern GrowGrounds
+extern StartingFunds
+extern IsOverdrawn
+extern SettleDebt
+extern IsMoneyRefused
+extern ArrangeFriendlies
+extern SetUpLeague
+extern PlayerName
+extern AddToList
+extern FindTopScorers
+extern PriceOf
+extern SkillGuess
+extern Hardness
+extern SquadSlot
+extern FreeSlot
+extern IsSquadFull
+extern HasEnoughPlayers
+extern SetUpPlayers
+extern AddTransfer
+extern CheckRecords
+extern SetContract
+extern DropPlayer
+extern LeaveSquad
+extern WouldEmploy
+extern EverySixthWeek
+extern ShowHonours
+extern EveryNinthWeek
+extern PrepareResults
+extern SaveSeason
+extern IsTooGood
 extern ShowHangOn
 extern ReportIf
 extern ShowMoreMarks
@@ -106,38 +106,37 @@ extern SYSTEM_0E1F
 extern System_Randomize
 extern SYSTEM_1986
 extern StaffScopeNames
-extern g_0120
-extern g_0122
-extern g_0124
-extern g_0126
-extern g_014C
-extern g_0172
-extern g_0198
-extern g_01BE
-extern g_01E3
-extern g_01E4
-extern g_01E8
-extern g_01EA
-extern g_0210
-extern g_0212
-extern g_0214
-extern g_021A
-extern g_0222
-extern g_0232
-extern g_0252
-extern g_0272
-extern g_027C
-extern g_027E
-extern g_027F
-extern g_0280
+extern OtherManager
+extern ScoutMarks
+extern ScoutColours
+extern ScoutRows
+extern ScoutLeft
+extern ScoutRight
+extern ScoutColumns
+extern ScoutWidths
+extern ScoutLine
+extern AgeLimits
+extern ManagerBeside
+extern MoveRows
+extern MoveColumns
+extern SupportBase
+extern RatingSteps
+extern RaisedPlaces
+extern LoweredPlaces
+extern FirstStaff
+extern StaffTop
+extern StaffLine
+extern StaffKind
+extern StaffBefore
 extern StaffGroupTitles
-extern g_02AE
-extern g_02B6
-extern g_02BC
-extern g_02BE
-extern g_02CA
-extern g_02D4
-extern g_037E
+extern StaffSwapPlaces
+extern FirstEuropeanCups
+extern DivisionFirst
+extern GroupTableRows
+extern CupPageWeeks
+extern CupPageCups
+extern FirstRoundWeeks
+extern SkillsLine
 extern Screen_145E
 extern Screen_1468
 extern Screen_171E
@@ -166,23 +165,23 @@ extern Screen_6CC2
 extern Screen_7204
 extern Screen_76E6
 extern Screen_7766
-extern g_8606
+extern ArchiveOpen
 extern PositionColours
 extern g_8716
 extern PositionNames
 extern WeekLabels
 extern g_93F8
-extern g_9A2A
+extern OtherPlayerView
 extern NationNames
-extern g_A23C
-extern g_A262
+extern DivisionColours
+extern SquadLimits
 extern g_A26A
-extern g_A338
-extern ManOfTheMatch
-extern g_D1DC
-extern g_D4FC
+extern DownUp
+extern MenOfTheMatch
+extern TransferList
+extern Entrants
 extern TopScorers
-extern g_D686
+extern TransferCount
 extern PlayerNations
 extern ClubNames
 extern ClubNations
@@ -194,9 +193,9 @@ extern Fixtures
 extern GameState
 extern ClubOrder
 extern ClubFormations
-extern g_D936
-extern g_DCA6
-extern g_DCAE
+extern Support
+extern GroupClubs
+extern GroupOrder
 extern GroupTables
 extern ManagerClubs
 extern Managers
@@ -214,21 +213,95 @@ extern LastKey
 segment SEASON align=16 class=GAME use16
 global SEASON_BASE
 SEASON_BASE:
-global SEASON_0EA4
-global SEASON_0F98
-global SEASON_1569
-global SEASON_1D7A
-global SEASON_27E1
-global SEASON_3524
-global SEASON_38C0
-global SEASON_3CDA
-global SEASON_3EE3
-global SEASON_4743
-global SEASON_48DB
-global SEASON_49EE
-global SEASON_4CD8
+global StepContracts
+global ListForSale
+global SortList
+global AddSquad
+global FillMarket
+global DrawList
+global RefusesToJoin
+global RaisedPrice
+global TryToBuy
+global MakeOffer
+global BuyPlayer
+global ShowList
+global RefillMarket
+global ShowTransferMarket
+global ShowSquad
+global FitsNation
+global FitsAge
+global FitsHardness
+global FitsConfidence
+global FitsFitness
+global FitsPrice
+global FitsSearch
+global SearchPlayers
+global UseScout
+global KeepBest
+global DrawLeagueStatistics
+global DrawTopScorers
+global ShowStatistics
+global SetDivision
+global ShowMoves
+global SetDivisions
+global SortByRating
+global RankClubs
+global StepSupport
+global PromoteAssistant
+global ReviewStaff
+global AddRating
+global RateClubs
+global StartAtClub
+global StaffColour
+global SackManager
+global JudgeManager
+global ShowSuccess
+global ChooseFeeders
+global StartSeason
+global SigningCost
+global ReleaseStaff
+global EngageStaff
+global FindFreeStaff
+global FillStaffList
+global DrawStaff
+global HireStaff
+global SackStaff
+global NextStaffKind
+global PreviousStaffKind
+global DrawStaffList
+global ShowNewStaff
+global FindEmployer
+global LeaveClub
+global SwapStaff
+global SwapStaffAmongClubs
+global TakeJob
+global DrawJobScreen
+global TellAboutJob
+global AskAboutJob
+global OfferJobs
+global CreateStaffKind
+global CreateStaff
+global SetUpNewGame
+global DrawLeagueWeek
+global ShowLeagueResults
+global SortGroup
+global SortGroupTies
+global SortGroups
+global SortTable
+global SortTableTies
+global SortTables
+global DrawTableRow
+global DrawTable
+global ShowLeagueTables
+global DrawGroupTable
+global ShowGroupTables
+global ShowCupResults
+global DrawClubList
+global DrawEuropeanRound
+global ShowWeekResults
+global PlayWeek
 
-SEASON_0000:
+StepContracts:
     enter 0xA, 0                                ; 0000
     mov word [byte bp-0x2], strict word 0x1     ; 0004
     jmp short SEASON_000E                       ; 0009
@@ -292,7 +365,7 @@ SEASON_0092:
     inc ax                                      ; 0094
     RR mov, di, ax                              ; 0095
     shl di, 0x1                                 ; 0097
-    mov dx, word [word di+ManOfTheMatch]        ; 0099
+    mov dx, word [word di+MenOfTheMatch-2]      ; 0099
     mov ax, word [byte bp-0x2]                  ; 009D
     shl ax, 0x1                                 ; 00A0
     les di, [byte bp+0x6]                       ; 00A2
@@ -308,7 +381,7 @@ SEASON_0092:
     les di, [byte bp+0x6]                       ; 00BE
     RR add, di, ax                              ; 00C1
     push word [es:byte di-0x2]                  ; 00C3
-    call far COMPET_449D                        ; 00C7
+    call far AddToList                          ; 00C7
 SEASON_00CC:
     les di, [byte bp-0x6]                       ; 00CC
     cmp byte [es:byte di+TPlayerRecord.ContractWeeks], 0x0; 00CF
@@ -329,7 +402,7 @@ SEASON_00D9:
     les di, [byte bp+0x6]                       ; 00F3
     RR add, di, ax                              ; 00F6
     push word [es:byte di-0x2]                  ; 00F8
-    call far FINANCE_3082                       ; 00FC
+    call far AskAboutPlayer                     ; 00FC
     or al, al                                   ; 0101
     je short SEASON_011C                        ; 0103
     mov ax, word [byte bp-0x2]                  ; 0105
@@ -339,7 +412,7 @@ SEASON_00D9:
     push word [es:byte di-0x2]                  ; 010F
     push strict byte 0x0                        ; 0113
     push strict byte 0x0                        ; 0115
-    call far MATCH_C0A3                         ; 0117
+    call far MakeContract                       ; 0117
 SEASON_011C:
     jmp near SEASON_01A5                        ; 011C
 SEASON_011F:
@@ -354,14 +427,14 @@ SEASON_011F:
     les di, [byte bp+0x6]                       ; 0138
     RR add, di, ax                              ; 013B
     push word [es:byte di-0x2]                  ; 013D
-    call far FINANCE_3B6B                       ; 0141
+    call far OfferTrialContract                 ; 0141
     or al, al                                   ; 0146
     jne short SEASON_0178                       ; 0148
     les di, [byte bp+0x6]                       ; 014A
     push es                                     ; 014D
     push di                                     ; 014E
     push word [byte bp-0x2]                     ; 014F
-    call far COMPET_66FE                        ; 0152
+    call far DropPlayer                         ; 0152
     les di, [GameState]                         ; 0157
     mov al, byte [es:byte di+TGameState.ActiveManager]; 015B
     xor ah, ah                                  ; 015F
@@ -384,7 +457,7 @@ SEASON_0178:
     push word [es:byte di-0x2]                  ; 018C
     push strict byte 0x0                        ; 0190
     push strict byte 0x0                        ; 0192
-    call far MATCH_C0A3                         ; 0194
+    call far MakeContract                       ; 0194
     or al, al                                   ; 0199
     jne short SEASON_01A5                       ; 019B
     les di, [byte bp-0x6]                       ; 019D
@@ -397,7 +470,7 @@ SEASON_01AE:
     leave                                       ; 01AE
     ret 0x6                                     ; 01AF
 
-SEASON_01B2:
+ListForSale:
     enter 0xBE, 0                               ; 01B2
     lea di, [word bp+0xFF4A]                    ; 01B6
     push ss                                     ; 01BA
@@ -414,9 +487,9 @@ SEASON_01B2:
     RR mov, di, ax                              ; 01D7
     mov byte [word bp+di+0xFF4A], 0x0           ; 01D9
     xor ax, ax                                  ; 01DE
-    mov word [g_D686], ax                       ; 01E0
+    mov word [TransferCount], ax                ; 01E0
     les di, [GameState]                         ; 01E3
-    mov al, byte [es:byte di+TGameState.Unknown03]; 01E7
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 01E7
     xor ah, ah                                  ; 01EB
     mov word [word bp+0xFF48], ax               ; 01ED
     mov ax, 0x1                                 ; 01F1
@@ -435,12 +508,12 @@ SEASON_0202:
     mov byte [es:byte di+TGameState.ActiveManager], al; 0213
     mov di, word [byte bp-0x2]                  ; 0217
     shl di, 0x1                                 ; 021A
-    cmp word [word di+ManOfTheMatch], strict byte 0x0; 021C
+    cmp word [word di+MenOfTheMatch-2], strict byte 0x0; 021C
     je short SEASON_0231                        ; 0221
     mov di, word [byte bp-0x2]                  ; 0223
     shl di, 0x1                                 ; 0226
-    push word [word di+ManOfTheMatch]           ; 0228
-    call far COMPET_449D                        ; 022C
+    push word [word di+MenOfTheMatch-2]         ; 0228
+    call far AddToList                          ; 022C
 SEASON_0231:
     mov di, word [byte bp-0x2]                  ; 0231
     mov al, byte [word di+ManagerClubs-1]       ; 0234
@@ -452,7 +525,7 @@ SEASON_0231:
     push es                                     ; 0247
     push di                                     ; 0248
     push bp                                     ; 0249
-    call near SEASON_0000                       ; 024A
+    call near StepContracts                     ; 024A
     imul ax, word [byte bp-0x2], strict byte 0x28; 024D
     les di, [GameState]                         ; 0251
     RR add, di, ax                              ; 0255
@@ -460,7 +533,7 @@ SEASON_0231:
     push es                                     ; 025B
     push di                                     ; 025C
     push bp                                     ; 025D
-    call near SEASON_0000                       ; 025E
+    call near StepContracts                     ; 025E
 SEASON_0261:
     mov ax, word [byte bp-0x2]                  ; 0261
     cmp ax, word [word bp+0xFF48]               ; 0264
@@ -543,7 +616,7 @@ SEASON_0325:
     les di, [word bp+0xFF46]                    ; 032E
     RR add, di, ax                              ; 0332
     push word [es:byte di-0x2]                  ; 0334
-    call far COMPET_449D                        ; 0338
+    call far AddToList                          ; 0338
 SEASON_033D:
     les di, [word bp+0xFF42]                    ; 033D
     cmp byte [es:byte di+TPlayerRecord.ContractWeeks], 0x0; 0341
@@ -567,7 +640,7 @@ SEASON_033D:
     mov al, byte [word di+ClubOrder-1]          ; 0379
     xor ah, ah                                  ; 037D
     push ax                                     ; 037F
-    call far COMPET_7AA4                        ; 0380
+    call far IsTooGood                          ; 0380
     or al, al                                   ; 0385
     je short SEASON_0394                        ; 0387
 SEASON_0389:
@@ -580,7 +653,7 @@ SEASON_0394:
     les di, [word bp+0xFF46]                    ; 0399
     RR add, di, ax                              ; 039D
     push word [es:byte di-0x2]                  ; 039F
-    call far COMPET_6498                        ; 03A3
+    call far SetContract                        ; 03A3
 SEASON_03A8:
     cmp word [byte bp-0x4], strict byte 0x14    ; 03A8
     je short SEASON_03B1                        ; 03AC
@@ -593,7 +666,7 @@ SEASON_03BB:
     leave                                       ; 03BB
     ret                                         ; 03BC
 
-SEASON_03BD:
+SortList:
     enter 0x8, 0                                ; 03BD
     mov ax, word [byte bp+0x8]                  ; 03C1
     mov word [byte bp-0x2], ax                  ; 03C4
@@ -604,7 +677,7 @@ SEASON_03BD:
     shr ax, 0x1                                 ; 03D3
     RR mov, di, ax                              ; 03D5
     shl di, 0x1                                 ; 03D7
-    mov ax, word [word di+g_D1DC-2]             ; 03D9
+    mov ax, word [word di+TransferList-2]       ; 03D9
     shl ax, 0x3                                 ; 03DD
     les di, [Players]                           ; 03E0
     RR add, di, ax                              ; 03E4
@@ -614,7 +687,7 @@ SEASON_03BD:
 SEASON_03EF:
     mov di, word [byte bp-0x2]                  ; 03EF
     shl di, 0x1                                 ; 03F2
-    mov ax, word [word di+g_D1DC-2]             ; 03F4
+    mov ax, word [word di+TransferList-2]       ; 03F4
     shl ax, 0x3                                 ; 03F8
     les di, [Players]                           ; 03FB
     RR add, di, ax                              ; 03FF
@@ -627,7 +700,7 @@ SEASON_03EF:
 SEASON_0411:
     mov di, word [byte bp-0x4]                  ; 0411
     shl di, 0x1                                 ; 0414
-    mov ax, word [word di+g_D1DC-2]             ; 0416
+    mov ax, word [word di+TransferList-2]       ; 0416
     shl ax, 0x3                                 ; 041A
     les di, [Players]                           ; 041D
     RR add, di, ax                              ; 0421
@@ -643,18 +716,18 @@ SEASON_0433:
     ja short SEASON_046B                        ; 0439
     mov di, word [byte bp-0x2]                  ; 043B
     shl di, 0x1                                 ; 043E
-    mov ax, word [word di+g_D1DC-2]             ; 0440
+    mov ax, word [word di+TransferList-2]       ; 0440
     mov word [byte bp-0x6], ax                  ; 0444
     mov di, word [byte bp-0x4]                  ; 0447
     shl di, 0x1                                 ; 044A
-    mov ax, word [word di+g_D1DC-2]             ; 044C
+    mov ax, word [word di+TransferList-2]       ; 044C
     mov di, word [byte bp-0x2]                  ; 0450
     shl di, 0x1                                 ; 0453
-    mov word [word di+g_D1DC-2], ax             ; 0455
+    mov word [word di+TransferList-2], ax       ; 0455
     mov ax, word [byte bp-0x6]                  ; 0459
     mov di, word [byte bp-0x4]                  ; 045C
     shl di, 0x1                                 ; 045F
-    mov word [word di+g_D1DC-2], ax             ; 0461
+    mov word [word di+TransferList-2], ax       ; 0461
     inc word [byte bp-0x2]                      ; 0465
     dec word [byte bp-0x4]                      ; 0468
 SEASON_046B:
@@ -670,7 +743,7 @@ SEASON_0476:
     push word [byte bp-0x4]                     ; 0481
     mov di, word [byte bp+0x4]                  ; 0484
     push di                                     ; 0487
-    call near SEASON_03BD                       ; 0488
+    call near SortList                          ; 0488
 SEASON_048B:
     mov ax, word [byte bp-0x2]                  ; 048B
     cmp ax, word [byte bp+0x6]                  ; 048E
@@ -679,12 +752,12 @@ SEASON_048B:
     push word [byte bp+0x6]                     ; 0496
     mov di, word [byte bp+0x4]                  ; 0499
     push di                                     ; 049C
-    call near SEASON_03BD                       ; 049D
+    call near SortList                          ; 049D
 SEASON_04A0:
     leave                                       ; 04A0
     ret 0x6                                     ; 04A1
 
-SEASON_04A4:
+AddSquad:
     enter 0x4, 0                                ; 04A4
     les di, [GameState]                         ; 04A8
     mov al, byte [es:byte di+TGameState.ActiveManager]; 04AC
@@ -752,7 +825,7 @@ SEASON_0552:
     les di, [byte bp+0x6]                       ; 0557
     RR add, di, ax                              ; 055A
     push word [es:byte di-0x2]                  ; 055C
-    call far COMPET_449D                        ; 0560
+    call far AddToList                          ; 0560
 SEASON_0565:
     cmp word [byte bp-0x2], strict byte 0x14    ; 0565
     je short SEASON_056E                        ; 0569
@@ -761,12 +834,12 @@ SEASON_056E:
     leave                                       ; 056E
     ret 0x6                                     ; 056F
 
-SEASON_0572:
+FillMarket:
     enter 0x6, 0                                ; 0572
     xor ax, ax                                  ; 0576
-    mov word [g_D686], ax                       ; 0578
+    mov word [TransferCount], ax                ; 0578
     xor ax, ax                                  ; 057B
-    mov word [g_D1DC], ax                       ; 057D
+    mov word [TransferList], ax                 ; 057D
     mov word [byte bp-0x2], strict word 0x1     ; 0580
     jmp short SEASON_058A                       ; 0585
 SEASON_0587:
@@ -801,7 +874,7 @@ SEASON_05AE:
     push es                                     ; 05C9
     push di                                     ; 05CA
     push bp                                     ; 05CB
-    call near SEASON_04A4                       ; 05CC
+    call near AddSquad                          ; 05CC
     mov di, word [byte bp-0x2]                  ; 05CF
     mov al, byte [word di+ClubOrder-1]          ; 05D2
     cmp al, byte [ManagerClubs]                 ; 05D6
@@ -811,7 +884,7 @@ SEASON_05AE:
     push es                                     ; 05E4
     push di                                     ; 05E5
     push bp                                     ; 05E6
-    call near SEASON_04A4                       ; 05E7
+    call near AddSquad                          ; 05E7
     jmp short SEASON_0607                       ; 05EA
 SEASON_05EC:
     mov di, word [byte bp-0x2]                  ; 05EC
@@ -823,23 +896,23 @@ SEASON_05EC:
     push es                                     ; 0601
     push di                                     ; 0602
     push bp                                     ; 0603
-    call near SEASON_04A4                       ; 0604
+    call near AddSquad                          ; 0604
 SEASON_0607:
     cmp word [byte bp-0x2], strict word 0xB0    ; 0607
     je short SEASON_0611                        ; 060C
     jmp near SEASON_0587                        ; 060E
 SEASON_0611:
-    cmp word [g_D686], strict byte 0x1          ; 0611
+    cmp word [TransferCount], strict byte 0x1   ; 0611
     jbe short SEASON_0622                       ; 0616
     push strict byte 0x1                        ; 0618
-    push word [g_D686]                          ; 061A
+    push word [TransferCount]                   ; 061A
     push bp                                     ; 061E
-    call near SEASON_03BD                       ; 061F
+    call near SortList                          ; 061F
 SEASON_0622:
     leave                                       ; 0622
     ret 0x2                                     ; 0623
 
-SEASON_0626:
+DrawList:
     enter 0x6, 0                                ; 0626
     mov word [byte bp-0x4], strict word 0x4     ; 062A
     mov di, Screen_317C                         ; 062F
@@ -874,14 +947,14 @@ SEASON_0674:
     inc word [byte bp-0x2]                      ; 0674
 SEASON_0677:
     mov ax, word [byte bp-0x2]                  ; 0677
-    cmp ax, word [g_D686]                       ; 067A
+    cmp ax, word [TransferCount]                ; 067A
     ja short SEASON_0696                        ; 067E
     mov di, word [byte bp-0x2]                  ; 0680
     shl di, 0x1                                 ; 0683
-    push word [word di+g_D1DC-2]                ; 0685
+    push word [word di+TransferList-2]          ; 0685
     push word [byte bp-0x4]                     ; 0689
     push strict byte 0x3C                       ; 068C
-    call far COMPET_1F51                        ; 068E
+    call far DrawListedPlayer                   ; 068E
     inc word [byte bp-0x4]                      ; 0693
 SEASON_0696:
     mov ax, word [byte bp-0x2]                  ; 0696
@@ -891,7 +964,7 @@ SEASON_069E:
     leave                                       ; 069E
     ret 0x4                                     ; 069F
 
-SEASON_06A2:
+RefusesToJoin:
     enter 0x6, 0                                ; 06A2
     mov ax, word [byte bp+0x4]                  ; 06A6
     shl ax, 0x3                                 ; 06A9
@@ -902,7 +975,7 @@ SEASON_06A2:
     mov al, byte [es:di]                        ; 06B8
     xor ah, ah                                  ; 06BB
     push ax                                     ; 06BD
-    call far COMPET_0DDA                        ; 06BE
+    call far IsManaged                          ; 06BE
     or al, al                                   ; 06C3
     jne short SEASON_06FC                       ; 06C5
     les di, [byte bp-0x6]                       ; 06C7
@@ -914,7 +987,7 @@ SEASON_06A2:
     mov al, byte [es:byte di+TClub.Division-TClub_size]; 06D8
     cbw                                         ; 06DC
     RR mov, di, ax                              ; 06DD
-    mov dl, byte [word di+g_A262]               ; 06DF
+    mov dl, byte [word di+SquadLimits]          ; 06DF
     les di, [byte bp-0x6]                       ; 06E3
     mov al, byte [es:di]                        ; 06E6
     xor ah, ah                                  ; 06E9
@@ -935,7 +1008,7 @@ SEASON_0702:
     leave                                       ; 0708
     ret 0x2                                     ; 0709
 
-SEASON_070C:
+RaisedPrice:
     enter 0x10, 0                               ; 070C
     mov ax, word [byte bp+0x6]                  ; 0710
     shl ax, 0x3                                 ; 0713
@@ -948,19 +1021,19 @@ SEASON_070C:
     RR add, di, ax                              ; 072A
     add di, strict word 0xFFC2                  ; 072C
     les di, [byte bp-0xC]                       ; 0730
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 0733
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 0733
     xor ah, ah                                  ; 0737
     mov word [byte bp-0x6], ax                  ; 0739
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 073C
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 073C
     xor ah, ah                                  ; 0740
     mov word [byte bp-0x8], ax                  ; 0742
     push word [byte bp+0x4]                     ; 0745
-    call far COMPET_25BB                        ; 0748
+    call far Strength                           ; 0748
     cwd                                         ; 074D
     push dx                                     ; 074E
     push ax                                     ; 074F
     les di, [byte bp-0xC]                       ; 0750
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 0753
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 0753
     xor ah, ah                                  ; 0757
     add ax, strict word 0xFFB0                  ; 0759
     cwd                                         ; 075C
@@ -983,18 +1056,18 @@ SEASON_070C:
     push ax                                     ; 077E
     call far STUDIO_04FA                        ; 077F
     les di, [byte bp-0xC]                       ; 0784
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 0787
+    mov byte [es:byte di+TPlayer.Skill], al     ; 0787
     push word [byte bp+0x6]                     ; 078B
-    call far COMPET_4937                        ; 078E
+    call far SkillGuess                         ; 078E
     les di, [byte bp-0xC]                       ; 0793
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 0796
+    mov byte [es:byte di+TPlayer.Skill], al     ; 0796
     push word [byte bp+0x6]                     ; 079A
-    call far COMPET_47BD                        ; 079D
+    call far PriceOf                            ; 079D
     mov word [byte bp-0x4], ax                  ; 07A2
     mov word [byte bp-0x2], dx                  ; 07A5
     mov al, byte [byte bp-0x6]                  ; 07A8
     les di, [byte bp-0xC]                       ; 07AB
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 07AE
+    mov byte [es:byte di+TPlayer.Skill], al     ; 07AE
     mov ax, word [byte bp-0x4]                  ; 07B2
     mov dx, word [byte bp-0x2]                  ; 07B5
     leave                                       ; 07B8
@@ -1002,7 +1075,7 @@ SEASON_070C:
 SEASON_07BC:
     db 0x0F,'Do you accept, '  ; 07BC
 
-SEASON_07CC:
+TryToBuy:
     enter 0x10C, 0                              ; 07CC
     mov di, word [byte bp+0x4]                  ; 07D0
     mov ax, word [ss:byte di+0x4]               ; 07D3
@@ -1015,7 +1088,7 @@ SEASON_07CC:
     mov al, byte [es:byte di+TGameState.ActiveManager]; 07EA
     xor ah, ah                                  ; 07EE
     RR mov, di, ax                              ; 07F0
-    mov al, byte [word di+g_0120-1]             ; 07F2
+    mov al, byte [word di+OtherManager-1]       ; 07F2
     xor ah, ah                                  ; 07F6
     mov word [byte bp-0x4], ax                  ; 07F8
     les di, [byte bp-0xC]                       ; 07FB
@@ -1077,7 +1150,7 @@ SEASON_087F:
     push word [ss:byte di+0x4]                  ; 0882
     push word [ss:byte di-0x6]                  ; 0886
     push word [ss:byte di-0x8]                  ; 088A
-    call far MATCH_C0A3                         ; 088E
+    call far MakeContract                       ; 088E
     mov byte [byte bp-0x2], al                  ; 0893
     mov di, word [byte bp+0x4]                  ; 0896
     mov byte [ss:byte di-0x9], 0x1              ; 0899
@@ -1112,7 +1185,7 @@ SEASON_08A7:
     mov al, byte [es:di]                        ; 08E9
     xor ah, ah                                  ; 08EC
     push ax                                     ; 08EE
-    call far COMPET_6388                        ; 08EF
+    call far CheckRecords                       ; 08EF
     mov di, word [byte bp+0x4]                  ; 08F4
     mov cx, word [ss:byte di-0x8]               ; 08F7
     mov bx, word [ss:byte di-0x6]               ; 08FB
@@ -1122,8 +1195,8 @@ SEASON_08A7:
     imul ax, ax, strict byte 0x5E               ; 0909
     les di, [Managers]                          ; 090C
     RR add, di, ax                              ; 0910
-    add word [es:byte di+TManager.Money+48-TManager_size], cx; 0912
-    adc word [es:byte di+TManager.Money+50-TManager_size], bx; 0916
+    add word [es:byte di+TManager.PlayersBought-TManager_size], cx; 0912
+    adc word [es:byte di+TManager.PlayersBought+2-TManager_size], bx; 0916
     mov di, word [byte bp+0x4]                  ; 091A
     mov cx, word [ss:byte di-0x8]               ; 091D
     mov bx, word [ss:byte di-0x6]               ; 0921
@@ -1143,8 +1216,8 @@ SEASON_08A7:
     imul ax, word [byte bp-0x4], strict byte 0x5E; 0954
     les di, [Managers]                          ; 0958
     RR add, di, ax                              ; 095C
-    add word [es:byte di+TManager.Money+40-TManager_size], cx; 095E
-    adc word [es:byte di+TManager.Money+42-TManager_size], bx; 0962
+    add word [es:byte di+TManager.PlayersSold-TManager_size], cx; 095E
+    adc word [es:byte di+TManager.PlayersSold+2-TManager_size], bx; 0962
     mov di, word [byte bp+0x4]                  ; 0966
     push word [ss:byte di+0x4]                  ; 0969
     mov di, word [byte bp-0x4]                  ; 096D
@@ -1159,7 +1232,7 @@ SEASON_08A7:
     mov al, byte [word di+ManagerClubs-1]       ; 0986
     xor ah, ah                                  ; 098A
     push ax                                     ; 098C
-    call far COMPET_6291                        ; 098D
+    call far AddTransfer                        ; 098D
     mov di, word [byte bp+0x4]                  ; 0992
     mov cx, word [ss:byte di-0x8]               ; 0995
     mov bx, word [ss:byte di-0x6]               ; 0999
@@ -1182,7 +1255,7 @@ SEASON_09B2:
     add di, strict word 0xFFC2                  ; 09D1
     push es                                     ; 09D5
     push di                                     ; 09D6
-    call far COMPET_5BEA                        ; 09D7
+    call far FreeSlot                           ; 09D7
     or ax, ax                                   ; 09DC
     jbe short SEASON_0A17                       ; 09DE
     mov di, word [byte bp+0x4]                  ; 09E0
@@ -1194,7 +1267,7 @@ SEASON_09B2:
     add di, strict word 0xFFC2                  ; 09F4
     push es                                     ; 09F8
     push di                                     ; 09F9
-    call far COMPET_5BEA                        ; 09FA
+    call far FreeSlot                           ; 09FA
     push ax                                     ; 09FF
     imul ax, word [byte bp-0x8], strict byte 0x3E; 0A00
     les di, [Clubs]                             ; 0A04
@@ -1202,7 +1275,7 @@ SEASON_09B2:
     add di, strict word 0xFFC2                  ; 0A0A
     push es                                     ; 0A0E
     push di                                     ; 0A0F
-    call far FINANCE_2CEA                       ; 0A10
+    call far SignPlayer                         ; 0A10
     jmp short SEASON_0A5E                       ; 0A15
 SEASON_0A17:
     mov di, word [byte bp+0x4]                  ; 0A17
@@ -1217,7 +1290,7 @@ SEASON_0A17:
     add di, strict word 0x30                    ; 0A34
     push es                                     ; 0A38
     push di                                     ; 0A39
-    call far COMPET_5BEA                        ; 0A3A
+    call far FreeSlot                           ; 0A3A
     push ax                                     ; 0A3F
     les di, [GameState]                         ; 0A40
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0A44
@@ -1228,14 +1301,14 @@ SEASON_0A17:
     add di, strict word 0x30                    ; 0A53
     push es                                     ; 0A57
     push di                                     ; 0A58
-    call far FINANCE_2CEA                       ; 0A59
+    call far SignPlayer                         ; 0A59
 SEASON_0A5E:
     cmp word [byte bp-0x4], strict byte 0x0     ; 0A5E
     jne short SEASON_0A76                       ; 0A62
     mov di, word [byte bp+0x4]                  ; 0A64
     push word [ss:byte di+0x4]                  ; 0A67
     push word [byte bp-0x6]                     ; 0A6B
-    call far FINANCE_2DC6                       ; 0A6E
+    call far RemovePlayer                       ; 0A6E
     jmp near SEASON_0B12                        ; 0A73
 SEASON_0A76:
     mov di, word [byte bp-0x4]                  ; 0A76
@@ -1252,7 +1325,7 @@ SEASON_0A76:
     les di, [byte bp-0x10]                      ; 0A99
     push es                                     ; 0A9C
     push di                                     ; 0A9D
-    call far COMPET_5BAF                        ; 0A9E
+    call far SquadSlot                          ; 0A9E
     or ax, ax                                   ; 0AA3
     je short SEASON_0AC7                        ; 0AA5
     mov di, word [byte bp+0x4]                  ; 0AA7
@@ -1260,7 +1333,7 @@ SEASON_0A76:
     les di, [byte bp-0x10]                      ; 0AAE
     push es                                     ; 0AB1
     push di                                     ; 0AB2
-    call far COMPET_5BAF                        ; 0AB3
+    call far SquadSlot                          ; 0AB3
     shl ax, 0x1                                 ; 0AB8
     les di, [byte bp-0x10]                      ; 0ABA
     RR add, di, ax                              ; 0ABD
@@ -1279,7 +1352,7 @@ SEASON_0AC7:
     add di, strict word 0x30                    ; 0AE1
     push es                                     ; 0AE5
     push di                                     ; 0AE6
-    call far COMPET_5BAF                        ; 0AE7
+    call far SquadSlot                          ; 0AE7
     shl ax, 0x1                                 ; 0AEC
     RR mov, dx, ax                              ; 0AEE
     les di, [GameState]                         ; 0AF0
@@ -1290,7 +1363,7 @@ SEASON_0AC7:
     RR add, di, ax                              ; 0B01
     RR add, di, dx                              ; 0B03
     xor ax, ax                                  ; 0B05
-    mov word [es:byte di+TGameState.Unknown09+37], ax; 0B07
+    mov word [es:byte di+TGameState.Unknown21+13], ax; 0B07
 SEASON_0B0B:
     les di, [byte bp-0x10]                      ; 0B0B
     dec byte [es:byte di+TClub.SquadCount]      ; 0B0E
@@ -1301,7 +1374,7 @@ SEASON_0B12:
     leave                                       ; 0B1B
     ret 0x2                                     ; 0B1C
 
-SEASON_0B1F:
+MakeOffer:
     enter 0x10, 0                               ; 0B1F
     mov ax, word [byte bp+0x4]                  ; 0B23
     shl ax, 0x3                                 ; 0B26
@@ -1316,28 +1389,28 @@ SEASON_0B1F:
     mov al, byte [word di+ManagerClubs-1]       ; 0B41
     xor ah, ah                                  ; 0B45
     push ax                                     ; 0B47
-    call far COMPET_25BB                        ; 0B48
+    call far Strength                           ; 0B48
     RR mov, dx, ax                              ; 0B4D
     les di, [byte bp-0x10]                      ; 0B4F
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 0B52
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 0B52
     xor ah, ah                                  ; 0B56
     add ax, strict word 0xFFB0                  ; 0B58
     RR cmp, ax, dx                              ; 0B5B
     jge short SEASON_0B91                       ; 0B5D
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 0B5F
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 0B5F
     xor ah, ah                                  ; 0B63
     mov word [byte bp-0xC], ax                  ; 0B65
     push word [byte bp+0x4]                     ; 0B68
-    call far COMPET_4937                        ; 0B6B
+    call far SkillGuess                         ; 0B6B
     les di, [byte bp-0x10]                      ; 0B70
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 0B73
+    mov byte [es:byte di+TPlayer.Skill], al     ; 0B73
     push word [byte bp+0x4]                     ; 0B77
-    call far COMPET_47BD                        ; 0B7A
+    call far PriceOf                            ; 0B7A
     mov word [byte bp-0x4], ax                  ; 0B7F
     mov word [byte bp-0x2], dx                  ; 0B82
     mov al, byte [byte bp-0xC]                  ; 0B85
     les di, [byte bp-0x10]                      ; 0B88
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 0B8B
+    mov byte [es:byte di+TPlayer.Skill], al     ; 0B8B
     jmp short SEASON_0BB0                       ; 0B8F
 SEASON_0B91:
     push word [byte bp+0x4]                     ; 0B91
@@ -1348,7 +1421,7 @@ SEASON_0B91:
     mov al, byte [word di+ManagerClubs-1]       ; 0BA0
     xor ah, ah                                  ; 0BA4
     push ax                                     ; 0BA6
-    call near SEASON_070C                       ; 0BA7
+    call near RaisedPrice                       ; 0BA7
     mov word [byte bp-0x4], ax                  ; 0BAA
     mov word [byte bp-0x2], dx                  ; 0BAD
 SEASON_0BB0:
@@ -1356,14 +1429,14 @@ SEASON_0BB0:
     lea di, [byte bp-0x4]                       ; 0BB3
     push ss                                     ; 0BB6
     push di                                     ; 0BB7
-    call far FINANCE_342F                       ; 0BB8
+    call far RaisePrice                         ; 0BB8
     push word [byte bp+0x4]                     ; 0BBD
-    call far COMPET_47BD                        ; 0BC0
+    call far PriceOf                            ; 0BC0
     mov word [byte bp-0x8], ax                  ; 0BC5
     mov word [byte bp-0x6], dx                  ; 0BC8
-    mov byte [g_9A2A], 0x0                      ; 0BCB
+    mov byte [OtherPlayerView], 0x0             ; 0BCB
     push word [byte bp+0x4]                     ; 0BD0
-    call far MATCH_95B3                         ; 0BD3
+    call far DrawPlayerPanel                    ; 0BD3
     mov di, Screen_145E                         ; 0BD8
     push ds                                     ; 0BDB
     push di                                     ; 0BDC
@@ -1396,7 +1469,7 @@ SEASON_0BF4:
     push word [byte bp-0x8]                     ; 0C1B
     push strict byte 0xC                        ; 0C1E
     push strict byte 0x4C                       ; 0C20
-    call far COMPET_0F7E                        ; 0C22
+    call far DrawMoney                          ; 0C22
     les di, [WorkPage]                          ; 0C27
     push es                                     ; 0C2B
     push di                                     ; 0C2C
@@ -1454,14 +1527,14 @@ SEASON_0CAE:
 SEASON_0CB0:
     cmp byte [LastKey], 0xD                     ; 0CB0
     jne short SEASON_0CCC                       ; 0CB5
-    cmp byte [g_9A2A], 0x0                      ; 0CB7
+    cmp byte [OtherPlayerView], 0x0             ; 0CB7
     mov al, 0x0                                 ; 0CBC
     jne short SEASON_0CC1                       ; 0CBE
     inc ax                                      ; 0CC0
 SEASON_0CC1:
-    mov byte [g_9A2A], al                       ; 0CC1
+    mov byte [OtherPlayerView], al              ; 0CC1
     push word [byte bp+0x4]                     ; 0CC4
-    call far MATCH_95B3                         ; 0CC7
+    call far DrawPlayerPanel                    ; 0CC7
 SEASON_0CCC:
     cmp byte [LastKey], 0x2                     ; 0CCC
     je short SEASON_0CD6                        ; 0CD1
@@ -1473,13 +1546,13 @@ SEASON_0CD6:
     push ax                                     ; 0CE0
     push word [byte bp-0x6]                     ; 0CE1
     push word [byte bp-0x8]                     ; 0CE4
-    call far COMPET_37D5                        ; 0CE7
+    call far IsMoneyRefused                     ; 0CE7
     or al, al                                   ; 0CEC
     je short SEASON_0CF3                        ; 0CEE
     jmp near SEASON_0BEB                        ; 0CF0
 SEASON_0CF3:
     push bp                                     ; 0CF3
-    call near SEASON_07CC                       ; 0CF4
+    call near TryToBuy                          ; 0CF4
     or al, al                                   ; 0CF7
     jne short SEASON_0CFE                       ; 0CF9
     jmp near SEASON_0BEB                        ; 0CFB
@@ -1491,20 +1564,20 @@ SEASON_0D02:
 SEASON_0D2F:
     db 0x19,' doesn',0x27,'t want to join you'  ; 0D2F
 
-SEASON_0D49:
+BuyPlayer:
     enter 0x100, 0                              ; 0D49
     les di, [GameState]                         ; 0D4D
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0D51
     xor ah, ah                                  ; 0D55
     push ax                                     ; 0D57
-    call far COMPET_5C3C                        ; 0D58
+    call far IsSquadFull                        ; 0D58
     or al, al                                   ; 0D5D
     jne short SEASON_0DAE                       ; 0D5F
     les di, [GameState]                         ; 0D61
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0D65
     xor ah, ah                                  ; 0D69
     push ax                                     ; 0D6B
-    call far COMPET_5D08                        ; 0D6C
+    call far HasEnoughPlayers                   ; 0D6C
     push ax                                     ; 0D71
     mov di, SEASON_0D02                         ; 0D72
     push cs                                     ; 0D75
@@ -1513,13 +1586,13 @@ SEASON_0D49:
     or al, al                                   ; 0D7C
     jne short SEASON_0DAE                       ; 0D7E
     push word [byte bp+0x4]                     ; 0D80
-    call near SEASON_06A2                       ; 0D83
+    call near RefusesToJoin                     ; 0D83
     push ax                                     ; 0D86
     lea di, [word bp+0xFF00]                    ; 0D87
     push ss                                     ; 0D8B
     push di                                     ; 0D8C
     push word [byte bp+0x4]                     ; 0D8D
-    call far COMPET_443C                        ; 0D90
+    call far PlayerName                         ; 0D90
     mov di, SEASON_0D2F                         ; 0D95
     push cs                                     ; 0D98
     push di                                     ; 0D99
@@ -1528,23 +1601,23 @@ SEASON_0D49:
     or al, al                                   ; 0DA4
     jne short SEASON_0DAE                       ; 0DA6
     push word [byte bp+0x4]                     ; 0DA8
-    call near SEASON_0B1F                       ; 0DAB
+    call near MakeOffer                         ; 0DAB
 SEASON_0DAE:
     leave                                       ; 0DAE
     ret 0x2                                     ; 0DAF
 
-SEASON_0DB2:
+ShowList:
     enter 0x2, 0                                ; 0DB2
     push word [byte bp+0xC]                     ; 0DB6
     push word [byte bp+0x8]                     ; 0DB9
-    call near SEASON_0626                       ; 0DBC
+    call near DrawList                          ; 0DBC
     mov ax, word [byte bp+0xC]                  ; 0DBF
     add ax, word [byte bp+0xA]                  ; 0DC2
     dec ax                                      ; 0DC5
     mov word [byte bp-0x2], ax                  ; 0DC6
     push word [byte bp-0x2]                     ; 0DC9
     push strict byte 0x1                        ; 0DCC
-    push word [g_D686]                          ; 0DCE
+    push word [TransferCount]                   ; 0DCE
     push strict byte 0x18                       ; 0DD2
     push strict byte 0x3C                       ; 0DD4
     call far ShowMoreMarks                      ; 0DD6
@@ -1554,16 +1627,16 @@ SEASON_0DB2:
     push strict byte 0x3B                       ; 0DE2
     push strict byte 0xE                        ; 0DE4
     call far Highlight                          ; 0DE6
-    cmp word [g_D686], strict byte 0x0          ; 0DEB
+    cmp word [TransferCount], strict byte 0x0   ; 0DEB
     jne short SEASON_0DFB                       ; 0DF0
     push strict byte 0x0                        ; 0DF2
-    call far MATCH_95B3                         ; 0DF4
+    call far DrawPlayerPanel                    ; 0DF4
     jmp short SEASON_0E09                       ; 0DF9
 SEASON_0DFB:
     mov di, word [byte bp-0x2]                  ; 0DFB
     shl di, 0x1                                 ; 0DFE
-    push word [word di+g_D1DC-2]                ; 0E00
-    call far MATCH_95B3                         ; 0E04
+    push word [word di+TransferList-2]          ; 0E00
+    call far DrawPlayerPanel                    ; 0E04
 SEASON_0E09:
     mov di, Screen_24C4                         ; 0E09
     push ds                                     ; 0E0C
@@ -1607,17 +1680,17 @@ SEASON_0E5F:
     mov byte [es:di], al                        ; 0E62
     cmp byte [LastKey], 0xD                     ; 0E65
     jne short SEASON_0E79                       ; 0E6A
-    cmp byte [g_9A2A], 0x0                      ; 0E6C
+    cmp byte [OtherPlayerView], 0x0             ; 0E6C
     mov al, 0x0                                 ; 0E71
     jne short SEASON_0E76                       ; 0E73
     inc ax                                      ; 0E75
 SEASON_0E76:
-    mov byte [g_9A2A], al                       ; 0E76
+    mov byte [OtherPlayerView], al              ; 0E76
 SEASON_0E79:
     leave                                       ; 0E79
     ret 0xA                                     ; 0E7A
 
-SEASON_0E7D:
+RefillMarket:
     push bp                                     ; 0E7D
     mov bp, sp                                  ; 0E7E
     mov di, word [byte bp+0x4]                  ; 0E80
@@ -1628,11 +1701,11 @@ SEASON_0E7D:
     mov al, byte [ss:byte di-0x6]               ; 0E96
     xor ah, ah                                  ; 0E9A
     push ax                                     ; 0E9C
-    call near SEASON_0572                       ; 0E9D
+    call near FillMarket                        ; 0E9D
     leave                                       ; 0EA0
     ret 0x2                                     ; 0EA1
 
-SEASON_0EA4:
+ShowTransferMarket:
     enter 0xC, 0                                ; 0EA4
     les di, [GameState]                         ; 0EA8
     mov word [byte bp-0xC], di                  ; 0EAC
@@ -1666,7 +1739,7 @@ SEASON_0EEE:
 SEASON_0EF0:
     mov byte [byte bp-0x6], al                  ; 0EF0
     push bp                                     ; 0EF3
-    call near SEASON_0E7D                       ; 0EF4
+    call near RefillMarket                      ; 0EF4
 SEASON_0EF7:
     mov al, byte [byte bp-0x5]                  ; 0EF7
     xor ah, ah                                  ; 0EFA
@@ -1683,16 +1756,16 @@ SEASON_0EF7:
     lea di, [byte bp-0x7]                       ; 0F12
     push ss                                     ; 0F15
     push di                                     ; 0F16
-    call near SEASON_0DB2                       ; 0F17
+    call near ShowList                          ; 0F17
     mov al, byte [LastKey]                      ; 0F1A
     cmp al, 0x2                                 ; 0F1D
     jne short SEASON_0F62                       ; 0F1F
-    cmp word [g_D686], strict byte 0x0          ; 0F21
+    cmp word [TransferCount], strict byte 0x0   ; 0F21
     jbe short SEASON_0F60                       ; 0F26
     mov di, word [byte bp-0x4]                  ; 0F28
     shl di, 0x1                                 ; 0F2B
-    push word [word di+g_D1DC-2]                ; 0F2D
-    call near SEASON_0D49                       ; 0F31
+    push word [word di+TransferList-2]          ; 0F2D
+    call near BuyPlayer                         ; 0F31
     les di, [byte bp-0xC]                       ; 0F34
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0F37
     xor ah, ah                                  ; 0F3B
@@ -1700,7 +1773,7 @@ SEASON_0EF7:
     mov dl, byte [word di+ManagerClubs-1]       ; 0F3F
     mov di, word [byte bp-0x4]                  ; 0F43
     shl di, 0x1                                 ; 0F46
-    mov ax, word [word di+g_D1DC-2]             ; 0F48
+    mov ax, word [word di+TransferList-2]       ; 0F48
     shl ax, 0x3                                 ; 0F4C
     les di, [Players]                           ; 0F4F
     RR add, di, ax                              ; 0F53
@@ -1708,7 +1781,7 @@ SEASON_0EF7:
     RR cmp, al, dl                              ; 0F58
     jne short SEASON_0F60                       ; 0F5A
     push bp                                     ; 0F5C
-    call near SEASON_0E7D                       ; 0F5D
+    call near RefillMarket                      ; 0F5D
 SEASON_0F60:
     jmp short SEASON_0F8D                       ; 0F60
 SEASON_0F62:
@@ -1721,7 +1794,7 @@ SEASON_0F6A:
     xor al, 0x1                                 ; 0F6D
     mov byte [byte bp-0x6], al                  ; 0F6F
     push bp                                     ; 0F72
-    call near SEASON_0E7D                       ; 0F73
+    call near RefillMarket                      ; 0F73
     jmp short SEASON_0F8D                       ; 0F76
 SEASON_0F78:
     lea di, [byte bp-0x5]                       ; 0F78
@@ -1731,7 +1804,7 @@ SEASON_0F78:
     push ss                                     ; 0F80
     push di                                     ; 0F81
     push strict byte 0x14                       ; 0F82
-    push word [g_D686]                          ; 0F84
+    push word [TransferCount]                   ; 0F84
     call far ScrollList                         ; 0F88
 SEASON_0F8D:
     cmp byte [byte bp-0x7], 0x0                 ; 0F8D
@@ -1741,7 +1814,7 @@ SEASON_0F96:
     leave                                       ; 0F96
     retf                                        ; 0F97
 
-SEASON_0F98:
+ShowSquad:
     enter 0x6, 0                                ; 0F98
     imul ax, word [byte bp+0x6], strict byte 0x3E; 0F9C
     les di, [Clubs]                             ; 0FA0
@@ -1749,7 +1822,7 @@ SEASON_0F98:
     add di, strict word 0xFFC2                  ; 0FA6
     mov word [byte bp-0x6], di                  ; 0FAA
     mov word [byte bp-0x4], es                  ; 0FAD
-    cmp byte [g_8606], 0x0                      ; 0FB0
+    cmp byte [ArchiveOpen], 0x0                 ; 0FB0
     jne short SEASON_0FE1                       ; 0FB5
     les di, [GameState]                         ; 0FB7
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0FBB
@@ -1776,7 +1849,7 @@ SEASON_0FEB:
     push di                                     ; 0FEF
     mov al, byte [byte bp-0x2]                  ; 0FF0
     push ax                                     ; 0FF3
-    call far MATCH_AD43                         ; 0FF4
+    call far ShowSkills                         ; 0FF4
     cmp byte [LastKey], 0x1                     ; 0FF9
     mov al, 0x0                                 ; 0FFE
     jne short SEASON_1003                       ; 1000
@@ -1787,27 +1860,27 @@ SEASON_1003:
     jne short SEASON_1039                       ; 100B
     cmp byte [byte bp-0x2], 0x2                 ; 100D
     jne short SEASON_1039                       ; 1011
-    mov al, byte [g_037E]                       ; 1013
+    mov al, byte [SkillsLine]                   ; 1013
     xor ah, ah                                  ; 1016
     shl ax, 0x1                                 ; 1018
     les di, [byte bp-0x6]                       ; 101A
     RR add, di, ax                              ; 101D
     cmp word [es:byte di-0x2], strict byte 0x0  ; 101F
     je short SEASON_1039                        ; 1024
-    mov al, byte [g_037E]                       ; 1026
+    mov al, byte [SkillsLine]                   ; 1026
     xor ah, ah                                  ; 1029
     shl ax, 0x1                                 ; 102B
     les di, [byte bp-0x6]                       ; 102D
     RR add, di, ax                              ; 1030
     push word [es:byte di-0x2]                  ; 1032
-    call near SEASON_0D49                       ; 1036
+    call near BuyPlayer                         ; 1036
 SEASON_1039:
     cmp byte [byte bp-0x1], 0x0                 ; 1039
     je short SEASON_0FEB                        ; 103D
     leave                                       ; 103F
     retf 0x2                                    ; 1040
 
-SEASON_1043:
+FitsNation:
     enter 0x6, 0                                ; 1043
     les di, [GameState]                         ; 1047
     mov al, byte [es:byte di+TGameState.ActiveManager]; 104B
@@ -1849,7 +1922,7 @@ SEASON_10A7:
     leave                                       ; 10AD
     ret 0x2                                     ; 10AE
 
-SEASON_10B1:
+FitsAge:
     enter 0xC, 0                                ; 10B1
     mov di, word [byte bp+0x4]                  ; 10B5
     mov ax, word [ss:byte di+0x6]               ; 10B8
@@ -1881,12 +1954,12 @@ SEASON_10F6:
     les di, [byte bp-0x8]                       ; 1105
     mov al, byte [es:byte di+TPlayer.Age]       ; 1108
     mov di, word [byte bp-0x4]                  ; 110C
-    cmp al, byte [word di+g_01E4-1]             ; 110F
+    cmp al, byte [word di+AgeLimits-1]          ; 110F
     jb short SEASON_112E                        ; 1113
     mov ax, word [byte bp-0x4]                  ; 1115
     inc ax                                      ; 1118
     RR mov, di, ax                              ; 1119
-    mov al, byte [word di+g_01E4-1]             ; 111B
+    mov al, byte [word di+AgeLimits-1]          ; 111B
     les di, [byte bp-0x8]                       ; 111F
     cmp al, byte [es:byte di+TPlayer.Age]       ; 1122
     jbe short SEASON_112E                       ; 1126
@@ -1900,7 +1973,7 @@ SEASON_1134:
     leave                                       ; 1137
     ret 0x2                                     ; 1138
 
-SEASON_113B:
+FitsHardness:
     enter 0x6, 0                                ; 113B
     les di, [GameState]                         ; 113F
     mov al, byte [es:byte di+TGameState.ActiveManager]; 1143
@@ -1915,7 +1988,7 @@ SEASON_113B:
     je short SEASON_1173                        ; 1161
     mov di, word [byte bp+0x4]                  ; 1163
     push word [ss:byte di+0x6]                  ; 1166
-    call far COMPET_4D6C                        ; 116A
+    call far Hardness                           ; 116A
     cmp al, 0x9                                 ; 116F
     jb short SEASON_1191                        ; 1171
 SEASON_1173:
@@ -1924,7 +1997,7 @@ SEASON_1173:
     je short SEASON_118D                        ; 117B
     mov di, word [byte bp+0x4]                  ; 117D
     push word [ss:byte di+0x6]                  ; 1180
-    call far COMPET_4D6C                        ; 1184
+    call far Hardness                           ; 1184
     cmp al, 0x9                                 ; 1189
     jae short SEASON_1191                       ; 118B
 SEASON_118D:
@@ -1938,7 +2011,7 @@ SEASON_1193:
     leave                                       ; 1199
     ret 0x2                                     ; 119A
 
-SEASON_119D:
+FitsConfidence:
     enter 0xA, 0                                ; 119D
     mov di, word [byte bp+0x4]                  ; 11A1
     imul ax, word [ss:byte di+0x6], strict byte 0xF; 11A4
@@ -1958,14 +2031,14 @@ SEASON_119D:
     cmp byte [es:byte di+TGameState.SecondSquad+74-131], 0x0; 11D2
     je short SEASON_11E3                        ; 11D7
     les di, [byte bp-0x6]                       ; 11D9
-    cmp byte [es:byte di+TPlayerRecord.Unknown06], 0x11; 11DC
+    cmp byte [es:byte di+TPlayerRecord.Confidence], 0x11; 11DC
     jl short SEASON_11FB                        ; 11E1
 SEASON_11E3:
     les di, [byte bp-0xA]                       ; 11E3
     cmp byte [es:byte di+TGameState.SecondSquad+75-131], 0x0; 11E6
     je short SEASON_11F7                        ; 11EB
     les di, [byte bp-0x6]                       ; 11ED
-    cmp byte [es:byte di+TPlayerRecord.Unknown06], 0x11; 11F0
+    cmp byte [es:byte di+TPlayerRecord.Confidence], 0x11; 11F0
     jge short SEASON_11FB                       ; 11F5
 SEASON_11F7:
     mov al, 0x0                                 ; 11F7
@@ -1978,7 +2051,7 @@ SEASON_11FD:
     leave                                       ; 1203
     ret 0x2                                     ; 1204
 
-SEASON_1207:
+FitsFitness:
     enter 0xA, 0                                ; 1207
     mov di, word [byte bp+0x4]                  ; 120B
     imul ax, word [ss:byte di+0x6], strict byte 0xF; 120E
@@ -2000,14 +2073,14 @@ SEASON_1207:
     les di, [byte bp-0x6]                       ; 1243
     cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 1246
     je short SEASON_126C                        ; 124B
-    cmp byte [es:byte di+TPlayerRecord.Unknown07], 0x9; 124D
+    cmp byte [es:byte di+TPlayerRecord.Fitness], 0x9; 124D
     jl short SEASON_126C                        ; 1252
 SEASON_1254:
     les di, [byte bp-0xA]                       ; 1254
     cmp byte [es:byte di+TGameState.SecondSquad+77-131], 0x0; 1257
     je short SEASON_1268                        ; 125C
     les di, [byte bp-0x6]                       ; 125E
-    cmp byte [es:byte di+TPlayerRecord.Unknown07], 0x9; 1261
+    cmp byte [es:byte di+TPlayerRecord.Fitness], 0x9; 1261
     jge short SEASON_126C                       ; 1266
 SEASON_1268:
     mov al, 0x0                                 ; 1268
@@ -2020,7 +2093,7 @@ SEASON_126E:
     leave                                       ; 1274
     ret 0x2                                     ; 1275
 
-SEASON_1278:
+FitsPrice:
     enter 0xC, 0                                ; 1278
     mov di, word [byte bp+0x4]                  ; 127C
     mov ax, word [ss:byte di+0x6]               ; 127F
@@ -2049,26 +2122,26 @@ SEASON_12B7:
     je short SEASON_1317                        ; 12C4
     mov di, word [byte bp+0x4]                  ; 12C6
     push word [ss:byte di+0x6]                  ; 12C9
-    call far COMPET_47BD                        ; 12CD
+    call far PriceOf                            ; 12CD
     mov di, word [byte bp-0x4]                  ; 12D2
     shl di, 0x2                                 ; 12D5
-    cmp dx, word [word di+g_01EA]               ; 12D8
+    cmp dx, word [word di+AgeLimits+6]          ; 12D8
     jg short SEASON_12E6                        ; 12DC
     jl short SEASON_1317                        ; 12DE
-    cmp ax, word [word di+g_01E8]               ; 12E0
+    cmp ax, word [word di+AgeLimits+4]          ; 12E0
     jb short SEASON_1317                        ; 12E4
 SEASON_12E6:
     mov di, word [byte bp+0x4]                  ; 12E6
     push word [ss:byte di+0x6]                  ; 12E9
-    call far COMPET_47BD                        ; 12ED
+    call far PriceOf                            ; 12ED
     RR mov, cx, ax                              ; 12F2
     RR mov, bx, dx                              ; 12F4
     mov ax, word [byte bp-0x4]                  ; 12F6
     inc ax                                      ; 12F9
     RR mov, di, ax                              ; 12FA
     shl di, 0x2                                 ; 12FC
-    mov ax, word [word di+g_01E8]               ; 12FF
-    mov dx, word [word di+g_01EA]               ; 1303
+    mov ax, word [word di+AgeLimits+4]          ; 12FF
+    mov dx, word [word di+AgeLimits+6]          ; 1303
     RR cmp, dx, bx                              ; 1307
     jg short SEASON_1311                        ; 1309
     jl short SEASON_1317                        ; 130B
@@ -2085,7 +2158,7 @@ SEASON_131D:
     leave                                       ; 1320
     ret 0x2                                     ; 1321
 
-SEASON_1324:
+FitsSearch:
     enter 0xA, 0                                ; 1324
     mov ax, word [byte bp+0x6]                  ; 1328
     shl ax, 0x3                                 ; 132B
@@ -2116,27 +2189,27 @@ SEASON_1324:
     cmp byte [es:byte di+TGameState.SecondSquad+51-131], 0x0; 1376
     je short SEASON_13AD                        ; 137B
     push bp                                     ; 137D
-    call near SEASON_1043                       ; 137E
+    call near FitsNation                        ; 137E
     or al, al                                   ; 1381
     je short SEASON_13AD                        ; 1383
     push bp                                     ; 1385
-    call near SEASON_10B1                       ; 1386
+    call near FitsAge                           ; 1386
     or al, al                                   ; 1389
     je short SEASON_13AD                        ; 138B
     push bp                                     ; 138D
-    call near SEASON_113B                       ; 138E
+    call near FitsHardness                      ; 138E
     or al, al                                   ; 1391
     je short SEASON_13AD                        ; 1393
     push bp                                     ; 1395
-    call near SEASON_119D                       ; 1396
+    call near FitsConfidence                    ; 1396
     or al, al                                   ; 1399
     je short SEASON_13AD                        ; 139B
     push bp                                     ; 139D
-    call near SEASON_1207                       ; 139E
+    call near FitsFitness                       ; 139E
     or al, al                                   ; 13A1
     je short SEASON_13AD                        ; 13A3
     push bp                                     ; 13A5
-    call near SEASON_1278                       ; 13A6
+    call near FitsPrice                         ; 13A6
     or al, al                                   ; 13A9
     jne short SEASON_13B1                       ; 13AB
 SEASON_13AD:
@@ -2150,13 +2223,13 @@ SEASON_13B3:
     leave                                       ; 13B9
     ret 0x4                                     ; 13BA
 
-SEASON_13BD:
+SearchPlayers:
     enter 0x8, 0                                ; 13BD
     xor ax, ax                                  ; 13C1
-    mov word [g_D686], ax                       ; 13C3
+    mov word [TransferCount], ax                ; 13C3
     mov di, word [byte bp+0x4]                  ; 13C6
     mov word [ss:byte di-0x6], strict word 0x1  ; 13C9
-    mov byte [g_01E3], 0x1                      ; 13CF
+    mov byte [ScoutLine], 0x1                   ; 13CF
     mov word [byte bp-0x4], strict word 0x1     ; 13D4
     jmp short SEASON_13DE                       ; 13D9
 SEASON_13DB:
@@ -2194,7 +2267,7 @@ SEASON_13FA:
     push word [es:byte di-0x2]                  ; 142E
     mov di, word [byte bp+0x4]                  ; 1432
     push di                                     ; 1435
-    call near SEASON_1324                       ; 1436
+    call near FitsSearch                        ; 1436
     or al, al                                   ; 1439
     je short SEASON_1450                        ; 143B
     mov ax, word [byte bp-0x2]                  ; 143D
@@ -2202,7 +2275,7 @@ SEASON_13FA:
     les di, [byte bp-0x8]                       ; 1442
     RR add, di, ax                              ; 1445
     push word [es:byte di-0x2]                  ; 1447
-    call far COMPET_449D                        ; 144B
+    call far AddToList                          ; 144B
 SEASON_1450:
     cmp word [byte bp-0x2], strict byte 0x14    ; 1450
     jne short SEASON_13F7                       ; 1454
@@ -2215,7 +2288,7 @@ SEASON_1460:
     mov al, byte [es:byte di+TGameState.ActiveManager]; 1464
     xor ah, ah                                  ; 1468
     RR mov, di, ax                              ; 146A
-    mov al, byte [word di+g_0210-1]             ; 146C
+    mov al, byte [word di+ManagerBeside-1]      ; 146C
     xor ah, ah                                  ; 1470
     RR mov, di, ax                              ; 1472
     cmp byte [word di+ManagerClubs-1], 0x0      ; 1474
@@ -2237,7 +2310,7 @@ SEASON_1492:
     mov al, byte [es:byte di+0x4]               ; 149C
     xor ah, ah                                  ; 14A0
     RR mov, di, ax                              ; 14A2
-    mov al, byte [word di+g_0210-1]             ; 14A4
+    mov al, byte [word di+ManagerBeside-1]      ; 14A4
     xor ah, ah                                  ; 14A8
     imul ax, ax, strict byte 0x28               ; 14AA
     les di, [byte bp-0x8]                       ; 14AD
@@ -2252,7 +2325,7 @@ SEASON_1492:
     mov al, byte [es:byte di+0x4]               ; 14C5
     xor ah, ah                                  ; 14C9
     RR mov, di, ax                              ; 14CB
-    mov al, byte [word di+g_0210-1]             ; 14CD
+    mov al, byte [word di+ManagerBeside-1]      ; 14CD
     xor ah, ah                                  ; 14D1
     imul ax, ax, strict byte 0x28               ; 14D3
     les di, [byte bp-0x8]                       ; 14D6
@@ -2261,7 +2334,7 @@ SEASON_1492:
     push word [es:byte di+0x2E]                 ; 14DD
     mov di, word [byte bp+0x4]                  ; 14E1
     push di                                     ; 14E4
-    call near SEASON_1324                       ; 14E5
+    call near FitsSearch                        ; 14E5
     or al, al                                   ; 14E8
     je short SEASON_1517                        ; 14EA
     mov ax, word [byte bp-0x2]                  ; 14EC
@@ -2271,14 +2344,14 @@ SEASON_1492:
     mov al, byte [es:byte di+0x4]               ; 14F6
     xor ah, ah                                  ; 14FA
     RR mov, di, ax                              ; 14FC
-    mov al, byte [word di+g_0210-1]             ; 14FE
+    mov al, byte [word di+ManagerBeside-1]      ; 14FE
     xor ah, ah                                  ; 1502
     imul ax, ax, strict byte 0x28               ; 1504
     les di, [byte bp-0x8]                       ; 1507
     RR add, di, ax                              ; 150A
     RR add, di, dx                              ; 150C
     push word [es:byte di+0x2E]                 ; 150E
-    call far COMPET_449D                        ; 1512
+    call far AddToList                          ; 1512
 SEASON_1517:
     cmp word [byte bp-0x2], strict byte 0x14    ; 1517
     je short SEASON_1520                        ; 151B
@@ -2291,7 +2364,7 @@ SEASON_1524:
 SEASON_153B:
     db '-There are no players fitting these conditions'  ; 153B
 
-SEASON_1569:
+UseScout:
     enter 0x11C, 0                              ; 1569
     les di, [GameState]                         ; 156D
     mov word [byte bp-0x18], di                 ; 1571
@@ -2341,8 +2414,8 @@ SEASON_15CC:
     mov word [byte bp-0x10], ax                 ; 15E5
     mov word [byte bp-0xE], dx                  ; 15E8
 SEASON_15EB:
-    mov byte [g_01E3], 0x1D                     ; 15EB
-    mov al, byte [g_01E3]                       ; 15F0
+    mov byte [ScoutLine], 0x1D                  ; 15EB
+    mov al, byte [ScoutLine]                    ; 15F0
     xor ah, ah                                  ; 15F3
     les di, [byte bp-0x10]                      ; 15F5
     RR add, di, ax                              ; 15F8
@@ -2378,12 +2451,12 @@ SEASON_1627:
     mov ax, word [byte bp-0x2]                  ; 1639
     add ax, strict word 0x9                     ; 163C
     RR mov, di, ax                              ; 163F
-    mov al, byte [word di+g_0126-1]             ; 1641
+    mov al, byte [word di+ScoutRows-1]          ; 1641
     push ax                                     ; 1645
     mov ax, word [byte bp-0x2]                  ; 1646
     add ax, strict word 0x9                     ; 1649
     RR mov, di, ax                              ; 164C
-    mov al, byte [word di+g_0198-1]             ; 164E
+    mov al, byte [word di+ScoutColumns-1]       ; 164E
     xor ah, ah                                  ; 1652
     inc ax                                      ; 1654
     push ax                                     ; 1655
@@ -2404,7 +2477,7 @@ SEASON_1670:
     mov al, byte [es:byte di+TGameState.SecondSquad+71-131]; 1678
     cbw                                         ; 167C
     RR mov, di, ax                              ; 167D
-    mov al, byte [word di+g_0124]               ; 167F
+    mov al, byte [word di+ScoutColours]         ; 167F
     push ax                                     ; 1683
     lea di, [word bp+0xFEE4]                    ; 1684
     push ss                                     ; 1688
@@ -2415,13 +2488,13 @@ SEASON_1670:
     mov al, byte [es:byte di+TGameState.SecondSquad+71-131]; 1692
     cbw                                         ; 1696
     RR mov, di, ax                              ; 1697
-    mov al, byte [word di+g_0122]               ; 1699
+    mov al, byte [word di+ScoutMarks]           ; 1699
     push ax                                     ; 169D
     call far SYSTEM_0C6F                        ; 169E
     mov ax, word [byte bp-0x2]                  ; 16A3
     add ax, strict word 0x1D                    ; 16A6
     RR mov, di, ax                              ; 16A9
-    mov al, byte [word di+g_0126-1]             ; 16AB
+    mov al, byte [word di+ScoutRows-1]          ; 16AB
     push ax                                     ; 16AF
     push strict byte 0x4E                       ; 16B0
     mov di, WorkPage                            ; 16B2
@@ -2442,7 +2515,7 @@ SEASON_16CC:
     mov al, byte [es:byte di+TGameState.SecondSquad+51-131]; 16D4
     cbw                                         ; 16D8
     RR mov, di, ax                              ; 16D9
-    mov al, byte [word di+g_0124]               ; 16DB
+    mov al, byte [word di+ScoutColours]         ; 16DB
     push ax                                     ; 16DF
     lea di, [word bp+0xFEE4]                    ; 16E0
     push ss                                     ; 16E4
@@ -2453,13 +2526,13 @@ SEASON_16CC:
     mov al, byte [es:byte di+TGameState.SecondSquad+51-131]; 16EE
     cbw                                         ; 16F2
     RR mov, di, ax                              ; 16F3
-    mov al, byte [word di+g_0122]               ; 16F5
+    mov al, byte [word di+ScoutMarks]           ; 16F5
     push ax                                     ; 16F9
     call far SYSTEM_0C6F                        ; 16FA
     mov ax, word [byte bp-0x2]                  ; 16FF
     add ax, strict word 0x9                     ; 1702
     RR mov, di, ax                              ; 1705
-    mov al, byte [word di+g_0126-1]             ; 1707
+    mov al, byte [word di+ScoutRows-1]          ; 1707
     push ax                                     ; 170B
     push strict byte 0x31                       ; 170C
     mov di, WorkPage                            ; 170E
@@ -2479,7 +2552,7 @@ SEASON_1728:
     mov al, byte [es:byte di+TGameState.SecondSquad+42-131]; 1730
     cbw                                         ; 1734
     RR mov, di, ax                              ; 1735
-    mov al, byte [word di+g_0124]               ; 1737
+    mov al, byte [word di+ScoutColours]         ; 1737
     push ax                                     ; 173B
     lea di, [word bp+0xFEE4]                    ; 173C
     push ss                                     ; 1740
@@ -2490,11 +2563,11 @@ SEASON_1728:
     mov al, byte [es:byte di+TGameState.SecondSquad+42-131]; 174A
     cbw                                         ; 174E
     RR mov, di, ax                              ; 174F
-    mov al, byte [word di+g_0122]               ; 1751
+    mov al, byte [word di+ScoutMarks]           ; 1751
     push ax                                     ; 1755
     call far SYSTEM_0C6F                        ; 1756
     mov di, word [byte bp-0x2]                  ; 175B
-    mov al, byte [word di+g_0126-1]             ; 175E
+    mov al, byte [word di+ScoutRows-1]          ; 175E
     push ax                                     ; 1762
     push strict byte 0x1A                       ; 1763
     mov di, WorkPage                            ; 1765
@@ -2514,7 +2587,7 @@ SEASON_177F:
     mov al, byte [es:byte di+TGameState.SecondSquad+64-131]; 1787
     cbw                                         ; 178B
     RR mov, di, ax                              ; 178C
-    mov al, byte [word di+g_0124]               ; 178E
+    mov al, byte [word di+ScoutColours]         ; 178E
     push ax                                     ; 1792
     lea di, [word bp+0xFEE4]                    ; 1793
     push ss                                     ; 1797
@@ -2525,13 +2598,13 @@ SEASON_177F:
     mov al, byte [es:byte di+TGameState.SecondSquad+64-131]; 17A1
     cbw                                         ; 17A5
     RR mov, di, ax                              ; 17A6
-    mov al, byte [word di+g_0122]               ; 17A8
+    mov al, byte [word di+ScoutMarks]           ; 17A8
     push ax                                     ; 17AC
     call far SYSTEM_0C6F                        ; 17AD
     mov ax, word [byte bp-0x2]                  ; 17B2
     add ax, strict word 0x16                    ; 17B5
     RR mov, di, ax                              ; 17B8
-    mov al, byte [word di+g_0126-1]             ; 17BA
+    mov al, byte [word di+ScoutRows-1]          ; 17BA
     push ax                                     ; 17BE
     push strict byte 0x3D                       ; 17BF
     mov di, WorkPage                            ; 17C1
@@ -2540,22 +2613,22 @@ SEASON_177F:
     call far DrawTextIn                         ; 17C6
     cmp word [byte bp-0x2], strict byte 0x6     ; 17CB
     jne short SEASON_177C                       ; 17CF
-    mov al, byte [g_01E3]                       ; 17D1
+    mov al, byte [ScoutLine]                    ; 17D1
     xor ah, ah                                  ; 17D4
     RR mov, di, ax                              ; 17D6
-    mov al, byte [word di+g_0126-1]             ; 17D8
+    mov al, byte [word di+ScoutRows-1]          ; 17D8
     xor ah, ah                                  ; 17DC
     push ax                                     ; 17DE
-    mov al, byte [g_01E3]                       ; 17DF
+    mov al, byte [ScoutLine]                    ; 17DF
     xor ah, ah                                  ; 17E2
     RR mov, di, ax                              ; 17E4
-    mov al, byte [word di+g_0198-1]             ; 17E6
+    mov al, byte [word di+ScoutColumns-1]       ; 17E6
     xor ah, ah                                  ; 17EA
     push ax                                     ; 17EC
-    mov al, byte [g_01E3]                       ; 17ED
+    mov al, byte [ScoutLine]                    ; 17ED
     xor ah, ah                                  ; 17F0
     RR mov, di, ax                              ; 17F2
-    mov al, byte [word di+g_01BE-1]             ; 17F4
+    mov al, byte [word di+ScoutWidths-1]        ; 17F4
     xor ah, ah                                  ; 17F8
     push ax                                     ; 17FA
     call far Highlight                          ; 17FB
@@ -2570,20 +2643,20 @@ SEASON_177F:
     call far ReadKey                            ; 1814
     cmp byte [LastKey], 0x7                     ; 1819
     jne short SEASON_1830                       ; 181E
-    mov al, byte [g_01E3]                       ; 1820
+    mov al, byte [ScoutLine]                    ; 1820
     xor ah, ah                                  ; 1823
     RR mov, di, ax                              ; 1825
-    mov al, byte [word di+g_014C-1]             ; 1827
-    mov byte [g_01E3], al                       ; 182B
+    mov al, byte [word di+ScoutLeft-1]          ; 1827
+    mov byte [ScoutLine], al                    ; 182B
     jmp short SEASON_185F                       ; 182E
 SEASON_1830:
     cmp byte [LastKey], 0x8                     ; 1830
     jne short SEASON_1847                       ; 1835
-    mov al, byte [g_01E3]                       ; 1837
+    mov al, byte [ScoutLine]                    ; 1837
     xor ah, ah                                  ; 183A
     RR mov, di, ax                              ; 183C
-    mov al, byte [word di+g_0172-1]             ; 183E
-    mov byte [g_01E3], al                       ; 1842
+    mov al, byte [word di+ScoutRight-1]         ; 183E
+    mov byte [ScoutLine], al                    ; 1842
     jmp short SEASON_185F                       ; 1845
 SEASON_1847:
     cmp byte [LastKey], 0x1                     ; 1847
@@ -2593,7 +2666,7 @@ SEASON_1847:
 SEASON_1851:
     jmp short SEASON_185F                       ; 1851
 SEASON_1853:
-    mov di, g_01E3                              ; 1853
+    mov di, ScoutLine                           ; 1853
     push ds                                     ; 1856
     push di                                     ; 1857
     push strict byte 0x25                       ; 1858
@@ -2601,7 +2674,7 @@ SEASON_1853:
 SEASON_185F:
     cmp byte [LastKey], 0x2                     ; 185F
     jne short SEASON_18DD                       ; 1864
-    mov al, byte [g_01E3]                       ; 1866
+    mov al, byte [ScoutLine]                    ; 1866
     xor ah, ah                                  ; 1869
     les di, [byte bp-0x10]                      ; 186B
     RR add, di, ax                              ; 186E
@@ -2611,17 +2684,17 @@ SEASON_185F:
     inc ax                                      ; 1879
 SEASON_187A:
     RR mov, dl, al                              ; 187A
-    mov al, byte [g_01E3]                       ; 187C
+    mov al, byte [ScoutLine]                    ; 187C
     xor ah, ah                                  ; 187F
     les di, [byte bp-0x10]                      ; 1881
     RR add, di, ax                              ; 1884
     mov byte [es:byte di-0x1], dl               ; 1886
-    mov al, byte [g_01E3]                       ; 188A
+    mov al, byte [ScoutLine]                    ; 188A
     cmp al, 0x1E                                ; 188D
     jb short SEASON_18DD                        ; 188F
     cmp al, 0x25                                ; 1891
     ja short SEASON_18DD                        ; 1893
-    mov al, byte [g_01E3]                       ; 1895
+    mov al, byte [ScoutLine]                    ; 1895
     shr al, 0x1                                 ; 1898
     mov al, 0x0                                 ; 189A
     jae short SEASON_189F                       ; 189C
@@ -2629,7 +2702,7 @@ SEASON_187A:
 SEASON_189F:
     xor ah, ah                                  ; 189F
     RR mov, dx, ax                              ; 18A1
-    mov al, byte [g_01E3]                       ; 18A3
+    mov al, byte [ScoutLine]                    ; 18A3
     xor ah, ah                                  ; 18A6
     RR sub, ax, dx                              ; 18A8
     les di, [byte bp-0x10]                      ; 18AA
@@ -2638,7 +2711,7 @@ SEASON_189F:
     cbw                                         ; 18B3
     or ax, ax                                   ; 18B4
     jne short SEASON_18DD                       ; 18B6
-    mov al, byte [g_01E3]                       ; 18B8
+    mov al, byte [ScoutLine]                    ; 18B8
     shr al, 0x1                                 ; 18BB
     mov al, 0x0                                 ; 18BD
     jb short SEASON_18C2                        ; 18BF
@@ -2646,10 +2719,10 @@ SEASON_189F:
 SEASON_18C2:
     cbw                                         ; 18C2
     RR mov, di, ax                              ; 18C3
-    mov al, byte [word di+g_A338]               ; 18C5
+    mov al, byte [word di+DownUp]               ; 18C5
     cbw                                         ; 18C9
     RR mov, dx, ax                              ; 18CA
-    mov al, byte [g_01E3]                       ; 18CC
+    mov al, byte [ScoutLine]                    ; 18CC
     xor ah, ah                                  ; 18CF
     RR add, ax, dx                              ; 18D1
     les di, [byte bp-0x10]                      ; 18D3
@@ -2662,8 +2735,8 @@ SEASON_18DD:
     jmp near SEASON_160E                        ; 18E7
 SEASON_18EA:
     push bp                                     ; 18EA
-    call near SEASON_13BD                       ; 18EB
-    cmp word [g_D686], strict byte 0x0          ; 18EE
+    call near SearchPlayers                     ; 18EB
+    cmp word [TransferCount], strict byte 0x0   ; 18EE
     mov al, 0x0                                 ; 18F3
     jne short SEASON_18F8                       ; 18F5
     inc ax                                      ; 18F7
@@ -2678,39 +2751,39 @@ SEASON_18F8:
     jmp near SEASON_1989                        ; 1907
 SEASON_190A:
     push word [byte bp-0x6]                     ; 190A
-    mov al, byte [g_01E3]                       ; 190D
+    mov al, byte [ScoutLine]                    ; 190D
     xor ah, ah                                  ; 1910
     push ax                                     ; 1912
     push strict byte 0x2                        ; 1913
     lea di, [byte bp-0xB]                       ; 1915
     push ss                                     ; 1918
     push di                                     ; 1919
-    call near SEASON_0DB2                       ; 191A
+    call near ShowList                          ; 191A
     cmp byte [LastKey], 0x2                     ; 191D
     je short SEASON_193B                        ; 1922
-    mov di, g_01E3                              ; 1924
+    mov di, ScoutLine                           ; 1924
     push ds                                     ; 1927
     push di                                     ; 1928
     lea di, [byte bp-0x6]                       ; 1929
     push ss                                     ; 192C
     push di                                     ; 192D
     push strict byte 0x14                       ; 192E
-    push word [g_D686]                          ; 1930
+    push word [TransferCount]                   ; 1930
     call far ScrollList                         ; 1934
     jmp short SEASON_1983                       ; 1939
 SEASON_193B:
-    cmp word [g_D686], strict byte 0x0          ; 193B
+    cmp word [TransferCount], strict byte 0x0   ; 193B
     jbe short SEASON_1983                       ; 1940
-    mov al, byte [g_01E3]                       ; 1942
+    mov al, byte [ScoutLine]                    ; 1942
     xor ah, ah                                  ; 1945
     add ax, word [byte bp-0x6]                  ; 1947
     dec ax                                      ; 194A
     RR mov, di, ax                              ; 194B
     shl di, 0x1                                 ; 194D
-    mov ax, word [word di+g_D1DC-2]             ; 194F
+    mov ax, word [word di+TransferList-2]       ; 194F
     mov word [byte bp-0x8], ax                  ; 1953
     push word [byte bp-0x8]                     ; 1956
-    call near SEASON_0D49                       ; 1959
+    call near BuyPlayer                         ; 1959
     les di, [GameState]                         ; 195C
     mov al, byte [es:byte di+TGameState.ActiveManager]; 1960
     xor ah, ah                                  ; 1964
@@ -2724,7 +2797,7 @@ SEASON_193B:
     RR cmp, al, dl                              ; 197B
     jne short SEASON_1983                       ; 197D
     push bp                                     ; 197F
-    call near SEASON_13BD                       ; 1980
+    call near SearchPlayers                     ; 1980
 SEASON_1983:
     cmp byte [byte bp-0xB], 0x0                 ; 1983
     je short SEASON_190A                        ; 1987
@@ -2734,7 +2807,7 @@ SEASON_198C:
     leave                                       ; 198C
     retf                                        ; 198D
 
-SEASON_198E:
+KeepBest:
     push bp                                     ; 198E
     mov bp, sp                                  ; 198F
     mov dx, word [byte bp+0xA]                  ; 1991
@@ -2752,7 +2825,7 @@ SEASON_198E:
     leave                                       ; 19B3
     ret 0x8                                     ; 19B4
 
-SEASON_19B7:
+DrawLeagueStatistics:
     enter 0x12A, 0                              ; 19B7
     mov di, word [byte bp+0x4]                  ; 19BB
     mov al, byte [ss:byte di-0x1]               ; 19BE
@@ -2797,7 +2870,7 @@ SEASON_1A0E:
     add di, strict word 0xFFF4                  ; 1A20
     mov word [byte bp-0x2C], di                 ; 1A24
     mov word [byte bp-0x2A], es                 ; 1A27
-    mov ax, word [es:byte di+TTableRow.Unknown08]; 1A2A
+    mov ax, word [es:byte di+TTableRow.GoalsFor]; 1A2A
     cmp ax, word [byte bp-0x24]                 ; 1A2E
     jbe short SEASON_1A4A                       ; 1A31
     mov di, word [byte bp-0x2]                  ; 1A33
@@ -2808,7 +2881,7 @@ SEASON_1A0E:
     les di, [byte bp-0x2C]                      ; 1A3F
     push word [es:byte di+0x8]                  ; 1A42
     push bp                                     ; 1A46
-    call near SEASON_198E                       ; 1A47
+    call near KeepBest                          ; 1A47
 SEASON_1A4A:
     les di, [byte bp-0x2C]                      ; 1A4A
     mov ax, word [es:byte di+0x8]               ; 1A4D
@@ -2822,7 +2895,7 @@ SEASON_1A4A:
     les di, [byte bp-0x2C]                      ; 1A62
     push word [es:byte di+0x8]                  ; 1A65
     push bp                                     ; 1A69
-    call near SEASON_198E                       ; 1A6A
+    call near KeepBest                          ; 1A6A
 SEASON_1A6D:
     les di, [byte bp-0x2C]                      ; 1A6D
     mov ax, word [es:byte di+0xA]               ; 1A70
@@ -2836,7 +2909,7 @@ SEASON_1A6D:
     les di, [byte bp-0x2C]                      ; 1A85
     push word [es:byte di+0xA]                  ; 1A88
     push bp                                     ; 1A8C
-    call near SEASON_198E                       ; 1A8D
+    call near KeepBest                          ; 1A8D
 SEASON_1A90:
     les di, [byte bp-0x2C]                      ; 1A90
     mov ax, word [es:byte di+0xA]               ; 1A93
@@ -2850,7 +2923,7 @@ SEASON_1A90:
     les di, [byte bp-0x2C]                      ; 1AA8
     push word [es:byte di+0xA]                  ; 1AAB
     push bp                                     ; 1AAF
-    call near SEASON_198E                       ; 1AB0
+    call near KeepBest                          ; 1AB0
 SEASON_1AB3:
     les di, [byte bp-0x2C]                      ; 1AB3
     mov al, byte [es:byte di+0x2]               ; 1AB6
@@ -2867,7 +2940,7 @@ SEASON_1AB3:
     xor ah, ah                                  ; 1AD4
     push ax                                     ; 1AD6
     push bp                                     ; 1AD7
-    call near SEASON_198E                       ; 1AD8
+    call near KeepBest                          ; 1AD8
 SEASON_1ADB:
     les di, [byte bp-0x2C]                      ; 1ADB
     mov al, byte [es:byte di+0x6]               ; 1ADE
@@ -2884,7 +2957,7 @@ SEASON_1ADB:
     xor ah, ah                                  ; 1AFC
     push ax                                     ; 1AFE
     push bp                                     ; 1AFF
-    call near SEASON_198E                       ; 1B00
+    call near KeepBest                          ; 1B00
 SEASON_1B03:
     les di, [byte bp-0x2C]                      ; 1B03
     mov al, byte [es:byte di+0x3]               ; 1B06
@@ -2901,7 +2974,7 @@ SEASON_1B03:
     xor ah, ah                                  ; 1B24
     push ax                                     ; 1B26
     push bp                                     ; 1B27
-    call near SEASON_198E                       ; 1B28
+    call near KeepBest                          ; 1B28
 SEASON_1B2B:
     les di, [byte bp-0x2C]                      ; 1B2B
     mov al, byte [es:byte di+0x7]               ; 1B2E
@@ -2918,7 +2991,7 @@ SEASON_1B2B:
     xor ah, ah                                  ; 1B4C
     push ax                                     ; 1B4E
     push bp                                     ; 1B4F
-    call near SEASON_198E                       ; 1B50
+    call near KeepBest                          ; 1B50
 SEASON_1B53:
     mov ax, word [byte bp-0x2]                  ; 1B53
     cmp ax, word [byte bp-0x28]                 ; 1B56
@@ -2941,7 +3014,7 @@ SEASON_1B68:
     add ax, strict word 0x5                     ; 1B7E
     push ax                                     ; 1B81
     push strict byte 0x3E                       ; 1B82
-    call far COMPET_0E43                        ; 1B84
+    call far DrawClubName                       ; 1B84
     lea di, [word bp+0xFEDA]                    ; 1B89
     push ss                                     ; 1B8D
     push di                                     ; 1B8E
@@ -2982,7 +3055,7 @@ SEASON_1BD0:
     shl ax, 0x2                                 ; 1BE1
     RR add, di, ax                              ; 1BE4
     RR add, di, dx                              ; 1BE6
-    cmp byte [es:byte di+TGameState.Unknown09+38], 0x0; 1BE8
+    cmp byte [es:byte di+TGameState.Unknown21+14], 0x0; 1BE8
     je short SEASON_1C4E                        ; 1BED
     mov dx, word [byte bp-0x2]                  ; 1BEF
     mov al, byte [byte bp-0x25]                 ; 1BF2
@@ -2998,7 +3071,7 @@ SEASON_1BD0:
     add ax, strict word 0x10                    ; 1C0A
     push ax                                     ; 1C0D
     push strict byte 0x3E                       ; 1C0E
-    call far COMPET_0E43                        ; 1C10
+    call far DrawClubName                       ; 1C10
     lea di, [word bp+0xFED6]                    ; 1C15
     push ss                                     ; 1C19
     push di                                     ; 1C1A
@@ -3031,7 +3104,7 @@ SEASON_1C57:
     leave                                       ; 1C57
     ret 0x2                                     ; 1C58
 
-SEASON_1C5B:
+DrawTopScorers:
     enter 0x104, 0                              ; 1C5B
     mov word [byte bp-0x2], strict word 0x1     ; 1C5F
     jmp short SEASON_1C69                       ; 1C64
@@ -3081,7 +3154,7 @@ SEASON_1C69:
     push ss                                     ; 1CD4
     push di                                     ; 1CD5
     push word [byte bp-0x4]                     ; 1CD6
-    call far COMPET_443C                        ; 1CD9
+    call far PlayerName                         ; 1CD9
     mov ax, word [byte bp-0x2]                  ; 1CDE
     add ax, strict word 0x3                     ; 1CE1
     push ax                                     ; 1CE4
@@ -3121,7 +3194,7 @@ SEASON_1C69:
     add ax, strict word 0x3                     ; 1D38
     push ax                                     ; 1D3B
     push strict byte 0x12                       ; 1D3C
-    call far COMPET_0E43                        ; 1D3E
+    call far DrawClubName                       ; 1D3E
     cmp word [byte bp-0x2], strict byte 0x14    ; 1D43
     je short SEASON_1D4C                        ; 1D47
     jmp near SEASON_1C66                        ; 1D49
@@ -3131,7 +3204,7 @@ SEASON_1D4C:
 SEASON_1D50:
     db ')Not available until after league match #4'  ; 1D50
 
-SEASON_1D7A:
+ShowStatistics:
     enter 0x8, 0                                ; 1D7A
     les di, [GameState]                         ; 1D7E
     mov word [byte bp-0x8], di                  ; 1D82
@@ -3160,7 +3233,7 @@ SEASON_1DB6:
     lea di, [byte bp-0x4]                       ; 1DB6
     push ss                                     ; 1DB9
     push di                                     ; 1DBA
-    call far COMPET_45F4                        ; 1DBB
+    call far FindTopScorers                     ; 1DBB
     cmp byte [byte bp-0x1], 0x5                 ; 1DC0
     jne short SEASON_1DB3                       ; 1DC4
     mov byte [byte bp-0x1], 0x1                 ; 1DC6
@@ -3203,7 +3276,7 @@ SEASON_1E00:
     dec ax                                      ; 1E23
     cbw                                         ; 1E24
     RR mov, di, ax                              ; 1E25
-    mov al, byte [word di+g_A23C]               ; 1E27
+    mov al, byte [word di+DivisionColours]      ; 1E27
     push ax                                     ; 1E2B
     mov al, byte [byte bp-0x1]                  ; 1E2C
     xor ah, ah                                  ; 1E2F
@@ -3225,9 +3298,9 @@ SEASON_1E00:
     dec ax                                      ; 1E51
     push ax                                     ; 1E52
     push bp                                     ; 1E53
-    call near SEASON_1C5B                       ; 1E54
+    call near DrawTopScorers                    ; 1E54
     push bp                                     ; 1E57
-    call near SEASON_19B7                       ; 1E58
+    call near DrawLeagueStatistics              ; 1E58
     les di, [WorkPage]                          ; 1E5B
     push es                                     ; 1E5F
     push di                                     ; 1E60
@@ -3261,7 +3334,7 @@ SEASON_1EA8:
     leave                                       ; 1EA8
     retf                                        ; 1EA9
 
-SEASON_1EAA:
+SetDivision:
     enter 0xC, 0                                ; 1EAA
     mov word [byte bp-0x4], strict word 0x1     ; 1EAE
     mov ax, word [byte bp+0x8]                  ; 1EB3
@@ -3293,7 +3366,7 @@ SEASON_1ECC:
     mov al, byte [word di+ClubOrder-1]          ; 1EF8
     xor ah, ah                                  ; 1EFC
     push ax                                     ; 1EFE
-    call far COMPET_1AEE                        ; 1EFF
+    call far InLeagueNation                     ; 1EFF
     or al, al                                   ; 1F04
     jne short SEASON_1F12                       ; 1F06
     les di, [byte bp-0xC]                       ; 1F08
@@ -3316,7 +3389,7 @@ SEASON_1F2F:
 SEASON_1F37:
     inc word [byte bp-0x4]                      ; 1F37
     les di, [GameState]                         ; 1F3A
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 1F3E
+    cmp byte [es:byte di+TGameState.Season], 0x1; 1F3E
     jne short SEASON_1F48                       ; 1F43
     jmp near SEASON_1FE3                        ; 1F45
 SEASON_1F48:
@@ -3390,7 +3463,7 @@ SEASON_1FEE:
     leave                                       ; 1FEE
     ret 0x8                                     ; 1FEF
 
-SEASON_1FF2:
+ShowMoves:
     enter 0xA, 0                                ; 1FF2
 SEASON_1FF6:
     les di, [byte bp+0x6]                       ; 1FF6
@@ -3419,13 +3492,13 @@ SEASON_201D:
 SEASON_2026:
     cbw                                         ; 2026
     RR mov, di, ax                              ; 2027
-    mov al, byte [word di+g_0212]               ; 2029
+    mov al, byte [word di+MoveRows]             ; 2029
     xor ah, ah                                  ; 202D
     mov word [byte bp-0x6], ax                  ; 202F
     mov al, byte [byte bp-0x1]                  ; 2032
     cbw                                         ; 2035
     RR mov, di, ax                              ; 2036
-    mov al, byte [word di+g_A23C]               ; 2038
+    mov al, byte [word di+DivisionColours]      ; 2038
     push ax                                     ; 203C
     mov al, byte [byte bp-0x1]                  ; 203D
     cbw                                         ; 2040
@@ -3440,7 +3513,7 @@ SEASON_2026:
     mov al, byte [byte bp-0x1]                  ; 2051
     cbw                                         ; 2054
     RR mov, di, ax                              ; 2055
-    mov al, byte [word di+g_0214]               ; 2057
+    mov al, byte [word di+MoveColumns]          ; 2057
     push ax                                     ; 205B
     mov di, WorkPage                            ; 205C
     push ds                                     ; 205F
@@ -3503,10 +3576,10 @@ SEASON_2070:
     mov al, byte [byte bp-0x1]                  ; 20ED
     cbw                                         ; 20F0
     RR mov, di, ax                              ; 20F1
-    mov al, byte [word di+g_0214]               ; 20F3
+    mov al, byte [word di+MoveColumns]          ; 20F3
     xor ah, ah                                  ; 20F7
     push ax                                     ; 20F9
-    call far COMPET_0E43                        ; 20FA
+    call far DrawClubName                       ; 20FA
     mov al, byte [byte bp-0x2]                  ; 20FF
     les di, [byte bp-0xA]                       ; 2102
     mov byte [es:byte di+TClub.Division], al    ; 2105
@@ -3527,7 +3600,7 @@ SEASON_211B:
     push di                                     ; 2126
     push strict word 0xFA0                      ; 2127
     call far SYSTEM_0A12                        ; 212A
-    call far FINANCE_0000                       ; 212F
+    call far ReadPageKey                        ; 212F
     cmp byte [LastKey], 0xD                     ; 2134
     jne short SEASON_213E                       ; 2139
     jmp near SEASON_1FF6                        ; 213B
@@ -3535,7 +3608,7 @@ SEASON_213E:
     leave                                       ; 213E
     ret 0xA                                     ; 213F
 
-SEASON_2142:
+SetDivisions:
     enter 0x64, 0                               ; 2142
     lea di, [byte bp-0x2A]                      ; 2146
     push ss                                     ; 2149
@@ -3565,39 +3638,39 @@ SEASON_2142:
     push strict byte 0x10                       ; 2180
     push strict byte 0x0                        ; 2182
     push bp                                     ; 2184
-    call near SEASON_1EAA                       ; 2185
+    call near SetDivision                       ; 2185
     push strict byte 0x11                       ; 2188
     push strict byte 0x20                       ; 218A
     push strict byte 0x1                        ; 218C
     push bp                                     ; 218E
-    call near SEASON_1EAA                       ; 218F
+    call near SetDivision                       ; 218F
     push strict byte 0x21                       ; 2192
     push strict byte 0x30                       ; 2194
     push strict byte 0x2                        ; 2196
     push bp                                     ; 2198
-    call near SEASON_1EAA                       ; 2199
+    call near SetDivision                       ; 2199
     push strict byte 0x31                       ; 219C
     push strict byte 0x40                       ; 219E
     push strict byte 0x3                        ; 21A0
     push bp                                     ; 21A2
-    call near SEASON_1EAA                       ; 21A3
+    call near SetDivision                       ; 21A3
     push strict byte 0x41                       ; 21A6
     push strict byte 0x50                       ; 21A8
     push strict byte 0x4                        ; 21AA
     push bp                                     ; 21AC
-    call near SEASON_1EAA                       ; 21AD
+    call near SetDivision                       ; 21AD
     push strict byte 0x51                       ; 21B0
     push strict byte 0x60                       ; 21B2
     push strict byte 0x5                        ; 21B4
     push bp                                     ; 21B6
-    call near SEASON_1EAA                       ; 21B7
+    call near SetDivision                       ; 21B7
     push strict byte 0x61                       ; 21BA
     push strict word 0xB0                       ; 21BC
     push strict byte 0x6                        ; 21BF
     push bp                                     ; 21C1
-    call near SEASON_1EAA                       ; 21C2
+    call near SetDivision                       ; 21C2
     les di, [GameState]                         ; 21C5
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 21C9
+    cmp byte [es:byte di+TGameState.Season], 0x1; 21C9
     jne short SEASON_21D2                       ; 21CE
     jmp short SEASON_21EE                       ; 21D0
 SEASON_21D2:
@@ -3608,7 +3681,7 @@ SEASON_21D2:
     push ds                                     ; 21DA
     push di                                     ; 21DB
     push bp                                     ; 21DC
-    call near SEASON_1FF2                       ; 21DD
+    call near ShowMoves                         ; 21DD
     lea di, [byte bp-0x54]                      ; 21E0
     push ss                                     ; 21E3
     push di                                     ; 21E4
@@ -3616,12 +3689,12 @@ SEASON_21D2:
     push ds                                     ; 21E8
     push di                                     ; 21E9
     push bp                                     ; 21EA
-    call near SEASON_1FF2                       ; 21EB
+    call near ShowMoves                         ; 21EB
 SEASON_21EE:
     leave                                       ; 21EE
     retf                                        ; 21EF
 
-SEASON_21F0:
+SortByRating:
     enter 0x8, 0                                ; 21F0
     mov ax, word [byte bp+0x8]                  ; 21F4
     mov word [byte bp-0x2], ax                  ; 21F7
@@ -3636,7 +3709,7 @@ SEASON_21F0:
     imul ax, ax, strict byte 0x3E               ; 2210
     les di, [Clubs]                             ; 2213
     RR add, di, ax                              ; 2217
-    mov al, byte [es:byte di+TClub.Unknown34-TClub_size]; 2219
+    mov al, byte [es:byte di+TClub.Rating-TClub_size]; 2219
     xor ah, ah                                  ; 221D
     mov word [byte bp-0x8], ax                  ; 221F
 SEASON_2222:
@@ -3646,7 +3719,7 @@ SEASON_2222:
     imul ax, ax, strict byte 0x3E               ; 222B
     les di, [Clubs]                             ; 222E
     RR add, di, ax                              ; 2232
-    mov al, byte [es:byte di+TClub.Unknown34-TClub_size]; 2234
+    mov al, byte [es:byte di+TClub.Rating-TClub_size]; 2234
     xor ah, ah                                  ; 2238
     cmp ax, word [byte bp-0x8]                  ; 223A
     jbe short SEASON_2244                       ; 223D
@@ -3659,7 +3732,7 @@ SEASON_2244:
     imul ax, ax, strict byte 0x3E               ; 224D
     les di, [Clubs]                             ; 2250
     RR add, di, ax                              ; 2254
-    mov al, byte [es:byte di+TClub.Unknown34-TClub_size]; 2256
+    mov al, byte [es:byte di+TClub.Rating-TClub_size]; 2256
     xor ah, ah                                  ; 225A
     cmp ax, word [byte bp-0x8]                  ; 225C
     jae short SEASON_2266                       ; 225F
@@ -3693,7 +3766,7 @@ SEASON_2298:
     push word [byte bp-0x4]                     ; 22AB
     mov di, word [byte bp+0x4]                  ; 22AE
     push di                                     ; 22B1
-    call near SEASON_21F0                       ; 22B2
+    call near SortByRating                      ; 22B2
 SEASON_22B5:
     mov ax, word [byte bp-0x2]                  ; 22B5
     cmp ax, word [byte bp+0x6]                  ; 22B8
@@ -3702,17 +3775,17 @@ SEASON_22B5:
     push word [byte bp+0x6]                     ; 22C0
     mov di, word [byte bp+0x4]                  ; 22C3
     push di                                     ; 22C6
-    call near SEASON_21F0                       ; 22C7
+    call near SortByRating                      ; 22C7
 SEASON_22CA:
     leave                                       ; 22CA
     ret 0x6                                     ; 22CB
 
-SEASON_22CE:
+RankClubs:
     enter 0x6, 0                                ; 22CE
     mov di, ClubOrder                           ; 22D2
     push ds                                     ; 22D5
     push di                                     ; 22D6
-    mov di, g_D4FC                              ; 22D7
+    mov di, Entrants                            ; 22D7
     push ds                                     ; 22DA
     push di                                     ; 22DB
     push strict word 0xB0                       ; 22DC
@@ -3720,7 +3793,7 @@ SEASON_22CE:
     push strict byte 0x1                        ; 22E4
     push strict word 0xB0                       ; 22E6
     push bp                                     ; 22E9
-    call near SEASON_21F0                       ; 22EA
+    call near SortByRating                      ; 22EA
     mov word [byte bp-0x2], strict word 0x1     ; 22ED
     jmp short SEASON_22F7                       ; 22F2
 SEASON_22F4:
@@ -3734,10 +3807,10 @@ SEASON_22F7:
     RR add, di, ax                              ; 2307
     add di, strict word 0xFFC2                  ; 2309
     mov al, byte [byte bp-0x2]                  ; 230D
-    mov byte [es:byte di+TClub.Unknown33], al   ; 2310
+    mov byte [es:byte di+TClub.Rank], al        ; 2310
     cmp word [byte bp-0x2], strict word 0xB0    ; 2314
     jne short SEASON_22F4                       ; 2319
-    mov di, g_D4FC                              ; 231B
+    mov di, Entrants                            ; 231B
     push ds                                     ; 231E
     push di                                     ; 231F
     mov di, ClubOrder                           ; 2320
@@ -3748,7 +3821,7 @@ SEASON_22F7:
     leave                                       ; 232D
     ret                                         ; 232E
 
-SEASON_232F:
+StepSupport:
     enter 0x6, 0                                ; 232F
     mov word [byte bp-0x2], strict word 0x1     ; 2333
     jmp short SEASON_233D                       ; 2338
@@ -3765,16 +3838,16 @@ SEASON_233D:
     mov word [byte bp-0x6], di                  ; 2353
     mov word [byte bp-0x4], es                  ; 2356
     les di, [GameState]                         ; 2359
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 235D
+    cmp byte [es:byte di+TGameState.Season], 0x1; 235D
     je short SEASON_23B0                        ; 2362
     les di, [byte bp-0x6]                       ; 2364
-    mov al, byte [es:byte di+TClub.Unknown33]   ; 2367
+    mov al, byte [es:byte di+TClub.Rank]        ; 2367
     xor ah, ah                                  ; 236B
     RR mov, dx, ax                              ; 236D
     mov al, byte [es:byte di+TClub.Division]    ; 236F
     cbw                                         ; 2373
     RR mov, di, ax                              ; 2374
-    mov al, byte [word di+g_021A]               ; 2376
+    mov al, byte [word di+SupportBase]          ; 2376
     xor ah, ah                                  ; 237A
     RR sub, ax, dx                              ; 237C
     RR mov, dx, ax                              ; 237E
@@ -3782,7 +3855,7 @@ SEASON_233D:
     mov al, byte [word di+ClubOrder-1]          ; 2383
     xor ah, ah                                  ; 2387
     RR mov, di, ax                              ; 2389
-    mov al, byte [word di+g_D936-1]             ; 238B
+    mov al, byte [word di+Support-1]            ; 238B
     xor ah, ah                                  ; 238F
     RR mov, si, ax                              ; 2391
     shl ax, 0x1                                 ; 2393
@@ -3795,14 +3868,14 @@ SEASON_233D:
     mov al, byte [word di+ClubOrder-1]          ; 23A4
     xor ah, ah                                  ; 23A8
     RR mov, di, ax                              ; 23AA
-    mov byte [word di+g_D936-1], dl             ; 23AC
+    mov byte [word di+Support-1], dl            ; 23AC
 SEASON_23B0:
     cmp word [byte bp-0x2], strict word 0xB0    ; 23B0
     jne short SEASON_233A                       ; 23B5
     leave                                       ; 23B7
     ret                                         ; 23B8
 
-SEASON_23B9:
+PromoteAssistant:
     enter 0x4, 0                                ; 23B9
     imul ax, word [byte bp+0x4], strict byte 0x3E; 23BD
     les di, [Clubs]                             ; 23C1
@@ -3811,7 +3884,7 @@ SEASON_23B9:
     mov word [byte bp-0x4], di                  ; 23CB
     mov word [byte bp-0x2], es                  ; 23CE
     push word [byte bp+0x4]                     ; 23D1
-    call far COMPET_0DDA                        ; 23D4
+    call far IsManaged                          ; 23D4
     or al, al                                   ; 23D9
     jne short SEASON_2417                       ; 23DB
     les di, [byte bp-0x4]                       ; 23DD
@@ -3823,13 +3896,13 @@ SEASON_23B9:
     shl ax, 0x2                                 ; 23F2
     les di, [Staff]                             ; 23F5
     RR add, di, ax                              ; 23F9
-    mov dl, byte [es:byte di+TStaff.Unknown02]  ; 23FB
+    mov dl, byte [es:byte di+TStaff.Ability]    ; 23FB
     les di, [byte bp-0x4]                       ; 23FF
     mov ax, word [es:byte di+TClub.Staff+2]     ; 2402
     shl ax, 0x2                                 ; 2406
     les di, [Staff]                             ; 2409
     RR add, di, ax                              ; 240D
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 240F
+    mov al, byte [es:byte di+TStaff.Ability]    ; 240F
     RR cmp, al, dl                              ; 2413
     ja short SEASON_241A                        ; 2415
 SEASON_2417:
@@ -3909,7 +3982,7 @@ SEASON_24E0:
     leave                                       ; 24E0
     ret 0x2                                     ; 24E1
 
-SEASON_24E4:
+ReviewStaff:
     enter 0xC, 0                                ; 24E4
     mov word [byte bp-0x2], strict word 0x1     ; 24E8
     jmp short SEASON_24F2                       ; 24ED
@@ -3920,7 +3993,7 @@ SEASON_24F2:
     mov al, byte [word di+ClubOrder-1]          ; 24F5
     xor ah, ah                                  ; 24F9
     push ax                                     ; 24FB
-    call near SEASON_23B9                       ; 24FC
+    call near PromoteAssistant                  ; 24FC
     cmp word [byte bp-0x2], strict word 0xB0    ; 24FF
     jne short SEASON_24EF                       ; 2504
     mov word [byte bp-0x2], strict word 0x1     ; 2506
@@ -3951,7 +4024,7 @@ SEASON_2524:
     mov word [byte bp-0xC], di                  ; 254F
     mov word [byte bp-0xA], es                  ; 2552
     les di, [byte bp-0x8]                       ; 2555
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 2558
+    mov al, byte [es:byte di+TStaff.Ability]    ; 2558
     xor ah, ah                                  ; 255C
     mov word [byte bp-0x4], ax                  ; 255E
     push strict byte 0x0                        ; 2561
@@ -3963,7 +4036,7 @@ SEASON_2524:
     call far RandomNumber                       ; 256F
     RR mov, bx, ax                              ; 2574
     les di, [byte bp-0xC]                       ; 2576
-    mov al, byte [es:byte di+TClub.Unknown33]   ; 2579
+    mov al, byte [es:byte di+TClub.Rank]        ; 2579
     xor ah, ah                                  ; 257D
     RR mov, dx, ax                              ; 257F
     mov ax, 0xB1                                ; 2581
@@ -3986,7 +4059,7 @@ SEASON_2524:
     push ax                                     ; 25A3
     call far STUDIO_04C0                        ; 25A4
     les di, [byte bp-0x8]                       ; 25A9
-    mov byte [es:byte di+TStaff.Unknown02], al  ; 25AC
+    mov byte [es:byte di+TStaff.Ability], al    ; 25AC
 SEASON_25B0:
     cmp word [byte bp-0x2], strict word 0xB0    ; 25B0
     je short SEASON_25BA                        ; 25B5
@@ -3995,13 +4068,13 @@ SEASON_25BA:
     leave                                       ; 25BA
     ret                                         ; 25BB
 
-SEASON_25BC:
+AddRating:
     push bp                                     ; 25BC
     mov bp, sp                                  ; 25BD
     imul ax, word [byte bp+0x8], strict byte 0x3E; 25BF
     les di, [Clubs]                             ; 25C3
     RR add, di, ax                              ; 25C7
-    mov al, byte [es:byte di+TClub.Unknown34-TClub_size]; 25C9
+    mov al, byte [es:byte di+TClub.Rating-TClub_size]; 25C9
     xor ah, ah                                  ; 25CD
     add ax, word [byte bp+0x6]                  ; 25CF
     cmp ax, strict word 0xFF                    ; 25D2
@@ -4009,19 +4082,19 @@ SEASON_25BC:
     imul ax, word [byte bp+0x8], strict byte 0x3E; 25D7
     les di, [Clubs]                             ; 25DB
     RR add, di, ax                              ; 25DF
-    mov byte [es:byte di+TClub.Unknown34-TClub_size], 0xFF; 25E1
+    mov byte [es:byte di+TClub.Rating-TClub_size], 0xFF; 25E1
     jmp short SEASON_25F9                       ; 25E6
 SEASON_25E8:
     mov dl, byte [byte bp+0x6]                  ; 25E8
     imul ax, word [byte bp+0x8], strict byte 0x3E; 25EB
     les di, [Clubs]                             ; 25EF
     RR add, di, ax                              ; 25F3
-    add byte [es:byte di+TClub.Unknown34-TClub_size], dl; 25F5
+    add byte [es:byte di+TClub.Rating-TClub_size], dl; 25F5
 SEASON_25F9:
     leave                                       ; 25F9
     ret 0x6                                     ; 25FA
 
-SEASON_25FD:
+RateClubs:
     enter 0x2, 0                                ; 25FD
     mov word [byte bp-0x2], strict word 0x1     ; 2601
     jmp short SEASON_260B                       ; 2606
@@ -4032,7 +4105,7 @@ SEASON_260B:
     mov al, byte [word di+ClubOrder-1]          ; 260E
     xor ah, ah                                  ; 2612
     push ax                                     ; 2614
-    call far COMPET_1AEE                        ; 2615
+    call far InLeagueNation                     ; 2615
     or al, al                                   ; 261A
     je short SEASON_264A                        ; 261C
     mov di, word [byte bp-0x2]                  ; 261E
@@ -4042,7 +4115,7 @@ SEASON_260B:
     push strict byte 0xF                        ; 2628
     call far RandomNumber                       ; 262A
     RR mov, di, ax                              ; 262F
-    mov al, byte [word di+g_0222-1]             ; 2631
+    mov al, byte [word di+RatingSteps-1]        ; 2631
     xor ah, ah                                  ; 2635
     shr ax, 0x1                                 ; 2637
     RR mov, dx, ax                              ; 2639
@@ -4051,7 +4124,7 @@ SEASON_260B:
     RR add, ax, dx                              ; 2641
     push ax                                     ; 2643
     push bp                                     ; 2644
-    call near SEASON_25BC                       ; 2645
+    call near AddRating                         ; 2645
     jmp short SEASON_2672                       ; 2648
 SEASON_264A:
     mov di, word [byte bp-0x2]                  ; 264A
@@ -4061,7 +4134,7 @@ SEASON_264A:
     push strict byte 0xF                        ; 2654
     call far RandomNumber                       ; 2656
     RR mov, di, ax                              ; 265B
-    mov al, byte [word di+g_0222-1]             ; 265D
+    mov al, byte [word di+RatingSteps-1]        ; 265D
     xor ah, ah                                  ; 2661
     RR mov, dx, ax                              ; 2663
     mov ax, 0x81                                ; 2665
@@ -4069,7 +4142,7 @@ SEASON_264A:
     RR add, ax, dx                              ; 266B
     push ax                                     ; 266D
     push bp                                     ; 266E
-    call near SEASON_25BC                       ; 266F
+    call near AddRating                         ; 266F
 SEASON_2672:
     cmp word [byte bp-0x2], strict byte 0x10    ; 2672
     jne short SEASON_2608                       ; 2676
@@ -4083,7 +4156,7 @@ SEASON_2682:
     mov dx, 0x20                                ; 2687
     call far SYSTEM_0E1F                        ; 268A
     RR mov, di, dx                              ; 268F
-    test byte [word di+g_0232], al              ; 2691
+    test byte [word di+RaisedPlaces], al        ; 2691
     je short SEASON_26B1                        ; 2695
     mov di, word [byte bp-0x2]                  ; 2697
     mov al, byte [word di+ClubOrder-1]          ; 269A
@@ -4094,7 +4167,7 @@ SEASON_2682:
     sub ax, strict word 0x6                     ; 26A7
     push ax                                     ; 26AA
     push bp                                     ; 26AB
-    call near SEASON_25BC                       ; 26AC
+    call near AddRating                         ; 26AC
     jmp short SEASON_26F5                       ; 26AF
 SEASON_26B1:
     mov al, byte [byte bp-0x2]                  ; 26B1
@@ -4102,7 +4175,7 @@ SEASON_26B1:
     mov dx, 0x20                                ; 26B6
     call far SYSTEM_0E1F                        ; 26B9
     RR mov, di, dx                              ; 26BE
-    test byte [word di+g_0252], al              ; 26C0
+    test byte [word di+LoweredPlaces], al       ; 26C0
     je short SEASON_26E0                        ; 26C4
     mov di, word [byte bp-0x2]                  ; 26C6
     mov al, byte [word di+ClubOrder-1]          ; 26C9
@@ -4113,7 +4186,7 @@ SEASON_26B1:
     add ax, strict word 0x6                     ; 26D6
     push ax                                     ; 26D9
     push bp                                     ; 26DA
-    call near SEASON_25BC                       ; 26DB
+    call near AddRating                         ; 26DB
     jmp short SEASON_26F5                       ; 26DE
 SEASON_26E0:
     mov di, word [byte bp-0x2]                  ; 26E0
@@ -4124,7 +4197,7 @@ SEASON_26E0:
     sub ax, word [byte bp-0x2]                  ; 26ED
     push ax                                     ; 26F0
     push bp                                     ; 26F1
-    call near SEASON_25BC                       ; 26F2
+    call near AddRating                         ; 26F2
 SEASON_26F5:
     cmp word [byte bp-0x2], strict byte 0x50    ; 26F5
     jne short SEASON_267F                       ; 26F9
@@ -4137,7 +4210,7 @@ SEASON_2705:
     mov al, byte [word di+ClubOrder-1]          ; 2708
     xor ah, ah                                  ; 270C
     push ax                                     ; 270E
-    call far COMPET_1AEE                        ; 270F
+    call far InLeagueNation                     ; 270F
     or al, al                                   ; 2714
     je short SEASON_272F                        ; 2716
     mov di, word [byte bp-0x2]                  ; 2718
@@ -4148,7 +4221,7 @@ SEASON_2705:
     sub ax, word [byte bp-0x2]                  ; 2725
     push ax                                     ; 2728
     push bp                                     ; 2729
-    call near SEASON_25BC                       ; 272A
+    call near AddRating                         ; 272A
     jmp short SEASON_276A                       ; 272D
 SEASON_272F:
     mov di, word [byte bp-0x2]                  ; 272F
@@ -4158,7 +4231,7 @@ SEASON_272F:
     push strict byte 0xF                        ; 2739
     call far RandomNumber                       ; 273B
     RR mov, di, ax                              ; 2740
-    mov al, byte [word di+g_0222-1]             ; 2742
+    mov al, byte [word di+RatingSteps-1]        ; 2742
     xor ah, ah                                  ; 2746
     push ax                                     ; 2748
     mov di, word [byte bp-0x2]                  ; 2749
@@ -4168,12 +4241,12 @@ SEASON_272F:
     RR add, di, ax                              ; 2756
     mov al, byte [es:byte di-0x1]               ; 2758
     push ax                                     ; 275C
-    call far COMPET_0000                        ; 275D
+    call far NationRating                       ; 275D
     pop dx                                      ; 2762
     RR add, ax, dx                              ; 2763
     push ax                                     ; 2765
     push bp                                     ; 2766
-    call near SEASON_25BC                       ; 2767
+    call near AddRating                         ; 2767
 SEASON_276A:
     cmp word [byte bp-0x2], strict byte 0x60    ; 276A
     jne short SEASON_2702                       ; 276E
@@ -4189,7 +4262,7 @@ SEASON_277A:
     push strict byte 0xF                        ; 2784
     call far RandomNumber                       ; 2786
     RR mov, di, ax                              ; 278B
-    mov al, byte [word di+g_0222-1]             ; 278D
+    mov al, byte [word di+RatingSteps-1]        ; 278D
     xor ah, ah                                  ; 2791
     push ax                                     ; 2793
     mov di, word [byte bp-0x2]                  ; 2794
@@ -4199,15 +4272,15 @@ SEASON_277A:
     RR add, di, ax                              ; 27A1
     mov al, byte [es:byte di-0x1]               ; 27A3
     push ax                                     ; 27A7
-    call far COMPET_0000                        ; 27A8
+    call far NationRating                       ; 27A8
     pop dx                                      ; 27AD
     RR add, ax, dx                              ; 27AE
     push ax                                     ; 27B0
     push bp                                     ; 27B1
-    call near SEASON_25BC                       ; 27B2
+    call near AddRating                         ; 27B2
     cmp word [byte bp-0x2], strict word 0xB0    ; 27B5
     jne short SEASON_2777                       ; 27BA
-    call near SEASON_22CE                       ; 27BC
+    call near RankClubs                         ; 27BC
     mov word [byte bp-0x2], strict word 0x1     ; 27BF
     jmp short SEASON_27C9                       ; 27C4
 SEASON_27C6:
@@ -4216,13 +4289,13 @@ SEASON_27C9:
     imul ax, word [byte bp-0x2], strict byte 0x3E; 27C9
     les di, [Clubs]                             ; 27CD
     RR add, di, ax                              ; 27D1
-    mov byte [es:byte di+TClub.Unknown34-TClub_size], 0x0; 27D3
+    mov byte [es:byte di+TClub.Rating-TClub_size], 0x0; 27D3
     cmp word [byte bp-0x2], strict word 0xB0    ; 27D8
     jne short SEASON_27C6                       ; 27DD
     leave                                       ; 27DF
     ret                                         ; 27E0
 
-SEASON_27E1:
+StartAtClub:
     enter 0xA, 0                                ; 27E1
     mov di, word [byte bp+0x6]                  ; 27E5
     mov al, byte [word di+ManagerClubs-1]       ; 27E8
@@ -4253,7 +4326,7 @@ SEASON_280B:
     RR add, di, ax                              ; 282F
     mov word [byte bp-0xA], di                  ; 2831
     mov word [byte bp-0x8], es                  ; 2834
-    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 2837
+    mov al, byte [es:byte di+TPlayerRecord.Confidence]; 2837
     cbw                                         ; 283B
     cwd                                         ; 283C
     mov cx, 0x2                                 ; 283D
@@ -4265,7 +4338,7 @@ SEASON_280B:
     push strict byte 0x1                        ; 2847
     call far STUDIO_04C0                        ; 2849
     les di, [byte bp-0xA]                       ; 284E
-    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 2851
+    mov byte [es:byte di+TPlayerRecord.Confidence], al; 2851
 SEASON_2855:
     cmp word [byte bp-0x2], strict byte 0x14    ; 2855
     jne short SEASON_2808                       ; 2859
@@ -4282,14 +4355,14 @@ SEASON_2855:
     mov al, byte [word di+ManagerClubs-1]       ; 2877
     xor ah, ah                                  ; 287B
     push ax                                     ; 287D
-    call far COMPET_34DB                        ; 287E
+    call far StartingFunds                      ; 287E
     RR mov, cx, ax                              ; 2883
     RR mov, bx, dx                              ; 2885
     imul ax, word [byte bp+0x6], strict byte 0x5E; 2887
     les di, [Managers]                          ; 288B
     RR add, di, ax                              ; 288F
-    mov word [es:byte di+TManager.Money+80-TManager_size], cx; 2891
-    mov word [es:byte di+TManager.Money+82-TManager_size], bx; 2895
+    mov word [es:byte di+TManager.Funds-TManager_size], cx; 2891
+    mov word [es:byte di+TManager.Funds+2-TManager_size], bx; 2895
     mov ax, word [byte bp+0x6]                  ; 2899
     RR mov, si, ax                              ; 289C
     shl ax, 0x1                                 ; 289E
@@ -4310,13 +4383,13 @@ SEASON_2855:
     mov al, byte [word di+ManagerClubs-1]       ; 28CB
     xor ah, ah                                  ; 28CF
     push ax                                     ; 28D1
-    call far COMPET_261D                        ; 28D2
+    call far ClubTarget                         ; 28D2
     les di, [byte bp-0x6]                       ; 28D7
     mov byte [es:di], al                        ; 28DA
     leave                                       ; 28DD
     retf 0x2                                    ; 28DE
 
-SEASON_28E1:
+StaffColour:
     enter 0x6, 0                                ; 28E1
     mov ax, word [byte bp+0x4]                  ; 28E5
     shl ax, 0x2                                 ; 28E8
@@ -4333,7 +4406,7 @@ SEASON_2904:
     mov al, byte [es:di]                        ; 2907
     xor ah, ah                                  ; 290A
     push ax                                     ; 290C
-    call far COMPET_0E02                        ; 290D
+    call far ClubColour                         ; 290D
     xor ah, ah                                  ; 2912
     mov word [byte bp-0x2], ax                  ; 2914
 SEASON_2917:
@@ -4341,7 +4414,7 @@ SEASON_2917:
     leave                                       ; 291A
     ret 0x2                                     ; 291B
 
-SEASON_291E:
+SackManager:
     enter 0x6, 0                                ; 291E
     les di, [GameState]                         ; 2922
     mov word [byte bp-0x6], di                  ; 2926
@@ -4378,7 +4451,7 @@ SEASON_291E:
     les di, [byte bp-0x6]                       ; 2974
     RR add, di, ax                              ; 2977
     push word [es:byte di+0x3]                  ; 2979
-    call near SEASON_28E1                       ; 297D
+    call near StaffColour                       ; 297D
     push ax                                     ; 2980
     mov ax, word [byte bp+0x4]                  ; 2981
     shl ax, 0x1                                 ; 2984
@@ -4398,18 +4471,18 @@ SEASON_291E:
     imul ax, word [byte bp-0x2], strict byte 0x3E; 29A6
     les di, [Clubs]                             ; 29AA
     RR add, di, ax                              ; 29AE
-    mov byte [es:byte di+TClub.Unknown3A-TClub_size], 0x0; 29B0
+    mov byte [es:byte di+TClub.Marked-TClub_size], 0x0; 29B0
     push word [byte bp+0x4]                     ; 29B5
     push cs                                     ; 29B8
-    call near SEASON_368A                       ; 29B9
+    call near LeaveClub                         ; 29B9
     mov di, word [byte bp+0x4]                  ; 29BC
     mov byte [word di+ManagerClubs-1], 0x0      ; 29BF
     push word [byte bp-0x2]                     ; 29C4
-    call near SEASON_23B9                       ; 29C7
+    call near PromoteAssistant                  ; 29C7
     leave                                       ; 29CA
     ret 0x2                                     ; 29CB
 
-SEASON_29CE:
+JudgeManager:
     enter 0x8, 0                                ; 29CE
     les di, [GameState]                         ; 29D2
     cmp byte [es:word di+TGameState.Options], 0x0; 29D6
@@ -4430,21 +4503,21 @@ SEASON_29EE:
     add di, strict word 0x18                    ; 29FD
     mov word [byte bp-0x4], di                  ; 2A01
     mov word [byte bp-0x2], es                  ; 2A04
-    cmp byte [es:byte di+TGameState.Unknown09+16-24], 0x14; 2A07
+    cmp byte [es:byte di+TGameState.JobOffers-24], 0x14; 2A07
     jae short SEASON_2A15                       ; 2A0C
-    inc byte [es:byte di+TGameState.Unknown09+16-24]; 2A0E
+    inc byte [es:byte di+TGameState.JobOffers-24]; 2A0E
     jmp near SEASON_2AB0                        ; 2A12
 SEASON_2A15:
     les di, [GameState]                         ; 2A15
     mov al, byte [es:di]                        ; 2A19
     les di, [byte bp-0x4]                       ; 2A1C
-    cmp al, byte [es:byte di+TGameState.Unknown09+17-24]; 2A1F
+    cmp al, byte [es:byte di+TGameState.JobOffers+1-24]; 2A1F
     jne short SEASON_2A3C                       ; 2A23
     mov di, word [byte bp+0x4]                  ; 2A25
     mov al, byte [word di+ManagerClubs-1]       ; 2A28
     xor ah, ah                                  ; 2A2C
     push ax                                     ; 2A2E
-    call far COMPET_261D                        ; 2A2F
+    call far ClubTarget                         ; 2A2F
     les di, [byte bp-0x4]                       ; 2A34
     mov byte [es:di], al                        ; 2A37
     jmp short SEASON_2AB0                       ; 2A3A
@@ -4456,7 +4529,7 @@ SEASON_2A3C:
     mov al, byte [word di+ManagerClubs-1]       ; 2A49
     xor ah, ah                                  ; 2A4D
     push ax                                     ; 2A4F
-    call far COMPET_261D                        ; 2A50
+    call far ClubTarget                         ; 2A50
     add ax, strict word 0x5                     ; 2A55
     RR mov, dx, ax                              ; 2A58
     les di, [byte bp-0x4]                       ; 2A5A
@@ -4473,7 +4546,7 @@ SEASON_2A3C:
     cmp byte [es:byte di+TClub.Place-TClub_size], 0x3; 2A78
     jbe short SEASON_2AB0                       ; 2A7D
     push word [byte bp+0x4]                     ; 2A7F
-    call near SEASON_291E                       ; 2A82
+    call near SackManager                       ; 2A82
     mov ax, word [byte bp+0x4]                  ; 2A85
     shl ax, 0x1                                 ; 2A88
     les di, [GameState]                         ; 2A8A
@@ -4484,19 +4557,19 @@ SEASON_2A3C:
     shl ax, 0x2                                 ; 2A9A
     les di, [Staff]                             ; 2A9D
     RR add, di, ax                              ; 2AA1
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 2AA3
+    mov al, byte [es:byte di+TStaff.Ability]    ; 2AA3
     xor ah, ah                                  ; 2AA7
     shr ax, 0x1                                 ; 2AA9
     inc ax                                      ; 2AAB
-    mov byte [es:byte di+TStaff.Unknown02], al  ; 2AAC
+    mov byte [es:byte di+TStaff.Ability], al    ; 2AAC
 SEASON_2AB0:
     leave                                       ; 2AB0
     ret 0x2                                     ; 2AB1
 
-SEASON_2AB4:
+ShowSuccess:
     enter 0xC, 0                                ; 2AB4
     les di, [GameState]                         ; 2AB8
-    mov al, byte [es:byte di+TGameState.Unknown03]; 2ABC
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 2ABC
     xor ah, ah                                  ; 2AC0
     mov word [byte bp-0x8], ax                  ; 2AC2
     mov ax, 0x1                                 ; 2AC5
@@ -4520,12 +4593,12 @@ SEASON_2AD5:
     cmp byte [es:byte di+TClub.Division], 0x4   ; 2AF5
     jle short SEASON_2B04                       ; 2AFA
     push word [byte bp-0x2]                     ; 2AFC
-    call near SEASON_291E                       ; 2AFF
+    call near SackManager                       ; 2AFF
     jmp short SEASON_2B0E                       ; 2B02
 SEASON_2B04:
     push word [byte bp-0x2]                     ; 2B04
     push strict byte 0x0                        ; 2B07
-    call far COMPET_6EC0                        ; 2B09
+    call far ShowHonours                        ; 2B09
 SEASON_2B0E:
     mov ax, word [byte bp-0x2]                  ; 2B0E
     cmp ax, word [byte bp-0x8]                  ; 2B11
@@ -4534,7 +4607,7 @@ SEASON_2B16:
     leave                                       ; 2B16
     ret                                         ; 2B17
 
-SEASON_2B18:
+ChooseFeeders:
     enter 0xAEC, 0                              ; 2B18
     lea di, [word bp+0xF600]                    ; 2B1C
     push ss                                     ; 2B20
@@ -4571,7 +4644,7 @@ SEASON_2B48:
     RR mov, di, ax                              ; 2B76
     inc byte [word bp+di+0xF51B]                ; 2B78
     push word [word bp+0xF51A]                  ; 2B7C
-    call far COMPET_1AEE                        ; 2B80
+    call far InLeagueNation                     ; 2B80
     or al, al                                   ; 2B85
     je short SEASON_2BAD                        ; 2B87
     mov dl, byte [word bp+0xF51A]               ; 2B89
@@ -4623,7 +4696,7 @@ SEASON_2BFD:
     mov word [word bp+0xF514], di               ; 2C0C
     mov word [word bp+0xF516], es               ; 2C10
     push word [word bp+0xF51A]                  ; 2C14
-    call far COMPET_1AEE                        ; 2C18
+    call far InLeagueNation                     ; 2C18
     or al, al                                   ; 2C1D
     je short SEASON_2C68                        ; 2C1F
     mov word [word bp+0xF518], strict word 0x1  ; 2C21
@@ -4646,7 +4719,7 @@ SEASON_2C2D:
     mov ax, word [word bp+0xF518]               ; 2C51
     les di, [word bp+0xF514]                    ; 2C55
     RR add, di, ax                              ; 2C59
-    mov byte [es:byte di+TClub.Unknown3A], dl   ; 2C5B
+    mov byte [es:byte di+TClub.Marked], dl      ; 2C5B
     cmp word [word bp+0xF518], strict byte 0x3  ; 2C5F
     jne short SEASON_2C29                       ; 2C64
     jmp short SEASON_2CC4                       ; 2C66
@@ -4680,7 +4753,7 @@ SEASON_2C74:
     mov ax, word [word bp+0xF518]               ; 2CAF
     les di, [word bp+0xF514]                    ; 2CB3
     RR add, di, ax                              ; 2CB7
-    mov byte [es:byte di+TClub.Unknown3A], dl   ; 2CB9
+    mov byte [es:byte di+TClub.Marked], dl      ; 2CB9
     cmp word [word bp+0xF518], strict byte 0x3  ; 2CBD
     jne short SEASON_2C70                       ; 2CC2
 SEASON_2CC4:
@@ -4691,48 +4764,48 @@ SEASON_2CCF:
     leave                                       ; 2CCF
     ret                                         ; 2CD0
 
-SEASON_2CD1:
+StartSeason:
     enter 0x6, 0                                ; 2CD1
     les di, [GameState]                         ; 2CD5
     mov byte [es:di], 0x0                       ; 2CD9
     les di, [GameState]                         ; 2CDD
-    inc byte [es:byte di+TGameState.Unknown01]  ; 2CE1
+    inc byte [es:byte di+TGameState.Season]     ; 2CE1
     les di, [GameState]                         ; 2CE5
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 2CE9
+    cmp byte [es:byte di+TGameState.Season], 0x1; 2CE9
     je short SEASON_2CF7                        ; 2CEE
-    call far FINANCE_26C3                       ; 2CF0
+    call far RecordSeason                       ; 2CF0
     jmp short SEASON_2CFC                       ; 2CF5
 SEASON_2CF7:
     call far System_Randomize                   ; 2CF7
 SEASON_2CFC:
-    call far FINANCE_0E75                       ; 2CFC
+    call far StartFixtures                      ; 2CFC
     les di, [GameState]                         ; 2D01
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 2D05
+    cmp byte [es:byte di+TGameState.Season], 0x1; 2D05
     je short SEASON_2D11                        ; 2D0A
-    call far FINANCE_2B01                       ; 2D0C
+    call far StartNewOrder                      ; 2D0C
 SEASON_2D11:
-    call far COMPET_3F79                        ; 2D11
+    call far SetUpLeague                        ; 2D11
     push cs                                     ; 2D16
-    call near SEASON_2142                       ; 2D17
+    call near SetDivisions                      ; 2D17
     les di, [GameState]                         ; 2D1A
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 2D1E
+    cmp byte [es:byte di+TGameState.Season], 0x1; 2D1E
     je short SEASON_2D28                        ; 2D23
-    call near SEASON_2AB4                       ; 2D25
+    call near ShowSuccess                       ; 2D25
 SEASON_2D28:
     les di, [GameState]                         ; 2D28
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 2D2C
+    cmp byte [es:byte di+TGameState.Season], 0x1; 2D2C
     jne short SEASON_2D3A                       ; 2D31
-    call far COMPET_61C5                        ; 2D33
+    call far SetUpPlayers                       ; 2D33
     jmp short SEASON_2D3F                       ; 2D38
 SEASON_2D3A:
-    call far FINANCE_32E3                       ; 2D3A
+    call far AgePlayers                         ; 2D3A
 SEASON_2D3F:
     push strict byte 0x8                        ; 2D3F
     push strict byte 0x3                        ; 2D41
-    call far FINANCE_0AD1                       ; 2D43
+    call far DrawDomesticCup                    ; 2D43
     push strict byte 0x17                       ; 2D48
     push strict byte 0x4                        ; 2D4A
-    call far FINANCE_0AD1                       ; 2D4C
+    call far DrawDomesticCup                    ; 2D4C
     mov word [byte bp-0x2], strict word 0x1     ; 2D51
     jmp short SEASON_2D5B                       ; 2D56
 SEASON_2D58:
@@ -4745,21 +4818,21 @@ SEASON_2D5B:
     les di, [Clubs]                             ; 2D67
     RR add, di, ax                              ; 2D6B
     add di, strict word 0xFFC2                  ; 2D6D
-    mov byte [es:byte di+TClub.Unknown38], 0xA  ; 2D71
+    mov byte [es:byte di+TClub.EuropeanCup], 0xA; 2D71
     cmp word [byte bp-0x2], strict word 0xB0    ; 2D76
     jne short SEASON_2D58                       ; 2D7B
-    call near SEASON_232F                       ; 2D7D
+    call near StepSupport                       ; 2D7D
     les di, [GameState]                         ; 2D80
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 2D84
+    cmp byte [es:byte di+TGameState.Season], 0x1; 2D84
     je short SEASON_2D93                        ; 2D89
-    call far COMPET_29DC                        ; 2D8B
-    call near SEASON_24E4                       ; 2D90
+    call far GrowGrounds                        ; 2D8B
+    call near ReviewStaff                       ; 2D90
 SEASON_2D93:
-    call near SEASON_2B18                       ; 2D93
+    call near ChooseFeeders                     ; 2D93
     leave                                       ; 2D96
     ret                                         ; 2D97
 
-SEASON_2D98:
+SigningCost:
     enter 0x8, 0                                ; 2D98
     mov ax, word [byte bp+0x4]                  ; 2D9C
     shl ax, 0x2                                 ; 2D9F
@@ -4773,7 +4846,7 @@ SEASON_2D98:
     jmp short SEASON_2DD0                       ; 2DB6
 SEASON_2DB8:
     push word [byte bp+0x4]                     ; 2DB8
-    call far FINANCE_01DF                       ; 2DBB
+    call far StaffSalary                        ; 2DBB
     mov cx, 0x3A                                ; 2DC0
     xor bx, bx                                  ; 2DC3
     call far SYSTEM_0A2A                        ; 2DC5
@@ -4785,7 +4858,7 @@ SEASON_2DD0:
     leave                                       ; 2DD6
     ret 0x2                                     ; 2DD7
 
-SEASON_2DDA:
+ReleaseStaff:
     enter 0x4, 0                                ; 2DDA
     cmp word [byte bp+0x6], strict byte 0x0     ; 2DDE
     jne short SEASON_2DE6                       ; 2DE2
@@ -4796,7 +4869,7 @@ SEASON_2DE6:
     les di, [Staff]                             ; 2DEC
     RR add, di, ax                              ; 2DF0
     mov al, byte [es:di]                        ; 2DF2
-    mov byte [es:byte di+TStaff.Unknown01], al  ; 2DF5
+    mov byte [es:byte di+TStaff.LastClub], al   ; 2DF5
     mov byte [es:di], 0x0                       ; 2DF9
     mov al, byte [es:byte di+TStaff.Kind]       ; 2DFD
     cbw                                         ; 2E01
@@ -4812,7 +4885,7 @@ SEASON_2E18:
     leave                                       ; 2E18
     ret 0x4                                     ; 2E19
 
-SEASON_2E1C:
+EngageStaff:
     enter 0x4, 0                                ; 2E1C
     mov ax, word [byte bp+0x6]                  ; 2E20
     shl ax, 0x2                                 ; 2E23
@@ -4823,7 +4896,7 @@ SEASON_2E1C:
     cmp byte [es:di], 0x0                       ; 2E32
     je short SEASON_2E3F                        ; 2E36
     mov al, byte [es:di]                        ; 2E38
-    mov byte [es:byte di+TStaff.Unknown01], al  ; 2E3B
+    mov byte [es:byte di+TStaff.LastClub], al   ; 2E3B
 SEASON_2E3F:
     mov al, byte [byte bp+0x4]                  ; 2E3F
     les di, [byte bp-0x4]                       ; 2E42
@@ -4841,7 +4914,7 @@ SEASON_2E3F:
     leave                                       ; 2E64
     ret 0x4                                     ; 2E65
 
-SEASON_2E68:
+FindFreeStaff:
     enter 0x8, 0                                ; 2E68
     les di, [GameState]                         ; 2E6C
     mov word [byte bp-0x8], di                  ; 2E70
@@ -4855,7 +4928,7 @@ SEASON_2E68:
     cbw                                         ; 2E86
     RR mov, di, ax                              ; 2E87
     shl di, 0x1                                 ; 2E89
-    mov ax, word [word di+g_0272]               ; 2E8B
+    mov ax, word [word di+FirstStaff]           ; 2E8B
     xor dx, dx                                  ; 2E8F
     RR add, ax, cx                              ; 2E91
     RR adc, dx, bx                              ; 2E93
@@ -4882,7 +4955,7 @@ SEASON_2EC5:
     cbw                                         ; 2ECB
     RR mov, di, ax                              ; 2ECC
     shl di, 0x1                                 ; 2ECE
-    mov ax, word [word di+g_0272]               ; 2ED0
+    mov ax, word [word di+FirstStaff]           ; 2ED0
     add ax, strict word 0xC7                    ; 2ED4
     cmp ax, word [byte bp-0x4]                  ; 2ED7
     jae short SEASON_2EEB                       ; 2EDA
@@ -4890,7 +4963,7 @@ SEASON_2EC5:
     cbw                                         ; 2EDF
     RR mov, di, ax                              ; 2EE0
     shl di, 0x1                                 ; 2EE2
-    mov ax, word [word di+g_0272]               ; 2EE4
+    mov ax, word [word di+FirstStaff]           ; 2EE4
     mov word [byte bp-0x4], ax                  ; 2EE8
 SEASON_2EEB:
     jmp short SEASON_2E9E                       ; 2EEB
@@ -4901,12 +4974,12 @@ SEASON_2EED:
     leave                                       ; 2EF6
     ret 0x2                                     ; 2EF7
 
-SEASON_2EFA:
+FillStaffList:
     enter 0x6, 0                                ; 2EFA
     call far ShowHangOn                         ; 2EFE
     xor ax, ax                                  ; 2F03
-    mov word [g_D686], ax                       ; 2F05
-    mov di, g_D4FC                              ; 2F08
+    mov word [TransferCount], ax                ; 2F05
+    mov di, Entrants                            ; 2F08
     push ds                                     ; 2F0B
     push di                                     ; 2F0C
     push strict word 0xB0                       ; 2F0D
@@ -4921,10 +4994,10 @@ SEASON_2F21:
     imul ax, word [byte bp-0x2], strict byte 0x3E; 2F24
     les di, [Clubs]                             ; 2F28
     RR add, di, ax                              ; 2F2C
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 2F2E
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 2F2E
     xor ah, ah                                  ; 2F32
     RR mov, di, ax                              ; 2F34
-    mov byte [word di+g_D4FC-1], dl             ; 2F36
+    mov byte [word di+Entrants-1], dl           ; 2F36
     cmp word [byte bp-0x2], strict word 0xB0    ; 2F3A
     jne short SEASON_2F1E                       ; 2F3F
     mov word [byte bp-0x2], strict word 0x1     ; 2F41
@@ -4933,7 +5006,7 @@ SEASON_2F48:
     inc word [byte bp-0x2]                      ; 2F48
 SEASON_2F4B:
     mov di, word [byte bp-0x2]                  ; 2F4B
-    mov al, byte [word di+g_D4FC-1]             ; 2F4E
+    mov al, byte [word di+Entrants-1]           ; 2F4E
     xor ah, ah                                  ; 2F52
     imul ax, ax, strict byte 0x3E               ; 2F54
     les di, [Clubs]                             ; 2F57
@@ -4941,34 +5014,34 @@ SEASON_2F4B:
     add di, strict word 0xFFC2                  ; 2F5D
     mov word [byte bp-0x6], di                  ; 2F61
     mov word [byte bp-0x4], es                  ; 2F64
-    mov al, byte [g_027F]                       ; 2F67
+    mov al, byte [StaffKind]                    ; 2F67
     cbw                                         ; 2F6A
     shl ax, 0x1                                 ; 2F6B
     RR add, di, ax                              ; 2F6D
     cmp word [es:byte di+TClub.Staff], strict byte 0x0; 2F6F
     je short SEASON_2F8A                        ; 2F74
-    mov al, byte [g_027F]                       ; 2F76
+    mov al, byte [StaffKind]                    ; 2F76
     cbw                                         ; 2F79
     shl ax, 0x1                                 ; 2F7A
     les di, [byte bp-0x6]                       ; 2F7C
     RR add, di, ax                              ; 2F7F
     push word [es:byte di+0x28]                 ; 2F81
-    call far COMPET_449D                        ; 2F85
+    call far AddToList                          ; 2F85
 SEASON_2F8A:
     cmp word [byte bp-0x2], strict word 0xB0    ; 2F8A
     jne short SEASON_2F48                       ; 2F8F
-    mov al, byte [g_027F]                       ; 2F91
+    mov al, byte [StaffKind]                    ; 2F91
     cbw                                         ; 2F94
     RR mov, di, ax                              ; 2F95
     shl di, 0x1                                 ; 2F97
-    mov ax, word [word di+g_0280-2]             ; 2F99
+    mov ax, word [word di+StaffBefore-2]        ; 2F99
     add ax, strict word 0xC8                    ; 2F9D
     mov word [byte bp-0x4], ax                  ; 2FA0
-    mov al, byte [g_027F]                       ; 2FA3
+    mov al, byte [StaffKind]                    ; 2FA3
     cbw                                         ; 2FA6
     RR mov, di, ax                              ; 2FA7
     shl di, 0x1                                 ; 2FA9
-    mov ax, word [word di+g_0280-2]             ; 2FAB
+    mov ax, word [word di+StaffBefore-2]        ; 2FAB
     inc ax                                      ; 2FAF
     cmp ax, word [byte bp-0x4]                  ; 2FB0
     ja short SEASON_2FDF                        ; 2FB3
@@ -4984,7 +5057,7 @@ SEASON_2FBD:
     cmp byte [es:di], 0x0                       ; 2FC9
     jne short SEASON_2FD7                       ; 2FCD
     push word [byte bp-0x2]                     ; 2FCF
-    call far COMPET_449D                        ; 2FD2
+    call far AddToList                          ; 2FD2
 SEASON_2FD7:
     mov ax, word [byte bp-0x2]                  ; 2FD7
     cmp ax, word [byte bp-0x4]                  ; 2FDA
@@ -4997,7 +5070,7 @@ SEASON_2FE3:
 SEASON_2FEE:
     db 0x04,'None'  ; 2FEE
 
-SEASON_2FF3:
+DrawStaff:
     enter 0x4, 0                                ; 2FF3
     mov ax, word [byte bp+0x6]                  ; 2FF7
     shl ax, 0x2                                 ; 2FFA
@@ -5006,12 +5079,12 @@ SEASON_2FF3:
     mov word [byte bp-0x4], di                  ; 3003
     mov word [byte bp-0x2], es                  ; 3006
     push word [byte bp+0x6]                     ; 3009
-    call near SEASON_28E1                       ; 300C
+    call near StaffColour                       ; 300C
     mov word [TextColour], ax                   ; 300F
     push word [byte bp+0x6]                     ; 3012
     push strict byte 0x5                        ; 3015
     push strict byte 0x4B                       ; 3017
-    call far COMPET_1DF0                        ; 3019
+    call far DrawStaffRight                     ; 3019
     mov ax, word [byte bp+0x6]                  ; 301E
     les di, [StaffNations]                      ; 3021
     RR add, di, ax                              ; 3025
@@ -5031,7 +5104,7 @@ SEASON_2FF3:
     push word [byte bp+0x6]                     ; 3045
     push strict byte 0x9                        ; 3048
     push strict byte 0x4B                       ; 304A
-    call far COMPET_1CDE                        ; 304C
+    call far DrawStaffRating                    ; 304C
     les di, [byte bp-0x4]                       ; 3051
     cmp byte [es:di], 0x0                       ; 3054
     jne short SEASON_306F                       ; 3058
@@ -5052,10 +5125,10 @@ SEASON_306F:
     push ax                                     ; 3077
     push strict byte 0xB                        ; 3078
     push strict byte 0x4B                       ; 307A
-    call far COMPET_0E9B                        ; 307C
+    call far DrawClubRight                      ; 307C
 SEASON_3081:
     les di, [byte bp-0x4]                       ; 3081
-    cmp byte [es:byte di+TStaff.Unknown01], 0x0 ; 3084
+    cmp byte [es:byte di+TStaff.LastClub], 0x0  ; 3084
     jne short SEASON_30A0                       ; 3089
     mov di, SEASON_2FEE                         ; 308B
     push cs                                     ; 308E
@@ -5069,28 +5142,28 @@ SEASON_3081:
     jmp short SEASON_30B3                       ; 309E
 SEASON_30A0:
     les di, [byte bp-0x4]                       ; 30A0
-    mov al, byte [es:byte di+TStaff.Unknown01]  ; 30A3
+    mov al, byte [es:byte di+TStaff.LastClub]   ; 30A3
     xor ah, ah                                  ; 30A7
     push ax                                     ; 30A9
     push strict byte 0xD                        ; 30AA
     push strict byte 0x4B                       ; 30AC
-    call far COMPET_0E9B                        ; 30AE
+    call far DrawClubRight                      ; 30AE
 SEASON_30B3:
     mov word [TextColour], strict word 0x70     ; 30B3
     push word [byte bp+0x6]                     ; 30B9
-    call far FINANCE_01DF                       ; 30BC
+    call far StaffSalary                        ; 30BC
     push dx                                     ; 30C1
     push ax                                     ; 30C2
     push strict byte 0xF                        ; 30C3
     push strict byte 0x4C                       ; 30C5
-    call far COMPET_0F7E                        ; 30C7
+    call far DrawMoney                          ; 30C7
     push word [byte bp+0x6]                     ; 30CC
-    call near SEASON_2D98                       ; 30CF
+    call near SigningCost                       ; 30CF
     push dx                                     ; 30D2
     push ax                                     ; 30D3
     push strict byte 0x11                       ; 30D4
     push strict byte 0x4C                       ; 30D6
-    call far COMPET_0F7E                        ; 30D8
+    call far DrawMoney                          ; 30D8
     leave                                       ; 30DD
     ret 0x4                                     ; 30DE
 SEASON_30E1:
@@ -5098,7 +5171,7 @@ SEASON_30E1:
 SEASON_3103:
     db 0x19,' agrees to join you. Okay'  ; 3103
 
-SEASON_311D:
+HireStaff:
     enter 0x206, 0                              ; 311D
     les di, [GameState]                         ; 3121
     mov word [byte bp-0x6], di                  ; 3125
@@ -5111,7 +5184,7 @@ SEASON_311D:
     shl ax, 0x2                                 ; 313A
     les di, [Staff]                             ; 313D
     RR add, di, ax                              ; 3141
-    mov al, byte [es:byte di+TStaff.Unknown01]  ; 3143
+    mov al, byte [es:byte di+TStaff.LastClub]   ; 3143
     RR cmp, al, dl                              ; 3147
     je short SEASON_3195                        ; 3149
     mov ax, word [byte bp+0x6]                  ; 314B
@@ -5127,7 +5200,7 @@ SEASON_311D:
     mov al, byte [word di+ManagerClubs-1]       ; 3168
     xor ah, ah                                  ; 316C
     push ax                                     ; 316E
-    call far COMPET_25BB                        ; 316F
+    call far Strength                           ; 316F
     push ax                                     ; 3174
     mov ax, word [byte bp+0x6]                  ; 3175
     shl ax, 0x2                                 ; 3178
@@ -5136,7 +5209,7 @@ SEASON_311D:
     mov al, byte [es:di]                        ; 3181
     xor ah, ah                                  ; 3184
     push ax                                     ; 3186
-    call far COMPET_25BB                        ; 3187
+    call far Strength                           ; 3187
     pop dx                                      ; 318C
     RR cmp, ax, dx                              ; 318D
     jg short SEASON_3195                        ; 318F
@@ -5183,7 +5256,7 @@ SEASON_31EC:
     jmp near SEASON_32D4                        ; 31EC
 SEASON_31EF:
     push word [byte bp+0x6]                     ; 31EF
-    call near SEASON_2D98                       ; 31F2
+    call near SigningCost                       ; 31F2
     RR mov, cx, ax                              ; 31F5
     RR mov, bx, dx                              ; 31F7
     les di, [byte bp-0x6]                       ; 31F9
@@ -5192,8 +5265,8 @@ SEASON_31EF:
     imul ax, ax, strict byte 0x5E               ; 3202
     les di, [Managers]                          ; 3205
     RR add, di, ax                              ; 3209
-    add word [es:byte di+TManager.Money+56-TManager_size], cx; 320B
-    adc word [es:byte di+TManager.Money+58-TManager_size], bx; 320F
+    add word [es:byte di+TManager.Contracts-TManager_size], cx; 320B
+    adc word [es:byte di+TManager.Contracts+2-TManager_size], bx; 320F
     mov ax, word [byte bp+0x6]                  ; 3213
     shl ax, 0x2                                 ; 3216
     les di, [Staff]                             ; 3219
@@ -5241,7 +5314,7 @@ SEASON_31EF:
     mov al, byte [word di+ManagerClubs-1]       ; 3291
     xor ah, ah                                  ; 3295
     push ax                                     ; 3297
-    call near SEASON_2DDA                       ; 3298
+    call near ReleaseStaff                      ; 3298
 SEASON_329B:
     push word [byte bp+0x6]                     ; 329B
     les di, [byte bp-0x6]                       ; 329E
@@ -5251,7 +5324,7 @@ SEASON_329B:
     mov al, byte [word di+ManagerClubs-1]       ; 32A9
     xor ah, ah                                  ; 32AD
     push ax                                     ; 32AF
-    call near SEASON_2E1C                       ; 32B0
+    call near EngageStaff                       ; 32B0
     cmp word [byte bp-0x2], strict byte 0x0     ; 32B3
     je short SEASON_32D4                        ; 32B7
     mov ax, word [byte bp+0x6]                  ; 32B9
@@ -5260,17 +5333,17 @@ SEASON_329B:
     RR add, di, ax                              ; 32C3
     mov al, byte [es:byte di+TStaff.Kind]       ; 32C5
     push ax                                     ; 32C9
-    call near SEASON_2E68                       ; 32CA
+    call near FindFreeStaff                     ; 32CA
     push ax                                     ; 32CD
     push word [byte bp-0x2]                     ; 32CE
-    call near SEASON_2E1C                       ; 32D1
+    call near EngageStaff                       ; 32D1
 SEASON_32D4:
     leave                                       ; 32D4
     ret 0x4                                     ; 32D5
 SEASON_32D8:
     db 0x05,'Sack '  ; 32D8
 
-SEASON_32DE:
+SackStaff:
     enter 0x104, 0                              ; 32DE
     les di, [GameState]                         ; 32E2
     mov word [byte bp-0x4], di                  ; 32E6
@@ -5299,16 +5372,16 @@ SEASON_32DE:
     mov al, byte [word di+ManagerClubs-1]       ; 3324
     xor ah, ah                                  ; 3328
     push ax                                     ; 332A
-    call near SEASON_2DDA                       ; 332B
+    call near ReleaseStaff                      ; 332B
 SEASON_332E:
     leave                                       ; 332E
     ret 0x4                                     ; 332F
 
-SEASON_3332:
+NextStaffKind:
     enter 0x2, 0                                ; 3332
-    cmp byte [g_027F], 0x3                      ; 3336
+    cmp byte [StaffKind], 0x3                   ; 3336
     jge short SEASON_3347                       ; 333B
-    mov al, byte [g_027F]                       ; 333D
+    mov al, byte [StaffKind]                    ; 333D
     inc al                                      ; 3340
     mov byte [byte bp-0x1], al                  ; 3342
     jmp short SEASON_334B                       ; 3345
@@ -5319,11 +5392,11 @@ SEASON_334B:
     leave                                       ; 334E
     ret 0x2                                     ; 334F
 
-SEASON_3352:
+PreviousStaffKind:
     enter 0x2, 0                                ; 3352
-    cmp byte [g_027F], 0x1                      ; 3356
+    cmp byte [StaffKind], 0x1                   ; 3356
     jle short SEASON_3367                       ; 335B
-    mov al, byte [g_027F]                       ; 335D
+    mov al, byte [StaffKind]                    ; 335D
     dec al                                      ; 3360
     mov byte [byte bp-0x1], al                  ; 3362
     jmp short SEASON_336B                       ; 3365
@@ -5336,7 +5409,7 @@ SEASON_336B:
 SEASON_3372:
     db 0x04,'SACK'  ; 3372
 
-SEASON_3377:
+DrawStaffList:
     enter 0x106, 0                              ; 3377
     mov di, Screen_6CC2                         ; 337B
     push ds                                     ; 337E
@@ -5346,10 +5419,10 @@ SEASON_3377:
     push di                                     ; 3384
     call far DrawScreen                         ; 3385
     mov word [byte bp-0x4], strict word 0x4     ; 338A
-    mov ax, word [g_027C]                       ; 338F
+    mov ax, word [StaffTop]                     ; 338F
     add ax, strict word 0x13                    ; 3392
     mov word [byte bp-0x6], ax                  ; 3395
-    mov ax, word [g_027C]                       ; 3398
+    mov ax, word [StaffTop]                     ; 3398
     cmp ax, word [byte bp-0x6]                  ; 339B
     ja short SEASON_3410                        ; 339E
     mov word [byte bp-0x2], ax                  ; 33A0
@@ -5359,15 +5432,15 @@ SEASON_33A5:
 SEASON_33A8:
     mov di, word [byte bp-0x2]                  ; 33A8
     shl di, 0x1                                 ; 33AB
-    push word [word di+g_D1DC-2]                ; 33AD
-    call near SEASON_28E1                       ; 33B1
+    push word [word di+TransferList-2]          ; 33AD
+    call near StaffColour                       ; 33B1
     push ax                                     ; 33B4
     lea di, [word bp+0xFEFA]                    ; 33B5
     push ss                                     ; 33B9
     push di                                     ; 33BA
     mov di, word [byte bp-0x2]                  ; 33BB
     shl di, 0x1                                 ; 33BE
-    mov ax, word [word di+g_D1DC-2]             ; 33C0
+    mov ax, word [word di+TransferList-2]       ; 33C0
     les di, [StaffInitials]                     ; 33C4
     RR add, di, ax                              ; 33C8
     mov al, byte [es:di]                        ; 33CA
@@ -5382,7 +5455,7 @@ SEASON_33A8:
     call far DrawTextIn                         ; 33DE
     mov di, word [byte bp-0x2]                  ; 33E3
     shl di, 0x1                                 ; 33E6
-    imul ax, word [word di+g_D1DC-2], strict byte 0xB; 33E8
+    imul ax, word [word di+TransferList-2], strict byte 0xB; 33E8
     les di, [StaffNames]                        ; 33ED
     RR add, di, ax                              ; 33F1
     push es                                     ; 33F3
@@ -5399,16 +5472,16 @@ SEASON_33A8:
     cmp ax, word [byte bp-0x6]                  ; 340B
     jne short SEASON_33A5                       ; 340E
 SEASON_3410:
-    mov al, byte [g_027E]                       ; 3410
+    mov al, byte [StaffLine]                    ; 3410
     xor ah, ah                                  ; 3413
     add ax, strict word 0x3                     ; 3415
     push ax                                     ; 3418
     push strict byte 0xA                        ; 3419
     push strict byte 0xE                        ; 341B
     call far Highlight                          ; 341D
-    mov al, byte [g_027E]                       ; 3422
+    mov al, byte [StaffLine]                    ; 3422
     xor ah, ah                                  ; 3425
-    add ax, word [g_027C]                       ; 3427
+    add ax, word [StaffTop]                     ; 3427
     dec ax                                      ; 342B
     mov di, word [byte bp+0x4]                  ; 342C
     mov word [ss:byte di-0x2], ax               ; 342F
@@ -5420,7 +5493,7 @@ SEASON_3410:
     mov di, word [byte bp+0x4]                  ; 3443
     mov di, word [ss:byte di-0x2]               ; 3446
     shl di, 0x1                                 ; 344A
-    mov ax, word [word di+g_D1DC-2]             ; 344C
+    mov ax, word [word di+TransferList-2]       ; 344C
     shl ax, 0x2                                 ; 3450
     les di, [Staff]                             ; 3453
     RR add, di, ax                              ; 3457
@@ -5441,13 +5514,13 @@ SEASON_3475:
     mov di, word [byte bp+0x4]                  ; 3475
     mov di, word [ss:byte di-0x2]               ; 3478
     shl di, 0x1                                 ; 347C
-    push word [word di+g_D1DC-2]                ; 347E
-    call near SEASON_28E1                       ; 3482
+    push word [word di+TransferList-2]          ; 347E
+    call near StaffColour                       ; 3482
     push ax                                     ; 3485
     mov di, word [byte bp+0x4]                  ; 3486
     mov di, word [ss:byte di-0x2]               ; 3489
     shl di, 0x1                                 ; 348D
-    imul ax, word [word di+g_D1DC-2], strict byte 0xB; 348F
+    imul ax, word [word di+TransferList-2], strict byte 0xB; 348F
     les di, [StaffNames]                        ; 3494
     RR add, di, ax                              ; 3498
     push es                                     ; 349A
@@ -5461,7 +5534,7 @@ SEASON_3475:
     push strict byte 0x7                        ; 34AA
     mov di, word [byte bp+0x4]                  ; 34AC
     push di                                     ; 34AF
-    call near SEASON_3332                       ; 34B0
+    call near NextStaffKind                     ; 34B0
     cbw                                         ; 34B3
     imul di, ax, strict byte 0xD                ; 34B4
     add di, strict word StaffGroupTitles-13     ; 34B7
@@ -5475,7 +5548,7 @@ SEASON_3475:
     call far DrawTextIn                         ; 34C6
     mov di, word [byte bp+0x4]                  ; 34CB
     push di                                     ; 34CE
-    call near SEASON_3352                       ; 34CF
+    call near PreviousStaffKind                 ; 34CF
     cbw                                         ; 34D2
     imul di, ax, strict byte 0xD                ; 34D3
     add di, strict word StaffGroupTitles-13     ; 34D6
@@ -5488,7 +5561,7 @@ SEASON_3475:
     push di                                     ; 34E4
     call far DrawText                           ; 34E5
     push strict byte 0x70                       ; 34EA
-    mov al, byte [g_027F]                       ; 34EC
+    mov al, byte [StaffKind]                    ; 34EC
     cbw                                         ; 34EF
     imul di, ax, strict byte 0xD                ; 34F0
     add di, strict word StaffGroupTitles-13     ; 34F3
@@ -5500,9 +5573,9 @@ SEASON_3475:
     push ds                                     ; 3500
     push di                                     ; 3501
     call far DrawTextIn                         ; 3502
-    mov al, byte [g_027E]                       ; 3507
+    mov al, byte [StaffLine]                    ; 3507
     xor ah, ah                                  ; 350A
-    add ax, word [g_027C]                       ; 350C
+    add ax, word [StaffTop]                     ; 350C
     dec ax                                      ; 3510
     push ax                                     ; 3511
     push strict byte 0x1                        ; 3512
@@ -5513,18 +5586,18 @@ SEASON_3475:
     leave                                       ; 3520
     ret 0x2                                     ; 3521
 
-SEASON_3524:
+ShowNewStaff:
     enter 0x4, 0                                ; 3524
     push bp                                     ; 3528
-    call near SEASON_2EFA                       ; 3529
+    call near FillStaffList                     ; 3529
 SEASON_352C:
     push bp                                     ; 352C
-    call near SEASON_3377                       ; 352D
+    call near DrawStaffList                     ; 352D
     mov di, word [byte bp-0x2]                  ; 3530
     shl di, 0x1                                 ; 3533
-    push word [word di+g_D1DC-2]                ; 3535
+    push word [word di+TransferList-2]          ; 3535
     push bp                                     ; 3539
-    call near SEASON_2FF3                       ; 353A
+    call near DrawStaff                         ; 353A
     mov di, Screen_6322                         ; 353D
     push ds                                     ; 3540
     push di                                     ; 3541
@@ -5554,13 +5627,13 @@ SEASON_356F:
     jne short SEASON_3595                       ; 357B
 SEASON_357D:
     mov byte [LastKey], 0x6                     ; 357D
-    mov di, g_027F                              ; 3582
+    mov di, StaffKind                           ; 3582
     push ds                                     ; 3585
     push di                                     ; 3586
     push strict byte 0x3                        ; 3587
     call far StepByteRound                      ; 3589
     push bp                                     ; 358E
-    call near SEASON_2EFA                       ; 358F
+    call near FillStaffList                     ; 358F
     jmp near SEASON_3617                        ; 3592
 SEASON_3595:
     cmp al, 0x7                                 ; 3595
@@ -5571,13 +5644,13 @@ SEASON_3595:
     jne short SEASON_35B8                       ; 359F
 SEASON_35A1:
     mov byte [LastKey], 0x5                     ; 35A1
-    mov di, g_027F                              ; 35A6
+    mov di, StaffKind                           ; 35A6
     push ds                                     ; 35A9
     push di                                     ; 35AA
     push strict byte 0x3                        ; 35AB
     call far StepByteRound                      ; 35AD
     push bp                                     ; 35B2
-    call near SEASON_2EFA                       ; 35B3
+    call near FillStaffList                     ; 35B3
     jmp short SEASON_3617                       ; 35B6
 SEASON_35B8:
     cmp al, 0x2                                 ; 35B8
@@ -5589,7 +5662,7 @@ SEASON_35B8:
     mov dl, byte [word di+ManagerClubs-1]       ; 35C8
     mov di, word [byte bp-0x2]                  ; 35CC
     shl di, 0x1                                 ; 35CF
-    mov ax, word [word di+g_D1DC-2]             ; 35D1
+    mov ax, word [word di+TransferList-2]       ; 35D1
     shl ax, 0x2                                 ; 35D5
     les di, [Staff]                             ; 35D8
     RR add, di, ax                              ; 35DC
@@ -5598,23 +5671,23 @@ SEASON_35B8:
     jne short SEASON_35F4                       ; 35E3
     mov di, word [byte bp-0x2]                  ; 35E5
     shl di, 0x1                                 ; 35E8
-    push word [word di+g_D1DC-2]                ; 35EA
+    push word [word di+TransferList-2]          ; 35EA
     push bp                                     ; 35EE
-    call near SEASON_32DE                       ; 35EF
+    call near SackStaff                         ; 35EF
     jmp short SEASON_3601                       ; 35F2
 SEASON_35F4:
     mov di, word [byte bp-0x2]                  ; 35F4
     shl di, 0x1                                 ; 35F7
-    push word [word di+g_D1DC-2]                ; 35F9
+    push word [word di+TransferList-2]          ; 35F9
     push bp                                     ; 35FD
-    call near SEASON_311D                       ; 35FE
+    call near HireStaff                         ; 35FE
 SEASON_3601:
     jmp short SEASON_3617                       ; 3601
 SEASON_3603:
-    mov di, g_027E                              ; 3603
+    mov di, StaffLine                           ; 3603
     push ds                                     ; 3606
     push di                                     ; 3607
-    mov di, g_027C                              ; 3608
+    mov di, StaffTop                            ; 3608
     push ds                                     ; 360B
     push di                                     ; 360C
     push strict byte 0x14                       ; 360D
@@ -5628,7 +5701,7 @@ SEASON_3620:
     leave                                       ; 3620
     retf                                        ; 3621
 
-SEASON_3622:
+FindEmployer:
     enter 0x6, 0                                ; 3622
     xor ax, ax                                  ; 3626
     mov word [byte bp-0x2], ax                  ; 3628
@@ -5647,7 +5720,7 @@ SEASON_363B:
     mov al, byte [word di+ClubOrder-1]          ; 364D
     xor ah, ah                                  ; 3651
     push ax                                     ; 3653
-    call far COMPET_6BAC                        ; 3654
+    call far WouldEmploy                        ; 3654
     or al, al                                   ; 3659
     je short SEASON_366B                        ; 365B
     mov di, word [byte bp-0x4]                  ; 365D
@@ -5671,11 +5744,11 @@ SEASON_3683:
     leave                                       ; 3686
     ret 0x2                                     ; 3687
 
-SEASON_368A:
+LeaveClub:
     push bp                                     ; 368A
     mov bp, sp                                  ; 368B
     push word [byte bp+0x6]                     ; 368D
-    call far COMPET_682C                        ; 3690
+    call far LeaveSquad                         ; 3690
     mov ax, word [byte bp+0x6]                  ; 3695
     shl ax, 0x1                                 ; 3698
     les di, [GameState]                         ; 369A
@@ -5685,25 +5758,25 @@ SEASON_368A:
     mov al, byte [word di+ManagerClubs-1]       ; 36A7
     xor ah, ah                                  ; 36AB
     push ax                                     ; 36AD
-    call near SEASON_2DDA                       ; 36AE
+    call near ReleaseStaff                      ; 36AE
     push strict byte 0x0                        ; 36B1
-    call near SEASON_2E68                       ; 36B3
+    call near FindFreeStaff                     ; 36B3
     push ax                                     ; 36B6
     mov di, word [byte bp+0x6]                  ; 36B7
     mov al, byte [word di+ManagerClubs-1]       ; 36BA
     xor ah, ah                                  ; 36BE
     push ax                                     ; 36C0
-    call near SEASON_2E1C                       ; 36C1
+    call near EngageStaff                       ; 36C1
     leave                                       ; 36C4
     retf 0x2                                    ; 36C5
 SEASON_36C8:
     db 0x1C,': your assistant has joined '  ; 36C8
 
-SEASON_36E5:
+SwapStaff:
     enter 0x102, 0                              ; 36E5
     mov di, word [byte bp+0x4]                  ; 36E9
     push word [ss:byte di-0x4]                  ; 36EC
-    call far COMPET_0DDA                        ; 36F0
+    call far IsManaged                          ; 36F0
     mov byte [byte bp-0x1], al                  ; 36F5
     cmp byte [byte bp-0x1], 0x0                 ; 36F8
     je short SEASON_3749                        ; 36FC
@@ -5737,38 +5810,38 @@ SEASON_3749:
     push word [byte bp+0x8]                     ; 3749
     mov di, word [byte bp+0x4]                  ; 374C
     push word [ss:byte di-0x2]                  ; 374F
-    call near SEASON_2DDA                       ; 3753
+    call near ReleaseStaff                      ; 3753
     push word [byte bp+0x6]                     ; 3756
     mov di, word [byte bp+0x4]                  ; 3759
     push word [ss:byte di-0x4]                  ; 375C
-    call near SEASON_2DDA                       ; 3760
+    call near ReleaseStaff                      ; 3760
     push word [byte bp+0x6]                     ; 3763
     mov di, word [byte bp+0x4]                  ; 3766
     push word [ss:byte di-0x2]                  ; 3769
-    call near SEASON_2E1C                       ; 376D
+    call near EngageStaff                       ; 376D
     cmp byte [byte bp-0x1], 0x0                 ; 3770
     jne short SEASON_3788                       ; 3774
     mov al, byte [byte bp+0xA]                  ; 3776
     push ax                                     ; 3779
-    call near SEASON_2E68                       ; 377A
+    call near FindFreeStaff                     ; 377A
     push ax                                     ; 377D
     mov di, word [byte bp+0x4]                  ; 377E
     push word [ss:byte di-0x4]                  ; 3781
-    call near SEASON_2E1C                       ; 3785
+    call near EngageStaff                       ; 3785
 SEASON_3788:
     mov di, word [byte bp+0x4]                  ; 3788
     push word [ss:byte di-0x2]                  ; 378B
-    call near SEASON_23B9                       ; 378F
+    call near PromoteAssistant                  ; 378F
     cmp byte [byte bp-0x1], 0x0                 ; 3792
     jne short SEASON_37A2                       ; 3796
     mov di, word [byte bp+0x4]                  ; 3798
     push word [ss:byte di-0x4]                  ; 379B
-    call near SEASON_23B9                       ; 379F
+    call near PromoteAssistant                  ; 379F
 SEASON_37A2:
     leave                                       ; 37A2
     ret 0x8                                     ; 37A3
 
-SEASON_37A6:
+SwapStaffAmongClubs:
     enter 0xE, 0                                ; 37A6
     mov byte [byte bp-0x9], 0x1                 ; 37AA
     jmp short SEASON_37B3                       ; 37AE
@@ -5787,7 +5860,7 @@ SEASON_37BC:
     mov al, byte [byte bp-0x9]                  ; 37C8
     cbw                                         ; 37CB
     RR mov, di, ax                              ; 37CC
-    mov al, byte [word di+g_02AE-1]             ; 37CE
+    mov al, byte [word di+StaffSwapPlaces-1]    ; 37CE
     xor ah, ah                                  ; 37D2
     RR add, ax, dx                              ; 37D4
     RR mov, di, ax                              ; 37D6
@@ -5801,7 +5874,7 @@ SEASON_37BC:
     mov al, byte [byte bp-0x9]                  ; 37ED
     cbw                                         ; 37F0
     RR mov, di, ax                              ; 37F1
-    mov al, byte [word di+g_02AE-1]             ; 37F3
+    mov al, byte [word di+StaffSwapPlaces-1]    ; 37F3
     xor ah, ah                                  ; 37F7
     RR add, ax, dx                              ; 37F9
     RR mov, di, ax                              ; 37FB
@@ -5826,7 +5899,7 @@ SEASON_37BC:
     shl ax, 0x2                                 ; 3832
     les di, [Staff]                             ; 3835
     RR add, di, ax                              ; 3839
-    mov dl, byte [es:byte di+TStaff.Unknown02]  ; 383B
+    mov dl, byte [es:byte di+TStaff.Ability]    ; 383B
     mov al, byte [byte bp-0xA]                  ; 383F
     cbw                                         ; 3842
     shl ax, 0x1                                 ; 3843
@@ -5836,15 +5909,15 @@ SEASON_37BC:
     shl ax, 0x2                                 ; 384E
     les di, [Staff]                             ; 3851
     RR add, di, ax                              ; 3855
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 3857
+    mov al, byte [es:byte di+TStaff.Ability]    ; 3857
     RR cmp, al, dl                              ; 385B
     jae short SEASON_38AC                       ; 385D
     push word [byte bp-0x2]                     ; 385F
-    call far COMPET_0DDA                        ; 3862
+    call far IsManaged                          ; 3862
     or al, al                                   ; 3867
     jne short SEASON_38AC                       ; 3869
     push word [byte bp-0x4]                     ; 386B
-    call far COMPET_0DDA                        ; 386E
+    call far IsManaged                          ; 386E
     or al, al                                   ; 3873
     je short SEASON_387D                        ; 3875
     cmp byte [byte bp-0xA], 0x1                 ; 3877
@@ -5868,7 +5941,7 @@ SEASON_387D:
     RR add, di, dx                              ; 38A2
     push word [es:byte di+TClub.Staff-TClub_size]; 38A4
     push bp                                     ; 38A8
-    call near SEASON_36E5                       ; 38A9
+    call near SwapStaff                         ; 38A9
 SEASON_38AC:
     cmp byte [byte bp-0xA], 0x1                 ; 38AC
     je short SEASON_38B5                        ; 38B0
@@ -5881,7 +5954,7 @@ SEASON_38BE:
     leave                                       ; 38BE
     ret                                         ; 38BF
 
-SEASON_38C0:
+TakeJob:
     enter 0x6, 0                                ; 38C0
     les di, [GameState]                         ; 38C4
     mov word [byte bp-0x6], di                  ; 38C8
@@ -5894,36 +5967,36 @@ SEASON_38C0:
     je short SEASON_38E7                        ; 38DE
     push word [byte bp+0x8]                     ; 38E0
     push cs                                     ; 38E3
-    call near SEASON_368A                       ; 38E4
+    call near LeaveClub                         ; 38E4
 SEASON_38E7:
     imul ax, word [byte bp+0x6], strict byte 0x3E; 38E7
     les di, [Clubs]                             ; 38EB
     RR add, di, ax                              ; 38EF
     push word [es:byte di+TClub.Staff-TClub_size]; 38F1
     push word [byte bp+0x6]                     ; 38F5
-    call near SEASON_2DDA                       ; 38F8
+    call near ReleaseStaff                      ; 38F8
     mov ax, word [byte bp+0x8]                  ; 38FB
     shl ax, 0x1                                 ; 38FE
     les di, [byte bp-0x6]                       ; 3900
     RR add, di, ax                              ; 3903
     push word [es:byte di+0x3]                  ; 3905
     push word [byte bp+0x6]                     ; 3909
-    call near SEASON_2E1C                       ; 390C
+    call near EngageStaff                       ; 390C
     mov al, byte [byte bp+0x6]                  ; 390F
     mov di, word [byte bp+0x8]                  ; 3912
     mov byte [word di+ManagerClubs-1], al       ; 3915
     cmp word [byte bp-0x2], strict byte 0x0     ; 3919
     je short SEASON_3925                        ; 391D
     push word [byte bp-0x2]                     ; 391F
-    call near SEASON_23B9                       ; 3922
+    call near PromoteAssistant                  ; 3922
 SEASON_3925:
     push word [byte bp+0x8]                     ; 3925
     push cs                                     ; 3928
-    call near SEASON_27E1                       ; 3929
+    call near StartAtClub                       ; 3929
     leave                                       ; 392C
     retf 0x4                                    ; 392D
 
-SEASON_3930:
+DrawJobScreen:
     enter 0x6, 0                                ; 3930
     les di, [GameState]                         ; 3934
     mov word [byte bp-0x6], di                  ; 3938
@@ -5943,18 +6016,18 @@ SEASON_3930:
     push word [es:byte di+0x3]                  ; 395D
     push strict byte 0x19                       ; 3961
     push strict byte 0x4                        ; 3963
-    call far COMPET_1E54                        ; 3965
+    call far DrawStaffName                      ; 3965
     mov ax, word [byte bp+0xC]                  ; 396A
     les di, [byte bp-0x6]                       ; 396D
     RR add, di, ax                              ; 3970
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 3972
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 3972
     xor ah, ah                                  ; 3976
     push ax                                     ; 3978
     push strict byte 0x19                       ; 3979
     mov ax, word [byte bp+0x6]                  ; 397B
     add ax, strict word 0x4                     ; 397E
     push ax                                     ; 3981
-    call far COMPET_0E43                        ; 3982
+    call far DrawClubName                       ; 3982
     mov ax, 0x2B28                              ; 3987
     mov dx, ds                                  ; 398A
     RR mov, cx, ax                              ; 398C
@@ -5969,17 +6042,17 @@ SEASON_3930:
     mov ax, word [byte bp+0xC]                  ; 399F
     les di, [byte bp-0x6]                       ; 39A2
     RR add, di, ax                              ; 39A5
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 39A7
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 39A7
     xor ah, ah                                  ; 39AB
     push ax                                     ; 39AD
-    call far COMPET_0E02                        ; 39AE
+    call far ClubColour                         ; 39AE
     xor ah, ah                                  ; 39B3
     add ax, strict word 0x80                    ; 39B5
     mov word [TextColour], ax                   ; 39B8
     mov ax, word [byte bp+0xC]                  ; 39BB
     les di, [byte bp-0x6]                       ; 39BE
     RR add, di, ax                              ; 39C1
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 39C3
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 39C3
     xor ah, ah                                  ; 39C7
     imul ax, ax, strict byte 0x3E               ; 39C9
     les di, [Clubs]                             ; 39CC
@@ -5987,7 +6060,7 @@ SEASON_3930:
     push word [es:byte di+TClub.Staff+8-TClub_size]; 39D2
     push strict byte 0x19                       ; 39D6
     push strict byte 0x13                       ; 39D8
-    call far COMPET_1E54                        ; 39DA
+    call far DrawStaffName                      ; 39DA
 SEASON_39DF:
     les di, [WorkPage]                          ; 39DF
     push es                                     ; 39E3
@@ -6000,7 +6073,7 @@ SEASON_39DF:
     leave                                       ; 39F3
     ret 0xA                                     ; 39F4
 
-SEASON_39F7:
+TellAboutJob:
     enter 0x20, 0                               ; 39F7
     push word [byte bp+0x6]                     ; 39FB
     mov di, Screen_2B28                         ; 39FE
@@ -6009,7 +6082,7 @@ SEASON_39F7:
     push strict byte 0x30                       ; 3A03
     mov di, word [byte bp+0x4]                  ; 3A05
     push di                                     ; 3A08
-    call near SEASON_3930                       ; 3A09
+    call near DrawJobScreen                     ; 3A09
     lea di, [byte bp-0x20]                      ; 3A0C
     push ss                                     ; 3A0F
     push di                                     ; 3A10
@@ -6019,7 +6092,7 @@ SEASON_39F7:
     leave                                       ; 3A1D
     ret 0x4                                     ; 3A1E
 
-SEASON_3A21:
+AskAboutJob:
     enter 0x2, 0                                ; 3A21
     push word [byte bp+0x6]                     ; 3A25
     mov di, Screen_1468                         ; 3A28
@@ -6028,7 +6101,7 @@ SEASON_3A21:
     push strict byte 0x23                       ; 3A2D
     mov di, word [byte bp+0x4]                  ; 3A2F
     push di                                     ; 3A32
-    call near SEASON_3930                       ; 3A33
+    call near DrawJobScreen                     ; 3A33
 SEASON_3A36:
     call far ReadKey                            ; 3A36
     mov al, byte [LastKey]                      ; 3A3B
@@ -6052,12 +6125,12 @@ SEASON_3A5C:
     leave                                       ; 3A62
     ret 0x4                                     ; 3A63
 
-SEASON_3A66:
+OfferJobs:
     enter 0x8, 0                                ; 3A66
     les di, [GameState]                         ; 3A6A
     mov word [byte bp-0x6], di                  ; 3A6E
     mov word [byte bp-0x4], es                  ; 3A71
-    mov al, byte [es:byte di+TGameState.Unknown03]; 3A74
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 3A74
     xor ah, ah                                  ; 3A78
     mov word [byte bp-0x8], ax                  ; 3A7A
     mov ax, 0x1                                 ; 3A7D
@@ -6073,27 +6146,27 @@ SEASON_3A90:
     mov ax, word [byte bp-0x2]                  ; 3A90
     les di, [byte bp-0x6]                       ; 3A93
     RR add, di, ax                              ; 3A96
-    cmp byte [es:byte di+TGameState.Unknown09+15], 0x0; 3A98
+    cmp byte [es:byte di+TGameState.ExtraPlaces+5], 0x0; 3A98
     je short SEASON_3AD0                        ; 3A9D
     push word [byte bp-0x2]                     ; 3A9F
     push bp                                     ; 3AA2
-    call near SEASON_3A21                       ; 3AA3
+    call near AskAboutJob                       ; 3AA3
     or al, al                                   ; 3AA6
     je short SEASON_3AC0                        ; 3AA8
     push word [byte bp-0x2]                     ; 3AAA
     mov ax, word [byte bp-0x2]                  ; 3AAD
     les di, [byte bp-0x6]                       ; 3AB0
     RR add, di, ax                              ; 3AB3
-    mov al, byte [es:byte di+TGameState.Unknown09+15]; 3AB5
+    mov al, byte [es:byte di+TGameState.ExtraPlaces+5]; 3AB5
     xor ah, ah                                  ; 3AB9
     push ax                                     ; 3ABB
     push cs                                     ; 3ABC
-    call near SEASON_38C0                       ; 3ABD
+    call near TakeJob                           ; 3ABD
 SEASON_3AC0:
     mov ax, word [byte bp-0x2]                  ; 3AC0
     les di, [byte bp-0x6]                       ; 3AC3
     RR add, di, ax                              ; 3AC6
-    mov byte [es:byte di+TGameState.Unknown09+15], 0x0; 3AC8
+    mov byte [es:byte di+TGameState.ExtraPlaces+5], 0x0; 3AC8
     jmp near SEASON_3B4F                        ; 3ACD
 SEASON_3AD0:
     les di, [byte bp-0x6]                       ; 3AD0
@@ -6117,7 +6190,7 @@ SEASON_3AEE:
     shl ax, 0x2                                 ; 3B02
     les di, [Staff]                             ; 3B05
     RR add, di, ax                              ; 3B09
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 3B0B
+    mov al, byte [es:byte di+TStaff.Ability]    ; 3B0B
     xor ah, ah                                  ; 3B0F
     RR mov, dx, ax                              ; 3B11
     mov ax, 0xB0                                ; 3B13
@@ -6129,20 +6202,20 @@ SEASON_3AEE:
     je short SEASON_3B4F                        ; 3B23
 SEASON_3B25:
     push word [byte bp-0x2]                     ; 3B25
-    call near SEASON_3622                       ; 3B28
+    call near FindEmployer                      ; 3B28
     RR mov, dl, al                              ; 3B2B
     mov ax, word [byte bp-0x2]                  ; 3B2D
     les di, [byte bp-0x6]                       ; 3B30
     RR add, di, ax                              ; 3B33
-    mov byte [es:byte di+TGameState.Unknown09+15], dl; 3B35
+    mov byte [es:byte di+TGameState.ExtraPlaces+5], dl; 3B35
     mov ax, word [byte bp-0x2]                  ; 3B39
     les di, [byte bp-0x6]                       ; 3B3C
     RR add, di, ax                              ; 3B3F
-    cmp byte [es:byte di+TGameState.Unknown09+15], 0x0; 3B41
+    cmp byte [es:byte di+TGameState.ExtraPlaces+5], 0x0; 3B41
     je short SEASON_3B4F                        ; 3B46
     push word [byte bp-0x2]                     ; 3B48
     push bp                                     ; 3B4B
-    call near SEASON_39F7                       ; 3B4C
+    call near TellAboutJob                      ; 3B4C
 SEASON_3B4F:
     mov ax, word [byte bp-0x2]                  ; 3B4F
     cmp ax, word [byte bp-0x8]                  ; 3B52
@@ -6152,7 +6225,7 @@ SEASON_3B5A:
     leave                                       ; 3B5A
     ret                                         ; 3B5B
 
-SEASON_3B5C:
+CreateStaffKind:
     enter 0xA, 0                                ; 3B5C
     mov word [byte bp-0x4], strict word 0x1     ; 3B60
     mov ax, word [byte bp+0x8]                  ; 3B65
@@ -6207,7 +6280,7 @@ SEASON_3BD9:
     push strict byte 0x2C                       ; 3BE2
     call far RandomNumber                       ; 3BE4
     les di, [byte bp-0xA]                       ; 3BE9
-    mov byte [es:byte di+TStaff.Unknown02], al  ; 3BEC
+    mov byte [es:byte di+TStaff.Ability], al    ; 3BEC
     jmp near SEASON_3C9F                        ; 3BF0
 SEASON_3BF3:
     les di, [byte bp-0xA]                       ; 3BF3
@@ -6227,7 +6300,7 @@ SEASON_3BF3:
     imul ax, ax, strict byte 0x3E               ; 3C1A
     les di, [Clubs]                             ; 3C1D
     RR add, di, ax                              ; 3C21
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 3C23
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 3C23
     xor ah, ah                                  ; 3C27
     RR mov, dx, ax                              ; 3C29
     mov ax, 0xB1                                ; 3C2B
@@ -6241,7 +6314,7 @@ SEASON_3BF3:
     push ax                                     ; 3C3A
     call far STUDIO_04C0                        ; 3C3B
     les di, [byte bp-0xA]                       ; 3C40
-    mov byte [es:byte di+TStaff.Unknown02], al  ; 3C43
+    mov byte [es:byte di+TStaff.Ability], al    ; 3C43
     jmp short SEASON_3C90                       ; 3C47
 SEASON_3C49:
     push strict byte 0x0                        ; 3C49
@@ -6258,7 +6331,7 @@ SEASON_3C49:
     imul ax, ax, strict byte 0x3E               ; 3C66
     les di, [Clubs]                             ; 3C69
     RR add, di, ax                              ; 3C6D
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 3C6F
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 3C6F
     xor ah, ah                                  ; 3C73
     RR mov, dx, ax                              ; 3C75
     mov ax, 0xB1                                ; 3C77
@@ -6271,12 +6344,12 @@ SEASON_3C49:
     push ax                                     ; 3C83
     call far STUDIO_04C0                        ; 3C84
     les di, [byte bp-0xA]                       ; 3C89
-    mov byte [es:byte di+TStaff.Unknown02], al  ; 3C8C
+    mov byte [es:byte di+TStaff.Ability], al    ; 3C8C
 SEASON_3C90:
     les di, [byte bp-0xA]                       ; 3C90
-    cmp byte [es:byte di+TStaff.Unknown02], 0xB0; 3C93
+    cmp byte [es:byte di+TStaff.Ability], 0xB0  ; 3C93
     jbe short SEASON_3C9F                       ; 3C98
-    mov byte [es:byte di+TStaff.Unknown02], 0xB0; 3C9A
+    mov byte [es:byte di+TStaff.Ability], 0xB0  ; 3C9A
 SEASON_3C9F:
     inc word [byte bp-0x4]                      ; 3C9F
     mov ax, word [byte bp-0x2]                  ; 3CA2
@@ -6287,7 +6360,7 @@ SEASON_3CAD:
     leave                                       ; 3CAD
     ret 0x6                                     ; 3CAE
 
-SEASON_3CB1:
+CreateStaff:
     enter 0x4, 0                                ; 3CB1
     mov word [byte bp-0x2], strict word 0x1     ; 3CB5
     mov byte [byte bp-0x3], 0x0                 ; 3CBA
@@ -6296,7 +6369,7 @@ SEASON_3CBE:
     mov al, byte [byte bp-0x3]                  ; 3CC1
     push ax                                     ; 3CC4
     push bp                                     ; 3CC5
-    call near SEASON_3B5C                       ; 3CC6
+    call near CreateStaffKind                   ; 3CC6
     add word [byte bp-0x2], strict word 0xC8    ; 3CC9
     inc byte [byte bp-0x3]                      ; 3CCE
     cmp word [byte bp-0x2], strict word 0x3E8   ; 3CD1
@@ -6304,7 +6377,7 @@ SEASON_3CBE:
     leave                                       ; 3CD8
     ret                                         ; 3CD9
 
-SEASON_3CDA:
+SetUpNewGame:
     enter 0xA, 0                                ; 3CDA
     mov byte [ManagerClubs], 0x0                ; 3CDE
     mov byte [ManagerClubs+1], 0x0              ; 3CE3
@@ -6327,7 +6400,7 @@ SEASON_3D04:
     mov word [byte bp-0x6], di                  ; 3D1A
     mov word [byte bp-0x4], es                  ; 3D1D
     mov di, word [byte bp-0x2]                  ; 3D20
-    mov al, byte [word di+StaffGroupTitles+27]  ; 3D23
+    mov al, byte [word di+FirstEuropeanCups-17] ; 3D23
     les di, [byte bp-0x6]                       ; 3D27
     mov byte [es:byte di+0x38], al              ; 3D2A
     cmp word [byte bp-0x2], strict byte 0x14    ; 3D2E
@@ -6383,13 +6456,13 @@ SEASON_3D3E:
     push di                                     ; 3DC6
     push strict byte 0x25                       ; 3DC7
     call far SYSTEM_0A12                        ; 3DC9
-    call near SEASON_25FD                       ; 3DCE
-    call near SEASON_3CB1                       ; 3DD1
-    call near SEASON_2CD1                       ; 3DD4
+    call near RateClubs                         ; 3DCE
+    call near CreateStaff                       ; 3DD1
+    call near StartSeason                       ; 3DD4
     leave                                       ; 3DD7
     retf                                        ; 3DD8
 
-SEASON_3DD9:
+DrawLeagueWeek:
     enter 0xA, 0                                ; 3DD9
     mov di, Screen_7204                         ; 3DDD
     push ds                                     ; 3DE0
@@ -6411,7 +6484,7 @@ SEASON_3DD9:
     push di                                     ; 3E02
     call far DrawTextIn                         ; 3E03
     mov di, word [byte bp+0x4]                  ; 3E08
-    mov al, byte [word di+g_D4FC-1]             ; 3E0B
+    mov al, byte [word di+Entrants-1]           ; 3E0B
     xor ah, ah                                  ; 3E0F
     imul ax, ax, strict byte 0x3E               ; 3E11
     les di, [Clubs]                             ; 3E14
@@ -6422,7 +6495,7 @@ SEASON_3DD9:
     mov al, byte [es:byte di+TClub.Division]    ; 3E24
     cbw                                         ; 3E28
     RR mov, di, ax                              ; 3E29
-    mov al, byte [word di+g_A23C]               ; 3E2B
+    mov al, byte [word di+DivisionColours]      ; 3E2B
     push ax                                     ; 3E2F
     les di, [byte bp-0x8]                       ; 3E30
     mov al, byte [es:byte di+0x37]              ; 3E33
@@ -6456,7 +6529,7 @@ SEASON_3E6F:
     add ax, si                                  ; 3E76
     RR mov, dx, ax                              ; 3E78
     mov di, word [byte bp-0x2]                  ; 3E7A
-    mov al, byte [word di+g_D4FC-1]             ; 3E7D
+    mov al, byte [word di+Entrants-1]           ; 3E7D
     xor ah, ah                                  ; 3E81
     imul ax, ax, strict word 0xAE               ; 3E83
     les di, [Fixtures]                          ; 3E87
@@ -6471,13 +6544,13 @@ SEASON_3E6F:
     jne short SEASON_3EBE                       ; 3EA1
     add word [byte bp-0x4], strict byte 0x2     ; 3EA3
     mov di, word [byte bp-0x2]                  ; 3EA7
-    mov al, byte [word di+g_D4FC-1]             ; 3EAA
+    mov al, byte [word di+Entrants-1]           ; 3EAA
     xor ah, ah                                  ; 3EAE
     push ax                                     ; 3EB0
     push word [byte bp+0x6]                     ; 3EB1
     push word [byte bp-0x4]                     ; 3EB4
     push strict byte 0x26                       ; 3EB7
-    call far COMPET_15DD                        ; 3EB9
+    call far DrawGame                           ; 3EB9
 SEASON_3EBE:
     mov ax, word [byte bp-0x2]                  ; 3EBE
     cmp ax, word [byte bp-0x6]                  ; 3EC1
@@ -6488,7 +6561,7 @@ SEASON_3EC6:
 SEASON_3ECA:
     db 0x18,'No league results to see'  ; 3ECA
 
-SEASON_3EE3:
+ShowLeagueResults:
     enter 0x2, 0                                ; 3EE3
     mov di, word [byte bp+0x8]                  ; 3EE7
     cmp byte [word di+g_A26A], 0x0              ; 3EEA
@@ -6506,7 +6579,7 @@ SEASON_3EF4:
     jmp near SEASON_3FBF                        ; 3F03
 SEASON_3F06:
     push word [byte bp+0x8]                     ; 3F06
-    call far COMPET_785F                        ; 3F09
+    call far PrepareResults                     ; 3F09
     les di, [GameState]                         ; 3F0E
     mov al, byte [es:byte di+TGameState.ActiveManager]; 3F12
     xor ah, ah                                  ; 3F16
@@ -6553,10 +6626,10 @@ SEASON_3F72:
     mov al, byte [byte bp-0x1]                  ; 3F75
     xor ah, ah                                  ; 3F78
     RR mov, di, ax                              ; 3F7A
-    mov al, byte [word di+g_02B6-1]             ; 3F7C
+    mov al, byte [word di+DivisionFirst-1]      ; 3F7C
     xor ah, ah                                  ; 3F80
     push ax                                     ; 3F82
-    call near SEASON_3DD9                       ; 3F83
+    call near DrawLeagueWeek                    ; 3F83
     les di, [WorkPage]                          ; 3F86
     push es                                     ; 3F8A
     push di                                     ; 3F8B
@@ -6565,7 +6638,7 @@ SEASON_3F72:
     push di                                     ; 3F91
     push strict word 0xFA0                      ; 3F92
     call far SYSTEM_0A12                        ; 3F95
-    call far FINANCE_0000                       ; 3F9A
+    call far ReadPageKey                        ; 3F9A
     lea di, [byte bp-0x1]                       ; 3F9F
     push ss                                     ; 3FA2
     push di                                     ; 3FA3
@@ -6581,7 +6654,7 @@ SEASON_3FBF:
     leave                                       ; 3FBF
     retf 0x4                                    ; 3FC0
 
-SEASON_3FC3:
+SortGroup:
     enter 0x8, 0                                ; 3FC3
     mov ax, word [byte bp+0x8]                  ; 3FC7
     mov word [byte bp-0x2], ax                  ; 3FCA
@@ -6591,22 +6664,22 @@ SEASON_3FC3:
     add ax, word [byte bp+0x6]                  ; 3FD6
     shr ax, 0x1                                 ; 3FD9
     RR mov, di, ax                              ; 3FDB
-    mov al, byte [word di+g_DCAE-1]             ; 3FDD
+    mov al, byte [word di+GroupOrder-1]         ; 3FDD
     xor ah, ah                                  ; 3FE1
     imul ax, ax, strict byte 0xC                ; 3FE3
     les di, [GroupTables]                       ; 3FE6
     RR add, di, ax                              ; 3FEA
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 3FEC
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 3FEC
     xor ah, ah                                  ; 3FF0
     mov word [byte bp-0x8], ax                  ; 3FF2
 SEASON_3FF5:
     mov di, word [byte bp-0x2]                  ; 3FF5
-    mov al, byte [word di+g_DCAE-1]             ; 3FF8
+    mov al, byte [word di+GroupOrder-1]         ; 3FF8
     xor ah, ah                                  ; 3FFC
     imul ax, ax, strict byte 0xC                ; 3FFE
     les di, [GroupTables]                       ; 4001
     RR add, di, ax                              ; 4005
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 4007
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 4007
     xor ah, ah                                  ; 400B
     cmp ax, word [byte bp-0x8]                  ; 400D
     jbe short SEASON_4017                       ; 4010
@@ -6614,12 +6687,12 @@ SEASON_3FF5:
     jmp short SEASON_3FF5                       ; 4015
 SEASON_4017:
     mov di, word [byte bp-0x4]                  ; 4017
-    mov al, byte [word di+g_DCAE-1]             ; 401A
+    mov al, byte [word di+GroupOrder-1]         ; 401A
     xor ah, ah                                  ; 401E
     imul ax, ax, strict byte 0xC                ; 4020
     les di, [GroupTables]                       ; 4023
     RR add, di, ax                              ; 4027
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 4029
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 4029
     xor ah, ah                                  ; 402D
     cmp ax, word [byte bp-0x8]                  ; 402F
     jae short SEASON_4039                       ; 4032
@@ -6630,16 +6703,16 @@ SEASON_4039:
     cmp ax, word [byte bp-0x4]                  ; 403C
     ja short SEASON_406B                        ; 403F
     mov di, word [byte bp-0x2]                  ; 4041
-    mov al, byte [word di+g_DCAE-1]             ; 4044
+    mov al, byte [word di+GroupOrder-1]         ; 4044
     xor ah, ah                                  ; 4048
     mov word [byte bp-0x6], ax                  ; 404A
     mov di, word [byte bp-0x4]                  ; 404D
-    mov al, byte [word di+g_DCAE-1]             ; 4050
+    mov al, byte [word di+GroupOrder-1]         ; 4050
     mov di, word [byte bp-0x2]                  ; 4054
-    mov byte [word di+g_DCAE-1], al             ; 4057
+    mov byte [word di+GroupOrder-1], al         ; 4057
     mov al, byte [byte bp-0x6]                  ; 405B
     mov di, word [byte bp-0x4]                  ; 405E
-    mov byte [word di+g_DCAE-1], al             ; 4061
+    mov byte [word di+GroupOrder-1], al         ; 4061
     inc word [byte bp-0x2]                      ; 4065
     dec word [byte bp-0x4]                      ; 4068
 SEASON_406B:
@@ -6653,7 +6726,7 @@ SEASON_406B:
     push word [byte bp-0x4]                     ; 407E
     mov di, word [byte bp+0x4]                  ; 4081
     push di                                     ; 4084
-    call near SEASON_3FC3                       ; 4085
+    call near SortGroup                         ; 4085
 SEASON_4088:
     mov ax, word [byte bp-0x2]                  ; 4088
     cmp ax, word [byte bp+0x6]                  ; 408B
@@ -6662,12 +6735,12 @@ SEASON_4088:
     push word [byte bp+0x6]                     ; 4093
     mov di, word [byte bp+0x4]                  ; 4096
     push di                                     ; 4099
-    call near SEASON_3FC3                       ; 409A
+    call near SortGroup                         ; 409A
 SEASON_409D:
     leave                                       ; 409D
     ret 0x6                                     ; 409E
 
-SEASON_40A1:
+SortGroupTies:
     enter 0xC, 0                                ; 40A1
     mov ax, word [byte bp+0x6]                  ; 40A5
     mov word [byte bp-0x6], ax                  ; 40A8
@@ -6697,7 +6770,7 @@ SEASON_40D8:
     mov ax, word [byte bp-0x4]                  ; 40D8
     dec ax                                      ; 40DB
     RR mov, di, ax                              ; 40DC
-    mov al, byte [word di+g_DCAE-1]             ; 40DE
+    mov al, byte [word di+GroupOrder-1]         ; 40DE
     xor ah, ah                                  ; 40E2
     imul ax, ax, strict byte 0xC                ; 40E4
     les di, [GroupTables]                       ; 40E7
@@ -6706,78 +6779,78 @@ SEASON_40D8:
     mov word [byte bp-0xC], di                  ; 40F1
     mov word [byte bp-0xA], es                  ; 40F4
     mov di, word [byte bp-0x4]                  ; 40F7
-    mov al, byte [word di+g_DCAE-1]             ; 40FA
+    mov al, byte [word di+GroupOrder-1]         ; 40FA
     xor ah, ah                                  ; 40FE
     imul ax, ax, strict byte 0xC                ; 4100
     les di, [GroupTables]                       ; 4103
     RR add, di, ax                              ; 4107
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 4109
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 4109
     les di, [byte bp-0xC]                       ; 410D
-    cmp al, byte [es:byte di+TTableRow.Unknown00+1]; 4110
+    cmp al, byte [es:byte di+TTableRow.Points]  ; 4110
     je short SEASON_4119                        ; 4114
     jmp near SEASON_41D2                        ; 4116
 SEASON_4119:
     mov di, word [byte bp-0x4]                  ; 4119
-    mov al, byte [word di+g_DCAE-1]             ; 411C
+    mov al, byte [word di+GroupOrder-1]         ; 411C
     xor ah, ah                                  ; 4120
     imul ax, ax, strict byte 0xC                ; 4122
     les di, [GroupTables]                       ; 4125
     RR add, di, ax                              ; 4129
-    mov dx, word [es:byte di+TTableRow.Unknown0A-TTableRow_size]; 412B
+    mov dx, word [es:byte di+TTableRow.GoalsAgainst-TTableRow_size]; 412B
     mov di, word [byte bp-0x4]                  ; 412F
-    mov al, byte [word di+g_DCAE-1]             ; 4132
+    mov al, byte [word di+GroupOrder-1]         ; 4132
     xor ah, ah                                  ; 4136
     imul ax, ax, strict byte 0xC                ; 4138
     les di, [GroupTables]                       ; 413B
     RR add, di, ax                              ; 413F
-    mov ax, word [es:byte di+TTableRow.Unknown08-TTableRow_size]; 4141
+    mov ax, word [es:byte di+TTableRow.GoalsFor-TTableRow_size]; 4141
     RR sub, ax, dx                              ; 4145
     RR mov, dl, al                              ; 4147
     les di, [byte bp-0xC]                       ; 4149
-    mov ax, word [es:byte di+TTableRow.Unknown08]; 414C
-    sub ax, word [es:byte di+TTableRow.Unknown0A]; 4150
+    mov ax, word [es:byte di+TTableRow.GoalsFor]; 414C
+    sub ax, word [es:byte di+TTableRow.GoalsAgainst]; 4150
     RR cmp, al, dl                              ; 4154
     jl short SEASON_41B6                        ; 4156
     mov di, word [byte bp-0x4]                  ; 4158
-    mov al, byte [word di+g_DCAE-1]             ; 415B
+    mov al, byte [word di+GroupOrder-1]         ; 415B
     xor ah, ah                                  ; 415F
     imul ax, ax, strict byte 0xC                ; 4161
     les di, [GroupTables]                       ; 4164
     RR add, di, ax                              ; 4168
-    mov dx, word [es:byte di+TTableRow.Unknown0A-TTableRow_size]; 416A
+    mov dx, word [es:byte di+TTableRow.GoalsAgainst-TTableRow_size]; 416A
     mov di, word [byte bp-0x4]                  ; 416E
-    mov al, byte [word di+g_DCAE-1]             ; 4171
+    mov al, byte [word di+GroupOrder-1]         ; 4171
     xor ah, ah                                  ; 4175
     imul ax, ax, strict byte 0xC                ; 4177
     les di, [GroupTables]                       ; 417A
     RR add, di, ax                              ; 417E
-    mov ax, word [es:byte di+TTableRow.Unknown08-TTableRow_size]; 4180
+    mov ax, word [es:byte di+TTableRow.GoalsFor-TTableRow_size]; 4180
     RR sub, ax, dx                              ; 4184
     RR mov, dl, al                              ; 4186
     les di, [byte bp-0xC]                       ; 4188
-    mov ax, word [es:byte di+TTableRow.Unknown08]; 418B
-    sub ax, word [es:byte di+TTableRow.Unknown0A]; 418F
+    mov ax, word [es:byte di+TTableRow.GoalsFor]; 418B
+    sub ax, word [es:byte di+TTableRow.GoalsAgainst]; 418F
     RR cmp, al, dl                              ; 4193
     jne short SEASON_41D2                       ; 4195
     mov di, word [byte bp-0x4]                  ; 4197
-    mov al, byte [word di+g_DCAE-1]             ; 419A
+    mov al, byte [word di+GroupOrder-1]         ; 419A
     xor ah, ah                                  ; 419E
     imul ax, ax, strict byte 0xC                ; 41A0
     les di, [GroupTables]                       ; 41A3
     RR add, di, ax                              ; 41A7
-    mov ax, word [es:byte di+TTableRow.Unknown08-TTableRow_size]; 41A9
+    mov ax, word [es:byte di+TTableRow.GoalsFor-TTableRow_size]; 41A9
     les di, [byte bp-0xC]                       ; 41AD
-    cmp ax, word [es:byte di+TTableRow.Unknown08]; 41B0
+    cmp ax, word [es:byte di+TTableRow.GoalsFor]; 41B0
     jbe short SEASON_41D2                       ; 41B4
 SEASON_41B6:
     mov di, word [byte bp-0x4]                  ; 41B6
-    add di, strict word g_DCAE-1                ; 41B9
+    add di, strict word GroupOrder-1            ; 41B9
     push ds                                     ; 41BD
     push di                                     ; 41BE
     mov ax, word [byte bp-0x4]                  ; 41BF
     dec ax                                      ; 41C2
     RR mov, di, ax                              ; 41C3
-    add di, strict word g_DCAE-1                ; 41C5
+    add di, strict word GroupOrder-1            ; 41C5
     push ds                                     ; 41C9
     push di                                     ; 41CA
     push strict byte 0x1                        ; 41CB
@@ -6796,7 +6869,7 @@ SEASON_41E8:
     leave                                       ; 41E8
     ret 0x6                                     ; 41E9
 
-SEASON_41EC:
+SortGroups:
     enter 0x4, 0                                ; 41EC
     mov word [byte bp-0x4], strict word 0x1     ; 41F0
     mov word [byte bp-0x2], strict word 0x1     ; 41F5
@@ -6809,20 +6882,20 @@ SEASON_41FF:
     add ax, strict word 0x3                     ; 4205
     push ax                                     ; 4208
     push bp                                     ; 4209
-    call near SEASON_3FC3                       ; 420A
+    call near SortGroup                         ; 420A
     push word [byte bp-0x4]                     ; 420D
     mov ax, word [byte bp-0x4]                  ; 4210
     add ax, strict word 0x3                     ; 4213
     push ax                                     ; 4216
     push bp                                     ; 4217
-    call near SEASON_40A1                       ; 4218
+    call near SortGroupTies                     ; 4218
     add word [byte bp-0x4], strict byte 0x4     ; 421B
     cmp word [byte bp-0x2], strict byte 0x2     ; 421F
     jne short SEASON_41FC                       ; 4223
     leave                                       ; 4225
     ret                                         ; 4226
 
-SEASON_4227:
+SortTable:
     enter 0x8, 0                                ; 4227
     mov ax, word [byte bp+0x8]                  ; 422B
     mov word [byte bp-0x2], ax                  ; 422E
@@ -6837,7 +6910,7 @@ SEASON_4227:
     imul ax, ax, strict byte 0xC                ; 4247
     les di, [LeagueTable]                       ; 424A
     RR add, di, ax                              ; 424E
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 4250
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 4250
     xor ah, ah                                  ; 4254
     mov word [byte bp-0x8], ax                  ; 4256
 SEASON_4259:
@@ -6847,7 +6920,7 @@ SEASON_4259:
     imul ax, ax, strict byte 0xC                ; 4262
     les di, [LeagueTable]                       ; 4265
     RR add, di, ax                              ; 4269
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 426B
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 426B
     xor ah, ah                                  ; 426F
     cmp ax, word [byte bp-0x8]                  ; 4271
     jbe short SEASON_427B                       ; 4274
@@ -6860,7 +6933,7 @@ SEASON_427B:
     imul ax, ax, strict byte 0xC                ; 4284
     les di, [LeagueTable]                       ; 4287
     RR add, di, ax                              ; 428B
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 428D
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 428D
     xor ah, ah                                  ; 4291
     cmp ax, word [byte bp-0x8]                  ; 4293
     jae short SEASON_429D                       ; 4296
@@ -6894,7 +6967,7 @@ SEASON_42CF:
     push word [byte bp-0x4]                     ; 42E2
     mov di, word [byte bp+0x4]                  ; 42E5
     push di                                     ; 42E8
-    call near SEASON_4227                       ; 42E9
+    call near SortTable                         ; 42E9
 SEASON_42EC:
     mov ax, word [byte bp-0x2]                  ; 42EC
     cmp ax, word [byte bp+0x6]                  ; 42EF
@@ -6903,12 +6976,12 @@ SEASON_42EC:
     push word [byte bp+0x6]                     ; 42F7
     mov di, word [byte bp+0x4]                  ; 42FA
     push di                                     ; 42FD
-    call near SEASON_4227                       ; 42FE
+    call near SortTable                         ; 42FE
 SEASON_4301:
     leave                                       ; 4301
     ret 0x6                                     ; 4302
 
-SEASON_4305:
+SortTableTies:
     enter 0xC, 0                                ; 4305
     mov ax, word [byte bp+0x6]                  ; 4309
     mov word [byte bp-0x6], ax                  ; 430C
@@ -6952,9 +7025,9 @@ SEASON_433C:
     imul ax, ax, strict byte 0xC                ; 4364
     les di, [LeagueTable]                       ; 4367
     RR add, di, ax                              ; 436B
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 436D
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 436D
     les di, [byte bp-0xC]                       ; 4371
-    cmp al, byte [es:byte di+TTableRow.Unknown00+1]; 4374
+    cmp al, byte [es:byte di+TTableRow.Points]  ; 4374
     je short SEASON_437D                        ; 4378
     jmp near SEASON_4436                        ; 437A
 SEASON_437D:
@@ -6964,19 +7037,19 @@ SEASON_437D:
     imul ax, ax, strict byte 0xC                ; 4386
     les di, [LeagueTable]                       ; 4389
     RR add, di, ax                              ; 438D
-    mov dx, word [es:byte di+TTableRow.Unknown0A-TTableRow_size]; 438F
+    mov dx, word [es:byte di+TTableRow.GoalsAgainst-TTableRow_size]; 438F
     mov di, word [byte bp-0x4]                  ; 4393
     mov al, byte [word di+ClubOrder-1]          ; 4396
     xor ah, ah                                  ; 439A
     imul ax, ax, strict byte 0xC                ; 439C
     les di, [LeagueTable]                       ; 439F
     RR add, di, ax                              ; 43A3
-    mov ax, word [es:byte di+TTableRow.Unknown08-TTableRow_size]; 43A5
+    mov ax, word [es:byte di+TTableRow.GoalsFor-TTableRow_size]; 43A5
     RR sub, ax, dx                              ; 43A9
     RR mov, dl, al                              ; 43AB
     les di, [byte bp-0xC]                       ; 43AD
-    mov ax, word [es:byte di+TTableRow.Unknown08]; 43B0
-    sub ax, word [es:byte di+TTableRow.Unknown0A]; 43B4
+    mov ax, word [es:byte di+TTableRow.GoalsFor]; 43B0
+    sub ax, word [es:byte di+TTableRow.GoalsAgainst]; 43B4
     RR cmp, al, dl                              ; 43B8
     jl short SEASON_441A                        ; 43BA
     mov di, word [byte bp-0x4]                  ; 43BC
@@ -6985,19 +7058,19 @@ SEASON_437D:
     imul ax, ax, strict byte 0xC                ; 43C5
     les di, [LeagueTable]                       ; 43C8
     RR add, di, ax                              ; 43CC
-    mov dx, word [es:byte di+TTableRow.Unknown0A-TTableRow_size]; 43CE
+    mov dx, word [es:byte di+TTableRow.GoalsAgainst-TTableRow_size]; 43CE
     mov di, word [byte bp-0x4]                  ; 43D2
     mov al, byte [word di+ClubOrder-1]          ; 43D5
     xor ah, ah                                  ; 43D9
     imul ax, ax, strict byte 0xC                ; 43DB
     les di, [LeagueTable]                       ; 43DE
     RR add, di, ax                              ; 43E2
-    mov ax, word [es:byte di+TTableRow.Unknown08-TTableRow_size]; 43E4
+    mov ax, word [es:byte di+TTableRow.GoalsFor-TTableRow_size]; 43E4
     RR sub, ax, dx                              ; 43E8
     RR mov, dl, al                              ; 43EA
     les di, [byte bp-0xC]                       ; 43EC
-    mov ax, word [es:byte di+TTableRow.Unknown08]; 43EF
-    sub ax, word [es:byte di+TTableRow.Unknown0A]; 43F3
+    mov ax, word [es:byte di+TTableRow.GoalsFor]; 43EF
+    sub ax, word [es:byte di+TTableRow.GoalsAgainst]; 43F3
     RR cmp, al, dl                              ; 43F7
     jne short SEASON_4436                       ; 43F9
     mov di, word [byte bp-0x4]                  ; 43FB
@@ -7006,9 +7079,9 @@ SEASON_437D:
     imul ax, ax, strict byte 0xC                ; 4404
     les di, [LeagueTable]                       ; 4407
     RR add, di, ax                              ; 440B
-    mov ax, word [es:byte di+TTableRow.Unknown08-TTableRow_size]; 440D
+    mov ax, word [es:byte di+TTableRow.GoalsFor-TTableRow_size]; 440D
     les di, [byte bp-0xC]                       ; 4411
-    cmp ax, word [es:byte di+TTableRow.Unknown08]; 4414
+    cmp ax, word [es:byte di+TTableRow.GoalsFor]; 4414
     jbe short SEASON_4436                       ; 4418
 SEASON_441A:
     mov di, word [byte bp-0x4]                  ; 441A
@@ -7037,7 +7110,7 @@ SEASON_444C:
     leave                                       ; 444C
     ret 0x6                                     ; 444D
 
-SEASON_4450:
+SortTables:
     enter 0xE, 0                                ; 4450
     mov word [byte bp-0x6], strict word 0x1     ; 4454
     mov word [byte bp-0x4], strict word 0x1     ; 4459
@@ -7050,13 +7123,13 @@ SEASON_4463:
     add ax, strict word 0xF                     ; 4469
     push ax                                     ; 446C
     push bp                                     ; 446D
-    call near SEASON_4227                       ; 446E
+    call near SortTable                         ; 446E
     push word [byte bp-0x6]                     ; 4471
     mov ax, word [byte bp-0x6]                  ; 4474
     add ax, strict word 0xF                     ; 4477
     push ax                                     ; 447A
     push bp                                     ; 447B
-    call near SEASON_4305                       ; 447C
+    call near SortTableTies                     ; 447C
     xor ax, ax                                  ; 447F
     mov word [byte bp-0x8], ax                  ; 4481
     mov ax, word [byte bp-0x6]                  ; 4484
@@ -7090,7 +7163,7 @@ SEASON_44C5:
     leave                                       ; 44CF
     ret                                         ; 44D0
 
-SEASON_44D1:
+DrawTableRow:
     enter 0x104, 0                              ; 44D1
     les di, [byte bp+0x8]                       ; 44D5
     mov word [byte bp-0x4], di                  ; 44D8
@@ -7098,7 +7171,7 @@ SEASON_44D1:
     push word [byte bp+0x6]                     ; 44DE
     push word [byte bp+0x4]                     ; 44E1
     push strict byte 0x7                        ; 44E4
-    call far COMPET_0E43                        ; 44E6
+    call far DrawClubName                       ; 44E6
     lea di, [word bp+0xFEFC]                    ; 44EB
     push ss                                     ; 44EF
     push di                                     ; 44F0
@@ -7270,7 +7343,7 @@ SEASON_44D1:
     leave                                       ; 4676
     ret 0x8                                     ; 4677
 
-SEASON_467A:
+DrawTable:
     enter 0x8, 0                                ; 467A
     mov di, Screen_7766                         ; 467E
     push ds                                     ; 4681
@@ -7292,7 +7365,7 @@ SEASON_467A:
     mov al, byte [es:byte di+TClub.Division]    ; 46AE
     cbw                                         ; 46B2
     RR mov, di, ax                              ; 46B3
-    mov al, byte [word di+g_A23C]               ; 46B5
+    mov al, byte [word di+DivisionColours]      ; 46B5
     push ax                                     ; 46B9
     les di, [byte bp-0x8]                       ; 46BA
     mov al, byte [es:byte di+0x37]              ; 46BD
@@ -7336,7 +7409,7 @@ SEASON_46F8:
     xor ah, ah                                  ; 4717
     push ax                                     ; 4719
     push word [byte bp-0x2]                     ; 471A
-    call near SEASON_44D1                       ; 471D
+    call near DrawTableRow                      ; 471D
     inc word [byte bp-0x2]                      ; 4720
     mov ax, word [byte bp-0x4]                  ; 4723
     cmp ax, word [byte bp-0x6]                  ; 4726
@@ -7353,7 +7426,7 @@ SEASON_472B:
     leave                                       ; 473F
     ret 0x2                                     ; 4740
 
-SEASON_4743:
+ShowLeagueTables:
     enter 0x6, 0                                ; 4743
     les di, [GameState]                         ; 4747
     mov word [byte bp-0x6], di                  ; 474B
@@ -7405,8 +7478,8 @@ SEASON_47B0:
     shl ax, 0x4                                 ; 47B6
     inc ax                                      ; 47B9
     push ax                                     ; 47BA
-    call near SEASON_467A                       ; 47BB
-    call far FINANCE_0000                       ; 47BE
+    call near DrawTable                         ; 47BB
+    call far ReadPageKey                        ; 47BE
     cmp byte [LastKey], 0xD                     ; 47C3
     je short SEASON_47D7                        ; 47C8
     cmp byte [byte bp+0x6], 0x0                 ; 47CA
@@ -7425,7 +7498,7 @@ SEASON_47E3:
     leave                                       ; 47EA
     retf 0x2                                    ; 47EB
 
-SEASON_47EE:
+DrawGroupTable:
     enter 0xA, 0                                ; 47EE
     cmp word [byte bp+0x6], strict byte 0x1     ; 47F2
     mov al, 0x0                                 ; 47F6
@@ -7434,10 +7507,10 @@ SEASON_47EE:
 SEASON_47FB:
     cbw                                         ; 47FB
     RR mov, di, ax                              ; 47FC
-    mov al, byte [word di+g_02BC]               ; 47FE
+    mov al, byte [word di+GroupTableRows]       ; 47FE
     xor ah, ah                                  ; 4802
     mov word [byte bp-0x4], ax                  ; 4804
-    cmp byte [g_DCA6], 0x0                      ; 4807
+    cmp byte [GroupClubs], 0x0                  ; 4807
     je short SEASON_4878                        ; 480C
     mov ax, word [byte bp+0x6]                  ; 480E
     add ax, strict word 0x3                     ; 4811
@@ -7451,14 +7524,14 @@ SEASON_4824:
     inc word [byte bp-0x2]                      ; 4824
 SEASON_4827:
     mov di, word [byte bp-0x2]                  ; 4827
-    mov al, byte [word di+g_DCAE-1]             ; 482A
+    mov al, byte [word di+GroupOrder-1]         ; 482A
     xor ah, ah                                  ; 482E
     imul ax, ax, strict byte 0xC                ; 4830
     les di, [GroupTables]                       ; 4833
     RR add, di, ax                              ; 4837
     add di, strict word 0xFFF4                  ; 4839
     mov di, word [byte bp-0x2]                  ; 483D
-    mov al, byte [word di+g_DCAE-1]             ; 4840
+    mov al, byte [word di+GroupOrder-1]         ; 4840
     xor ah, ah                                  ; 4844
     imul ax, ax, strict byte 0xC                ; 4846
     les di, [GroupTables]                       ; 4849
@@ -7467,14 +7540,14 @@ SEASON_4827:
     push es                                     ; 4853
     push di                                     ; 4854
     mov di, word [byte bp-0x2]                  ; 4855
-    mov al, byte [word di+g_DCAE-1]             ; 4858
+    mov al, byte [word di+GroupOrder-1]         ; 4858
     xor ah, ah                                  ; 485C
     RR mov, di, ax                              ; 485E
-    mov al, byte [word di+g_DCA6-1]             ; 4860
+    mov al, byte [word di+GroupClubs-1]         ; 4860
     xor ah, ah                                  ; 4864
     push ax                                     ; 4866
     push word [byte bp-0x4]                     ; 4867
-    call near SEASON_44D1                       ; 486A
+    call near DrawTableRow                      ; 486A
     inc word [byte bp-0x4]                      ; 486D
     mov ax, word [byte bp-0x2]                  ; 4870
     cmp ax, word [byte bp-0x6]                  ; 4873
@@ -7483,7 +7556,7 @@ SEASON_4878:
     leave                                       ; 4878
     ret 0x4                                     ; 4879
 
-SEASON_487C:
+ShowGroupTables:
     push bp                                     ; 487C
     mov bp, sp                                  ; 487D
 SEASON_487F:
@@ -7496,10 +7569,10 @@ SEASON_487F:
     call far DrawScreen                         ; 4889
     push strict byte 0x1                        ; 488E
     push bp                                     ; 4890
-    call near SEASON_47EE                       ; 4891
+    call near DrawGroupTable                    ; 4891
     push strict byte 0x5                        ; 4894
     push bp                                     ; 4896
-    call near SEASON_47EE                       ; 4897
+    call near DrawGroupTable                    ; 4897
     cmp byte [byte bp+0x4], 0x0                 ; 489A
     je short SEASON_48AF                        ; 489E
     mov di, Screen_4EDA                         ; 48A0
@@ -7522,14 +7595,14 @@ SEASON_48AF:
     jne short SEASON_48CB                       ; 48C7
     jmp short SEASON_48D7                       ; 48C9
 SEASON_48CB:
-    call far FINANCE_0000                       ; 48CB
+    call far ReadPageKey                        ; 48CB
     cmp byte [LastKey], 0xD                     ; 48D0
     je short SEASON_487F                        ; 48D5
 SEASON_48D7:
     leave                                       ; 48D7
     ret 0x2                                     ; 48D8
 
-SEASON_48DB:
+ShowCupResults:
     enter 0x6, 0                                ; 48DB
     les di, [GameState]                         ; 48DF
     mov word [byte bp-0x6], di                  ; 48E3
@@ -7546,7 +7619,7 @@ SEASON_48FC:
     cmp byte [byte bp-0x1], 0xB                 ; 48FC
     jne short SEASON_4909                       ; 4900
     push strict byte 0x0                        ; 4902
-    call near SEASON_487C                       ; 4904
+    call near ShowGroupTables                   ; 4904
     jmp short SEASON_4966                       ; 4907
 SEASON_4909:
     mov al, byte [byte bp-0x1]                  ; 4909
@@ -7555,10 +7628,10 @@ SEASON_4909:
     mov al, byte [byte bp-0x1]                  ; 4910
     xor ah, ah                                  ; 4913
     RR mov, di, ax                              ; 4915
-    mov al, byte [word di+g_02CA-1]             ; 4917
+    mov al, byte [word di+CupPageCups-1]        ; 4917
     push ax                                     ; 491B
     push strict byte 0x0                        ; 491C
-    call far FINANCE_1B31                       ; 491E
+    call far ShowCup                            ; 491E
     jmp short SEASON_4966                       ; 4923
 SEASON_4925:
     cmp byte [byte bp-0x1], 0x3                 ; 4925
@@ -7570,27 +7643,27 @@ SEASON_4925:
 SEASON_4934:
     cbw                                         ; 4934
     RR mov, di, ax                              ; 4935
-    mov al, byte [word di+g_02D4]               ; 4937
+    mov al, byte [word di+FirstRoundWeeks]      ; 4937
     xor ah, ah                                  ; 493B
     push ax                                     ; 493D
     mov al, byte [byte bp-0x1]                  ; 493E
     xor ah, ah                                  ; 4941
     RR mov, di, ax                              ; 4943
-    mov al, byte [word di+g_02CA-1]             ; 4945
+    mov al, byte [word di+CupPageCups-1]        ; 4945
     push ax                                     ; 4949
     push strict byte 0x0                        ; 494A
-    call far FINANCE_15E2                       ; 494C
+    call far ShowWeekGames                      ; 494C
     jmp short SEASON_4966                       ; 4951
 SEASON_4953:
     mov al, byte [byte bp-0x1]                  ; 4953
     xor ah, ah                                  ; 4956
     RR mov, di, ax                              ; 4958
-    mov al, byte [word di+g_02CA-1]             ; 495A
+    mov al, byte [word di+CupPageCups-1]        ; 495A
     push ax                                     ; 495E
     push strict byte 0x0                        ; 495F
-    call far FINANCE_1615                       ; 4961
+    call far ShowTwoWeeks                       ; 4961
 SEASON_4966:
-    call far FINANCE_0000                       ; 4966
+    call far ReadPageKey                        ; 4966
     mov al, byte [LastKey]                      ; 496B
     push ax                                     ; 496E
     call far SYSTEM_1986                        ; 496F
@@ -7627,7 +7700,7 @@ SEASON_49B0:
     mov al, byte [byte bp-0x1]                  ; 49B0
     xor ah, ah                                  ; 49B3
     RR mov, di, ax                              ; 49B5
-    mov al, byte [word di+g_02BE-1]             ; 49B7
+    mov al, byte [word di+CupPageWeeks-1]       ; 49B7
     les di, [byte bp-0x6]                       ; 49BB
     cmp al, byte [es:di]                        ; 49BE
     jbe short SEASON_49E2                       ; 49C1
@@ -7655,7 +7728,7 @@ SEASON_49EC:
     leave                                       ; 49EC
     retf                                        ; 49ED
 
-SEASON_49EE:
+DrawClubList:
     enter 0x8, 0                                ; 49EE
     mov di, Screen_4E12                         ; 49F2
     push ds                                     ; 49F5
@@ -7677,7 +7750,7 @@ SEASON_49EE:
     mov al, byte [es:byte di+TClub.Division]    ; 4A22
     cbw                                         ; 4A26
     RR mov, di, ax                              ; 4A27
-    mov al, byte [word di+g_A23C]               ; 4A29
+    mov al, byte [word di+DivisionColours]      ; 4A29
     push ax                                     ; 4A2D
     les di, [byte bp-0x8]                       ; 4A2E
     mov al, byte [es:byte di+0x37]              ; 4A31
@@ -7713,7 +7786,7 @@ SEASON_4A6C:
     push ax                                     ; 4A75
     push word [byte bp-0x4]                     ; 4A76
     push strict byte 0x3                        ; 4A79
-    call far COMPET_0E43                        ; 4A7B
+    call far DrawClubName                       ; 4A7B
     inc word [byte bp-0x4]                      ; 4A80
     mov ax, word [byte bp-0x2]                  ; 4A83
     cmp ax, word [byte bp-0x6]                  ; 4A86
@@ -7722,33 +7795,33 @@ SEASON_4A8B:
     leave                                       ; 4A8B
     retf 0x2                                    ; 4A8C
 
-SEASON_4A8F:
+DrawEuropeanRound:
     push bp                                     ; 4A8F
     mov bp, sp                                  ; 4A90
     cmp byte [byte bp+0x6], 0x0                 ; 4A92
     je short SEASON_4AA2                        ; 4A96
     push word [byte bp+0x8]                     ; 4A98
     push strict byte 0x6                        ; 4A9B
-    call far FINANCE_1384                       ; 4A9D
+    call far DrawEuropeanCup                    ; 4A9D
 SEASON_4AA2:
     push word [byte bp+0x8]                     ; 4AA2
     push strict byte 0x7                        ; 4AA5
-    call far FINANCE_1384                       ; 4AA7
+    call far DrawEuropeanCup                    ; 4AA7
     push word [byte bp+0x8]                     ; 4AAC
     push strict byte 0x8                        ; 4AAF
-    call far FINANCE_1384                       ; 4AB1
+    call far DrawEuropeanCup                    ; 4AB1
     mov al, byte [byte bp+0x8]                  ; 4AB6
     cmp al, 0xA                                 ; 4AB9
     jb short SEASON_4AC9                        ; 4ABB
     cmp al, 0x16                                ; 4ABD
     ja short SEASON_4AC9                        ; 4ABF
     push word [byte bp+0x8]                     ; 4AC1
-    call far COMPET_3CCD                        ; 4AC4
+    call far ArrangeFriendlies                  ; 4AC4
 SEASON_4AC9:
     leave                                       ; 4AC9
     ret 0x6                                     ; 4ACA
 
-SEASON_4ACD:
+ShowWeekResults:
     enter 0xA, 0                                ; 4ACD
     les di, [GameState]                         ; 4AD1
     mov word [byte bp-0x8], di                  ; 4AD5
@@ -7760,9 +7833,9 @@ SEASON_4ACD:
     je short SEASON_4AEC                        ; 4AE7
     jmp near SEASON_4B6C                        ; 4AE9
 SEASON_4AEC:
-    call near SEASON_4450                       ; 4AEC
+    call near SortTables                        ; 4AEC
     les di, [byte bp-0x8]                       ; 4AEF
-    mov al, byte [es:byte di+TGameState.Unknown03]; 4AF2
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 4AF2
     xor ah, ah                                  ; 4AF6
     mov word [byte bp-0xA], ax                  ; 4AF8
     mov ax, 0x1                                 ; 4AFB
@@ -7802,10 +7875,10 @@ SEASON_4B4D:
     push ax                                     ; 4B55
     push strict byte 0x1                        ; 4B56
     push cs                                     ; 4B58
-    call near SEASON_3EE3                       ; 4B59
+    call near ShowLeagueResults                 ; 4B59
     push strict byte 0x0                        ; 4B5C
     push cs                                     ; 4B5E
-    call near SEASON_4743                       ; 4B5F
+    call near ShowLeagueTables                  ; 4B5F
 SEASON_4B62:
     mov ax, word [byte bp-0x4]                  ; 4B62
     cmp ax, word [byte bp-0xA]                  ; 4B65
@@ -7817,10 +7890,10 @@ SEASON_4B6C:
     mov al, byte [es:di]                        ; 4B6F
     xor ah, ah                                  ; 4B72
     push ax                                     ; 4B74
-    call far COMPET_16F8                        ; 4B75
+    call far IsGroupWeek                        ; 4B75
     or al, al                                   ; 4B7A
     je short SEASON_4B81                        ; 4B7C
-    call near SEASON_41EC                       ; 4B7E
+    call near SortGroups                        ; 4B7E
 SEASON_4B81:
     les di, [byte bp-0x8]                       ; 4B81
     mov al, byte [es:di]                        ; 4B84
@@ -7836,12 +7909,12 @@ SEASON_4B81:
     push ax                                     ; 4BA0
     push strict byte 0x3                        ; 4BA1
     push strict byte 0x1                        ; 4BA3
-    call far FINANCE_15E2                       ; 4BA5
+    call far ShowWeekGames                      ; 4BA5
     jmp short SEASON_4BB5                       ; 4BAA
 SEASON_4BAC:
     push strict byte 0x3                        ; 4BAC
     push strict byte 0x1                        ; 4BAE
-    call far FINANCE_1B31                       ; 4BB0
+    call far ShowCup                            ; 4BB0
 SEASON_4BB5:
     jmp near SEASON_4C82                        ; 4BB5
 SEASON_4BB8:
@@ -7859,12 +7932,12 @@ SEASON_4BB8:
     push ax                                     ; 4BD7
     push strict byte 0x4                        ; 4BD8
     push strict byte 0x1                        ; 4BDA
-    call far FINANCE_15E2                       ; 4BDC
+    call far ShowWeekGames                      ; 4BDC
     jmp short SEASON_4BEC                       ; 4BE1
 SEASON_4BE3:
     push strict byte 0x4                        ; 4BE3
     push strict byte 0x1                        ; 4BE5
-    call far FINANCE_1B31                       ; 4BE7
+    call far ShowCup                            ; 4BE7
 SEASON_4BEC:
     jmp near SEASON_4C82                        ; 4BEC
 SEASON_4BEF:
@@ -7887,7 +7960,7 @@ SEASON_4C15:
     mov al, byte [byte bp-0x1]                  ; 4C15
     push ax                                     ; 4C18
     push strict byte 0x1                        ; 4C19
-    call far FINANCE_1615                       ; 4C1B
+    call far ShowTwoWeeks                       ; 4C1B
     cmp byte [byte bp-0x1], 0x8                 ; 4C20
     jne short SEASON_4C12                       ; 4C24
     jmp short SEASON_4C82                       ; 4C26
@@ -7897,7 +7970,7 @@ SEASON_4C28:
     jne short SEASON_4C3C                       ; 4C2F
     push strict byte 0x6                        ; 4C31
     push strict byte 0x1                        ; 4C33
-    call far FINANCE_1B31                       ; 4C35
+    call far ShowCup                            ; 4C35
     jmp short SEASON_4C82                       ; 4C3A
 SEASON_4C3C:
     mov byte [byte bp-0x1], 0x6                 ; 4C3C
@@ -7914,18 +7987,18 @@ SEASON_4C54:
     mov al, byte [byte bp-0x1]                  ; 4C54
     push ax                                     ; 4C57
     push strict byte 0x1                        ; 4C58
-    call far FINANCE_1B31                       ; 4C5A
+    call far ShowCup                            ; 4C5A
     cmp byte [byte bp-0x1], 0x6                 ; 4C5F
     jne short SEASON_4C7C                       ; 4C63
     les di, [byte bp-0x8]                       ; 4C65
     mov al, byte [es:di]                        ; 4C68
     xor ah, ah                                  ; 4C6B
     push ax                                     ; 4C6D
-    call far COMPET_16F8                        ; 4C6E
+    call far IsGroupWeek                        ; 4C6E
     or al, al                                   ; 4C73
     je short SEASON_4C7C                        ; 4C75
     push strict byte 0x1                        ; 4C77
-    call near SEASON_487C                       ; 4C79
+    call near ShowGroupTables                   ; 4C79
 SEASON_4C7C:
     cmp byte [byte bp-0x1], 0x8                 ; 4C7C
     jne short SEASON_4C42                       ; 4C80
@@ -7937,7 +8010,7 @@ SEASON_4C86:
     db 0x00,0x02,0x04,0x82,' ',0x08,'!',0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00  ; 4CB8
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00  ; 4CC8
 
-SEASON_4CD8:
+PlayWeek:
     enter 0x8, 0                                ; 4CD8
     les di, [GameState]                         ; 4CDC
     mov word [byte bp-0x8], di                  ; 4CE0
@@ -7970,9 +8043,9 @@ SEASON_4D28:
     mov al, byte [es:di]                        ; 4D2B
     xor ah, ah                                  ; 4D2E
     push ax                                     ; 4D30
-    call far MATCH_EAB0                         ; 4D31
+    call far PlayGames                          ; 4D31
     push bp                                     ; 4D36
-    call near SEASON_4ACD                       ; 4D37
+    call near ShowWeekResults                   ; 4D37
     les di, [byte bp-0x8]                       ; 4D3A
     mov al, byte [es:di]                        ; 4D3D
     xor ah, ah                                  ; 4D40
@@ -7990,7 +8063,7 @@ SEASON_4D28:
     mov al, byte [es:di]                        ; 4D5F
     xor ah, ah                                  ; 4D62
     push ax                                     ; 4D64
-    call far FINANCE_106A                       ; 4D65
+    call far NextCupWeek                        ; 4D65
     push ax                                     ; 4D6A
     les di, [byte bp-0x8]                       ; 4D6B
     mov al, byte [es:di]                        ; 4D6E
@@ -7998,7 +8071,7 @@ SEASON_4D28:
     RR mov, di, ax                              ; 4D73
     mov al, byte [word di+g_A26A]               ; 4D75
     push ax                                     ; 4D79
-    call far FINANCE_0AD1                       ; 4D7A
+    call far DrawDomesticCup                    ; 4D7A
     jmp short SEASON_4DDF                       ; 4D7F
 SEASON_4D81:
     les di, [byte bp-0x8]                       ; 4D81
@@ -8007,7 +8080,7 @@ SEASON_4D81:
     push strict byte 0x14                       ; 4D8A
     push strict byte 0x1                        ; 4D8C
     push bp                                     ; 4D8E
-    call near SEASON_4A8F                       ; 4D8F
+    call near DrawEuropeanRound                 ; 4D8F
     jmp short SEASON_4DDF                       ; 4D92
 SEASON_4D94:
     les di, [byte bp-0x8]                       ; 4D94
@@ -8016,7 +8089,7 @@ SEASON_4D94:
     push strict byte 0x1B                       ; 4D9D
     push strict byte 0x1                        ; 4D9F
     push bp                                     ; 4DA1
-    call near SEASON_4A8F                       ; 4DA2
+    call near DrawEuropeanRound                 ; 4DA2
     jmp short SEASON_4DDF                       ; 4DA5
 SEASON_4DA7:
     les di, [byte bp-0x8]                       ; 4DA7
@@ -8025,7 +8098,7 @@ SEASON_4DA7:
     push strict byte 0x27                       ; 4DB0
     push strict byte 0x0                        ; 4DB2
     push bp                                     ; 4DB4
-    call near SEASON_4A8F                       ; 4DB5
+    call near DrawEuropeanRound                 ; 4DB5
     jmp short SEASON_4DDF                       ; 4DB8
 SEASON_4DBA:
     les di, [byte bp-0x8]                       ; 4DBA
@@ -8034,7 +8107,7 @@ SEASON_4DBA:
     push strict byte 0x30                       ; 4DC3
     push strict byte 0x0                        ; 4DC5
     push bp                                     ; 4DC7
-    call near SEASON_4A8F                       ; 4DC8
+    call near DrawEuropeanRound                 ; 4DC8
     jmp short SEASON_4DDF                       ; 4DCB
 SEASON_4DCD:
     les di, [byte bp-0x8]                       ; 4DCD
@@ -8042,9 +8115,9 @@ SEASON_4DCD:
     jne short SEASON_4DDF                       ; 4DD4
     push strict byte 0x39                       ; 4DD6
     push strict byte 0x6                        ; 4DD8
-    call far FINANCE_1384                       ; 4DDA
+    call far DrawEuropeanCup                    ; 4DDA
 SEASON_4DDF:
-    call far FINANCE_067E                       ; 4DDF
+    call far CloseWeek                          ; 4DDF
     mov word [byte bp-0x2], strict word 0x1     ; 4DE4
     jmp short SEASON_4DEE                       ; 4DE9
 SEASON_4DEB:
@@ -8055,19 +8128,19 @@ SEASON_4DEE:
     cmp word [byte bp-0x2], strict byte 0x2     ; 4DF6
     jne short SEASON_4DEB                       ; 4DFA
     call far RecoverIdleClubs                   ; 4DFC
-    call near SEASON_01B2                       ; 4E01
-    call far FINANCE_3A1D                       ; 4E04
+    call near ListForSale                       ; 4E01
+    call far SellListed                         ; 4E04
     mov word [byte bp-0x2], strict word 0x1     ; 4E09
     jmp short SEASON_4E13                       ; 4E0E
 SEASON_4E10:
     inc word [byte bp-0x2]                      ; 4E10
 SEASON_4E13:
     push word [byte bp-0x2]                     ; 4E13
-    call far COMPET_3615                        ; 4E16
+    call far IsOverdrawn                        ; 4E16
     or al, al                                   ; 4E1B
     je short SEASON_4E27                        ; 4E1D
     push word [byte bp-0x2]                     ; 4E1F
-    call far COMPET_36EA                        ; 4E22
+    call far SettleDebt                         ; 4E22
 SEASON_4E27:
     cmp word [byte bp-0x2], strict byte 0x2     ; 4E27
     jne short SEASON_4E10                       ; 4E2B
@@ -8080,7 +8153,7 @@ SEASON_4E27:
     xchg dx, ax                                 ; 4E3B
     or ax, ax                                   ; 4E3C
     jne short SEASON_4E45                       ; 4E3E
-    call far COMPET_6DB5                        ; 4E40
+    call far EverySixthWeek                     ; 4E40
 SEASON_4E45:
     les di, [byte bp-0x8]                       ; 4E45
     cmp byte [es:di], 0x3A                      ; 4E48
@@ -8091,7 +8164,7 @@ SEASON_4E45:
     call far Confirm                            ; 4E53
     or al, al                                   ; 4E58
     je short SEASON_4E61                        ; 4E5A
-    call far COMPET_78D2                        ; 4E5C
+    call far SaveSeason                         ; 4E5C
 SEASON_4E61:
     mov word [byte bp-0x2], strict word 0x1     ; 4E61
     jmp short SEASON_4E6B                       ; 4E66
@@ -8099,11 +8172,11 @@ SEASON_4E68:
     inc word [byte bp-0x2]                      ; 4E68
 SEASON_4E6B:
     push word [byte bp-0x2]                     ; 4E6B
-    call near SEASON_29CE                       ; 4E6E
+    call near JudgeManager                      ; 4E6E
     cmp word [byte bp-0x2], strict byte 0x2     ; 4E71
     jne short SEASON_4E68                       ; 4E75
-    call near SEASON_25FD                       ; 4E77
-    call near SEASON_2CD1                       ; 4E7A
+    call near RateClubs                         ; 4E77
+    call near StartSeason                       ; 4E7A
     jmp short SEASON_4E95                       ; 4E7D
 SEASON_4E7F:
     mov word [byte bp-0x2], strict word 0x1     ; 4E7F
@@ -8112,11 +8185,11 @@ SEASON_4E86:
     inc word [byte bp-0x2]                      ; 4E86
 SEASON_4E89:
     push word [byte bp-0x2]                     ; 4E89
-    call near SEASON_29CE                       ; 4E8C
+    call near JudgeManager                      ; 4E8C
     cmp word [byte bp-0x2], strict byte 0x2     ; 4E8F
     jne short SEASON_4E86                       ; 4E93
 SEASON_4E95:
-    call near SEASON_3A66                       ; 4E95
+    call near OfferJobs                         ; 4E95
     les di, [byte bp-0x8]                       ; 4E98
     mov al, byte [es:di]                        ; 4E9B
     mov ah, 0x1                                 ; 4E9E
@@ -8125,13 +8198,13 @@ SEASON_4E95:
     RR mov, di, dx                              ; 4EA8
     test byte [cs:word di+0x4CB8], al           ; 4EAA
     je short SEASON_4EC8                        ; 4EAF
-    call far COMPET_70A5                        ; 4EB1
+    call far EveryNinthWeek                     ; 4EB1
     les di, [byte bp-0x8]                       ; 4EB6
     cmp byte [es:di], 0x9                       ; 4EB9
     jbe short SEASON_4EC8                       ; 4EBD
     cmp byte [es:di], 0x30                      ; 4EBF
     jae short SEASON_4EC8                       ; 4EC3
-    call near SEASON_37A6                       ; 4EC5
+    call near SwapStaffAmongClubs               ; 4EC5
 SEASON_4EC8:
     les di, [byte bp-0x8]                       ; 4EC8
     mov byte [es:byte di+TGameState.ActiveManager], 0x1; 4ECB
@@ -8188,7 +8261,7 @@ SEASON_4F38:
     imul ax, word [byte bp-0x2], strict byte 0x3E; 4F3A
     les di, [Clubs]                             ; 4F3E
     RR add, di, ax                              ; 4F42
-    mov byte [es:byte di+TClub.Unknown3A-TClub_size], dl; 4F44
+    mov byte [es:byte di+TClub.Marked-TClub_size], dl; 4F44
     cmp word [byte bp-0x2], strict word 0xB0    ; 4F48
     jne short SEASON_4ED7                       ; 4F4D
     leave                                       ; 4F4F

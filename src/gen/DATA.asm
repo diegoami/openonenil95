@@ -8,81 +8,79 @@ cpu 386
 segment DATA align=16 class=DATA use16
 global DATA_BASE
 DATA_BASE:
-global g_0002
+global LastClubPage
 global SaleWords
-global g_0012
+global SaleColours
 global FromToWords
-global g_001E
-global g_0020
-global g_0022
-global g_0028
-global g_002A
+global PercentColumns
+global SwitchLine
+global SwitchRows
+global ArchiveLine
+global ArchiveRows
 global CupStageNames
-global g_00BE
-global g_00C8
-global g_00D2
-global g_00DA
-global g_00DC
-global g_00E0
-global g_00E2
+global CupStages
+global CupStages6
+global CupRows
+global FinalistColumns
+global TopThreeColumns
+global MenuLine
+global FixtureStart
 global StaffScopeNames
-global g_0100
-global g_0120
-global g_0122
-global g_0124
-global g_0126
-global g_014C
-global g_0172
-global g_0198
-global g_01BE
-global g_01E3
-global g_01E4
-global g_01E8
-global g_01EA
-global g_01EC
-global g_0210
-global g_0212
-global g_0214
-global g_021A
-global g_0222
-global g_0232
-global g_0252
-global g_0272
-global g_027C
-global g_027E
-global g_027F
-global g_0280
+global OfferSteps
+global OtherManager
+global ScoutMarks
+global ScoutColours
+global ScoutRows
+global ScoutLeft
+global ScoutRight
+global ScoutColumns
+global ScoutWidths
+global ScoutLine
+global AgeLimits
+global PriceLimits
+global ManagerBeside
+global MoveRows
+global MoveColumns
+global SupportBase
+global RatingSteps
+global RaisedPlaces
+global LoweredPlaces
+global FirstStaff
+global StaffTop
+global StaffLine
+global StaffKind
+global StaffBefore
 global StaffGroupTitles
-global g_02AE
-global g_02B6
-global g_02BC
-global g_02BE
-global g_02CA
-global g_02D4
-global g_02D6
-global g_02D8
-global g_02DC
-global g_02E2
-global g_02E8
-global g_02EE
-global g_02FE
-global g_0328
-global g_0348
-global g_034A
-global g_034B
-global raw_034C
-global g_034E
-global g_034F
-global g_0354
-global g_0356
-global g_0358
-global g_035A
-global g_0360
-global g_0362
-global g_0370
-global g_0378
-global g_037A
-global g_037E
+global StaffSwapPlaces
+global FirstEuropeanCups
+global DivisionFirst
+global GroupTableRows
+global CupPageWeeks
+global CupPageCups
+global FirstRoundWeeks
+global DrawingCup
+global DivisionStarts
+global StaffRates
+global RadioChances
+global TVChances
+global LeaguePrizes
+global SponsorRates
+global NextCupWeeks
+global GroupRounds
+global Cup3Weeks
+global Cup4Weeks
+global CupListRows
+global CupListColumns
+global GroupRows
+global CupColumns
+global StreakColumns
+global DivisionTops
+global PlaceShifts
+global PositionNeeds
+global KeeperNeeds
+global BuyerTries
+global OfferFactors
+global SkillsLine
 global g_0380
 global CommentaryTexts
 global CommentaryFlags
@@ -193,7 +191,7 @@ global g_0D70
 global g_0D72
 global g_0D74
 global g_0D76
-global g_0D90
+global ClubView
 global g_0D91
 global g_0D92
 global g_0D9A
@@ -386,7 +384,7 @@ global Screen_7C7E
 global Screen_7CC4
 global Screen_8238
 global Screen_8324
-global g_8606
+global ArchiveOpen
 global TacticsWords
 global PositionColours
 global g_8716
@@ -406,17 +404,17 @@ global FormationPositions
 global g_957E
 global g_96B2
 global g_9828
-global g_9A2A
+global OtherPlayerView
 global NationNames
-global g_A23C
+global DivisionColours
 global VenueNames
-global g_A25C
-global g_A262
+global GroupWeeks
+global SquadLimits
 global g_A26A
 global g_A2A6
 global g_A2A7
 global YesNoKeys
-global g_A2EA
+global SwitchMarks
 global SoundOff
 global Screen_A2EE
 global g_A32E
@@ -425,7 +423,7 @@ global InsertMode
 global g_A334
 global g_A335
 global g_A336
-global g_A338
+global DownUp
 global g_A33A
 global ScanCodeChars
 global g_A3EC
@@ -495,7 +493,7 @@ global g_CF72
 global g_D072
 global g_D074
 global g_D075
-global g_D076
+global ReserveByPosition
 global g_D084
 global pad_D085
 global g_D086
@@ -547,8 +545,7 @@ global g_D128
 global g_D12A
 global g_D12C
 global ManOfTheMatch
-global g_D144
-global g_D146
+global MenOfTheMatch
 global g_D148
 global g_D198
 global Possession
@@ -564,12 +561,12 @@ global g_D1D4
 global g_D1D6
 global g_D1D8
 global g_D1DA
-global g_D1DC
-global g_D4FC
+global TransferList
+global Entrants
 global TopScorers
 global g_D674
 global g_D684
-global g_D686
+global TransferCount
 global g_D68C
 global Competitive
 global g_D6DE
@@ -597,15 +594,15 @@ global Results
 global GameState
 global ClubOrder
 global ClubFormations
-global g_D936
+global Support
 global g_D9E6
 global g_DA96
-global g_DCA6
-global g_DCAE
+global GroupClubs
+global GroupOrder
 global GroupTables
 global ManagerClubs
 global SeasonRecords
-global ClubForms
+global ClubHistories
 global Managers
 global Staff
 global StaffNames
@@ -692,29 +689,29 @@ global SavedVectors
 global g_FB72
 raw_0000:  ; 0000 raw[2]
     db 0x00,0x00
-g_0002:  ; 0002 array[0..1] of byte
+LastClubPage:  ; 0002 array[0..1] of byte
     db 65, 161
 SaleWords:  ; 0004 array[0..1] of string[6]
     PSTR 6, 'bought'
     PSTR 6, 'sold'
-g_0012:  ; 0012 array[0..1] of byte
+SaleColours:  ; 0012 array[0..1] of byte
     db 2, 4
 FromToWords:  ; 0014 array[0..1] of string[4]
     PSTR 4, 'from'
     PSTR 4, 'to'
-g_001E:  ; 001E array[0..1] of byte
+PercentColumns:  ; 001E array[0..1] of byte
     db 47, 49
-g_0020:  ; 0020 byte
+SwitchLine:  ; 0020 byte
     db 1
 pad_0021:  ; 0021 raw[1]
     db 0x00
-g_0022:  ; 0022 array[1..6] of byte
+SwitchRows:  ; 0022 array[1..6] of byte
     db 8, 10, 12, 14, 16, 18
-g_0028:  ; 0028 byte
+ArchiveLine:  ; 0028 byte
     db 1
 pad_0029:  ; 0029 raw[1]
     db 0x00
-g_002A:  ; 002A array[1..7] of byte
+ArchiveRows:  ; 002A array[1..7] of byte
     db 7, 9, 11, 13, 15, 17, 19
 pad_0031:  ; 0031 raw[1]
     db 0x00
@@ -729,21 +726,21 @@ CupStageNames:  ; 0032 array[1..10] of string[13]
     PSTR 13, 'Runners-up'
     PSTR 13, 'Group Stage'
     PSTR 13, 'WINNERS'
-g_00BE:  ; 00BE array[1..10] of byte
+CupStages:  ; 00BE array[1..10] of byte
     db 1, 1, 2, 2, 6, 6, 7, 7, 8, 8
-g_00C8:  ; 00C8 array[1..10] of byte
+CupStages6:  ; 00C8 array[1..10] of byte
     db 1, 1, 2, 2, 9, 9, 9, 9, 9, 9
-g_00D2:  ; 00D2 array[1..8] of byte
+CupRows:  ; 00D2 array[1..8] of byte
     db 8, 0, 13, 12, 0, 6, 7, 8
-g_00DA:  ; 00DA array[0..1] of byte
+FinalistColumns:  ; 00DA array[0..1] of byte
     db 41, 23
-g_00DC:  ; 00DC array[1..4] of byte
+TopThreeColumns:  ; 00DC array[1..4] of byte
     db 23, 41, 59, 0
-g_00E0:  ; 00E0 byte
+MenuLine:  ; 00E0 byte
     db 1
 pad_00E1:  ; 00E1 raw[1]
     db 0x00
-g_00E2:  ; 00E2 byte
+FixtureStart:  ; 00E2 byte
     db 1
 pad_00E3:  ; 00E3 raw[1]
     db 0x00
@@ -753,69 +750,65 @@ StaffScopeNames:  ; 00E4 array[0..2] of string[8]
     PSTR 8, 'SCOUT'
 pad_00FF:  ; 00FF raw[1]
     db 0x00
-g_0100:  ; 0100 array[5..12] of longint
+OfferSteps:  ; 0100 array[5..12] of longint
     dd 1000, -1000, 1000, -1000, 100000, -100000, 10000, -10000
-g_0120:  ; 0120 array[1..2] of byte
+OtherManager:  ; 0120 array[1..2] of byte
     db 2, 1
-g_0122:  ; 0122 array[0..1] of byte
+ScoutMarks:  ; 0122 array[0..1] of byte
     db 120, 251
-g_0124:  ; 0124 array[0..1] of byte
+ScoutColours:  ; 0124 array[0..1] of byte
     db 4, 14
-g_0126:  ; 0126 array[1..38] of byte
+ScoutRows:  ; 0126 array[1..38] of byte
     db 6, 8, 10, 12, 14, 16, 18, 20, 6, 7, 8, 9, 10, 11, 12, 13
     db 14, 15, 16, 17, 18, 19, 6, 8, 10, 12, 14, 16, 21, 6, 7, 11
     db 12, 16, 17, 21, 22, 0
-g_014C:  ; 014C array[1..38] of byte
+ScoutLeft:  ; 014C array[1..38] of byte
     db 30, 31, 32, 33, 34, 35, 36, 37, 1, 1, 2, 2, 3, 3, 4, 4
     db 5, 5, 6, 6, 7, 8, 9, 11, 13, 15, 17, 19, 22, 23, 24, 25
     db 26, 28, 28, 29, 29, 0
-g_0172:  ; 0172 array[1..38] of byte
+ScoutRight:  ; 0172 array[1..38] of byte
     db 9, 11, 13, 15, 17, 19, 21, 22, 23, 23, 24, 24, 25, 25, 26, 26
     db 27, 27, 28, 28, 29, 29, 30, 31, 32, 33, 34, 34, 37, 1, 2, 3
     db 4, 5, 6, 7, 8, 0
-g_0198:  ; 0198 array[1..38] of byte
+ScoutColumns:  ; 0198 array[1..38] of byte
     db 3, 3, 3, 3, 3, 3, 3, 3, 28, 28, 28, 28, 28, 28, 28, 28
     db 28, 28, 28, 28, 28, 28, 51, 51, 51, 51, 51, 51, 53, 63, 63, 63
     db 63, 63, 63, 63, 63, 0
-g_01BE:  ; 01BE array[1..37] of byte
+ScoutWidths:  ; 01BE array[1..37] of byte
     db 22, 22, 22, 22, 22, 22, 22, 22, 20, 20, 20, 20, 20, 20, 20, 20
     db 20, 20, 20, 20, 20, 20, 9, 9, 9, 9, 9, 9, 6, 14, 14, 14
     db 14, 14, 14, 14, 14
-g_01E3:  ; 01E3 byte
+ScoutLine:  ; 01E3 byte
     db 1
-g_01E4:  ; 01E4 array[1..4] of byte
-    db 18, 21, 24, 27
-g_01E8:  ; 01E8 word
-    dw 8478
-g_01EA:  ; 01EA word
-    dw 255
-g_01EC:  ; 01EC array[1..9] of longint
+AgeLimits:  ; 01E4 array[1..8] of byte
+    db 18, 21, 24, 27, 30, 33, 255, 0
+PriceLimits:  ; 01EC array[1..9] of longint
     dd 0, 150000, 300000, 500000, 750000, 1000000, 2000000, 4000000, 100000000
-g_0210:  ; 0210 array[1..2] of byte
+ManagerBeside:  ; 0210 array[1..2] of byte
     db 2, 1
-g_0212:  ; 0212 array[0..1] of byte
+MoveRows:  ; 0212 array[0..1] of byte
     db 5, 16
-g_0214:  ; 0214 array[0..5] of byte
+MoveColumns:  ; 0214 array[0..5] of byte
     db 6, 33, 60, 6, 33, 0
-g_021A:  ; 021A array[0..7] of byte
+SupportBase:  ; 021A array[0..7] of byte
     db 220, 200, 185, 180, 178, 178, 200, 0
-g_0222:  ; 0222 array[1..16] of byte
+RatingSteps:  ; 0222 array[1..16] of byte
     db 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 0
-g_0232:  ; 0232 set
+RaisedPlaces:  ; 0232 set
     db 0x00,0x00,0x00,0xC0,0x01,0xC0,0x01,0xC0,0x01,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-g_0252:  ; 0252 set
+LoweredPlaces:  ; 0252 set
     db 0x00,0x00,0x00,0x00,0x0E,0x00,0x0E,0x00,0x0E,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-g_0272:  ; 0272 array[0..4] of word
+FirstStaff:  ; 0272 array[0..4] of word
     dw 1, 201, 401, 601, 801
-g_027C:  ; 027C word
+StaffTop:  ; 027C word
     dw 1
-g_027E:  ; 027E byte
+StaffLine:  ; 027E byte
     db 1
-g_027F:  ; 027F byte
+StaffKind:  ; 027F byte
     db 1
-g_0280:  ; 0280 array[1..3] of word
+StaffBefore:  ; 0280 array[1..3] of word
     dw 200, 400, 600
 StaffGroupTitles:  ; 0286 array[1..3] of string[12]
     PSTR 12, ' Assistants '
@@ -823,31 +816,33 @@ StaffGroupTitles:  ; 0286 array[1..3] of string[12]
     PSTR 12, ' Scouts '
 pad_02AD:  ; 02AD raw[1]
     db 0x00
-g_02AE:  ; 02AE array[1..8] of byte
-    db 16, 32, 48, 0, 6, 7, 8, 8
-g_02B6:  ; 02B6 array[1..6] of byte
+StaffSwapPlaces:  ; 02AE array[1..4] of byte
+    db 16, 32, 48, 0
+FirstEuropeanCups:  ; 02B2 array[17..20] of byte
+    db 6, 7, 8, 8
+DivisionFirst:  ; 02B6 array[1..6] of byte
     db 1, 9, 17, 25, 33, 0
-g_02BC:  ; 02BC array[0..1] of byte
+GroupTableRows:  ; 02BC array[0..1] of byte
     db 17, 8
-g_02BE:  ; 02BE array[1..12] of byte
+CupPageWeeks:  ; 02BE array[1..12] of byte
     db 0, 8, 0, 23, 0, 12, 0, 12, 0, 12, 22, 0
-g_02CA:  ; 02CA array[1..10] of byte
+CupPageCups:  ; 02CA array[1..10] of byte
     db 3, 3, 4, 4, 8, 8, 7, 7, 6, 6
-g_02D4:  ; 02D4 array[0..1] of byte
+FirstRoundWeeks:  ; 02D4 array[0..1] of byte
     db 8, 23
-g_02D6:  ; 02D6 byte
+DrawingCup:  ; 02D6 byte
     db 0
 pad_02D7:  ; 02D7 raw[1]
     db 0x00
-g_02D8:  ; 02D8 array[1..4] of byte
+DivisionStarts:  ; 02D8 array[1..4] of byte
     db 32, 48, 64, 0
-g_02DC:  ; 02DC array[0..5] of byte
+StaffRates:  ; 02DC array[0..5] of byte
     db 16, 8, 4, 4, 16, 0
-g_02E2:  ; 02E2 array[0..5] of byte
+RadioChances:  ; 02E2 array[0..5] of byte
     db 1, 4, 6, 12, 16, 0
-g_02E8:  ; 02E8 array[0..5] of byte
+TVChances:  ; 02E8 array[0..5] of byte
     db 2, 8, 12, 24, 32, 0
-g_02EE:  ; 02EE array[0..4, 1..3] of byte
+LeaguePrizes:  ; 02EE array[0..4, 1..3] of byte
     db 100, 80, 60
     db 70, 50, 30
     db 50, 30, 15
@@ -855,48 +850,54 @@ g_02EE:  ; 02EE array[0..4, 1..3] of byte
     db 20, 10, 5
 pad_02FD:  ; 02FD raw[1]
     db 0x00
-g_02FE:  ; 02FE array[0..41] of byte
-    db 64, 48, 32, 16, 0, 0, 14, 0, 0, 0, 0, 0, 18, 0, 0, 0
-    db 25, 0, 0, 0, 0, 29, 0, 31, 0, 0, 0, 35, 0, 37, 0, 0
-    db 0, 41, 0, 0, 0, 0, 0, 46, 0, 0
-g_0328:  ; 0328 array[1..32] of byte
-    db 0, 0, 51, 0, 0, 5, 1, 6, 2, 0, 3, 4, 4, 6, 0, 2
-    db 3, 1, 5, 0, 14, 18, 25, 31, 37, 0, 29, 35, 41, 46, 51, 0
-g_0348:  ; 0348 byte
-    db 2
-raw_0349:  ; 0349 raw[1]
-    db 0x02
-g_034A:  ; 034A byte
-    db 13
-g_034B:  ; 034B byte
-    db 21
-raw_034C:  ; 034C raw[2]
-    db 0x15,0x00
-g_034E:  ; 034E byte
-    db 19
-g_034F:  ; 034F byte
-    db 59
-raw_0350:  ; 0350 raw[4]
-    db 0x3B,0x13,0x3B,0x00
-g_0354:  ; 0354 array[0..1] of byte
+SponsorRates:  ; 02FE array[0..5] of byte
+    db 64, 48, 32, 16, 0, 0
+NextCupWeeks:  ; 0304 array[8..46] of byte
+    db 14, 0, 0, 0, 0, 0, 18, 0, 0, 0, 25, 0, 0, 0, 0, 29
+    db 0, 31, 0, 0, 0, 35, 0, 37, 0, 0, 0, 41, 0, 0, 0, 0
+    db 0, 46, 0, 0, 0, 0, 51
+pad_032B:  ; 032B raw[1]
+    db 0x00
+GroupRounds:  ; 032C array[1..4, 1..4] of byte
+    db 0, 5, 1, 6
+    db 2, 0, 3, 4
+    db 4, 6, 0, 2
+    db 3, 1, 5, 0
+Cup3Weeks:  ; 033C array[1..5] of byte
+    db 14, 18, 25, 31, 37
+pad_0341:  ; 0341 raw[1]
+    db 0x00
+Cup4Weeks:  ; 0342 array[1..5] of byte
+    db 29, 35, 41, 46, 51
+pad_0347:  ; 0347 raw[1]
+    db 0x00
+CupListRows:  ; 0348 array[1..5] of byte
+    db 2, 2, 13, 21, 21
+pad_034D:  ; 034D raw[1]
+    db 0x00
+CupListColumns:  ; 034E array[1..5] of byte
+    db 19, 59, 59, 19, 59
+pad_0353:  ; 0353 raw[1]
+    db 0x00
+GroupRows:  ; 0354 array[0..1] of byte
     db 12, 0
-g_0356:  ; 0356 array[0..1] of byte
+CupColumns:  ; 0356 array[0..1] of byte
     db 74, 69
-g_0358:  ; 0358 array[0..1] of byte
+StreakColumns:  ; 0358 array[0..1] of byte
     db 51, 57
-g_035A:  ; 035A array[0..5] of byte
+DivisionTops:  ; 035A array[0..5] of byte
     db 1, 17, 33, 49, 65, 0
-g_0360:  ; 0360 array[0..1] of byte
+PlaceShifts:  ; 0360 array[0..1] of byte
     db 3, 253
-g_0362:  ; 0362 array[0..13] of byte
+PositionNeeds:  ; 0362 array[0..13] of byte
     db 3, 3, 5, 3, 3, 4, 4, 3, 3, 4, 3, 3, 4, 4
-g_0370:  ; 0370 array[0..7] of byte
+KeeperNeeds:  ; 0370 array[0..7] of byte
     db 2, 2, 1, 1, 1, 1, 2, 0
-g_0378:  ; 0378 array[0..1] of byte
+BuyerTries:  ; 0378 array[0..1] of byte
     db 0, 2
-g_037A:  ; 037A array[1..4] of byte
+OfferFactors:  ; 037A array[1..4] of byte
     db 11, 10, 9, 0
-g_037E:  ; 037E byte
+SkillsLine:  ; 037E byte
     db 1
 pad_037F:  ; 037F raw[1]
     db 0x00
@@ -1245,7 +1246,7 @@ g_0D74:  ; 0D74 array[0..1] of byte
     db 4, 2
 g_0D76:  ; 0D76 array[1..13] of word
     dw 800, 500, 600, 600, 450, 550, 550, 550, 250, 320, 320, 50, 50
-g_0D90:  ; 0D90 byte
+ClubView:  ; 0D90 byte
     db 3
 g_0D91:  ; 0D91 byte
     db 0
@@ -3283,7 +3284,7 @@ Screen_8324:  ; 8324 screen
     db ' ',ATTR 0x0E,'  ',0x18,ATTR 0x07,'-',ATTR 0x05,'next year  ',ATTR 0x0E,'  ',ATTR 0x07,' ',ATTR 0x0E,0x19,ATTR 0x07,'-',ATTR 0x05,'previous year',ATTR 0x0E,' ',REP 2,ATTR 0x05,' ',REP 4,ATTR 0x0E,' ',0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'full seasonal info ',REP 7,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit'  ; |   .-next year     .-previous year         .┘-full seasonal info        Esc-exit|
 pad_8605:  ; 8605 raw[1]
     db 0x00
-g_8606:  ; 8606 byte
+ArchiveOpen:  ; 8606 byte
     db 0
 pad_8607:  ; 8607 raw[1]
     db 0x00
@@ -3667,7 +3668,7 @@ g_9828:  ; 9828 array[0..256] of word
     dw 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500, 3600, 3700, 3800, 3900, 4000, 4250
     dw 4500, 4800, 5000, 6000, 7000, 8000, 9000, 10000, 12000, 13000, 14000, 15000, 16000, 17000, 18000, 19000
     dw 20000
-g_9A2A:  ; 9A2A byte
+OtherPlayerView:  ; 9A2A byte
     db 1
 pad_9A2B:  ; 9A2B raw[1]
     db 0x00
@@ -3801,15 +3802,15 @@ NationNames:  ; 9A2C array[0..128] of string[15]
     PSTR 15, 'THAILAND'
     PSTR 15, 'U.A.E'
     PSTR 15, 'YEMEN AR'
-g_A23C:  ; A23C array[0..7] of byte
+DivisionColours:  ; A23C array[0..7] of byte
     db 14, 3, 2, 12, 6, 5, 4, 0
 VenueNames:  ; A244 array[0..2] of string[7]
     PSTR 7, 'away'
     PSTR 7, 'home'
     PSTR 7, 'neutral'
-g_A25C:  ; A25C array[1..6] of byte
+GroupWeeks:  ; A25C array[1..6] of byte
     db 27, 33, 39, 43, 48, 53
-g_A262:  ; A262 array[0..7] of byte
+SquadLimits:  ; A262 array[0..7] of byte
     db 19, 18, 17, 16, 15, 14, 18, 0
 g_A26A:  ; A26A array[0..59] of byte
     db 10, 1, 1, 1, 1, 0, 0, 0, 3, 0, 5, 0, 5, 0, 3, 0
@@ -3827,7 +3828,7 @@ raw_A2A8:  ; A2A8 raw[34]
 YesNoKeys:  ; A2CA set
     db 0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x40,0x00,0x02,0x00,0x40,0x00,0x02
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-g_A2EA:  ; A2EA array[0..1] of byte
+SwitchMarks:  ; A2EA array[0..1] of byte
     db 120, 251
 SoundOff:  ; A2EC byte
     db 1
@@ -3858,7 +3859,7 @@ g_A336:  ; A336 byte
     db 1
 pad_A337:  ; A337 raw[1]
     db 0x00
-g_A338:  ; A338 array[0..1] of shortint
+DownUp:  ; A338 array[0..1] of shortint
     db -1, 1
 g_A33A:  ; A33A word
     dw 1
@@ -4033,7 +4034,7 @@ g_CF72: resb 256  ; CF72 array[1..256] of byte
 g_D072: resb 2  ; D072 word
 g_D074: resb 1  ; D074 byte
 g_D075: resb 1  ; D075 byte
-g_D076: resb 14  ; D076 array[0..13] of byte
+ReserveByPosition: resb 14  ; D076 array[0..13] of byte
 g_D084: resb 1  ; D084 byte
 pad_D085: resb 1  ; D085 raw[1]
 g_D086: resb 1  ; D086 byte
@@ -4085,8 +4086,7 @@ g_D128: resb 2  ; D128 array[0..1] of byte
 g_D12A: resb 2  ; D12A word
 g_D12C: resb 22  ; D12C array[1..11] of word
 ManOfTheMatch: resb 2  ; D142 word
-g_D144: resb 2  ; D144 word
-g_D146: resb 2  ; D146 word
+MenOfTheMatch: resb 4  ; D144 array[1..2] of word
 g_D148: resb 80  ; D148 array[0..1, 1..20] of word
 g_D198: resb 40  ; D198 array[0..1, 1..20] of byte
 Possession: resb 4  ; D1C0 array[0..1] of word
@@ -4103,12 +4103,12 @@ g_D1D4: resb 2  ; D1D4 word
 g_D1D6: resb 2  ; D1D6 word
 g_D1D8: resb 2  ; D1D8 word
 g_D1DA: resb 2  ; D1DA word
-g_D1DC: resb 800  ; D1DC array[1..400] of word
-g_D4FC: resb 176  ; D4FC TClubBytes
+TransferList: resb 800  ; D1DC array[1..400] of word
+Entrants: resb 176  ; D4FC TClubBytes
 TopScorers: resb 200  ; D5AC array[0..4, 1..20] of word
 g_D674: resb 16  ; D674 array[0..3, 0..1] of word
 g_D684: resb 2  ; D684 word
-g_D686: resb 2  ; D686 word
+TransferCount: resb 2  ; D686 word
 raw_D688: resb 4  ; D688 raw[4]
 g_D68C: resb 81  ; D68C string[80]
 Competitive: resb 1  ; D6DD byte
@@ -4138,15 +4138,15 @@ Results: resb 4  ; D7CE ^TResults
 GameState: resb 4  ; D7D2 ^TGameState
 ClubOrder: resb 176  ; D7D6 TClubBytes
 ClubFormations: resb 176  ; D886 TClubBytes
-g_D936: resb 176  ; D936 TClubBytes
+Support: resb 176  ; D936 TClubBytes
 g_D9E6: resb 176  ; D9E6 TClubBytes
 g_DA96: resb 528  ; DA96 array[1..176, 0..2] of byte
-g_DCA6: resb 8  ; DCA6 array[1..8] of byte
-g_DCAE: resb 8  ; DCAE array[1..8] of byte
+GroupClubs: resb 8  ; DCA6 array[1..8] of byte
+GroupOrder: resb 8  ; DCAE array[1..8] of byte
 GroupTables: resb 4  ; DCB6 ^TGroupTables
 ManagerClubs: resb 2  ; DCBA array[1..2] of byte
 SeasonRecords: resb 4  ; DCBC ^TSeasonRecords
-ClubForms: resb 4  ; DCC0 ^TClubForms
+ClubHistories: resb 4  ; DCC0 ^TClubHistories
 Managers: resb 4  ; DCC4 ^TManagers
 Staff: resb 4  ; DCC8 ^TStaffTable
 StaffNames: resb 4  ; DCCC ^TStaffNames

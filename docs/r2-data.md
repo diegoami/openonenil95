@@ -42,10 +42,13 @@ Field names need evidence from 95. `make check-records` reads the sizes from the
 | `TClub.Place`, `Division` | 1 to 16 in each of five divisions; `Division` indexes `DivisionNames` |
 | `TFixture` | 3,424 of 3,424 are mutual, with one side at home; the played one has 4 in the high nibble |
 | `TClubResults` | 14h after the 4-1 win |
-| `TManager.Money[21]` | 462,400 before and 463,781 after the week, as on the screen |
+| `TManager.Funds`, once `Money[21]` | 462,400 before and 463,781 after the week, as on the screen |
 | `TGameState.Week`, `WatchMatch` | 0 to 1 after the week; 1 to 0 after switching Watch match off |
 
-35 of 71 fields are `UnknownNN` or only grouped. The rows of the league table are among them: the saves at hand have no league match
+Porting the units (R3) named more: finished seasons, transfers, week logs, club histories and the cash flow, each from the screen that
+shows it; the comments in `src/pas/gamedata.pas` give the address. `inventory/progress.json` counts what is left.
+
+When this page was written 35 of 71 fields were `UnknownNN` or only grouped. The rows of the league table are among them: the saves at hand have no league match
 played. The archaeology has readings of 96 for most of them, to be tested here one by one.
 
 ## In the disassembly
@@ -57,5 +60,5 @@ missing name says nothing.
 ## Not done
 
 - The meaning of most small tables and match variables.
-- `TSeasonRecord`, `TManagerLog`, `TManagerBlock`, `TClubForm` and `TMatchPlayer` have a size, not fields.
+- `TMatchPlayer` has a size, not fields.
 - The types are Pascal; the initial values are still generated assembler. Compiling them from Pascal belongs to R3.

@@ -117,3 +117,290 @@
 231A:1250	OpenNamedFile	95-direct	read at 231A:1250: opens a file
 231A:1284	LoadFile	95-direct	read at 231A:1284: reads a whole file
 231A:12C0	InitHelpers	95-direct	read at 231A:12C0: pages, font and palette at the start
+0005:0002	EditStaffName	95-direct	read at 0005:0002: edits a name, stores initial, surname and nation
+0005:0112	SwitchDisplay	95-direct	read at 0005:0112: g_DCE0 between 2 and 3
+0005:0149	ChooseClub	95-direct	read at 0005:0149: takes a club for the active manager
+0005:01D0	AcceptJob	95-direct	read at 0005:01D0: asks, clears the offer and takes the job
+0005:02CA	DrawFixtureList	95-direct	read at 0005:02CA: sixteen weeks of a club
+0005:0540	SortClubs	95-direct	read at 0005:0540: quicksort of ClubOrder by nation
+0005:060F	SortForeignClubs	95-direct	read at 0005:060F: sorts ClubOrder from the first club of another nation
+0005:0645	DrawManagerNumber	95-direct	read at 0005:0645: 1 or 2 in the corner
+0005:0685	FindStartClub	95-direct	read at 0005:0685: page and line of the first club shown
+0005:075D	FindFixturePage	95-direct	read at 0005:075D: page of the current week
+0005:07A1	BrowseClubs	95-direct	read at 0005:07A1: the club browser in six modes
+0005:0AA0	EnterManager	95-direct	read at 0005:0AA0: name and nation of a manager
+0005:0B57	StartManagers	95-direct	read at 0005:0B57: club and name of each manager
+0005:0C1E	DrawTransfers	95-direct	read at 0005:0C1E: seven lines of the transfer history
+0005:0F7B	ShowTransfers	95-direct	read at 0005:0F7B: PLAYER TRANSFER HISTORY
+0005:108F	DrawSwitch	95-direct	read at 0005:108F: mark of one configuration switch
+0005:10BF	Configure	95-direct	read at 0005:10BF: the Game configuration menu
+0005:1197	DrawManagerPanel	95-direct	read at 0005:1197: club, cash, place, next game
+0005:144B	DrawUnemployed	95-direct	read at 0005:144B: the panel without a club
+0005:14E2	BrowseSeason	95-direct	read at 0005:14E2: opens a stored season read-only
+0005:16B7	CupStageText	95-direct	read at 0005:16B7: round reached in a cup
+0005:175A	DrawHonour	95-direct	read at 0005:175A: a club name in the season history
+0005:17DC	DrawSeason	95-direct	read at 0005:17DC: one season's honours
+0005:1A67	ShowSeasons	95-direct	read at 0005:1A67: SEASONAL LEAGUE AND CUP HISTORY
+0005:1B52	MainMenu	95-direct	read at 0005:1B52: the main menu, never returns
+1B51:00C1	ShortYear	95-direct	read at 1B51:00C1: two digits of a year, a string function
+1B51:0D48	SaveGame	95-direct	read at 1B51:0D48: saves until it works or is given up
+1B51:0DA0	QuitGame	95-direct	read at 1B51:0DA0: Are you sure you want to quit
+1B51:0DDA	IsManaged	95-direct	read at 1B51:0DDA: club of a human manager
+1B51:0E43	DrawClubName	95-direct	read at 1B51:0E43: a club's name in its colour
+1B51:0EF5	MoneyText	95-direct	read at 1B51:0EF5: a number with commas, a string function
+1B51:138B	CompetitionText	95-direct	read at 1B51:138B: competition and round, a string function
+1B51:14A2	DrawResult	95-direct	read at 1B51:14A2: two goals from their nibbles
+1B51:1AEE	InLeagueNation	95-direct	read at 1B51:1AEE: club of the league's nation
+1B51:1BF9	ChooseNation	95-direct	read at 1B51:1BF9: list of nations
+1B51:25BB	Strength	95-direct	read at 1B51:25BB: used by unit 1994, not read further
+1B51:3068	NextClubView	95-direct	read at 1B51:3068: the club panel's next view
+1B51:33BA	DrawClubView	95-direct	read at 1B51:33BA: one of three views of a club
+1B51:384F	ShowCashflow	95-direct	read at 1B51:384F: menu line Cashflow
+1B51:3A62	DrawWeekDate	95-direct	read at 1B51:3A62: month and day of a week
+1B51:403F	IsFreeWeek	95-direct	read at 1B51:403F: no opponent in a week
+1B51:4079	ToggleMarked	95-direct	read at 1B51:4079: marks a game or removes the mark
+1B51:4237	ShowWeekFixtures	95-direct	read at 1B51:4237: menu line Weekly fixtures
+1B51:443C	PlayerName	95-direct	read at 1B51:443C: surname, a string function
+1B51:49EF	ChangeStaffRatings	95-direct	read at 1B51:49EF: used by unit 1994
+1B51:4D6C	Hardness	95-direct	read at 1B51:4D6C: used by unit 1994
+1B51:51E4	MoveSkill	95-direct	read at 1B51:51E4: used by unit 1994
+1B51:535B	SetPlayerInstructions	95-direct	read at 1B51:535B: used by unit 1994
+1B51:5594	PercentString	95-direct	read at 1B51:5594: a percentage, a string function
+1B51:5BAF	SquadSlot	95-direct	read at 1B51:5BAF: place of a player in a squad
+1B51:6BAC	WouldEmploy	95-direct	read at 1B51:6BAC: club would take the manager
+1B51:718B	NameColour	95-direct	read at 1B51:718B: colour of a player's name
+1B51:76B8	PickTeam	95-direct	read at 1B51:76B8: used by unit 1994
+1B51:789B	BaseName	95-direct	read at 1B51:789B: file name before the dot, a string function
+1B51:799E	LoadSeason	95-direct	read at 1B51:799E: loads another file of the same folder
+01EE:0EA4	ShowTransferMarket	95-direct	read at 01EE:0EA4: menu line Transfer market
+01EE:0F98	ShowSquad	95-direct	read at 01EE:0F98: squad of a club, buying from it
+01EE:1569	UseScout	95-direct	read at 01EE:1569: menu line Use scout
+01EE:1D7A	ShowStatistics	95-direct	read at 01EE:1D7A: menu line Statistics
+01EE:27E1	StartAtClub	95-direct	read at 01EE:27E1: a manager's first week at a club
+01EE:3524	ShowNewStaff	95-direct	read at 01EE:3524: menu line New staff
+01EE:38C0	TakeJob	95-direct	read at 01EE:38C0: moves a manager to a club
+01EE:3EE3	ShowLeagueResults	95-direct	read at 01EE:3EE3: menu line League results
+01EE:4743	ShowLeagueTables	95-direct	read at 01EE:4743: menu line League tables
+01EE:48DB	ShowCupResults	95-direct	read at 01EE:48DB: menu line Cup results
+01EE:49EE	DrawClubList	95-direct	read at 01EE:49EE: sixteen clubs of ClubOrder
+01EE:4CD8	PlayWeek	95-direct	read at 01EE:4CD8: menu line 1, Continue
+06E4:1E98	ShowTeamHistory	95-direct	read at 06E4:1E98: a club in the history browser
+0AB5:966F	EditTactics	95-direct	read at 0AB5:966F: key T of the main menu
+0AB5:9702	DrawTeamSheet	95-direct	read at 0AB5:9702: team and club view
+0AB5:AD43	ShowSkills	95-direct	read at 0AB5:AD43: players' skills
+0AB5:CBEA	ManageSquad	95-direct	read at 0AB5:CBEA: menu line Players
+24AC:1054	CloseFile	95-direct	read at 24AC:1054: INT 21h/3Eh when a file is open
+06E4:0000	ReadPageKey	95-direct	read at 06E4:0000: a key, Enter and PgDn as down, PgUp as up
+06E4:0030	CountPlayerSalaries	95-direct	read at 06E4:0030: wages of both squads and win bonuses
+06E4:01DF	StaffSalary	95-direct	read at 06E4:01DF: rate times ability
+06E4:021A	CountStaffSalaries	95-direct	read at 06E4:021A: the four below the manager
+06E4:0278	CountCoverage	95-direct	read at 06E4:0278: TV and radio money
+06E4:0380	CountDirectors	95-direct	read at 06E4:0380: sundries and hand-out
+06E4:04DB	CountMaintenance	95-direct	read at 06E4:04DB: ground maintenance
+06E4:051B	PayLeaguePrize	95-direct	read at 06E4:051B: the first three places after week 58
+06E4:0596	CountSponsorship	95-direct	read at 06E4:0596: every sixth week
+06E4:0657	CloseEntry	95-direct	read at 06E4:0657: moves an amount and clears it
+06E4:067E	CloseWeek	95-direct	read at 06E4:067E: the week's cash flow of each manager
+06E4:08A3	DrawTies	95-direct	read at 06E4:08A3: random pairs for a cup round
+06E4:0926	TakeFirstRound	95-direct	read at 06E4:0926: 64 clubs of a domestic cup
+06E4:09AE	RewardClubs	95-direct	read at 06E4:09AE: rating for clubs that go on
+06E4:0A44	TakeWinners	95-direct	read at 06E4:0A44: clubs that won a week's cup games
+06E4:0AD1	DrawDomesticCup	95-direct	read at 06E4:0AD1: cups 3 and 4
+06E4:0C23	AddEntrant	95-direct	read at 06E4:0C23: a club enters a European cup
+06E4:0C68	AddQualified	95-direct	read at 06E4:0C68: clubs marked for a cup
+06E4:0CD0	AddForeign	95-direct	read at 06E4:0CD0: random clubs of other nations
+06E4:0DCC	DrawFirstRound	95-direct	read at 06E4:0DCC: 32 clubs, two legs
+06E4:0E75	StartFixtures	95-direct	read at 06E4:0E75: empties the season and draws the European cups
+06E4:102E	SecondLegWeek	95-direct	read at 06E4:102E: week of the second leg
+06E4:106A	NextCupWeek	95-direct	read at 06E4:106A: table by week
+06E4:1081	TakeAggregateWinners	95-direct	read at 06E4:1081: clubs that won over two legs
+06E4:117C	DrawGroupFinal	95-direct	read at 06E4:117C: the two group winners
+06E4:120B	DrawGroups	95-direct	read at 06E4:120B: two groups of four
+06E4:1384	DrawEuropeanCup	95-direct	read at 06E4:1384: cups 6, 7 and 8
+06E4:14E6	ListWeekGames	95-direct	read at 06E4:14E6: a week's games of one competition
+06E4:15E2	ShowWeekGames	95-direct	read at 06E4:15E2: the same as a screen
+06E4:1615	ShowTwoWeeks	95-direct	read at 06E4:1615: weeks 10 and 12 as a screen
+06E4:1650	CopyMarks	95-direct	read at 06E4:1650: marks the opponents of marked clubs
+06E4:16EF	DrawTie	95-direct	read at 06E4:16EF: one game or two legs
+06E4:1746	DrawRound	95-direct	read at 06E4:1746: a round of a cup
+06E4:188E	ListDomesticCup	95-direct	read at 06E4:188E: five rounds
+06E4:192D	ListEuropeanCup	95-direct	read at 06E4:192D: four rounds
+06E4:19F3	ListGroup	95-direct	read at 06E4:19F3: games of one group
+06E4:1AAA	ListGroupCup	95-direct	read at 06E4:1AAA: competition 6
+06E4:1B31	ShowCup	95-direct	read at 06E4:1B31: a cup as a screen
+06E4:1BB4	AnyFinalist	95-direct	read at 06E4:1BB4: a finalist without a place
+06E4:1BEE	WasFinalist	95-direct	read at 06E4:1BEE: a club among the six finalists
+06E4:1C24	GiveExtraPlaces	95-direct	read at 06E4:1C24: places below 16 for the finalists
+06E4:1C86	CollectFinalists	95-direct	read at 06E4:1C86: finalists from lower divisions
+06E4:1D4F	CheckRecordPlayers	95-direct	read at 06E4:1D4F: records of a whole squad
+06E4:1D94	DrawRecordGame	95-direct	read at 06E4:1D94: a line of the club history
+06E4:1E05	DrawRecordPlayer	95-direct	read at 06E4:1E05: a line of the club history
+06E4:2207	RecordCups	95-direct	read at 06E4:2207: finalists of the season
+06E4:246E	RecordTopThree	95-direct	read at 06E4:246E: first three of each division
+06E4:24E9	RecordTables	95-direct	read at 06E4:24E9: most points and goals
+06E4:2593	CountRounds	95-direct	read at 06E4:2593: games of a club in a cup
+06E4:25E7	RecordManagers	95-direct	read at 06E4:25E7: the managers' own seasons
+06E4:26C3	RecordSeason	95-direct	read at 06E4:26C3: a finished season's records
+06E4:27AA	SwapPlaces	95-direct	read at 06E4:27AA: two clubs in the new order
+06E4:2836	MoveDivisions	95-direct	read at 06E4:2836: three up, three down
+06E4:28E5	MoveForeignDown	95-direct	read at 06E4:28E5: foreign clubs behind place 96
+06E4:2956	MoveNewcomersUp	95-direct	read at 06E4:2956: clubs without a division to place 17
+06E4:29E7	FetchNewcomers	95-direct	read at 06E4:29E7: the same from behind place 96
+06E4:2A76	OrderClubs	95-direct	read at 06E4:2A76: the new ClubOrder
+06E4:2B01	StartNewOrder	95-direct	read at 06E4:2B01: promotion and relegation
+06E4:2B23	NeedsPosition	95-direct	read at 06E4:2B23: too few players of a position
+06E4:2BA1	FindBuyer	95-direct	read at 06E4:2BA1: a random club that wants a player
+06E4:2CEA	SignPlayer	95-direct	read at 06E4:2CEA: enters a player in a squad
+06E4:2D45	NeedsKeeper	95-direct	read at 06E4:2D45: too few goalkeepers
+06E4:2DC6	RemovePlayer	95-direct	read at 06E4:2DC6: takes a player out of a computer team
+06E4:2FB1	ShowPlayerNotice	95-direct	read at 06E4:2FB1: a player's panel with two screens
+06E4:3082	AskAboutPlayer	95-direct	read at 06E4:3082: the same with yes or no
+06E4:30CB	EndContract	95-direct	read at 06E4:30CB: new contract or release
+06E4:3123	AgeSquad	95-direct	read at 06E4:3123: a year older
+06E4:32E3	AgePlayers	95-direct	read at 06E4:32E3: all squads
+06E4:3378	OfferSpare	95-direct	read at 06E4:3378: lists a player of the same position
+06E4:342F	RaisePrice	95-direct	read at 06E4:342F: a third more when not for sale
+06E4:346F	DrawTransferNews	95-direct	read at 06E4:346F: a line of TRANSFER NEWS
+06E4:3576	MovePlayer	95-direct	read at 06E4:3576: to the buyer
+06E4:35FB	DrawOffer	95-direct	read at 06E4:35FB: price of an offer
+06E4:36EA	AskOffer	95-direct	read at 06E4:36EA: an offer for a manager's player
+06E4:3A1D	SellListed	95-direct	read at 06E4:3A1D: the week's transfers
+06E4:3B6B	OfferTrialContract	95-direct	read at 06E4:3B6B: wage after a trial
+1B51:0F7E	DrawMoney	95-direct	read at 1B51:0F7E: a number to the left of a column, digit by digit
+1B51:1211	CupTitle	95-direct	read at 1B51:1211: competition and round, a string function
+1B51:15DD	DrawGame	95-direct	read at 1B51:15DD: a game of a week
+1B51:1695	IsWinner	95-direct	read at 1B51:1695: won or marked as winner
+1B51:16F8	IsGroupWeek	95-direct	read at 1B51:16F8: a week with group games
+1B51:181B	DrawTwoLegs	95-direct	read at 1B51:181B: both legs of a tie
+1B51:1A3A	IsAggregateWinner	95-direct	read at 1B51:1A3A: over two legs
+1B51:2660	GroundCosts	95-direct	read at 1B51:2660: thousands by club
+1B51:3411	PayCupPrize	95-direct	read at 1B51:3411: prize money for a round
+1B51:35AE	OverdraftLimit	95-direct	read at 1B51:35AE: shown as Overdraft facility
+1B51:3615	IsOverdrawn	95-direct	read at 1B51:3615: beyond the limit
+1B51:382A	DirectorsGift	95-direct	read at 1B51:382A: a quarter of the club's value
+1B51:3AF9	SetGame	95-direct	read at 1B51:3AF9: enters a game for both clubs
+1B51:3CCD	ArrangeFriendlies	95-direct	read at 1B51:3CCD: games for clubs without one
+1B51:46EC	DrawPlayerRecord	95-direct	read at 1B51:46EC: used by 0AB5:95B3
+1B51:479C	WageOf	95-direct	read at 1B51:479C: money for a step of the wage table
+1B51:47BD	PriceOf	95-direct	read at 1B51:47BD: transfer price of a player
+1B51:4937	SkillGuess	95-direct	read at 1B51:4937: skill with a random error
+1B51:4A7C	RaiseRating	95-direct	read at 1B51:4A7C: a club's ratings and its staff's
+1B51:5406	RestPlayer	95-direct	read at 1B51:5406: condition at the start of a season
+1B51:60B1	CreatePlayer	95-direct	read at 1B51:60B1: a new player in a squad slot
+1B51:6388	CheckRecords	95-direct	read at 1B51:6388: a player against his club's records
+1B51:6498	SetContract	95-direct	read at 1B51:6498: weeks and status by age
+1B51:66CB	ErasePlayer	95-direct	read at 1B51:66CB: empties a player's records
+1B51:66FE	DropPlayer	95-direct	read at 1B51:66FE: erases him and his squad slot
+1B51:73F0	MarkEuropeanClubs	95-direct	read at 1B51:73F0: cup winners for next season's cups
+0AB5:95B3	DrawPlayerPanel	95-direct	read at 0AB5:95B3: skills or record of a player
+0AB5:9882	FindReserve	95-direct	read at 0AB5:9882: slot of the best replacement
+0AB5:C0A3	MakeContract	95-direct	read at 0AB5:C0A3: the contract screen
+2306:0000	EmptyUnit	95-direct	read at 2306:0000: an empty initialisation
+2307:0000	ReserveRecords	95-direct	read at 2307:0000: reserves the records on the heap
+1B51:7B1F	InitGameFiles	95-direct	read at 1B51:7B1F: default file name, and a check that the program was installed
+1B51:0CBB	OpenGame	95-direct	read at 1B51:0CBB: Do you want to load a saved game
+0AB5:ED89	InitMatchPages	95-direct	read at 0AB5:ED89: pointers to the pages of the match
+01EE:3CDA	SetUpNewGame	95-direct	read at 01EE:3CDA: state of a new game
+24AC:1485	ReserveMemory	95-direct	read at 24AC:1485: GetMem and zeros, ends the program when memory is short
+01EE:0000	StepContracts	95-direct	read at 01EE:0000: a manager's players: listing, contracts running out
+01EE:01B2	ListForSale	95-direct	read at 01EE:01B2: the week's TransferList
+01EE:03BD	SortList	95-direct	read at 01EE:03BD: quicksort of TransferList by position
+01EE:04A4	AddSquad	95-direct	read at 01EE:04A4: players of a squad that may be bought
+01EE:0572	FillMarket	95-direct	read at 01EE:0572: TransferList of the transfer market
+01EE:0626	DrawList	95-direct	read at 01EE:0626: twenty lines of TransferList
+01EE:06A2	RefusesToJoin	95-direct	read at 01EE:06A2: his club cannot spare him
+01EE:070C	RaisedPrice	95-direct	read at 01EE:070C: price asked of a weaker club
+01EE:07CC	TryToBuy	95-direct	read at 01EE:07CC: answer to an offer, and the transfer
+01EE:0B1F	MakeOffer	95-direct	read at 01EE:0B1F: the offer screen
+01EE:0D49	BuyPlayer	95-direct	read at 01EE:0D49: checks, then the offer
+01EE:0DB2	ShowList	95-direct	read at 01EE:0DB2: a page of TransferList and a key
+01EE:0E7D	RefillMarket	95-direct	read at 01EE:0E7D: from the first line
+01EE:1043	FitsNation	95-direct	read at 01EE:1043: scout switches
+01EE:10B1	FitsAge	95-direct	read at 01EE:10B1: scout switches
+01EE:113B	FitsHardness	95-direct	read at 01EE:113B: scout switches
+01EE:119D	FitsConfidence	95-direct	read at 01EE:119D: scout switches
+01EE:1207	FitsFitness	95-direct	read at 01EE:1207: scout switches
+01EE:1278	FitsPrice	95-direct	read at 01EE:1278: scout switches
+01EE:1324	FitsSearch	95-direct	read at 01EE:1324: all scout switches
+01EE:13BD	SearchPlayers	95-direct	read at 01EE:13BD: fills TransferList
+01EE:198E	KeepBest	95-direct	read at 01EE:198E: a club and its value
+01EE:19B7	DrawLeagueStatistics	95-direct	read at 01EE:19B7: extremes of a division and current form
+01EE:1C5B	DrawTopScorers	95-direct	read at 01EE:1C5B: twenty players
+01EE:1EAA	SetDivision	95-direct	read at 01EE:1EAA: division and place of a range of ClubOrder
+01EE:1FF2	ShowMoves	95-direct	read at 01EE:1FF2: promoted or relegated clubs
+01EE:2142	SetDivisions	95-direct	read at 01EE:2142: all divisions, and who moved
+01EE:21F0	SortByRating	95-direct	read at 01EE:21F0: quicksort of ClubOrder
+01EE:22CE	RankClubs	95-direct	read at 01EE:22CE: TClub.Rank from the ratings
+01EE:232F	StepSupport	95-direct	read at 01EE:232F: towards division and rank
+01EE:23B9	PromoteAssistant	95-direct	read at 01EE:23B9: a better assistant changes places with the manager
+01EE:24E4	ReviewStaff	95-direct	read at 01EE:24E4: all clubs, and the chairmen
+01EE:25BC	AddRating	95-direct	read at 01EE:25BC: up to 255
+01EE:25FD	RateClubs	95-direct	read at 01EE:25FD: ratings by place, and the ranks
+01EE:28E1	StaffColour	95-direct	read at 01EE:28E1: colour of his club
+01EE:291E	SackManager	95-direct	read at 01EE:291E: with a screen
+01EE:29CE	JudgeManager	95-direct	read at 01EE:29CE: sacks a manager who did not improve
+01EE:2AB4	ShowSuccess	95-direct	read at 01EE:2AB4: after the season
+01EE:2B18	ChooseFeeders	95-direct	read at 01EE:2B18: three clubs of the same nation each
+01EE:2CD1	StartSeason	95-direct	read at 01EE:2CD1: a new season
+01EE:2D98	SigningCost	95-direct	read at 01EE:2D98: 58 weeks' salary
+01EE:2DDA	ReleaseStaff	95-direct	read at 01EE:2DDA: leaves his club
+01EE:2E1C	EngageStaff	95-direct	read at 01EE:2E1C: joins a club
+01EE:2E68	FindFreeStaff	95-direct	read at 01EE:2E68: a random unemployed one of a kind
+01EE:2EFA	FillStaffList	95-direct	read at 01EE:2EFA: by rank of the clubs, then the unemployed
+01EE:2FF3	DrawStaff	95-direct	read at 01EE:2FF3: the panel of one
+01EE:311D	HireStaff	95-direct	read at 01EE:311D: question and move
+01EE:32DE	SackStaff	95-direct	read at 01EE:32DE: question and release
+01EE:3332	NextStaffKind	95-direct	read at 01EE:3332: 
+01EE:3352	PreviousStaffKind	95-direct	read at 01EE:3352: 
+01EE:3377	DrawStaffList	95-direct	read at 01EE:3377: twenty lines
+01EE:3622	FindEmployer	95-direct	read at 01EE:3622: a random club that takes the manager
+01EE:368A	LeaveClub	95-direct	read at 01EE:368A: a manager and his staff number
+01EE:36E5	SwapStaff	95-direct	read at 01EE:36E5: two clubs exchange a kind of staff
+01EE:37A6	SwapStaffAmongClubs	95-direct	read at 01EE:37A6: six random pairs
+01EE:3930	DrawJobScreen	95-direct	read at 01EE:3930: an offer
+01EE:39F7	TellAboutJob	95-direct	read at 01EE:39F7: an offer, until Escape
+01EE:3A21	AskAboutJob	95-direct	read at 01EE:3A21: yes or no
+01EE:3A66	OfferJobs	95-direct	read at 01EE:3A66: to each manager
+01EE:3B5C	CreateStaffKind	95-direct	read at 01EE:3B5C: two hundred of a kind
+01EE:3CB1	CreateStaff	95-direct	read at 01EE:3CB1: all five kinds
+01EE:3DD9	DrawLeagueWeek	95-direct	read at 01EE:3DD9: a division's games of a week
+01EE:3FC3	SortGroup	95-direct	read at 01EE:3FC3: quicksort by points
+01EE:40A1	SortGroupTies	95-direct	read at 01EE:40A1: by goals
+01EE:41EC	SortGroups	95-direct	read at 01EE:41EC: both groups
+01EE:4227	SortTable	95-direct	read at 01EE:4227: quicksort by points
+01EE:4305	SortTableTies	95-direct	read at 01EE:4305: by goals
+01EE:4450	SortTables	95-direct	read at 01EE:4450: and the places
+01EE:44D1	DrawTableRow	95-direct	read at 01EE:44D1: a line of a table
+01EE:467A	DrawTable	95-direct	read at 01EE:467A: sixteen lines
+01EE:47EE	DrawGroupTable	95-direct	read at 01EE:47EE: four lines
+01EE:487C	ShowGroupTables	95-direct	read at 01EE:487C: both groups
+01EE:4A8F	DrawEuropeanRound	95-direct	read at 01EE:4A8F: the cups of a week
+01EE:4ACD	ShowWeekResults	95-direct	read at 01EE:4ACD: tables and cups after a week
+1B51:0000	NationRating	95-direct	read at 1B51:0000: by nation
+1B51:0E02	ClubColour	95-direct	read at 1B51:0E02: white for a manager's club, else its division's
+1B51:0E9B	DrawClubRight	95-direct	read at 1B51:0E9B: a club's name ending in a column
+1B51:1CDE	DrawStaffRating	95-direct	read at 1B51:1CDE: words for ability
+1B51:1DF0	DrawStaffRight	95-direct	read at 1B51:1DF0: name ending in a column
+1B51:1E54	DrawStaffName	95-direct	read at 1B51:1E54: initial and surname
+1B51:1F51	DrawListedPlayer	95-direct	read at 1B51:1F51: a line of TransferList
+1B51:261D	ClubTarget	95-direct	read at 1B51:261D: from division and place
+1B51:29DC	GrowGrounds	95-direct	read at 1B51:29DC: g_D9E6 between seasons
+1B51:34DB	StartingFunds	95-direct	read at 1B51:34DB: of a manager
+1B51:36EA	SettleDebt	95-direct	read at 1B51:36EA: a club beyond its overdraft
+1B51:37D5	IsMoneyRefused	95-direct	read at 1B51:37D5: Your chairman won't release the money
+1B51:3F79	SetUpLeague	95-direct	read at 1B51:3F79: called at 01EE:2CF9
+1B51:449D	AddToList	95-direct	read at 1B51:449D: appends to TransferList
+1B51:45F4	FindTopScorers	95-direct	read at 1B51:45F4: of a division
+1B51:5BEA	FreeSlot	95-direct	read at 1B51:5BEA: first empty slot of a squad
+1B51:5C3C	IsSquadFull	95-direct	read at 1B51:5C3C: You have a full squad
+1B51:5D08	HasEnoughPlayers	95-direct	read at 1B51:5D08: the chairman's limit
+1B51:61C5	SetUpPlayers	95-direct	read at 1B51:61C5: called at 01EE:2D15
+1B51:6291	AddTransfer	95-direct	read at 1B51:6291: a line in the transfer history
+1B51:682C	LeaveSquad	95-direct	read at 1B51:682C: called at 01EE:3691
+1B51:6DB5	EverySixthWeek	95-direct	read at 1B51:6DB5: called at 01EE:4E42
+1B51:6EC0	ShowHonours	95-direct	read at 1B51:6EC0: a manager's success
+1B51:70A5	EveryNinthWeek	95-direct	read at 1B51:70A5: called at 01EE:4EB0
+1B51:785F	PrepareResults	95-direct	read at 1B51:785F: fills Entrants for the league results
+1B51:78D2	SaveSeason	95-direct	read at 1B51:78D2: the file of a finished season
+1B51:7AA4	IsTooGood	95-direct	read at 1B51:7AA4: a player for his club
+0AB5:EAB0	PlayGames	95-direct	read at 0AB5:EAB0: all games of a week

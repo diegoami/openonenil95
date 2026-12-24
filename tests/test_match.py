@@ -1,4 +1,4 @@
-"""The units at 1994 and 231A in Pascal against the rebuilt original, in a random world. No private file is needed."""
+"""The units in Pascal against the rebuilt original, in a random world. No private file is needed."""
 import subprocess
 import sys
 import unittest
@@ -26,21 +26,25 @@ class MatchUnit(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn("COVERAGE: 2660 of 2660", done.stdout)
         self.assertIn("COVERAGE: 1947 of 1952", done.stdout)
+        self.assertIn("COVERAGE: 2877 of 2901", done.stdout)
+        self.assertIn("COVERAGE: 5679 of 5684", done.stdout)
+        self.assertIn("COVERAGE: 7194 of 7203", done.stdout)
         self.assertNotIn("GAP", done.stdout)
 
     def test_the_generated_units_are_not_linked(self):
         table = (ROOT / "build/1-095-mixed.map").read_text()
-        for name in ("MATCHAUX", "HELPERS"):
+        for name in ("MATCHAUX", "HELPERS", "CAREER", "FINANCE", "SEASON"):
             self.assertNotIn(f"{name}.obj", table)
             self.assertIn(f"{name}_TEXT {name.lower()}.o", table)
 
     def test_mistakes_are_noticed(self):
-        """Mutants of a draw's order, a limit and a stored value; of a wrap, a cursor and a scroll limit."""
+        """Mutants of a draw's order, a limit and a stored value; of a wrap, a cursor and a scroll limit; of a menu line."""
         import mutate
         wanted = {"matchaux.pas": ("Loss -> Gain: Loss := RandomNumber(8)", "18 -> 19: if (P^.Age < 18)",
                                    "- -> +: NumberText(S, Scorer^.Minute - 128)"),
                   "helpers.pas": ("1 -> 2: StepAround(Value, 1, Byte(Last), 1)", "Inc -> Dec: Inc(Cursor);",
-                                  "- -> +: Move(Line, Word(Count - Lines + 1))")}
+                                  "- -> +: Move(Line, Word(Count - Lines + 1))"),
+                  "career.pas": ("3 -> 4: MenuLine := 3;",)}
         args = type("Args", (), dict(original=ROOT / "build/1-095.EXE", rounds=25))
         chosen = []
         for name, texts in wanted.items():

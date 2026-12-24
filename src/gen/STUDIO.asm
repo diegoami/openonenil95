@@ -124,7 +124,7 @@ global STUDIO_0702
 global STUDIO_0C17
 global STUDIO_0C58
 global STUDIO_0C81
-global STUDIO_1054
+global CloseFile
 global STUDIO_116A
 global STUDIO_11E1
 global STUDIO_126D
@@ -132,7 +132,7 @@ global STUDIO_1304
 global STUDIO_1341
 global STUDIO_1389
 global STUDIO_13FA
-global STUDIO_1485
+global ReserveMemory
 global STUDIO_14EE
 global STUDIO_19A6
 global STUDIO_1AD5
@@ -2041,7 +2041,7 @@ STUDIO_1050:
     leave                                       ; 1050
     ret 0x4                                     ; 1051
 
-STUDIO_1054:
+CloseFile:
     enter 0x14, 0                               ; 1054
     cmp word [FileHandle], strict byte 0x0      ; 1058
     jne short STUDIO_1061                       ; 105D
@@ -2448,7 +2448,7 @@ STUDIO_13DF:
     call near STUDIO_11E1                       ; 13E8
     mov byte [byte bp-0x1], 0x1                 ; 13EB
     push cs                                     ; 13EF
-    call near STUDIO_1054                       ; 13F0
+    call near CloseFile                         ; 13F0
 STUDIO_13F3:
     mov al, byte [byte bp-0x1]                  ; 13F3
     leave                                       ; 13F6
@@ -2516,7 +2516,7 @@ STUDIO_1464:
 STUDIO_1477:
     db 0x0D,'Out of memory'  ; 1477
 
-STUDIO_1485:
+ReserveMemory:
     push bp                                     ; 1485
     mov bp, sp                                  ; 1486
     call far SYSTEM_0303                        ; 1488
@@ -3758,7 +3758,7 @@ Studio_Init:
     push di                                     ; 1EF6
     push strict word 0xFA0                      ; 1EF7
     push cs                                     ; 1EFA
-    call near STUDIO_1485                       ; 1EFB
+    call near ReserveMemory                     ; 1EFB
     xor ax, ax                                  ; 1EFE
     mov dx, word [g_A524]                       ; 1F00
     mov word [g_E0E0], ax                       ; 1F04

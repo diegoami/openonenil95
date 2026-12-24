@@ -4,7 +4,7 @@
   random draws and order of writes that others can see. The bytes differ. Names describe what the code
   does; the original names are unknown. Addresses in the comments are the original's.
 
-  Other units are still the original's code. They are declared here by their label. Every procedure uses
+  Other units are still the original's code. They are declared in gameunits.pas by their label. Every procedure uses
   the pascal convention: it is the only one under which Free Pascal does not expect SI and DI to survive.
   Free Pascal 3.2.2 stops with an internal error when the index of a far array is itself read through a
   far pointer in some larger expressions; such an index is a local variable here. }
@@ -15,7 +15,7 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers;
+  GameData, GameVars, StudioLib, Helpers, GameUnits;
 
 type
   PWord = ^Word;
@@ -60,23 +60,8 @@ implementation
 const
   Unplayed = $FF;
 
-{ ---- The original's other game units ---- }
+{ ---- src/asm/tp_glue.asm: Real expressions of the original's run-time ---- }
 
-function IsManaged(Club: Word): Boolean; external name 'COMPET_0DDA';
-procedure DrawResult(Score, Row: Byte; Column: Word); external name 'COMPET_14A2';
-function Strength(Club: Word): Integer; external name 'COMPET_25BB';
-procedure ChangeStaffRatings(Club: Word; Change: Integer); external name 'COMPET_49EF';
-function InjuryRelief(Player: Word): Byte; external name 'COMPET_4D6C';
-procedure MoveSkill(Player: Word); external name 'COMPET_51E4';
-procedure SetPlayerInstructions(Player: Word); external name 'COMPET_535B';
-function SquadSlot(Player: Word; var Club: TClub): Word; external name 'COMPET_5BAF';
-function NameColour(Player, Position: Word): Word; external name 'COMPET_718B';
-procedure PickTeam(var Club: TClub; Number: Word); external name 'COMPET_76B8';
-
-{ ---- src/asm/tp_glue.asm: string results and Real expressions of the original's run-time ---- }
-
-procedure Surname(var S: string; Player: Word); external name 'Surname';
-procedure PercentText(var S: string; Part, Whole: LongInt); external name 'PercentText';
 { Round(Exp(Ln(2) * ((15 - Octave) + (11 - Note) / 12))) in 6-byte Reals. }
 function NoteDivisor(Octave, Note: Word): Word; external name 'NoteDivisor';
 
@@ -415,7 +400,7 @@ end;
 procedure PlaceMarker(Cell: Word; Place: TPlace; var Marker: TMarker); [public, alias: 'PlaceMarker'];
 begin
   Marker.Cell := Cell;
-  Marker.Place.Along := ShortInt(Place.Along + g_A338[Ord(Marker.Cell <> $0EAE)]);
+  Marker.Place.Along := ShortInt(Place.Along + DownUp[Ord(Marker.Cell <> $0EAE)]);
   Marker.Place.Across := Place.Across;
   if g_D074 = 0 then
     MoveMarker(Marker);
@@ -530,7 +515,7 @@ function FormPull(Player: Word): Integer;
 var
   Form: ShortInt;
 begin
-  Form := PlayerRecords^[Player].Unknown06;
+  Form := PlayerRecords^[Player].Confidence;
   if Form < 8 then
     FormPull := 2
   else if Form < 16 then
@@ -553,19 +538,19 @@ begin
   begin
     First := RandomNumber(2);
     Second := RandomNumber(Word(Size + 2));
-    R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Second - First + Pull));
+    R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Second - First + Pull));
   end
   else if Direction < 0 then
   begin
     First := RandomNumber(2);
     Second := RandomNumber(Word(Size + 2));
-    R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 - Second + First + Pull));
+    R^.Confidence := Clamp1To32(ShortInt(R^.Confidence - Second + First + Pull));
   end
   else
   begin
     First := RandomNumber(Word(Size + 2));
     Second := RandomNumber(Word(Size + 2));
-    R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Second - First + Pull));
+    R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Second - First + Pull));
   end;
 end;
 
@@ -602,7 +587,7 @@ begin
   else
     Step := 3;
   with PlayerRecords^[Player] do
-    Unknown06 := Clamp1To32(ShortInt(Unknown06 + Step + FormPull(Player)));
+    Confidence := Clamp1To32(ShortInt(Confidence + Step + FormPull(Player)));
 end;
 
 { 1126 }
@@ -664,17 +649,17 @@ end;
 { The physio of the player's club, in steps of 32. }
 function PhysioStep(Player: Word): Word;
 begin
-  PhysioStep := Staff^[Clubs^[Players^[Player].Club].Staff[2]].Unknown02 shr 5;
+  PhysioStep := Staff^[Clubs^[Players^[Player].Club].Staff[2]].Ability shr 5;
 end;
 
-{ 11EC. The age bound is g_0D72[1] from three years after TPlayer.Unknown02 on. }
+{ 11EC. The age bound is g_0D72[1] from three years after TPlayer.PeakAge on. }
 function LimitFitness(Player: Word; Value: ShortInt): ShortInt;
 var
   Bound: Word;
 begin
   if Value < 1 then
     Value := 1;
-  Bound := g_0D72[Ord(Players^[Player].Age > Players^[Player].Unknown02 + 3)];
+  Bound := g_0D72[Ord(Players^[Player].Age > Players^[Player].PeakAge + 3)];
   if Value > Integer(Bound) then
     Value := ShortInt(Bound);
   if Players^[Player].Age > 19 then
@@ -712,7 +697,7 @@ end;
 procedure Injure(Player: Word); [public, alias: 'Injure'];
 begin
   PlayerRecords^[Player].Unknown08 := 0;
-  PlayerRecords^[Player].Unknown0E := ShortInt(RandomNumber(Word(20 - InjuryRelief(Player))));
+  PlayerRecords^[Player].Unknown0E := ShortInt(RandomNumber(Word(20 - Hardness(Player))));
 end;
 
 { 13F9 }
@@ -724,7 +709,7 @@ begin
   R := @PlayerRecords^[Player];
   Gain := RandomNumber(2);
   Loss := RandomNumber(8);
-  R^.Unknown07 := LimitFitness(Player, ShortInt(R^.Unknown07 + Gain - Loss));
+  R^.Fitness := LimitFitness(Player, ShortInt(R^.Fitness + Gain - Loss));
   R^.Unknown0E := ShortInt(R^.Unknown0E - RandomNumber(PhysioStep(Player) + 1));
   if R^.Unknown0E < 0 then
     R^.Unknown0E := 0;
@@ -743,18 +728,18 @@ begin
     begin
       Loss := RandomNumber(2);
       Gain := RandomNumber(8);
-      R^.Unknown07 := LimitFitness(Player, ShortInt(R^.Unknown07 + Gain - Loss));
+      R^.Fitness := LimitFitness(Player, ShortInt(R^.Fitness + Gain - Loss));
     end
     else
     begin
       Loss := RandomNumber(3);
       Gain := RandomNumber(2);
-      R^.Unknown07 := LimitFitness(Player, ShortInt(R^.Unknown07 + Gain - Loss));
-      if R^.Unknown07 < 25 then
-        Inc(R^.Unknown07);
+      R^.Fitness := LimitFitness(Player, ShortInt(R^.Fitness + Gain - Loss));
+      if R^.Fitness < 25 then
+        Inc(R^.Fitness);
     end;
   if (R^.Unknown08 > 0) or Recover(Player) then
-    R^.Unknown08 := R^.Unknown07;
+    R^.Unknown08 := R^.Fitness;
 end;
 
 { 154E }
@@ -766,18 +751,18 @@ begin
   P := @Players^[Player];
   if Always or BitSet(2, PlayerRecords^[Player].Unknown0B) then
   begin
-    Old := P^.Unknown04;
+    Old := P^.Skill;
     MoveSkill(Player);
-    if P^.Unknown04 > Old then
+    if P^.Skill > Old then
       Inc(Old)
-    else if P^.Unknown04 < Old then
+    else if P^.Skill < Old then
       Dec(Old);
-    P^.Unknown04 := Byte(Old);
+    P^.Skill := Byte(Old);
   end
   else if PlayerRecords^[Player].ContractWeeks > 0 then
-    if P^.Unknown04 > $51 then
+    if P^.Skill > $51 then
       if OneIn(4) then
-        Dec(P^.Unknown04);
+        Dec(P^.Skill);
 end;
 
 { 15FA }
@@ -800,7 +785,7 @@ begin
           R := @PlayerRecords^[Player];
           if R^.Unknown08 = 0 then
             if Recover(Player) then
-              R^.Unknown08 := R^.Unknown07;
+              R^.Unknown08 := R^.Fitness;
         end;
       end;
     end;
@@ -827,12 +812,12 @@ begin
       R := @PlayerRecords^[Player];
       Young := Players^[Player].Age < 18;
       if R^.Unknown08 = 0 then
-        R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 - 1))
+        R^.Confidence := Clamp1To32(ShortInt(R^.Confidence - 1))
       else
       begin
         Loss := RandomNumber(g_0D74[Ord(Young)]);
         Gain := RandomNumber(2);
-        R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Gain - Loss));
+        R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Gain - Loss));
       end;
       if Young then
         StepFitness(Player, Busy)
@@ -892,14 +877,14 @@ begin
           ClearBit(3, R^.Unknown0B);
           Loss := RandomNumber(2);
           Gain := RandomNumber(2);
-          R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Gain - Loss));
+          R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Gain - Loss));
         end;
       end
       else
       begin
         Loss := RandomNumber(4);
         Gain := RandomNumber(2);
-        R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Gain - Loss));
+        R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Gain - Loss));
         StepFitness(Player, False);
         if Managed then
           if P^.Age > 19 then
@@ -917,7 +902,7 @@ begin
   begin
     Inc(R^.CareerGoals, Conceded);
     Inc(R^.SeasonGoals, Byte(Conceded));
-    R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Integer(RandomNumber(Conceded))));
+    R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Integer(RandomNumber(Conceded))));
   end;
   while Scored > 0 do
   begin
@@ -926,12 +911,12 @@ begin
     if P^.OwnPosition <> 0 then
     begin
       Chance := Integer(RandomNumber(g_0D76[P^.Position]));
-      if Integer(RandomNumber(P^.Unknown04)) > Chance then
+      if Integer(RandomNumber(P^.Skill)) > Chance then
       begin
         R := @PlayerRecords^[Player];
         Inc(R^.SeasonGoals);
         Inc(R^.CareerGoals);
-        R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + g_0D1A[P^.Position]));
+        R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + g_0D1A[P^.Position]));
         Dec(Scored);
       end;
     end;
@@ -941,7 +926,7 @@ end;
 { 1B99 }
 function EitherManaged(ClubA, ClubB: Word): Boolean; [public, alias: 'EitherManaged'];
 begin
-  EitherManaged := (Clubs^[ClubA].Unknown3A <> 0) or (Clubs^[ClubB].Unknown3A <> 0);
+  EitherManaged := (Clubs^[ClubA].Marked <> 0) or (Clubs^[ClubB].Marked <> 0);
 end;
 
 end.

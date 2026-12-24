@@ -4,7 +4,7 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern STUDIO_1485
+extern ReserveMemory
 extern PlayerNameOffsets
 extern PlayerInitials
 extern PlayerNations
@@ -19,7 +19,7 @@ extern Results
 extern GameState
 extern GroupTables
 extern SeasonRecords
-extern ClubForms
+extern ClubHistories
 extern Managers
 extern Staff
 extern StaffNames
@@ -30,121 +30,121 @@ extern ManagerBlocks
 segment SMALLU align=16 class=GAME use16
 global SMALLU_BASE
 SMALLU_BASE:
-global SMALLU_0000
+global ReserveRecords
 
-SMALLU_0000:
+ReserveRecords:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
     mov di, PlayerNameOffsets                   ; 0003
     push ds                                     ; 0006
     push di                                     ; 0007
     push strict word 0x1EA4                     ; 0008
-    call far STUDIO_1485                        ; 000B
+    call far ReserveMemory                      ; 000B
     mov di, PlayerInitials                      ; 0010
     push ds                                     ; 0013
     push di                                     ; 0014
     push strict word 0xF51                      ; 0015
-    call far STUDIO_1485                        ; 0018
+    call far ReserveMemory                      ; 0018
     mov di, PlayerNations                       ; 001D
     push ds                                     ; 0020
     push di                                     ; 0021
     push strict word 0xF51                      ; 0022
-    call far STUDIO_1485                        ; 0025
+    call far ReserveMemory                      ; 0025
     mov di, ClubNames                           ; 002A
     push ds                                     ; 002D
     push di                                     ; 002E
     push strict word 0xB00                      ; 002F
-    call far STUDIO_1485                        ; 0032
+    call far ReserveMemory                      ; 0032
     mov di, ClubNations                         ; 0037
     push ds                                     ; 003A
     push di                                     ; 003B
     push strict word 0xB0                       ; 003C
-    call far STUDIO_1485                        ; 003F
+    call far ReserveMemory                      ; 003F
     mov di, Players                             ; 0044
     push ds                                     ; 0047
     push di                                     ; 0048
     push strict word 0x7A88                     ; 0049
-    call far STUDIO_1485                        ; 004C
+    call far ReserveMemory                      ; 004C
     mov di, PlayerRecords                       ; 0051
     push ds                                     ; 0054
     push di                                     ; 0055
     push strict word 0xE5BF                     ; 0056
-    call far STUDIO_1485                        ; 0059
+    call far ReserveMemory                      ; 0059
     mov di, Clubs                               ; 005E
     push ds                                     ; 0061
     push di                                     ; 0062
     push strict word 0x2AA0                     ; 0063
-    call far STUDIO_1485                        ; 0066
+    call far ReserveMemory                      ; 0066
     mov di, LeagueTable                         ; 006B
     push ds                                     ; 006E
     push di                                     ; 006F
     push strict word 0x840                      ; 0070
-    call far STUDIO_1485                        ; 0073
+    call far ReserveMemory                      ; 0073
     mov di, Fixtures                            ; 0078
     push ds                                     ; 007B
     push di                                     ; 007C
     push strict word 0x77A0                     ; 007D
-    call far STUDIO_1485                        ; 0080
+    call far ReserveMemory                      ; 0080
     mov di, Results                             ; 0085
     push ds                                     ; 0088
     push di                                     ; 0089
     push strict word 0x27E0                     ; 008A
-    call far STUDIO_1485                        ; 008D
+    call far ReserveMemory                      ; 008D
     mov di, GameState                           ; 0092
     push ds                                     ; 0095
     push di                                     ; 0096
     push strict word 0xF7                       ; 0097
-    call far STUDIO_1485                        ; 009A
+    call far ReserveMemory                      ; 009A
     mov di, GroupTables                         ; 009F
     push ds                                     ; 00A2
     push di                                     ; 00A3
     push strict byte 0x60                       ; 00A4
-    call far STUDIO_1485                        ; 00A6
+    call far ReserveMemory                      ; 00A6
     mov di, SeasonRecords                       ; 00AB
     push ds                                     ; 00AE
     push di                                     ; 00AF
     push strict word 0x6EA                      ; 00B0
-    call far STUDIO_1485                        ; 00B3
-    mov di, ClubForms                           ; 00B8
+    call far ReserveMemory                      ; 00B3
+    mov di, ClubHistories                       ; 00B8
     push ds                                     ; 00BB
     push di                                     ; 00BC
     push strict word 0x1FA0                     ; 00BD
-    call far STUDIO_1485                        ; 00C0
+    call far ReserveMemory                      ; 00C0
     mov di, Managers                            ; 00C5
     push ds                                     ; 00C8
     push di                                     ; 00C9
     push strict word 0xBC                       ; 00CA
-    call far STUDIO_1485                        ; 00CD
+    call far ReserveMemory                      ; 00CD
     mov di, Staff                               ; 00D2
     push ds                                     ; 00D5
     push di                                     ; 00D6
     push strict word 0xFA4                      ; 00D7
-    call far STUDIO_1485                        ; 00DA
+    call far ReserveMemory                      ; 00DA
     mov di, StaffNames                          ; 00DF
     push ds                                     ; 00E2
     push di                                     ; 00E3
     push strict word 0x2B03                     ; 00E4
-    call far STUDIO_1485                        ; 00E7
+    call far ReserveMemory                      ; 00E7
     mov di, StaffNations                        ; 00EC
     push ds                                     ; 00EF
     push di                                     ; 00F0
     push strict word 0x3E9                      ; 00F1
-    call far STUDIO_1485                        ; 00F4
+    call far ReserveMemory                      ; 00F4
     mov di, StaffInitials                       ; 00F9
     push ds                                     ; 00FC
     push di                                     ; 00FD
     push strict word 0x3E9                      ; 00FE
-    call far STUDIO_1485                        ; 0101
+    call far ReserveMemory                      ; 0101
     mov di, ManagerLogs                         ; 0106
     push ds                                     ; 0109
     push di                                     ; 010A
     push strict word 0x1D0                      ; 010B
-    call far STUDIO_1485                        ; 010E
+    call far ReserveMemory                      ; 010E
     mov di, ManagerBlocks                       ; 0113
     push ds                                     ; 0116
     push di                                     ; 0117
     push strict word 0x4674                     ; 0118
-    call far STUDIO_1485                        ; 011B
+    call far ReserveMemory                      ; 011B
     leave                                       ; 0120
     retf                                        ; 0121
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00  ; 0122

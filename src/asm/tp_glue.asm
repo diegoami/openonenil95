@@ -5,7 +5,7 @@
 bits 16
 cpu 286
 segment TPGLUE align=16 class=CODE use16
-extern NumberText, COMPET_443C, COMPET_5594, SYSTEM_0B91, System_Halt
+extern NumberText, PlayerName, PercentString, ShortYear, MoneyText, CompetitionText, CupTitle, BaseName, SYSTEM_0B91, System_Halt
 extern SYSTEM_0A67, SYSTEM_12C6, SYSTEM_12D8, SYSTEM_12DE, SYSTEM_12EC, SYSTEM_12F8, SYSTEM_149C, SYSTEM_1545
 
 ; function NumberString(Value: LongInt): string; the original's 231A:07C9, for the original's callers:
@@ -55,7 +55,7 @@ Surname:
     push word [bp+10]
     push word [bp+8]
     push word [bp+6]
-    call far COMPET_443C
+    call far PlayerName
     mov sp, bp
     pop bp
     retf 6
@@ -71,10 +71,33 @@ PercentText:
     push word [bp+10]
     push word [bp+8]
     push word [bp+6]
-    call far COMPET_5594
+    call far PercentString
     mov sp, bp
     pop bp
     retf 12
+
+; %1(var S: string; %3 words of arguments) for the original's string function %2.
+%macro STRING_FUNCTION 3
+global %1
+%1:
+    push bp
+    mov bp, sp
+%assign %%at 8 + 2 * %3
+%rep %3 + 2
+    push word [bp+%%at]
+%assign %%at %%at - 2
+%endrep
+    call far %2
+    mov sp, bp
+    pop bp
+    retf 4 + 2 * %3
+%endmacro
+
+STRING_FUNCTION GetShortYear, ShortYear, 1
+STRING_FUNCTION GetMoneyText, MoneyText, 2
+STRING_FUNCTION GetCompetitionText, CompetitionText, 2
+STRING_FUNCTION GetCupTitle, CupTitle, 2
+STRING_FUNCTION GetBaseName, BaseName, 0
 
 ; function NoteDivisor(Octave, Note: Word): Word;
 ; Round(Exp(Ln(2.0) * ((15 - Octave) + (11 - Note) / 12.0))); the differences are unsigned words.

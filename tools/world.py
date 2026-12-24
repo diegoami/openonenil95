@@ -7,6 +7,7 @@ and league file. Addresses come from config/data.tsv and src/pas/gamedata.pas.
 import random
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ class World:
         self.map = datatypes.DataMap(segment)
         self.types = self.map.types
         self.by_name = {i.name: i for i in self.map.items.values()}
-        self.blocks, at = {}, HEAP
+        self.blocks, self.known, at = {}, {}, HEAP
         for item in self.map.items.values():
             if item.kind[0] == "pointer" and len(item.kind) == 2:
                 size = self.types.size(("name", item.kind[1]))
@@ -33,12 +34,14 @@ class World:
                 at += (size + 15) // 16 + 1
         self.blocks["PlayerNamePool"] = (at, POOL)
         self.end = at + POOL // 16 + 1
+        self.seed, self.end = self.end, self.end + 1        # the random seed, at one address for all programs
         if self.end > 0xA000:
             raise ValueError("The world does not fit below A000")
-        self.heap = bytearray(16 * (self.end - HEAP))
+        self.heap = bytearray(16 * (0xA000 - HEAP))     # to the end of memory: a wild index must not find old bytes
         self.data = {}                                  # offset in the data segment -> bytes
         for name, (segment_, _) in self.blocks.items():
             self.data[self.by_name[name].offset] = struct.pack("<2H", 0, segment_)
+        self.data[self.by_name["StudioSeedPtr"].offset] = struct.pack("<2H", 0, self.seed)
         self.data[self.by_name["BiosTicks"].offset] = struct.pack("<2H", 0x6C, 0x40)
         self.fill(random.Random(seed))
 
@@ -62,7 +65,15 @@ class World:
 
     def where(self, name, *steps):
         """('heap' or 'data', offset, type) of a variable or a part of it; pointers are followed."""
+        known = self.known.get((name, steps))
+        if known is None:
+            known = self.known[name, steps] = self._where(name, *steps)
+        return known
+
+    def _where(self, name, *steps):
         item = self.by_name[name]
+        if name == "RandSeed":
+            return "heap", 16 * (self.seed - HEAP), ("ordinal", "word")
         if name in self.blocks and name != "PlayerNamePool":
             at, kind = self.path(("name", item.kind[1]), steps)
             return "heap", 16 * (self.blocks[name][0] - HEAP) + at, kind
@@ -98,11 +109,11 @@ class World:
         for n in range(3921):
             s(rng.randrange(1, 177), "Players", n, "Club")
             s(rng.choice(ages), "Players", n, "Age")
-            s(rng.randrange(22, 33), "Players", n, "Unknown02")
+            s(rng.randrange(22, 33), "Players", n, "PeakAge")
             s(rng.choice(own), "Players", n, "Position")
             s(rng.choice(own), "Players", n, "OwnPosition")
-            s(rng.randrange(1, 33), "PlayerRecords", n, "Unknown06")
-            s(rng.randrange(1, 33), "PlayerRecords", n, "Unknown07")
+            s(rng.randrange(1, 33), "PlayerRecords", n, "Confidence")
+            s(rng.randrange(1, 33), "PlayerRecords", n, "Fitness")
             s(rng.choice((0, 0, 1, 20, 32)), "PlayerRecords", n, "Unknown08")
             s(rng.randrange(0, 40), "PlayerRecords", n, "Unknown0E")
             s(rng.randrange(4), "PlayerRecords", n, "ContractStatus")
@@ -113,6 +124,7 @@ class World:
         self.heap[at:at + POOL] = bytes(rng.choice(letters) for _ in range(POOL))
         for n in range(1001):
             s(rng.randrange(1, 177), "Staff", n, "Club")
+            s(rng.randrange(5), "Staff", n, "Kind")
         for c in range(1, 177):
             for i in range(1, 21):
                 s(rng.randrange(1, 3921) if i < 12 or rng.random() < 0.8 else 0, "Clubs", c, "Squad", i)
@@ -120,13 +132,18 @@ class World:
                 s(200 * i + rng.randrange(1, 201), "Clubs", c, "Staff", i)
             s(rng.randrange(17), "Clubs", c, "Place")
             s(rng.randrange(7), "Clubs", c, "Division")
-            s(rng.choice((0, 0, 1)), "Clubs", c, "Unknown3A")
+            s(rng.choice((0, 0, 1)), "Clubs", c, "Marked")
             name = f"Club {c}".encode()
             s(bytes([len(name)]) + name.ljust(15, b"\0"), "ClubNames", c)
             s(rng.randrange(1, 27), "ClubFormations", c)
+            s(rng.randrange(1, 100), "g_D9E6", c)
+            s(rng.randrange(1, 250), "Support", c)
             for w in range(1, 59):
                 s(rng.randrange(11), "Fixtures", c, w, "Kind")
                 s(rng.choice((0, rng.randrange(1, 177))), "Fixtures", c, w, "Opponent")
+        for i in range(7):
+            name = f"Division {i}".encode()
+            s(bytes([len(name)]) + name.ljust(15, b"\0"), "DivisionNames", i)
         for m in (1, 2):
             for i in range(1, 21):
                 s(rng.choice((0, rng.randrange(1, 3921))), "GameState", "SecondSquad", m, i)
@@ -172,6 +189,8 @@ class Stage:
         self.clean = bytes(self.uc.mem_read(self.base, datatypes.SIZE))
         self.stubs = []
         self.polls = 0
+        self.code = bytes(self.uc.mem_read(16 * emu.LOAD_SEGMENT, self.base - 16 * emu.LOAD_SEGMENT))
+        self.digest = zlib.crc32(self.code)
 
     def reset(self, world, pokes, vectors=b""):
         data = bytearray(self.clean)
@@ -185,6 +204,14 @@ class Stage:
         self.uc.mem_write(16 * HEAP, bytes(heap))
         self.stubs, self.polls = [], 0
         return heap
+
+    def damaged(self):
+        """Did the last run write over the program's code? If so it is put back."""
+        start = 16 * emu.LOAD_SEGMENT
+        if zlib.crc32(self.uc.mem_read(start, len(self.code))) == self.digest:
+            return False
+        self.uc.mem_write(start, self.code)
+        return True
 
     def state(self, world):
         return dict(low=bytes(self.uc.mem_read(0, 0x500)), data=bytes(self.uc.mem_read(self.base, datatypes.SIZE)),

@@ -4,43 +4,43 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern MATCH_95B3
-extern MATCH_9882
-extern MATCH_C0A3
-extern COMPET_0DDA
-extern COMPET_0E43
-extern COMPET_0F7E
-extern COMPET_1211
-extern COMPET_14A2
-extern COMPET_15DD
-extern COMPET_1695
-extern COMPET_16F8
-extern COMPET_181B
-extern COMPET_1A3A
-extern COMPET_1AEE
-extern COMPET_2660
-extern COMPET_3411
-extern COMPET_35AE
-extern COMPET_3615
-extern COMPET_382A
-extern COMPET_384F
-extern COMPET_3AF9
-extern COMPET_3CCD
-extern COMPET_443C
-extern COMPET_479C
-extern COMPET_47BD
-extern COMPET_4937
-extern COMPET_4A7C
-extern COMPET_51E4
-extern COMPET_5406
-extern COMPET_5BAF
-extern COMPET_60B1
-extern COMPET_6388
-extern COMPET_6498
-extern COMPET_66CB
-extern COMPET_66FE
-extern COMPET_718B
-extern COMPET_73F0
+extern DrawPlayerPanel
+extern FindReserve
+extern MakeContract
+extern IsManaged
+extern DrawClubName
+extern DrawMoney
+extern CupTitle
+extern DrawResult
+extern DrawGame
+extern IsWinner
+extern IsGroupWeek
+extern DrawTwoLegs
+extern IsAggregateWinner
+extern InLeagueNation
+extern GroundCosts
+extern PayCupPrize
+extern OverdraftLimit
+extern IsOverdrawn
+extern DirectorsGift
+extern ShowCashflow
+extern SetGame
+extern ArrangeFriendlies
+extern PlayerName
+extern WageOf
+extern PriceOf
+extern SkillGuess
+extern RaiseRating
+extern MoveSkill
+extern RestPlayer
+extern SquadSlot
+extern CreatePlayer
+extern CheckRecords
+extern SetContract
+extern ErasePlayer
+extern DropPlayer
+extern NameColour
+extern MarkEuropeanClubs
 extern ReportIf
 extern DrawRight
 extern DrawText
@@ -65,29 +65,25 @@ extern SYSTEM_0BFE
 extern SYSTEM_0C6F
 extern SYSTEM_0E1F
 extern SYSTEM_1986
-extern g_02D6
-extern g_02D8
-extern g_02DC
-extern g_02E2
-extern g_02E8
-extern g_02EE
-extern g_02FE
-extern g_0328
-extern g_0348
-extern g_034A
-extern g_034B
-extern raw_034C
-extern g_034E
-extern g_034F
-extern g_0354
-extern g_0356
-extern g_0358
-extern g_035A
-extern g_0360
-extern g_0362
-extern g_0370
-extern g_0378
-extern g_037A
+extern DrawingCup
+extern DivisionStarts
+extern StaffRates
+extern RadioChances
+extern TVChances
+extern LeaguePrizes
+extern NextCupWeeks
+extern GroupRounds
+extern CupListRows
+extern CupListColumns
+extern GroupRows
+extern CupColumns
+extern StreakColumns
+extern DivisionTops
+extern PlaceShifts
+extern PositionNeeds
+extern KeeperNeeds
+extern BuyerTries
+extern OfferFactors
 extern Screen_145E
 extern Screen_2004
 extern Screen_2030
@@ -107,16 +103,16 @@ extern Screen_59A6
 extern Screen_6322
 extern Screen_72DE
 extern PositionColours
-extern g_9A2A
-extern g_A23C
-extern g_A25C
-extern g_A262
+extern OtherPlayerView
+extern DivisionColours
+extern GroupWeeks
+extern SquadLimits
 extern g_A26A
 extern YesNoKeys
-extern g_D076
-extern g_D1DC
-extern g_D4FC
-extern g_D686
+extern ReserveByPosition
+extern TransferList
+extern Entrants
+extern TransferCount
 extern PlayerInitials
 extern PlayerNations
 extern ClubNames
@@ -130,12 +126,12 @@ extern Results
 extern GameState
 extern ClubOrder
 extern ClubFormations
-extern g_DCA6
-extern g_DCAE
+extern GroupClubs
+extern GroupOrder
 extern GroupTables
 extern ManagerClubs
 extern SeasonRecords
-extern ClubForms
+extern ClubHistories
 extern Managers
 extern Staff
 extern LeagueYear
@@ -150,28 +146,85 @@ extern LastKey
 segment FINANCE align=16 class=GAME use16
 global FINANCE_BASE
 FINANCE_BASE:
-global FINANCE_0000
-global FINANCE_01DF
-global FINANCE_067E
-global FINANCE_0AD1
-global FINANCE_0E75
-global FINANCE_106A
-global FINANCE_1384
-global FINANCE_15E2
-global FINANCE_1615
-global FINANCE_1B31
-global FINANCE_1E98
-global FINANCE_26C3
-global FINANCE_2B01
-global FINANCE_2CEA
-global FINANCE_2DC6
-global FINANCE_3082
-global FINANCE_32E3
-global FINANCE_342F
-global FINANCE_3A1D
-global FINANCE_3B6B
+global ReadPageKey
+global CountPlayerSalaries
+global StaffSalary
+global CountStaffSalaries
+global CountCoverage
+global CountDirectors
+global CountMaintenance
+global PayLeaguePrize
+global CountSponsorship
+global CloseEntry
+global CloseWeek
+global DrawTies
+global TakeFirstRound
+global RewardClubs
+global TakeWinners
+global DrawDomesticCup
+global AddEntrant
+global AddQualified
+global AddForeign
+global DrawFirstRound
+global StartFixtures
+global SecondLegWeek
+global NextCupWeek
+global TakeAggregateWinners
+global DrawGroupFinal
+global DrawGroups
+global DrawEuropeanCup
+global ListWeekGames
+global ShowWeekGames
+global ShowTwoWeeks
+global CopyMarks
+global DrawTie
+global DrawRound
+global ListDomesticCup
+global ListEuropeanCup
+global ListGroup
+global ListGroupCup
+global ShowCup
+global AnyFinalist
+global WasFinalist
+global GiveExtraPlaces
+global CollectFinalists
+global CheckRecordPlayers
+global DrawRecordGame
+global DrawRecordPlayer
+global ShowTeamHistory
+global RecordCups
+global RecordTopThree
+global RecordTables
+global CountRounds
+global RecordManagers
+global RecordSeason
+global SwapPlaces
+global MoveDivisions
+global MoveForeignDown
+global MoveNewcomersUp
+global FetchNewcomers
+global OrderClubs
+global StartNewOrder
+global NeedsPosition
+global FindBuyer
+global SignPlayer
+global NeedsKeeper
+global RemovePlayer
+global ShowPlayerNotice
+global AskAboutPlayer
+global EndContract
+global AgeSquad
+global AgePlayers
+global OfferSpare
+global RaisePrice
+global DrawTransferNews
+global MovePlayer
+global DrawOffer
+global AskOffer
+global SellListed
+global OfferTrialContract
 
-FINANCE_0000:
+ReadPageKey:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
     call far ReadKey                            ; 0003
@@ -197,7 +250,7 @@ FINANCE_002E:
     leave                                       ; 002E
     retf                                        ; 002F
 
-FINANCE_0030:
+CountPlayerSalaries:
     enter 0x18, 0                               ; 0030
     les di, [GameState]                         ; 0034
     mov word [byte bp-0x10], di                 ; 0038
@@ -236,10 +289,10 @@ FINANCE_007B:
     imul ax, word [es:byte di-0x2], strict byte 0xF; 0096
     les di, [PlayerRecords]                     ; 009B
     RR add, di, ax                              ; 009F
-    mov al, byte [es:byte di+TPlayerRecord.Unknown09]; 00A1
+    mov al, byte [es:byte di+TPlayerRecord.Wage]; 00A1
     xor ah, ah                                  ; 00A5
     push ax                                     ; 00A7
-    call far COMPET_479C                        ; 00A8
+    call far WageOf                             ; 00A8
     add word [byte bp-0xC], ax                  ; 00AD
     adc word [byte bp-0xA], dx                  ; 00B0
 FINANCE_00B3:
@@ -252,7 +305,7 @@ FINANCE_00B3:
     imul ax, ax, strict byte 0x28               ; 00C3
     RR add, di, ax                              ; 00C6
     RR add, di, dx                              ; 00C8
-    cmp word [es:byte di+TGameState.Unknown09+37], strict byte 0x0; 00CA
+    cmp word [es:byte di+TGameState.Unknown21+13], strict byte 0x0; 00CA
     je short FINANCE_0105                       ; 00CF
     mov ax, word [byte bp-0x8]                  ; 00D1
     shl ax, 0x1                                 ; 00D4
@@ -263,13 +316,13 @@ FINANCE_00B3:
     imul ax, ax, strict byte 0x28               ; 00E1
     RR add, di, ax                              ; 00E4
     RR add, di, dx                              ; 00E6
-    imul ax, word [es:byte di+TGameState.Unknown09+37], strict byte 0xF; 00E8
+    imul ax, word [es:byte di+TGameState.Unknown21+13], strict byte 0xF; 00E8
     les di, [PlayerRecords]                     ; 00ED
     RR add, di, ax                              ; 00F1
-    mov al, byte [es:byte di+TPlayerRecord.Unknown09]; 00F3
+    mov al, byte [es:byte di+TPlayerRecord.Wage]; 00F3
     xor ah, ah                                  ; 00F7
     push ax                                     ; 00F9
-    call far COMPET_479C                        ; 00FA
+    call far WageOf                             ; 00FA
     add word [byte bp-0xC], ax                  ; 00FF
     adc word [byte bp-0xA], dx                  ; 0102
 FINANCE_0105:
@@ -319,7 +372,7 @@ FINANCE_015B:
     mov al, byte [es:di]                        ; 0170
     xor ah, ah                                  ; 0173
     push ax                                     ; 0175
-    call far COMPET_1695                        ; 0176
+    call far IsWinner                           ; 0176
     or al, al                                   ; 017B
     je short FINANCE_01AF                       ; 017D
     mov ax, word [byte bp-0xC]                  ; 017F
@@ -335,8 +388,8 @@ FINANCE_015B:
     imul ax, ax, strict byte 0x5E               ; 019C
     les di, [Managers]                          ; 019F
     RR add, di, ax                              ; 01A3
-    mov word [es:byte di+TManager.Money+76-TManager_size], cx; 01A5
-    mov word [es:byte di+TManager.Money+78-TManager_size], bx; 01A9
+    mov word [es:byte di+TManager.WinBonuses-TManager_size], cx; 01A5
+    mov word [es:byte di+TManager.WinBonuses+2-TManager_size], bx; 01A9
     jmp short FINANCE_01CB                      ; 01AD
 FINANCE_01AF:
     les di, [byte bp-0x10]                      ; 01AF
@@ -346,8 +399,8 @@ FINANCE_01AF:
     les di, [Managers]                          ; 01BB
     RR add, di, ax                              ; 01BF
     xor ax, ax                                  ; 01C1
-    mov word [es:byte di+TManager.Money+76-TManager_size], ax; 01C3
-    mov word [es:byte di+TManager.Money+78-TManager_size], ax; 01C7
+    mov word [es:byte di+TManager.WinBonuses-TManager_size], ax; 01C3
+    mov word [es:byte di+TManager.WinBonuses+2-TManager_size], ax; 01C7
 FINANCE_01CB:
     mov ax, word [byte bp-0xC]                  ; 01CB
     mov dx, word [byte bp-0xA]                  ; 01CE
@@ -358,19 +411,19 @@ FINANCE_01CB:
     leave                                       ; 01DD
     ret                                         ; 01DE
 
-FINANCE_01DF:
+StaffSalary:
     enter 0xA, 0                                ; 01DF
     mov ax, word [byte bp+0x6]                  ; 01E3
     shl ax, 0x2                                 ; 01E6
     les di, [Staff]                             ; 01E9
     RR add, di, ax                              ; 01ED
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 01EF
+    mov al, byte [es:byte di+TStaff.Ability]    ; 01EF
     xor ah, ah                                  ; 01F3
     mov word [byte bp-0x6], ax                  ; 01F5
     mov al, byte [es:byte di+TStaff.Kind]       ; 01F8
     cbw                                         ; 01FC
     RR mov, di, ax                              ; 01FD
-    mov al, byte [word di+g_02DC]               ; 01FF
+    mov al, byte [word di+StaffRates]           ; 01FF
     xor ah, ah                                  ; 0203
     mul word [byte bp-0x6]                      ; 0205
     xor dx, dx                                  ; 0208
@@ -381,7 +434,7 @@ FINANCE_01DF:
     leave                                       ; 0216
     retf 0x2                                    ; 0217
 
-FINANCE_021A:
+CountStaffSalaries:
     enter 0xE, 0                                ; 021A
     les di, [GameState]                         ; 021E
     mov word [byte bp-0xA], di                  ; 0222
@@ -409,7 +462,7 @@ FINANCE_0236:
     RR add, di, ax                              ; 025A
     push word [es:byte di+TClub.Staff]          ; 025C
     push cs                                     ; 0260
-    call near FINANCE_01DF                      ; 0261
+    call near StaffSalary                       ; 0261
     add word [byte bp-0x4], ax                  ; 0264
     cmp byte [byte bp-0x5], 0x4                 ; 0267
     jne short FINANCE_0233                      ; 026B
@@ -419,7 +472,7 @@ FINANCE_0236:
     leave                                       ; 0276
     ret                                         ; 0277
 
-FINANCE_0278:
+CountCoverage:
     enter 0xA, 0                                ; 0278
     les di, [GameState]                         ; 027C
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0280
@@ -431,11 +484,11 @@ FINANCE_0278:
     mov word [byte bp-0x6], di                  ; 0293
     mov word [byte bp-0x4], es                  ; 0296
     xor ax, ax                                  ; 0299
-    mov word [es:byte di+TManager.Money+4], ax  ; 029B
-    mov word [es:byte di+TManager.Money+6], ax  ; 029F
+    mov word [es:byte di+TManager.TVCoverage], ax; 029B
+    mov word [es:byte di+TManager.TVCoverage+2], ax; 029F
     xor ax, ax                                  ; 02A3
-    mov word [es:byte di+TManager.Money+8], ax  ; 02A5
-    mov word [es:byte di+TManager.Money+10], ax ; 02A9
+    mov word [es:byte di+TManager.RadioCoverage], ax; 02A5
+    mov word [es:byte di+TManager.RadioCoverage+2], ax; 02A9
     les di, [GameState]                         ; 02AD
     mov al, byte [es:byte di+TGameState.ActiveManager]; 02B1
     xor ah, ah                                  ; 02B5
@@ -476,7 +529,7 @@ FINANCE_02FF:
     mov al, byte [es:byte di+TClub.Division-TClub_size]; 0312
     cbw                                         ; 0316
     RR mov, di, ax                              ; 0317
-    mov al, byte [word di+g_02E8]               ; 0319
+    mov al, byte [word di+TVChances]            ; 0319
     xor ah, ah                                  ; 031D
     push ax                                     ; 031F
     call far Studio_OneIn                       ; 0320
@@ -484,12 +537,12 @@ FINANCE_02FF:
     je short FINANCE_0338                       ; 0327
 FINANCE_0329:
     les di, [byte bp-0x6]                       ; 0329
-    mov word [es:byte di+TManager.Money+4], strict word 0x2710; 032C
-    mov word [es:byte di+TManager.Money+6], strict word 0x0; 0332
+    mov word [es:byte di+TManager.TVCoverage], strict word 0x2710; 032C
+    mov word [es:byte di+TManager.TVCoverage+2], strict word 0x0; 0332
 FINANCE_0338:
     les di, [byte bp-0x6]                       ; 0338
-    mov ax, word [es:byte di+TManager.Money+4]  ; 033B
-    or ax, word [es:byte di+TManager.Money+6]   ; 033F
+    mov ax, word [es:byte di+TManager.TVCoverage]; 033B
+    or ax, word [es:byte di+TManager.TVCoverage+2]; 033F
     jne short FINANCE_036F                      ; 0343
     les di, [byte bp-0xA]                       ; 0345
     cmp byte [es:di], 0x0                       ; 0348
@@ -500,7 +553,7 @@ FINANCE_0338:
     mov al, byte [es:byte di+TClub.Division-TClub_size]; 0358
     cbw                                         ; 035C
     RR mov, di, ax                              ; 035D
-    mov al, byte [word di+g_02E2]               ; 035F
+    mov al, byte [word di+RadioChances]         ; 035F
     xor ah, ah                                  ; 0363
     push ax                                     ; 0365
     call far Studio_OneIn                       ; 0366
@@ -508,13 +561,13 @@ FINANCE_0338:
     je short FINANCE_037E                       ; 036D
 FINANCE_036F:
     les di, [byte bp-0x6]                       ; 036F
-    mov word [es:byte di+TManager.Money+8], strict word 0x3E8; 0372
-    mov word [es:byte di+TManager.Money+10], strict word 0x0; 0378
+    mov word [es:byte di+TManager.RadioCoverage], strict word 0x3E8; 0372
+    mov word [es:byte di+TManager.RadioCoverage+2], strict word 0x0; 0378
 FINANCE_037E:
     leave                                       ; 037E
     ret                                         ; 037F
 
-FINANCE_0380:
+CountDirectors:
     enter 0xC, 0                                ; 0380
     mov di, word [byte bp+0x4]                  ; 0384
     mov al, byte [word di+ManagerClubs-1]       ; 0387
@@ -532,8 +585,8 @@ FINANCE_0380:
     mov word [byte bp-0x8], di                  ; 03AE
     mov word [byte bp-0x6], es                  ; 03B1
     xor ax, ax                                  ; 03B4
-    mov word [es:byte di+TManager.Money+16], ax ; 03B6
-    mov word [es:byte di+TManager.Money+18], ax ; 03BA
+    mov word [es:byte di+TManager.HandOut], ax  ; 03B6
+    mov word [es:byte di+TManager.HandOut+2], ax; 03BA
     les di, [GameState]                         ; 03BE
     mov al, byte [es:di]                        ; 03C2
     xor ah, ah                                  ; 03C5
@@ -559,8 +612,8 @@ FINANCE_0380:
 FINANCE_03FA:
     les di, [byte bp-0x8]                       ; 03FA
     xor ax, ax                                  ; 03FD
-    mov word [es:byte di+TManager.Money+20], ax ; 03FF
-    mov word [es:byte di+TManager.Money+22], ax ; 0403
+    mov word [es:byte di+TManager.Sundries], ax ; 03FF
+    mov word [es:byte di+TManager.Sundries+2], ax; 0403
     jmp short FINANCE_043F                      ; 0407
 FINANCE_0409:
     push strict byte 0x0                        ; 0409
@@ -569,7 +622,7 @@ FINANCE_0409:
     mov al, byte [word di+ManagerClubs-1]       ; 0411
     xor ah, ah                                  ; 0415
     push ax                                     ; 0417
-    call far COMPET_35AE                        ; 0418
+    call far OverdraftLimit                     ; 0418
     mov cx, 0x78                                ; 041D
     xor bx, bx                                  ; 0420
     call far SYSTEM_0A67                        ; 0422
@@ -579,8 +632,8 @@ FINANCE_0409:
     push ax                                     ; 042E
     call far STUDIO_04C0                        ; 042F
     les di, [byte bp-0x8]                       ; 0434
-    mov word [es:byte di+TManager.Money+20], ax ; 0437
-    mov word [es:byte di+TManager.Money+22], dx ; 043B
+    mov word [es:byte di+TManager.Sundries], ax ; 0437
+    mov word [es:byte di+TManager.Sundries+2], dx; 043B
 FINANCE_043F:
     les di, [byte bp-0x4]                       ; 043F
     cmp word [es:byte di+TClub.Staff+8], strict byte 0x0; 0442
@@ -588,10 +641,10 @@ FINANCE_043F:
     jmp near FINANCE_04D7                       ; 0449
 FINANCE_044C:
     les di, [byte bp-0x8]                       ; 044C
-    cmp word [es:byte di+TManager.Money+82], strict byte 0x0; 044F
+    cmp word [es:byte di+TManager.Funds+2], strict byte 0x0; 044F
     jl short FINANCE_045F                       ; 0454
     jg short FINANCE_04A8                       ; 0456
-    cmp word [es:byte di+TManager.Money+80], strict byte 0x0; 0458
+    cmp word [es:byte di+TManager.Funds], strict byte 0x0; 0458
     jae short FINANCE_04A8                      ; 045D
 FINANCE_045F:
     les di, [byte bp-0x4]                       ; 045F
@@ -599,7 +652,7 @@ FINANCE_045F:
     shl ax, 0x2                                 ; 0466
     les di, [Staff]                             ; 0469
     RR add, di, ax                              ; 046D
-    mov al, byte [es:byte di+TStaff.Unknown02]  ; 046F
+    mov al, byte [es:byte di+TStaff.Ability]    ; 046F
     xor ah, ah                                  ; 0473
     RR mov, dx, ax                              ; 0475
     mov ax, 0xB0                                ; 0477
@@ -614,31 +667,31 @@ FINANCE_045F:
     mov al, byte [word di+ManagerClubs-1]       ; 048F
     xor ah, ah                                  ; 0493
     push ax                                     ; 0495
-    call far COMPET_382A                        ; 0496
+    call far DirectorsGift                      ; 0496
     les di, [byte bp-0x8]                       ; 049B
-    mov word [es:byte di+TManager.Money+16], ax ; 049E
-    mov word [es:byte di+TManager.Money+18], dx ; 04A2
+    mov word [es:byte di+TManager.HandOut], ax  ; 049E
+    mov word [es:byte di+TManager.HandOut+2], dx; 04A2
     jmp short FINANCE_04D7                      ; 04A6
 FINANCE_04A8:
     les di, [byte bp-0x8]                       ; 04A8
-    cmp word [es:byte di+TManager.Money+82], strict word 0x5E6; 04AB
+    cmp word [es:byte di+TManager.Funds+2], strict word 0x5E6; 04AB
     jg short FINANCE_04BD                       ; 04B1
     jl short FINANCE_04D7                       ; 04B3
-    cmp word [es:byte di+TManager.Money+80], strict word 0x9EC0; 04B5
+    cmp word [es:byte di+TManager.Funds], strict word 0x9EC0; 04B5
     jbe short FINANCE_04D7                      ; 04BB
 FINANCE_04BD:
     les di, [byte bp-0x8]                       ; 04BD
-    mov ax, word [es:byte di+TManager.Money+80] ; 04C0
-    mov dx, word [es:byte di+TManager.Money+82] ; 04C4
+    mov ax, word [es:byte di+TManager.Funds]    ; 04C0
+    mov dx, word [es:byte di+TManager.Funds+2]  ; 04C4
     sub ax, strict word 0x9EC0                  ; 04C8
     sbb dx, strict word 0x5E6                   ; 04CB
-    add word [es:byte di+TManager.Money+20], ax ; 04CF
-    adc word [es:byte di+TManager.Money+22], dx ; 04D3
+    add word [es:byte di+TManager.Sundries], ax ; 04CF
+    adc word [es:byte di+TManager.Sundries+2], dx; 04D3
 FINANCE_04D7:
     leave                                       ; 04D7
     ret 0x2                                     ; 04D8
 
-FINANCE_04DB:
+CountMaintenance:
     enter 0x4, 0                                ; 04DB
     imul ax, word [byte bp+0x4], strict byte 0x5E; 04DF
     les di, [Managers]                          ; 04E3
@@ -650,17 +703,17 @@ FINANCE_04DB:
     mov al, byte [word di+ManagerClubs-1]       ; 04F6
     xor ah, ah                                  ; 04FA
     push ax                                     ; 04FC
-    call far COMPET_2660                        ; 04FD
+    call far GroundCosts                        ; 04FD
     mov cx, 0x4                                 ; 0502
     xor bx, bx                                  ; 0505
     call far SYSTEM_0A67                        ; 0507
     les di, [byte bp-0x4]                       ; 050C
-    mov word [es:byte di+TManager.Money+68], ax ; 050F
-    mov word [es:byte di+TManager.Money+70], dx ; 0513
+    mov word [es:byte di+TManager.GroundMaintenance], ax; 050F
+    mov word [es:byte di+TManager.GroundMaintenance+2], dx; 0513
     leave                                       ; 0517
     ret 0x2                                     ; 0518
 
-FINANCE_051B:
+PayLeaguePrize:
     enter 0x8, 0                                ; 051B
     mov di, word [byte bp+0x4]                  ; 051F
     mov al, byte [word di+ManagerClubs-1]       ; 0522
@@ -686,7 +739,7 @@ FINANCE_0544:
     shl di, 0x1                                 ; 0558
     add di, si                                  ; 055A
     RR add, di, dx                              ; 055C
-    mov al, byte [word di+g_02EE-1]             ; 055E
+    mov al, byte [word di+LeaguePrizes-1]       ; 055E
     xor ah, ah                                  ; 0562
     xor dx, dx                                  ; 0564
     mov word [byte bp-0x4], ax                  ; 0566
@@ -701,13 +754,13 @@ FINANCE_0544:
     imul ax, word [byte bp+0x4], strict byte 0x5E; 0580
     les di, [Managers]                          ; 0584
     RR add, di, ax                              ; 0588
-    add word [es:byte di+TManager.Money+32-TManager_size], cx; 058A
-    adc word [es:byte di+TManager.Money+34-TManager_size], bx; 058E
+    add word [es:byte di+TManager.PrizeMoney-TManager_size], cx; 058A
+    adc word [es:byte di+TManager.PrizeMoney+2-TManager_size], bx; 058E
 FINANCE_0592:
     leave                                       ; 0592
     ret 0x2                                     ; 0593
 
-FINANCE_0596:
+CountSponsorship:
     enter 0xA, 0                                ; 0596
     imul ax, word [byte bp+0x4], strict byte 0x5E; 059A
     les di, [Managers]                          ; 059E
@@ -726,8 +779,8 @@ FINANCE_0596:
     je short FINANCE_05D2                       ; 05C0
     les di, [byte bp-0x6]                       ; 05C2
     xor ax, ax                                  ; 05C5
-    mov word [es:byte di+TManager.Money+12], ax ; 05C7
-    mov word [es:byte di+TManager.Money+14], ax ; 05CB
+    mov word [es:byte di+TManager.Sponsorship], ax; 05C7
+    mov word [es:byte di+TManager.Sponsorship+2], ax; 05CB
     jmp near FINANCE_0653                       ; 05CF
 FINANCE_05D2:
     les di, [GameState]                         ; 05D2
@@ -745,20 +798,20 @@ FINANCE_05D2:
     mov al, byte [es:byte di+TClub.Division]    ; 05F7
     cbw                                         ; 05FB
     RR mov, di, ax                              ; 05FC
-    mov al, byte [word di+g_02FE]               ; 05FE
+    mov al, byte [word di+NextCupWeeks-6]       ; 05FE
     xor ah, ah                                  ; 0602
     xor dx, dx                                  ; 0604
     les di, [byte bp-0x6]                       ; 0606
-    mov word [es:byte di+TManager.Money+12], ax ; 0609
-    mov word [es:byte di+TManager.Money+14], dx ; 060D
-    mov ax, word [es:byte di+TManager.Money+12] ; 0611
-    mov dx, word [es:byte di+TManager.Money+14] ; 0615
+    mov word [es:byte di+TManager.Sponsorship], ax; 0609
+    mov word [es:byte di+TManager.Sponsorship+2], dx; 060D
+    mov ax, word [es:byte di+TManager.Sponsorship]; 0611
+    mov dx, word [es:byte di+TManager.Sponsorship+2]; 0615
     mov cx, 0x3E8                               ; 0619
     xor bx, bx                                  ; 061C
     call far SYSTEM_0A2A                        ; 061E
     les di, [byte bp-0x6]                       ; 0623
-    mov word [es:byte di+TManager.Money+12], ax ; 0626
-    mov word [es:byte di+TManager.Money+14], dx ; 062A
+    mov word [es:byte di+TManager.Sponsorship], ax; 0626
+    mov word [es:byte di+TManager.Sponsorship+2], dx; 062A
     les di, [byte bp-0xA]                       ; 062E
     mov al, byte [es:byte di+TClub.Place]       ; 0631
     xor ah, ah                                  ; 0635
@@ -769,13 +822,13 @@ FINANCE_05D2:
     imul ax, word [byte bp-0x2], strict word 0x3E8; 0641
     xor dx, dx                                  ; 0646
     les di, [byte bp-0x6]                       ; 0648
-    add word [es:byte di+TManager.Money+12], ax ; 064B
-    adc word [es:byte di+TManager.Money+14], dx ; 064F
+    add word [es:byte di+TManager.Sponsorship], ax; 064B
+    adc word [es:byte di+TManager.Sponsorship+2], dx; 064F
 FINANCE_0653:
     leave                                       ; 0653
     ret 0x2                                     ; 0654
 
-FINANCE_0657:
+CloseEntry:
     push bp                                     ; 0657
     mov bp, sp                                  ; 0658
     les di, [byte bp+0x6]                       ; 065A
@@ -791,12 +844,12 @@ FINANCE_0657:
     leave                                       ; 067A
     ret 0xA                                     ; 067B
 
-FINANCE_067E:
+CloseWeek:
     enter 0xC, 0                                ; 067E
     les di, [GameState]                         ; 0682
     mov word [byte bp-0x6], di                  ; 0686
     mov word [byte bp-0x4], es                  ; 0689
-    mov al, byte [es:byte di+TGameState.Unknown03]; 068C
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 068C
     xor ah, ah                                  ; 0690
     mov word [byte bp-0x8], ax                  ; 0692
     mov ax, 0x1                                 ; 0695
@@ -823,69 +876,69 @@ FINANCE_06BF:
     add di, strict word 0xFFA2                  ; 06C9
     mov word [byte bp-0xC], di                  ; 06CD
     mov word [byte bp-0xA], es                  ; 06D0
-    call near FINANCE_0030                      ; 06D3
+    call near CountPlayerSalaries               ; 06D3
     les di, [byte bp-0xC]                       ; 06D6
-    mov word [es:byte di+TManager.Money+72], ax ; 06D9
-    mov word [es:byte di+TManager.Money+74], dx ; 06DD
-    call near FINANCE_021A                      ; 06E1
+    mov word [es:byte di+TManager.PlayerSalaries], ax; 06D9
+    mov word [es:byte di+TManager.PlayerSalaries+2], dx; 06DD
+    call near CountStaffSalaries                ; 06E1
     les di, [byte bp-0xC]                       ; 06E4
-    mov word [es:byte di+TManager.Money+2], ax  ; 06E7
+    mov word [es:byte di+TManager.StaffSalaries], ax; 06E7
     les di, [byte bp-0x6]                       ; 06EB
     mov al, byte [es:byte di+TGameState.ActiveManager]; 06EE
     xor ah, ah                                  ; 06F2
     push ax                                     ; 06F4
-    call near FINANCE_0596                      ; 06F5
-    call near FINANCE_0278                      ; 06F8
+    call near CountSponsorship                  ; 06F5
+    call near CountCoverage                     ; 06F8
     les di, [byte bp-0x6]                       ; 06FB
     mov al, byte [es:byte di+TGameState.ActiveManager]; 06FE
     xor ah, ah                                  ; 0702
     push ax                                     ; 0704
-    call near FINANCE_04DB                      ; 0705
+    call near CountMaintenance                  ; 0705
     les di, [byte bp-0x6]                       ; 0708
     mov al, byte [es:byte di+TGameState.ActiveManager]; 070B
     xor ah, ah                                  ; 070F
     push ax                                     ; 0711
-    call near FINANCE_0380                      ; 0712
+    call near CountDirectors                    ; 0712
     les di, [byte bp-0x6]                       ; 0715
     cmp byte [es:di], 0x3A                      ; 0718
     jne short FINANCE_0728                      ; 071C
     mov al, byte [es:byte di+TGameState.ActiveManager]; 071E
     xor ah, ah                                  ; 0722
     push ax                                     ; 0724
-    call near FINANCE_051B                      ; 0725
+    call near PayLeaguePrize                    ; 0725
 FINANCE_0728:
     les di, [byte bp-0xC]                       ; 0728
-    mov ax, word [es:byte di+TManager.Money+24] ; 072B
-    mov dx, word [es:byte di+TManager.Money+26] ; 072F
-    add ax, word [es:byte di+TManager.Money+32] ; 0733
-    adc dx, word [es:byte di+TManager.Money+34] ; 0737
-    add ax, word [es:byte di+TManager.Money+4]  ; 073B
-    adc dx, word [es:byte di+TManager.Money+6]  ; 073F
-    add ax, word [es:byte di+TManager.Money+8]  ; 0743
-    adc dx, word [es:byte di+TManager.Money+10] ; 0747
-    add ax, word [es:byte di+TManager.Money+12] ; 074B
-    adc dx, word [es:byte di+TManager.Money+14] ; 074F
-    add ax, word [es:byte di+TManager.Money+40] ; 0753
-    adc dx, word [es:byte di+TManager.Money+42] ; 0757
-    add ax, word [es:byte di+TManager.Money+16] ; 075B
-    adc dx, word [es:byte di+TManager.Money+18] ; 075F
-    mov word [es:byte di+TManager.Money+84], ax ; 0763
-    mov word [es:byte di+TManager.Money+86], dx ; 0767
-    cmp word [es:byte di+TManager.Money+82], strict byte -0x1; 076B
+    mov ax, word [es:byte di+TManager.Gate]     ; 072B
+    mov dx, word [es:byte di+TManager.Gate+2]   ; 072F
+    add ax, word [es:byte di+TManager.PrizeMoney]; 0733
+    adc dx, word [es:byte di+TManager.PrizeMoney+2]; 0737
+    add ax, word [es:byte di+TManager.TVCoverage]; 073B
+    adc dx, word [es:byte di+TManager.TVCoverage+2]; 073F
+    add ax, word [es:byte di+TManager.RadioCoverage]; 0743
+    adc dx, word [es:byte di+TManager.RadioCoverage+2]; 0747
+    add ax, word [es:byte di+TManager.Sponsorship]; 074B
+    adc dx, word [es:byte di+TManager.Sponsorship+2]; 074F
+    add ax, word [es:byte di+TManager.PlayersSold]; 0753
+    adc dx, word [es:byte di+TManager.PlayersSold+2]; 0757
+    add ax, word [es:byte di+TManager.HandOut]  ; 075B
+    adc dx, word [es:byte di+TManager.HandOut+2]; 075F
+    mov word [es:byte di+TManager.TotalIn], ax  ; 0763
+    mov word [es:byte di+TManager.TotalIn+2], dx; 0767
+    cmp word [es:byte di+TManager.Funds+2], strict byte -0x1; 076B
     jg short FINANCE_077C                       ; 0770
     jl short FINANCE_078B                       ; 0772
-    cmp word [es:byte di+TManager.Money+80], strict word 0xFD6C; 0774
+    cmp word [es:byte di+TManager.Funds], strict word 0xFD6C; 0774
     jb short FINANCE_078B                       ; 077A
 FINANCE_077C:
     les di, [byte bp-0xC]                       ; 077C
     xor ax, ax                                  ; 077F
-    mov word [es:byte di+TManager.Money+64], ax ; 0781
-    mov word [es:byte di+TManager.Money+66], ax ; 0785
+    mov word [es:byte di+TManager.Interest], ax ; 0781
+    mov word [es:byte di+TManager.Interest+2], ax; 0785
     jmp short FINANCE_07B6                      ; 0789
 FINANCE_078B:
     les di, [byte bp-0xC]                       ; 078B
-    mov ax, word [es:byte di+TManager.Money+80] ; 078E
-    mov dx, word [es:byte di+TManager.Money+82] ; 0792
+    mov ax, word [es:byte di+TManager.Funds]    ; 078E
+    mov dx, word [es:byte di+TManager.Funds+2]  ; 0792
     or dx, dx                                   ; 0796
     jns short FINANCE_07A1                      ; 0798
     not dx                                      ; 079A
@@ -896,41 +949,41 @@ FINANCE_07A1:
     xor bx, bx                                  ; 07A4
     call far SYSTEM_0A67                        ; 07A6
     les di, [byte bp-0xC]                       ; 07AB
-    mov word [es:byte di+TManager.Money+64], ax ; 07AE
-    mov word [es:byte di+TManager.Money+66], dx ; 07B2
+    mov word [es:byte di+TManager.Interest], ax ; 07AE
+    mov word [es:byte di+TManager.Interest+2], dx; 07B2
 FINANCE_07B6:
     les di, [byte bp-0xC]                       ; 07B6
-    mov ax, word [es:byte di+TManager.Money+2]  ; 07B9
+    mov ax, word [es:byte di+TManager.StaffSalaries]; 07B9
     xor dx, dx                                  ; 07BD
     RR mov, cx, ax                              ; 07BF
     RR mov, bx, dx                              ; 07C1
-    mov ax, word [es:byte di+TManager.Money+64] ; 07C3
-    mov dx, word [es:byte di+TManager.Money+66] ; 07C7
-    add ax, word [es:byte di+TManager.Money+48] ; 07CB
-    adc dx, word [es:byte di+TManager.Money+50] ; 07CF
-    add ax, word [es:byte di+TManager.Money+56] ; 07D3
-    adc dx, word [es:byte di+TManager.Money+58] ; 07D7
-    add ax, word [es:byte di+TManager.Money+20] ; 07DB
-    adc dx, word [es:byte di+TManager.Money+22] ; 07DF
-    add ax, word [es:byte di+TManager.Money+68] ; 07E3
-    adc dx, word [es:byte di+TManager.Money+70] ; 07E7
-    add ax, word [es:byte di+TManager.Money+72] ; 07EB
-    adc dx, word [es:byte di+TManager.Money+74] ; 07EF
+    mov ax, word [es:byte di+TManager.Interest] ; 07C3
+    mov dx, word [es:byte di+TManager.Interest+2]; 07C7
+    add ax, word [es:byte di+TManager.PlayersBought]; 07CB
+    adc dx, word [es:byte di+TManager.PlayersBought+2]; 07CF
+    add ax, word [es:byte di+TManager.Contracts]; 07D3
+    adc dx, word [es:byte di+TManager.Contracts+2]; 07D7
+    add ax, word [es:byte di+TManager.Sundries] ; 07DB
+    adc dx, word [es:byte di+TManager.Sundries+2]; 07DF
+    add ax, word [es:byte di+TManager.GroundMaintenance]; 07E3
+    adc dx, word [es:byte di+TManager.GroundMaintenance+2]; 07E7
+    add ax, word [es:byte di+TManager.PlayerSalaries]; 07EB
+    adc dx, word [es:byte di+TManager.PlayerSalaries+2]; 07EF
     RR add, ax, cx                              ; 07F3
     RR adc, dx, bx                              ; 07F5
-    add ax, word [es:byte di+TManager.Money+76] ; 07F7
-    adc dx, word [es:byte di+TManager.Money+78] ; 07FB
-    mov word [es:byte di+TManager.Money+88], ax ; 07FF
-    mov word [es:byte di+TManager.Money+90], dx ; 0803
-    mov ax, word [es:byte di+TManager.Money+88] ; 0807
-    mov dx, word [es:byte di+TManager.Money+90] ; 080B
+    add ax, word [es:byte di+TManager.WinBonuses]; 07F7
+    adc dx, word [es:byte di+TManager.WinBonuses+2]; 07FB
+    mov word [es:byte di+TManager.TotalOut], ax ; 07FF
+    mov word [es:byte di+TManager.TotalOut+2], dx; 0803
+    mov ax, word [es:byte di+TManager.TotalOut] ; 0807
+    mov dx, word [es:byte di+TManager.TotalOut+2]; 080B
     not dx                                      ; 080F
     neg ax                                      ; 0811
     sbb dx, strict byte -0x1                    ; 0813
-    add ax, word [es:byte di+TManager.Money+84] ; 0816
-    adc dx, word [es:byte di+TManager.Money+86] ; 081A
-    add word [es:byte di+TManager.Money+80], ax ; 081E
-    adc word [es:byte di+TManager.Money+82], dx ; 0822
+    add ax, word [es:byte di+TManager.TotalIn]  ; 0816
+    adc dx, word [es:byte di+TManager.TotalIn+2]; 081A
+    add word [es:byte di+TManager.Funds], ax    ; 081E
+    adc word [es:byte di+TManager.Funds+2], dx  ; 0822
     add di, strict word 0x1E                    ; 0826
     push es                                     ; 082A
     push di                                     ; 082B
@@ -939,7 +992,7 @@ FINANCE_07B6:
     push es                                     ; 0833
     push di                                     ; 0834
     push bp                                     ; 0835
-    call near FINANCE_0657                      ; 0836
+    call near CloseEntry                        ; 0836
     les di, [byte bp-0xC]                       ; 0839
     add di, strict word 0x26                    ; 083C
     push es                                     ; 0840
@@ -949,7 +1002,7 @@ FINANCE_07B6:
     push es                                     ; 0849
     push di                                     ; 084A
     push bp                                     ; 084B
-    call near FINANCE_0657                      ; 084C
+    call near CloseEntry                        ; 084C
     les di, [byte bp-0xC]                       ; 084F
     add di, strict word 0x2E                    ; 0852
     push es                                     ; 0856
@@ -959,7 +1012,7 @@ FINANCE_07B6:
     push es                                     ; 085F
     push di                                     ; 0860
     push bp                                     ; 0861
-    call near FINANCE_0657                      ; 0862
+    call near CloseEntry                        ; 0862
     les di, [byte bp-0xC]                       ; 0865
     add di, strict word 0x3E                    ; 0868
     push es                                     ; 086C
@@ -969,7 +1022,7 @@ FINANCE_07B6:
     push es                                     ; 0875
     push di                                     ; 0876
     push bp                                     ; 0877
-    call near FINANCE_0657                      ; 0878
+    call near CloseEntry                        ; 0878
     les di, [byte bp-0xC]                       ; 087B
     add di, strict word 0x36                    ; 087E
     push es                                     ; 0882
@@ -979,9 +1032,9 @@ FINANCE_07B6:
     push es                                     ; 088B
     push di                                     ; 088C
     push bp                                     ; 088D
-    call near FINANCE_0657                      ; 088E
+    call near CloseEntry                        ; 088E
 FINANCE_0891:
-    call far COMPET_384F                        ; 0891
+    call far ShowCashflow                       ; 0891
     mov ax, word [byte bp-0x2]                  ; 0896
     cmp ax, word [byte bp-0x8]                  ; 0899
     je short FINANCE_08A1                       ; 089C
@@ -990,7 +1043,7 @@ FINANCE_08A1:
     leave                                       ; 08A1
     retf                                        ; 08A2
 
-FINANCE_08A3:
+DrawTies:
     enter 0x6, 0                                ; 08A3
     mov ax, word [byte bp+0xA]                  ; 08A7
     shr ax, 0x1                                 ; 08AA
@@ -1011,11 +1064,11 @@ FINANCE_08C9:
     push word [byte bp+0xA]                     ; 08C9
     call far RandomNumber                       ; 08CC
     RR mov, di, ax                              ; 08D1
-    add di, strict word g_D4FC-1                ; 08D3
+    add di, strict word Entrants-1              ; 08D3
     push ds                                     ; 08D7
     push di                                     ; 08D8
     mov di, word [byte bp+0xA]                  ; 08D9
-    add di, strict word g_D4FC-1                ; 08DC
+    add di, strict word Entrants-1              ; 08DC
     push ds                                     ; 08E0
     push di                                     ; 08E1
     push strict byte 0x1                        ; 08E2
@@ -1026,13 +1079,13 @@ FINANCE_08C9:
     mov ax, word [byte bp+0xA]                  ; 08F2
     inc ax                                      ; 08F5
     RR mov, di, ax                              ; 08F6
-    mov al, byte [word di+g_D4FC-1]             ; 08F8
+    mov al, byte [word di+Entrants-1]           ; 08F8
     push ax                                     ; 08FC
     mov ax, word [byte bp+0xA]                  ; 08FD
     inc ax                                      ; 0900
     inc ax                                      ; 0901
     RR mov, di, ax                              ; 0902
-    mov al, byte [word di+g_D4FC-1]             ; 0904
+    mov al, byte [word di+Entrants-1]           ; 0904
     push ax                                     ; 0908
     mov al, byte [byte bp+0x8]                  ; 0909
     push ax                                     ; 090C
@@ -1040,7 +1093,7 @@ FINANCE_08C9:
     push ax                                     ; 0910
     mov al, byte [byte bp+0x4]                  ; 0911
     push ax                                     ; 0914
-    call far COMPET_3AF9                        ; 0915
+    call far SetGame                            ; 0915
     mov ax, word [byte bp-0x2]                  ; 091A
     cmp ax, word [byte bp-0x6]                  ; 091D
     jne short FINANCE_08BC                      ; 0920
@@ -1048,7 +1101,7 @@ FINANCE_0922:
     leave                                       ; 0922
     ret 0x8                                     ; 0923
 
-FINANCE_0926:
+TakeFirstRound:
     enter 0x4, 0                                ; 0926
     mov di, word [byte bp+0x4]                  ; 092A
     mov word [ss:byte di-0x4], strict word 0x40 ; 092D
@@ -1064,7 +1117,7 @@ FINANCE_0944:
     mov ax, word [byte bp-0x2]                  ; 094B
     sub ax, strict word 0x10                    ; 094E
     RR mov, di, ax                              ; 0951
-    mov byte [word di+g_D4FC-1], dl             ; 0953
+    mov byte [word di+Entrants-1], dl           ; 0953
     cmp word [byte bp-0x2], strict byte 0x50    ; 0957
     jne short FINANCE_0941                      ; 095B
     jmp short FINANCE_09AA                      ; 095D
@@ -1080,14 +1133,14 @@ FINANCE_096E:
     mov al, byte [word di+ClubOrder-1]          ; 0971
     xor ah, ah                                  ; 0975
     push ax                                     ; 0977
-    call far COMPET_1AEE                        ; 0978
+    call far InLeagueNation                     ; 0978
     or al, al                                   ; 097D
     je short FINANCE_09A3                       ; 097F
     inc word [byte bp-0x4]                      ; 0981
     mov di, word [byte bp-0x2]                  ; 0984
     mov al, byte [word di+ClubOrder-1]          ; 0987
     mov di, word [byte bp-0x4]                  ; 098B
-    mov byte [word di+g_D4FC-1], al             ; 098E
+    mov byte [word di+Entrants-1], al           ; 098E
     mov ax, word [byte bp-0x4]                  ; 0992
     mov di, word [byte bp+0x4]                  ; 0995
     cmp ax, word [ss:byte di-0x4]               ; 0998
@@ -1100,7 +1153,7 @@ FINANCE_09AA:
     leave                                       ; 09AA
     ret 0x2                                     ; 09AB
 
-FINANCE_09AE:
+RewardClubs:
     enter 0x6, 0                                ; 09AE
     mov di, word [byte bp+0x4]                  ; 09B2
     mov al, byte [ss:byte di+0x8]               ; 09B5
@@ -1128,11 +1181,11 @@ FINANCE_09E4:
     inc word [byte bp-0x2]                      ; 09E4
 FINANCE_09E7:
     mov di, word [byte bp-0x2]                  ; 09E7
-    mov al, byte [word di+g_D4FC-1]             ; 09EA
+    mov al, byte [word di+Entrants-1]           ; 09EA
     xor ah, ah                                  ; 09EE
     push ax                                     ; 09F0
     push word [byte bp-0x4]                     ; 09F1
-    call far COMPET_4A7C                        ; 09F4
+    call far RaiseRating                        ; 09F4
     mov ax, word [byte bp-0x2]                  ; 09F9
     cmp ax, word [byte bp-0x6]                  ; 09FC
     jne short FINANCE_09E4                      ; 09FF
@@ -1142,7 +1195,7 @@ FINANCE_0A01:
     jne short FINANCE_0A40                      ; 0A09
     cmp byte [ss:byte di+0x6], 0x3              ; 0A0B
     jne short FINANCE_0A2A                      ; 0A10
-    mov di, g_D4FC                              ; 0A12
+    mov di, Entrants                            ; 0A12
     push ds                                     ; 0A15
     push di                                     ; 0A16
     les di, [GameState]                         ; 0A17
@@ -1153,7 +1206,7 @@ FINANCE_0A01:
     call far STUDIO_01C2                        ; 0A23
     jmp short FINANCE_0A40                      ; 0A28
 FINANCE_0A2A:
-    mov di, g_D4FC                              ; 0A2A
+    mov di, Entrants                            ; 0A2A
     push ds                                     ; 0A2D
     push di                                     ; 0A2E
     les di, [GameState]                         ; 0A2F
@@ -1166,7 +1219,7 @@ FINANCE_0A40:
     leave                                       ; 0A40
     ret 0x2                                     ; 0A41
 
-FINANCE_0A44:
+TakeWinners:
     enter 0x8, 0                                ; 0A44
     mov ax, word [byte bp+0x8]                  ; 0A48
     mov di, word [byte bp+0x4]                  ; 0A4B
@@ -1202,24 +1255,24 @@ FINANCE_0A61:
     xor ah, ah                                  ; 0A9F
     push ax                                     ; 0AA1
     push word [byte bp+0x6]                     ; 0AA2
-    call far COMPET_1695                        ; 0AA5
+    call far IsWinner                           ; 0AA5
     or al, al                                   ; 0AAA
     je short FINANCE_0ABF                       ; 0AAC
     inc word [byte bp-0x4]                      ; 0AAE
     mov di, word [byte bp-0x2]                  ; 0AB1
     mov al, byte [word di+ClubOrder-1]          ; 0AB4
     mov di, word [byte bp-0x4]                  ; 0AB8
-    mov byte [word di+g_D4FC-1], al             ; 0ABB
+    mov byte [word di+Entrants-1], al           ; 0ABB
 FINANCE_0ABF:
     cmp word [byte bp-0x2], strict word 0xB0    ; 0ABF
     jne short FINANCE_0A5E                      ; 0AC4
     mov di, word [byte bp+0x4]                  ; 0AC6
     push di                                     ; 0AC9
-    call near FINANCE_09AE                      ; 0ACA
+    call near RewardClubs                       ; 0ACA
     leave                                       ; 0ACD
     ret 0x6                                     ; 0ACE
 
-FINANCE_0AD1:
+DrawDomesticCup:
     enter 0xC, 0                                ; 0AD1
     les di, [GameState]                         ; 0AD5
     mov word [byte bp-0xA], di                  ; 0AD9
@@ -1230,7 +1283,7 @@ FINANCE_0AD1:
     cmp al, 0x8                                 ; 0AE8
     jne short FINANCE_0AF2                      ; 0AEA
     push bp                                     ; 0AEC
-    call near FINANCE_0926                      ; 0AED
+    call near TakeFirstRound                    ; 0AED
     jmp short FINANCE_0B36                      ; 0AF0
 FINANCE_0AF2:
     cmp al, 0xE                                 ; 0AF2
@@ -1238,7 +1291,7 @@ FINANCE_0AF2:
     push strict byte 0x20                       ; 0AF6
     push strict byte 0x8                        ; 0AF8
     push bp                                     ; 0AFA
-    call near FINANCE_0A44                      ; 0AFB
+    call near TakeWinners                       ; 0AFB
     jmp short FINANCE_0B36                      ; 0AFE
 FINANCE_0B00:
     cmp al, 0x12                                ; 0B00
@@ -1246,7 +1299,7 @@ FINANCE_0B00:
     push strict byte 0x10                       ; 0B04
     push strict byte 0xE                        ; 0B06
     push bp                                     ; 0B08
-    call near FINANCE_0A44                      ; 0B09
+    call near TakeWinners                       ; 0B09
     jmp short FINANCE_0B36                      ; 0B0C
 FINANCE_0B0E:
     cmp al, 0x19                                ; 0B0E
@@ -1254,7 +1307,7 @@ FINANCE_0B0E:
     push strict byte 0x8                        ; 0B12
     push strict byte 0x12                       ; 0B14
     push bp                                     ; 0B16
-    call near FINANCE_0A44                      ; 0B17
+    call near TakeWinners                       ; 0B17
     jmp short FINANCE_0B36                      ; 0B1A
 FINANCE_0B1C:
     cmp al, 0x1F                                ; 0B1C
@@ -1262,7 +1315,7 @@ FINANCE_0B1C:
     push strict byte 0x4                        ; 0B20
     push strict byte 0x19                       ; 0B22
     push bp                                     ; 0B24
-    call near FINANCE_0A44                      ; 0B25
+    call near TakeWinners                       ; 0B25
     jmp short FINANCE_0B36                      ; 0B28
 FINANCE_0B2A:
     cmp al, 0x25                                ; 0B2A
@@ -1270,7 +1323,7 @@ FINANCE_0B2A:
     push strict byte 0x2                        ; 0B2E
     push strict byte 0x1F                       ; 0B30
     push bp                                     ; 0B32
-    call near FINANCE_0A44                      ; 0B33
+    call near TakeWinners                       ; 0B33
 FINANCE_0B36:
     jmp short FINANCE_0B8F                      ; 0B36
 FINANCE_0B38:
@@ -1280,7 +1333,7 @@ FINANCE_0B38:
     cmp al, 0x17                                ; 0B41
     jne short FINANCE_0B4B                      ; 0B43
     push bp                                     ; 0B45
-    call near FINANCE_0926                      ; 0B46
+    call near TakeFirstRound                    ; 0B46
     jmp short FINANCE_0B8F                      ; 0B49
 FINANCE_0B4B:
     cmp al, 0x1D                                ; 0B4B
@@ -1288,7 +1341,7 @@ FINANCE_0B4B:
     push strict byte 0x20                       ; 0B4F
     push strict byte 0x17                       ; 0B51
     push bp                                     ; 0B53
-    call near FINANCE_0A44                      ; 0B54
+    call near TakeWinners                       ; 0B54
     jmp short FINANCE_0B8F                      ; 0B57
 FINANCE_0B59:
     cmp al, 0x23                                ; 0B59
@@ -1296,7 +1349,7 @@ FINANCE_0B59:
     push strict byte 0x10                       ; 0B5D
     push strict byte 0x1D                       ; 0B5F
     push bp                                     ; 0B61
-    call near FINANCE_0A44                      ; 0B62
+    call near TakeWinners                       ; 0B62
     jmp short FINANCE_0B8F                      ; 0B65
 FINANCE_0B67:
     cmp al, 0x29                                ; 0B67
@@ -1304,7 +1357,7 @@ FINANCE_0B67:
     push strict byte 0x8                        ; 0B6B
     push strict byte 0x23                       ; 0B6D
     push bp                                     ; 0B6F
-    call near FINANCE_0A44                      ; 0B70
+    call near TakeWinners                       ; 0B70
     jmp short FINANCE_0B8F                      ; 0B73
 FINANCE_0B75:
     cmp al, 0x2E                                ; 0B75
@@ -1312,7 +1365,7 @@ FINANCE_0B75:
     push strict byte 0x4                        ; 0B79
     push strict byte 0x29                       ; 0B7B
     push bp                                     ; 0B7D
-    call near FINANCE_0A44                      ; 0B7E
+    call near TakeWinners                       ; 0B7E
     jmp short FINANCE_0B8F                      ; 0B81
 FINANCE_0B83:
     cmp al, 0x33                                ; 0B83
@@ -1320,7 +1373,7 @@ FINANCE_0B83:
     push strict byte 0x2                        ; 0B87
     push strict byte 0x2E                       ; 0B89
     push bp                                     ; 0B8B
-    call near FINANCE_0A44                      ; 0B8C
+    call near TakeWinners                       ; 0B8C
 FINANCE_0B8F:
     push word [byte bp-0x4]                     ; 0B8F
     mov al, byte [byte bp+0x8]                  ; 0B92
@@ -1329,7 +1382,7 @@ FINANCE_0B8F:
     mov al, byte [byte bp+0x6]                  ; 0B98
     push ax                                     ; 0B9B
     push strict byte 0x1                        ; 0B9C
-    call near FINANCE_08A3                      ; 0B9E
+    call near DrawTies                          ; 0B9E
     cmp byte [byte bp+0x8], 0x8                 ; 0BA1
     je short FINANCE_0BAD                       ; 0BA5
     cmp byte [byte bp+0x8], 0x17                ; 0BA7
@@ -1337,13 +1390,13 @@ FINANCE_0B8F:
 FINANCE_0BAD:
     jmp short FINANCE_0C1F                      ; 0BAD
 FINANCE_0BAF:
-    mov byte [g_02D6], 0x1                      ; 0BAF
+    mov byte [DrawingCup], 0x1                  ; 0BAF
     mov al, byte [byte bp+0x6]                  ; 0BB4
     push ax                                     ; 0BB7
     push strict byte 0x1                        ; 0BB8
     push cs                                     ; 0BBA
-    call near FINANCE_1B31                      ; 0BBB
-    mov byte [g_02D6], 0x0                      ; 0BBE
+    call near ShowCup                           ; 0BBB
+    mov byte [DrawingCup], 0x0                  ; 0BBE
     mov al, byte [byte bp+0x8]                  ; 0BC3
     cmp al, 0xE                                 ; 0BC6
     je short FINANCE_0BDE                       ; 0BC8
@@ -1361,10 +1414,10 @@ FINANCE_0BDE:
     mov al, byte [byte bp+0x8]                  ; 0BDE
     xor ah, ah                                  ; 0BE1
     push ax                                     ; 0BE3
-    call far COMPET_3CCD                        ; 0BE4
+    call far ArrangeFriendlies                  ; 0BE4
 FINANCE_0BE9:
     les di, [byte bp-0xA]                       ; 0BE9
-    mov al, byte [es:byte di+TGameState.Unknown03]; 0BEC
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 0BEC
     xor ah, ah                                  ; 0BF0
     mov word [byte bp-0xC], ax                  ; 0BF2
     mov ax, 0x1                                 ; 0BF5
@@ -1381,7 +1434,7 @@ FINANCE_0C05:
     push ax                                     ; 0C0D
     mov al, byte [byte bp+0x6]                  ; 0C0E
     push ax                                     ; 0C11
-    call far COMPET_3411                        ; 0C12
+    call far PayCupPrize                        ; 0C12
     mov ax, word [byte bp-0x2]                  ; 0C17
     cmp ax, word [byte bp-0xC]                  ; 0C1A
     jne short FINANCE_0C02                      ; 0C1D
@@ -1389,20 +1442,20 @@ FINANCE_0C1F:
     leave                                       ; 0C1F
     retf 0x4                                    ; 0C20
 
-FINANCE_0C23:
+AddEntrant:
     push bp                                     ; 0C23
     mov bp, sp                                  ; 0C24
     mov di, word [byte bp+0x4]                  ; 0C26
     inc word [ss:byte di-0x6]                   ; 0C29
     mov al, byte [byte bp+0x6]                  ; 0C2D
     mov di, word [byte bp+0x8]                  ; 0C30
-    mov byte [word di+g_D4FC-1], al             ; 0C33
+    mov byte [word di+Entrants-1], al           ; 0C33
     mov ax, word [byte bp+0x6]                  ; 0C37
     mov di, word [byte bp+0x4]                  ; 0C3A
     RR add, di, ax                              ; 0C3D
     mov byte [ss:word di+0xFF47], 0x1           ; 0C3F
     mov di, word [byte bp+0x8]                  ; 0C45
-    mov al, byte [word di+g_D4FC-1]             ; 0C48
+    mov al, byte [word di+Entrants-1]           ; 0C48
     xor ah, ah                                  ; 0C4C
     les di, [ClubNations]                       ; 0C4E
     RR add, di, ax                              ; 0C52
@@ -1414,7 +1467,7 @@ FINANCE_0C23:
     leave                                       ; 0C64
     ret 0x6                                     ; 0C65
 
-FINANCE_0C68:
+AddQualified:
     enter 0x6, 0                                ; 0C68
     mov word [byte bp-0x2], strict word 0x1     ; 0C6C
     jmp short FINANCE_0C76                      ; 0C71
@@ -1428,7 +1481,7 @@ FINANCE_0C76:
     les di, [Clubs]                             ; 0C82
     RR add, di, ax                              ; 0C86
     add di, strict word 0xFFC2                  ; 0C88
-    mov al, byte [es:byte di+TClub.Unknown38]   ; 0C8C
+    mov al, byte [es:byte di+TClub.EuropeanCup] ; 0C8C
     cmp al, byte [byte bp+0x6]                  ; 0C90
     jne short FINANCE_0CC5                      ; 0C93
     mov di, word [byte bp-0x2]                  ; 0C95
@@ -1448,14 +1501,14 @@ FINANCE_0C76:
     push ax                                     ; 0CBD
     mov di, word [byte bp+0x4]                  ; 0CBE
     push di                                     ; 0CC1
-    call near FINANCE_0C23                      ; 0CC2
+    call near AddEntrant                        ; 0CC2
 FINANCE_0CC5:
     cmp word [byte bp-0x2], strict word 0xB0    ; 0CC5
     jne short FINANCE_0C73                      ; 0CCA
     leave                                       ; 0CCC
     ret 0x4                                     ; 0CCD
 
-FINANCE_0CD0:
+AddForeign:
     enter 0x2, 0                                ; 0CD0
     mov word [byte bp-0x2], strict word 0x60    ; 0CD4
 FINANCE_0CD9:
@@ -1474,17 +1527,17 @@ FINANCE_0CEA:
     cmp word [ss:byte di-0x8], strict byte 0x51 ; 0D00
     jb short FINANCE_0D1B                       ; 0D05
     mov di, word [ss:byte di-0x8]               ; 0D07
-    mov al, byte [word di+g_D4FC-1]             ; 0D0B
+    mov al, byte [word di+Entrants-1]           ; 0D0B
     xor ah, ah                                  ; 0D0F
     push ax                                     ; 0D11
-    call far COMPET_1AEE                        ; 0D12
+    call far InLeagueNation                     ; 0D12
     or al, al                                   ; 0D17
     jne short FINANCE_0D92                      ; 0D19
 FINANCE_0D1B:
     mov di, word [byte bp+0x4]                  ; 0D1B
     mov di, word [ss:byte di+0x4]               ; 0D1E
     mov di, word [ss:byte di-0x8]               ; 0D22
-    mov al, byte [word di+g_D4FC-1]             ; 0D26
+    mov al, byte [word di+Entrants-1]           ; 0D26
     xor ah, ah                                  ; 0D2A
     mov di, word [byte bp+0x4]                  ; 0D2C
     mov di, word [ss:byte di+0x4]               ; 0D2F
@@ -1494,7 +1547,7 @@ FINANCE_0D1B:
     mov di, word [byte bp+0x4]                  ; 0D3D
     mov di, word [ss:byte di+0x4]               ; 0D40
     mov di, word [ss:byte di-0x8]               ; 0D44
-    mov al, byte [word di+g_D4FC-1]             ; 0D48
+    mov al, byte [word di+Entrants-1]           ; 0D48
     xor ah, ah                                  ; 0D4C
     les di, [ClubNations]                       ; 0D4E
     RR add, di, ax                              ; 0D52
@@ -1513,24 +1566,24 @@ FINANCE_0D1B:
     inc ax                                      ; 0D7A
     push ax                                     ; 0D7B
     mov di, word [ss:byte di-0x8]               ; 0D7C
-    mov al, byte [word di+g_D4FC-1]             ; 0D80
+    mov al, byte [word di+Entrants-1]           ; 0D80
     xor ah, ah                                  ; 0D84
     push ax                                     ; 0D86
     mov di, word [byte bp+0x4]                  ; 0D87
     mov di, word [ss:byte di+0x4]               ; 0D8A
     push di                                     ; 0D8E
-    call near FINANCE_0C23                      ; 0D8F
+    call near AddEntrant                        ; 0D8F
 FINANCE_0D92:
     mov di, word [byte bp+0x4]                  ; 0D92
     mov di, word [ss:byte di+0x4]               ; 0D95
     mov di, word [ss:byte di-0x8]               ; 0D99
-    add di, strict word g_D4FC-1                ; 0D9D
+    add di, strict word Entrants-1              ; 0D9D
     push ds                                     ; 0DA1
     push di                                     ; 0DA2
     mov ax, word [byte bp-0x2]                  ; 0DA3
     add ax, strict word 0x50                    ; 0DA6
     RR mov, di, ax                              ; 0DA9
-    add di, strict word g_D4FC-1                ; 0DAB
+    add di, strict word Entrants-1              ; 0DAB
     push ds                                     ; 0DAF
     push di                                     ; 0DB0
     push strict byte 0x1                        ; 0DB1
@@ -1547,13 +1600,13 @@ FINANCE_0DC8:
     leave                                       ; 0DC8
     ret 0x4                                     ; 0DC9
 
-FINANCE_0DCC:
+DrawFirstRound:
     enter 0x6, 0                                ; 0DCC
     mov al, byte [byte bp+0x8]                  ; 0DD0
     push ax                                     ; 0DD3
     mov di, word [byte bp+0x4]                  ; 0DD4
     push di                                     ; 0DD7
-    call near FINANCE_0C68                      ; 0DD8
+    call near AddQualified                      ; 0DD8
     mov di, word [byte bp+0x4]                  ; 0DDB
     add di, strict word 0xFEC8                  ; 0DDE
     push ss                                     ; 0DE2
@@ -1563,27 +1616,27 @@ FINANCE_0DCC:
     call far STUDIO_0222                        ; 0DE9
     push word [byte bp+0x6]                     ; 0DEE
     push bp                                     ; 0DF1
-    call near FINANCE_0CD0                      ; 0DF2
+    call near AddForeign                        ; 0DF2
     mov di, word [byte bp+0x4]                  ; 0DF5
     cmp word [ss:byte di-0x6], strict byte 0x20 ; 0DF8
     jae short FINANCE_0E05                      ; 0DFD
     push strict byte 0x20                       ; 0DFF
     push bp                                     ; 0E01
-    call near FINANCE_0CD0                      ; 0E02
+    call near AddForeign                        ; 0E02
 FINANCE_0E05:
     push strict byte 0x20                       ; 0E05
     push strict byte 0xA                        ; 0E07
     mov al, byte [byte bp+0x8]                  ; 0E09
     push ax                                     ; 0E0C
     push strict byte 0x0                        ; 0E0D
-    call near FINANCE_08A3                      ; 0E0F
+    call near DrawTies                          ; 0E0F
     mov word [byte bp-0x2], strict word 0x1     ; 0E12
     jmp short FINANCE_0E1C                      ; 0E17
 FINANCE_0E19:
     inc word [byte bp-0x2]                      ; 0E19
 FINANCE_0E1C:
     mov di, word [byte bp-0x2]                  ; 0E1C
-    mov al, byte [word di+g_D4FC-1]             ; 0E1F
+    mov al, byte [word di+Entrants-1]           ; 0E1F
     xor ah, ah                                  ; 0E23
     imul ax, ax, strict word 0xAE               ; 0E25
     les di, [Fixtures]                          ; 0E29
@@ -1594,10 +1647,10 @@ FINANCE_0E1C:
     or al, al                                   ; 0E39
     jne short FINANCE_0E6B                      ; 0E3B
     mov di, word [byte bp-0x2]                  ; 0E3D
-    mov al, byte [word di+g_D4FC-1]             ; 0E40
+    mov al, byte [word di+Entrants-1]           ; 0E40
     push ax                                     ; 0E44
     mov di, word [byte bp-0x2]                  ; 0E45
-    mov al, byte [word di+g_D4FC-1]             ; 0E48
+    mov al, byte [word di+Entrants-1]           ; 0E48
     xor ah, ah                                  ; 0E4C
     imul ax, ax, strict word 0xAE               ; 0E4E
     les di, [Fixtures]                          ; 0E52
@@ -1608,19 +1661,19 @@ FINANCE_0E1C:
     mov al, byte [byte bp+0x8]                  ; 0E60
     push ax                                     ; 0E63
     push strict byte 0x1                        ; 0E64
-    call far COMPET_3AF9                        ; 0E66
+    call far SetGame                            ; 0E66
 FINANCE_0E6B:
     cmp word [byte bp-0x2], strict byte 0x20    ; 0E6B
     jne short FINANCE_0E19                      ; 0E6F
     leave                                       ; 0E71
     ret 0x6                                     ; 0E72
 
-FINANCE_0E75:
+StartFixtures:
     enter 0x138, 0                              ; 0E75
     les di, [GameState]                         ; 0E79
-    cmp byte [es:byte di+TGameState.Unknown01], 0x1; 0E7D
+    cmp byte [es:byte di+TGameState.Season], 0x1; 0E7D
     je short FINANCE_0E89                       ; 0E82
-    call far COMPET_73F0                        ; 0E84
+    call far MarkEuropeanClubs                  ; 0E84
 FINANCE_0E89:
     les di, [ManagerLogs]                       ; 0E89
     push es                                     ; 0E8D
@@ -1640,7 +1693,7 @@ FINANCE_0E89:
     push strict word 0x27E0                     ; 0EAF
     push strict byte 0x0                        ; 0EB2
     call far STUDIO_0222                        ; 0EB4
-    mov di, g_DCA6                              ; 0EB9
+    mov di, GroupClubs                          ; 0EB9
     push ds                                     ; 0EBC
     push di                                     ; 0EBD
     push strict byte 0x8                        ; 0EBE
@@ -1695,7 +1748,7 @@ FINANCE_0EFA:
     mov di, ClubOrder+80                        ; 0F40
     push ds                                     ; 0F43
     push di                                     ; 0F44
-    mov di, g_D4FC+80                           ; 0F45
+    mov di, Entrants+80                         ; 0F45
     push ds                                     ; 0F48
     push di                                     ; 0F49
     push strict byte 0x60                       ; 0F4A
@@ -1711,7 +1764,7 @@ FINANCE_0F5B:
     xor ah, ah                                  ; 0F65
     push ax                                     ; 0F67
     push bp                                     ; 0F68
-    call near FINANCE_0C23                      ; 0F69
+    call near AddEntrant                        ; 0F69
     cmp word [byte bp-0x2], strict byte 0x4     ; 0F6C
     jne short FINANCE_0F58                      ; 0F70
     push strict byte 0x5                        ; 0F72
@@ -1719,12 +1772,12 @@ FINANCE_0F5B:
     xor ah, ah                                  ; 0F77
     push ax                                     ; 0F79
     push bp                                     ; 0F7A
-    call near FINANCE_0C23                      ; 0F7B
+    call near AddEntrant                        ; 0F7B
     mov word [byte bp-0x6], strict word 0x5     ; 0F7E
     push strict byte 0x6                        ; 0F83
     push strict byte 0x1                        ; 0F85
     push bp                                     ; 0F87
-    call near FINANCE_0DCC                      ; 0F88
+    call near DrawFirstRound                    ; 0F88
     xor ax, ax                                  ; 0F8B
     mov word [byte bp-0x6], ax                  ; 0F8D
     mov word [byte bp-0x2], strict word 0x5     ; 0F90
@@ -1746,14 +1799,14 @@ FINANCE_0F9A:
     xor ah, ah                                  ; 0FB8
     push ax                                     ; 0FBA
     push bp                                     ; 0FBB
-    call near FINANCE_0C23                      ; 0FBC
+    call near AddEntrant                        ; 0FBC
 FINANCE_0FBF:
     cmp word [byte bp-0x2], strict byte 0x8     ; 0FBF
     jne short FINANCE_0F97                      ; 0FC3
     push strict byte 0x7                        ; 0FC5
     push strict byte 0x1                        ; 0FC7
     push bp                                     ; 0FC9
-    call near FINANCE_0DCC                      ; 0FCA
+    call near DrawFirstRound                    ; 0FCA
     xor ax, ax                                  ; 0FCD
     mov word [byte bp-0x6], ax                  ; 0FCF
     mov word [byte bp-0x2], strict word 0x9     ; 0FD2
@@ -1775,7 +1828,7 @@ FINANCE_0FDC:
     xor ah, ah                                  ; 0FFA
     push ax                                     ; 0FFC
     push bp                                     ; 0FFD
-    call near FINANCE_0C23                      ; 0FFE
+    call near AddEntrant                        ; 0FFE
 FINANCE_1001:
     cmp word [byte bp-0x2], strict byte 0x10    ; 1001
     jne short FINANCE_0FD9                      ; 1005
@@ -1791,16 +1844,16 @@ FINANCE_1001:
     xor ah, ah                                  ; 101D
     push ax                                     ; 101F
     push bp                                     ; 1020
-    call near FINANCE_0C23                      ; 1021
+    call near AddEntrant                        ; 1021
 FINANCE_1024:
     push strict byte 0x8                        ; 1024
     push strict byte 0x2                        ; 1026
     push bp                                     ; 1028
-    call near FINANCE_0DCC                      ; 1029
+    call near DrawFirstRound                    ; 1029
     leave                                       ; 102C
     retf                                        ; 102D
 
-FINANCE_102E:
+SecondLegWeek:
     enter 0x2, 0                                ; 102E
     mov ax, word [byte bp+0x4]                  ; 1032
     cmp ax, strict word 0x14                    ; 1035
@@ -1826,17 +1879,17 @@ FINANCE_1063:
     leave                                       ; 1066
     ret 0x2                                     ; 1067
 
-FINANCE_106A:
+NextCupWeek:
     enter 0x2, 0                                ; 106A
     mov di, word [byte bp+0x6]                  ; 106E
-    mov al, byte [word di+g_02EE+14]            ; 1071
+    mov al, byte [word di+NextCupWeeks-8]       ; 1071
     xor ah, ah                                  ; 1075
     mov word [byte bp-0x2], ax                  ; 1077
     mov ax, word [byte bp-0x2]                  ; 107A
     leave                                       ; 107D
     retf 0x2                                    ; 107E
 
-FINANCE_1081:
+TakeAggregateWinners:
     enter 0x8, 0                                ; 1081
     mov ax, word [byte bp+0xA]                  ; 1085
     mov di, word [byte bp+0x4]                  ; 1088
@@ -1873,14 +1926,14 @@ FINANCE_109E:
     push ax                                     ; 10DE
     push word [byte bp+0x8]                     ; 10DF
     push word [byte bp+0x6]                     ; 10E2
-    call far COMPET_1A3A                        ; 10E5
+    call far IsAggregateWinner                  ; 10E5
     or al, al                                   ; 10EA
     je short FINANCE_10FF                       ; 10EC
     inc word [byte bp-0x4]                      ; 10EE
     mov di, word [byte bp-0x2]                  ; 10F1
     mov al, byte [word di+ClubOrder-1]          ; 10F4
     mov di, word [byte bp-0x4]                  ; 10F8
-    mov byte [word di+g_D4FC-1], al             ; 10FB
+    mov byte [word di+Entrants-1], al           ; 10FB
 FINANCE_10FF:
     cmp word [byte bp-0x2], strict word 0xB0    ; 10FF
     jne short FINANCE_109B                      ; 1104
@@ -1896,11 +1949,11 @@ FINANCE_111D:
     inc word [byte bp-0x2]                      ; 111D
 FINANCE_1120:
     mov di, word [byte bp-0x2]                  ; 1120
-    mov al, byte [word di+g_D4FC-1]             ; 1123
+    mov al, byte [word di+Entrants-1]           ; 1123
     xor ah, ah                                  ; 1127
     push ax                                     ; 1129
     push strict byte 0x4                        ; 112A
-    call far COMPET_4A7C                        ; 112C
+    call far RaiseRating                        ; 112C
     mov ax, word [byte bp-0x2]                  ; 1131
     cmp ax, word [byte bp-0x6]                  ; 1134
     jne short FINANCE_111D                      ; 1137
@@ -1910,7 +1963,7 @@ FINANCE_1139:
     jne short FINANCE_1178                      ; 1141
     cmp byte [ss:byte di+0x6], 0x7              ; 1143
     jne short FINANCE_1162                      ; 1148
-    mov di, g_D4FC                              ; 114A
+    mov di, Entrants                            ; 114A
     push ds                                     ; 114D
     push di                                     ; 114E
     les di, [GameState]                         ; 114F
@@ -1921,7 +1974,7 @@ FINANCE_1139:
     call far STUDIO_01C2                        ; 115B
     jmp short FINANCE_1178                      ; 1160
 FINANCE_1162:
-    mov di, g_D4FC                              ; 1162
+    mov di, Entrants                            ; 1162
     push ds                                     ; 1165
     push di                                     ; 1166
     les di, [GameState]                         ; 1167
@@ -1934,27 +1987,27 @@ FINANCE_1178:
     leave                                       ; 1178
     ret 0x8                                     ; 1179
 
-FINANCE_117C:
+DrawGroupFinal:
     enter 0x2, 0                                ; 117C
-    mov al, byte [g_DCAE]                       ; 1180
+    mov al, byte [GroupOrder]                   ; 1180
     xor ah, ah                                  ; 1183
     RR mov, di, ax                              ; 1185
-    mov al, byte [word di+g_DCA6-1]             ; 1187
-    mov byte [g_D4FC], al                       ; 118B
-    mov al, byte [g_DCAE+4]                     ; 118E
+    mov al, byte [word di+GroupClubs-1]         ; 1187
+    mov byte [Entrants], al                     ; 118B
+    mov al, byte [GroupOrder+4]                 ; 118E
     xor ah, ah                                  ; 1191
     RR mov, di, ax                              ; 1193
-    mov al, byte [word di+g_DCA6-1]             ; 1195
-    mov byte [g_D4FC+1], al                     ; 1199
-    mov al, byte [g_D4FC]                       ; 119C
+    mov al, byte [word di+GroupClubs-1]         ; 1195
+    mov byte [Entrants+1], al                   ; 1199
+    mov al, byte [Entrants]                     ; 119C
     push ax                                     ; 119F
-    mov al, byte [g_D4FC+1]                     ; 11A0
+    mov al, byte [Entrants+1]                   ; 11A0
     push ax                                     ; 11A3
     push strict byte 0x39                       ; 11A4
     push strict byte 0x6                        ; 11A6
     push strict byte 0x1                        ; 11A8
-    call far COMPET_3AF9                        ; 11AA
-    mov di, g_D4FC                              ; 11AF
+    call far SetGame                            ; 11AA
+    mov di, Entrants                            ; 11AF
     push ds                                     ; 11B2
     push di                                     ; 11B3
     les di, [GameState]                         ; 11B4
@@ -1969,29 +2022,29 @@ FINANCE_11CC:
     inc word [byte bp-0x2]                      ; 11CC
 FINANCE_11CF:
     mov di, word [byte bp-0x2]                  ; 11CF
-    mov al, byte [word di+g_DCAE-1]             ; 11D2
+    mov al, byte [word di+GroupOrder-1]         ; 11D2
     xor ah, ah                                  ; 11D6
     RR mov, di, ax                              ; 11D8
-    mov al, byte [word di+g_DCA6-1]             ; 11DA
+    mov al, byte [word di+GroupClubs-1]         ; 11DA
     xor ah, ah                                  ; 11DE
     push ax                                     ; 11E0
     mov di, word [byte bp-0x2]                  ; 11E1
-    mov al, byte [word di+g_DCAE-1]             ; 11E4
+    mov al, byte [word di+GroupOrder-1]         ; 11E4
     xor ah, ah                                  ; 11E8
     imul ax, ax, strict byte 0xC                ; 11EA
     les di, [GroupTables]                       ; 11ED
     RR add, di, ax                              ; 11F1
-    mov al, byte [es:byte di+TTableRow.Unknown00+1-TTableRow_size]; 11F3
+    mov al, byte [es:byte di+TTableRow.Points-TTableRow_size]; 11F3
     xor ah, ah                                  ; 11F7
     shl ax, 0x1                                 ; 11F9
     push ax                                     ; 11FB
-    call far COMPET_4A7C                        ; 11FC
+    call far RaiseRating                        ; 11FC
     cmp word [byte bp-0x2], strict byte 0x8     ; 1201
     jne short FINANCE_11CC                      ; 1205
     leave                                       ; 1207
     ret 0x2                                     ; 1208
 
-FINANCE_120B:
+DrawGroups:
     enter 0xA, 0                                ; 120B
     mov word [byte bp-0x6], strict word 0x1     ; 120F
     jmp short FINANCE_1219                      ; 1214
@@ -2000,7 +2053,7 @@ FINANCE_1216:
 FINANCE_1219:
     mov al, byte [byte bp-0x6]                  ; 1219
     mov di, word [byte bp-0x6]                  ; 121C
-    mov byte [word di+g_DCAE-1], al             ; 121F
+    mov byte [word di+GroupOrder-1], al         ; 121F
     cmp word [byte bp-0x6], strict byte 0x8     ; 1223
     jne short FINANCE_1216                      ; 1227
     xor ax, ax                                  ; 1229
@@ -2027,14 +2080,14 @@ FINANCE_1238:
     push ax                                     ; 1265
     push strict byte 0x14                       ; 1266
     push strict byte 0x16                       ; 1268
-    call far COMPET_1A3A                        ; 126A
+    call far IsAggregateWinner                  ; 126A
     or al, al                                   ; 126F
     je short FINANCE_1284                       ; 1271
     inc word [byte bp-0x2]                      ; 1273
     mov di, word [byte bp-0x6]                  ; 1276
     mov al, byte [word di+ClubOrder-1]          ; 1279
     mov di, word [byte bp-0x2]                  ; 127D
-    mov byte [word di+g_DCA6-1], al             ; 1280
+    mov byte [word di+GroupClubs-1], al         ; 1280
 FINANCE_1284:
     cmp word [byte bp-0x6], strict word 0xB0    ; 1284
     jne short FINANCE_1235                      ; 1289
@@ -2045,11 +2098,11 @@ FINANCE_1290:
     push word [byte bp-0x2]                     ; 1296
     call far RandomNumber                       ; 1299
     RR mov, di, ax                              ; 129E
-    add di, strict word g_DCA6-1                ; 12A0
+    add di, strict word GroupClubs-1            ; 12A0
     push ds                                     ; 12A4
     push di                                     ; 12A5
     mov di, word [byte bp-0x2]                  ; 12A6
-    add di, strict word g_DCA6-1                ; 12A9
+    add di, strict word GroupClubs-1            ; 12A9
     push ds                                     ; 12AD
     push di                                     ; 12AE
     push strict byte 0x1                        ; 12AF
@@ -2071,48 +2124,48 @@ FINANCE_12CF:
     mov di, word [byte bp-0x6]                  ; 12D2
     shl di, 0x2                                 ; 12D5
     RR add, di, ax                              ; 12D8
-    cmp byte [word di+g_0328-1], 0x0            ; 12DA
+    cmp byte [word di+GroupRounds-5], 0x0       ; 12DA
     je short FINANCE_134D                       ; 12DF
     mov di, word [byte bp-0x6]                  ; 12E1
-    mov al, byte [word di+g_DCA6-1]             ; 12E4
+    mov al, byte [word di+GroupClubs-1]         ; 12E4
     push ax                                     ; 12E8
     mov di, word [byte bp-0x4]                  ; 12E9
-    mov al, byte [word di+g_DCA6-1]             ; 12EC
+    mov al, byte [word di+GroupClubs-1]         ; 12EC
     push ax                                     ; 12F0
     mov ax, word [byte bp-0x4]                  ; 12F1
     mov di, word [byte bp-0x6]                  ; 12F4
     shl di, 0x2                                 ; 12F7
     RR add, di, ax                              ; 12FA
-    mov al, byte [word di+g_0328-1]             ; 12FC
+    mov al, byte [word di+GroupRounds-5]        ; 12FC
     xor ah, ah                                  ; 1300
     RR mov, di, ax                              ; 1302
-    mov al, byte [word di+g_A25C-1]             ; 1304
+    mov al, byte [word di+GroupWeeks-1]         ; 1304
     push ax                                     ; 1308
     push strict byte 0x6                        ; 1309
     push strict byte 0x0                        ; 130B
-    call far COMPET_3AF9                        ; 130D
+    call far SetGame                            ; 130D
     mov ax, word [byte bp-0x6]                  ; 1312
     add ax, strict word 0x4                     ; 1315
     RR mov, di, ax                              ; 1318
-    mov al, byte [word di+g_DCA6-1]             ; 131A
+    mov al, byte [word di+GroupClubs-1]         ; 131A
     push ax                                     ; 131E
     mov ax, word [byte bp-0x4]                  ; 131F
     add ax, strict word 0x4                     ; 1322
     RR mov, di, ax                              ; 1325
-    mov al, byte [word di+g_DCA6-1]             ; 1327
+    mov al, byte [word di+GroupClubs-1]         ; 1327
     push ax                                     ; 132B
     mov ax, word [byte bp-0x4]                  ; 132C
     mov di, word [byte bp-0x6]                  ; 132F
     shl di, 0x2                                 ; 1332
     RR add, di, ax                              ; 1335
-    mov al, byte [word di+g_0328-1]             ; 1337
+    mov al, byte [word di+GroupRounds-5]        ; 1337
     xor ah, ah                                  ; 133B
     RR mov, di, ax                              ; 133D
-    mov al, byte [word di+g_A25C-1]             ; 133F
+    mov al, byte [word di+GroupWeeks-1]         ; 133F
     push ax                                     ; 1343
     push strict byte 0x6                        ; 1344
     push strict byte 0x0                        ; 1346
-    call far COMPET_3AF9                        ; 1348
+    call far SetGame                            ; 1348
 FINANCE_134D:
     cmp word [byte bp-0x4], strict byte 0x4     ; 134D
     je short FINANCE_1356                       ; 1351
@@ -2128,17 +2181,17 @@ FINANCE_1366:
     inc word [byte bp-0x6]                      ; 1366
 FINANCE_1369:
     mov di, word [byte bp-0x6]                  ; 1369
-    mov al, byte [word di+g_DCA6-1]             ; 136C
+    mov al, byte [word di+GroupClubs-1]         ; 136C
     xor ah, ah                                  ; 1370
     push ax                                     ; 1372
     push strict byte 0x4                        ; 1373
-    call far COMPET_4A7C                        ; 1375
+    call far RaiseRating                        ; 1375
     cmp word [byte bp-0x6], strict byte 0x8     ; 137A
     jne short FINANCE_1366                      ; 137E
     leave                                       ; 1380
     ret 0x2                                     ; 1381
 
-FINANCE_1384:
+DrawEuropeanCup:
     enter 0xA, 0                                ; 1384
     cmp byte [byte bp+0x6], 0x6                 ; 1388
     jne short FINANCE_1397                      ; 138C
@@ -2153,7 +2206,7 @@ FINANCE_1397:
     push strict byte 0xA                        ; 13A1
     push strict byte 0xC                        ; 13A3
     push bp                                     ; 13A5
-    call near FINANCE_1081                      ; 13A6
+    call near TakeAggregateWinners              ; 13A6
     jmp short FINANCE_13DC                      ; 13A9
 FINANCE_13AB:
     cmp ax, strict word 0x1B                    ; 13AB
@@ -2162,7 +2215,7 @@ FINANCE_13AB:
     push strict byte 0x14                       ; 13B2
     push strict byte 0x16                       ; 13B4
     push bp                                     ; 13B6
-    call near FINANCE_1081                      ; 13B7
+    call near TakeAggregateWinners              ; 13B7
     jmp short FINANCE_13DC                      ; 13BA
 FINANCE_13BC:
     cmp ax, strict word 0x27                    ; 13BC
@@ -2171,7 +2224,7 @@ FINANCE_13BC:
     push strict byte 0x1B                       ; 13C3
     push strict byte 0x21                       ; 13C5
     push bp                                     ; 13C7
-    call near FINANCE_1081                      ; 13C8
+    call near TakeAggregateWinners              ; 13C8
     jmp short FINANCE_13DC                      ; 13CB
 FINANCE_13CD:
     cmp ax, strict word 0x30                    ; 13CD
@@ -2180,7 +2233,7 @@ FINANCE_13CD:
     push strict byte 0x27                       ; 13D4
     push strict byte 0x2B                       ; 13D6
     push bp                                     ; 13D8
-    call near FINANCE_1081                      ; 13D9
+    call near TakeAggregateWinners              ; 13D9
 FINANCE_13DC:
     cmp word [byte bp+0x8], strict byte 0x30    ; 13DC
     jne short FINANCE_13F9                      ; 13E0
@@ -2191,7 +2244,7 @@ FINANCE_13DC:
     mov al, byte [byte bp+0x6]                  ; 13EE
     push ax                                     ; 13F1
     push strict byte 0x1                        ; 13F2
-    call near FINANCE_08A3                      ; 13F4
+    call near DrawTies                          ; 13F4
     jmp short FINANCE_1408                      ; 13F7
 FINANCE_13F9:
     push word [byte bp-0x2]                     ; 13F9
@@ -2199,7 +2252,7 @@ FINANCE_13F9:
     mov al, byte [byte bp+0x6]                  ; 13FF
     push ax                                     ; 1402
     push strict byte 0x0                        ; 1403
-    call near FINANCE_08A3                      ; 1405
+    call near DrawTies                          ; 1405
 FINANCE_1408:
     cmp word [byte bp+0x8], strict byte 0x30    ; 1408
     jne short FINANCE_1414                      ; 140C
@@ -2222,7 +2275,7 @@ FINANCE_142A:
     add ax, si                                  ; 1431
     RR mov, dx, ax                              ; 1433
     mov di, word [byte bp-0x4]                  ; 1435
-    mov al, byte [word di+g_D4FC-1]             ; 1438
+    mov al, byte [word di+Entrants-1]           ; 1438
     xor ah, ah                                  ; 143C
     imul ax, ax, strict word 0xAE               ; 143E
     les di, [Fixtures]                          ; 1442
@@ -2236,18 +2289,18 @@ FINANCE_142A:
     or al, al                                   ; 145A
     jne short FINANCE_1480                      ; 145C
     mov di, word [byte bp-0x4]                  ; 145E
-    mov al, byte [word di+g_D4FC-1]             ; 1461
+    mov al, byte [word di+Entrants-1]           ; 1461
     push ax                                     ; 1465
     les di, [byte bp-0xA]                       ; 1466
     mov al, byte [es:byte di+0x1]               ; 1469
     push ax                                     ; 146D
     push word [byte bp+0x8]                     ; 146E
-    call near FINANCE_102E                      ; 1471
+    call near SecondLegWeek                     ; 1471
     push ax                                     ; 1474
     mov al, byte [byte bp+0x6]                  ; 1475
     push ax                                     ; 1478
     push strict byte 0x1                        ; 1479
-    call far COMPET_3AF9                        ; 147B
+    call far SetGame                            ; 147B
 FINANCE_1480:
     mov ax, word [byte bp-0x4]                  ; 1480
     cmp ax, word [byte bp-0x6]                  ; 1483
@@ -2258,21 +2311,21 @@ FINANCE_148A:
     cmp word [byte bp+0x8], strict byte 0x1B    ; 148A
     jne short FINANCE_1496                      ; 148E
     push bp                                     ; 1490
-    call near FINANCE_120B                      ; 1491
+    call near DrawGroups                        ; 1491
     jmp short FINANCE_149A                      ; 1494
 FINANCE_1496:
     push bp                                     ; 1496
-    call near FINANCE_117C                      ; 1497
+    call near DrawGroupFinal                    ; 1497
 FINANCE_149A:
-    mov byte [g_02D6], 0x1                      ; 149A
+    mov byte [DrawingCup], 0x1                  ; 149A
     mov al, byte [byte bp+0x6]                  ; 149F
     push ax                                     ; 14A2
     push strict byte 0x1                        ; 14A3
     push cs                                     ; 14A5
-    call near FINANCE_1B31                      ; 14A6
-    mov byte [g_02D6], 0x0                      ; 14A9
+    call near ShowCup                           ; 14A6
+    mov byte [DrawingCup], 0x0                  ; 14A9
     les di, [GameState]                         ; 14AE
-    mov al, byte [es:byte di+TGameState.Unknown03]; 14B2
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 14B2
     xor ah, ah                                  ; 14B6
     mov word [byte bp-0x6], ax                  ; 14B8
     mov ax, 0x1                                 ; 14BB
@@ -2287,7 +2340,7 @@ FINANCE_14CB:
     push word [byte bp+0x8]                     ; 14CE
     mov al, byte [byte bp+0x6]                  ; 14D1
     push ax                                     ; 14D4
-    call far COMPET_3411                        ; 14D5
+    call far PayCupPrize                        ; 14D5
     mov ax, word [byte bp-0x4]                  ; 14DA
     cmp ax, word [byte bp-0x6]                  ; 14DD
     jne short FINANCE_14C8                      ; 14E0
@@ -2295,7 +2348,7 @@ FINANCE_14E2:
     leave                                       ; 14E2
     retf 0x4                                    ; 14E3
 
-FINANCE_14E6:
+ListWeekGames:
     enter 0x106, 0                              ; 14E6
     push strict byte 0x0                        ; 14EA
     push strict byte 0x1                        ; 14EC
@@ -2314,7 +2367,7 @@ FINANCE_14E6:
     push ax                                     ; 1509
     mov al, byte [byte bp+0x8]                  ; 150A
     push ax                                     ; 150D
-    call far COMPET_1211                        ; 150E
+    call far CupTitle                           ; 150E
     push strict byte 0x2                        ; 1513
     push strict byte 0x1                        ; 1515
     mov di, WorkPage                            ; 1517
@@ -2363,7 +2416,7 @@ FINANCE_1585:
     push word [byte bp+0x8]                     ; 158F
     push word [byte bp-0x4]                     ; 1592
     push word [byte bp-0x6]                     ; 1595
-    call far COMPET_15DD                        ; 1598
+    call far DrawGame                           ; 1598
     cmp word [byte bp+0x6], strict byte 0x0     ; 159D
     je short FINANCE_15C0                       ; 15A1
     mov di, word [byte bp-0x2]                  ; 15A3
@@ -2376,7 +2429,7 @@ FINANCE_1585:
     push ss                                     ; 15B6
     push di                                     ; 15B7
     push word [byte bp-0x6]                     ; 15B8
-    call far COMPET_181B                        ; 15BB
+    call far DrawTwoLegs                        ; 15BB
 FINANCE_15C0:
     cmp word [byte bp-0x2], strict word 0xB0    ; 15C0
     je short FINANCE_15CA                       ; 15C5
@@ -2393,7 +2446,7 @@ FINANCE_15CA:
     leave                                       ; 15DE
     ret 0x6                                     ; 15DF
 
-FINANCE_15E2:
+ShowWeekGames:
     push bp                                     ; 15E2
     mov bp, sp                                  ; 15E3
     cmp byte [byte bp+0x6], 0x0                 ; 15E5
@@ -2410,7 +2463,7 @@ FINANCE_15FA:
     push strict byte 0x0                        ; 15FD
     mov al, byte [byte bp+0x8]                  ; 15FF
     push ax                                     ; 1602
-    call near FINANCE_14E6                      ; 1603
+    call near ListWeekGames                     ; 1603
     cmp byte [byte bp+0x6], 0x0                 ; 1606
     je short FINANCE_1611                       ; 160A
     call far ReadKey                            ; 160C
@@ -2418,7 +2471,7 @@ FINANCE_1611:
     leave                                       ; 1611
     retf 0x6                                    ; 1612
 
-FINANCE_1615:
+ShowTwoWeeks:
     enter 0x6, 0                                ; 1615
     cmp byte [byte bp+0x6], 0x0                 ; 1619
     je short FINANCE_162E                       ; 161D
@@ -2434,20 +2487,20 @@ FINANCE_162E:
     push strict byte 0xC                        ; 1630
     mov al, byte [byte bp+0x8]                  ; 1632
     push ax                                     ; 1635
-    call near FINANCE_14E6                      ; 1636
+    call near ListWeekGames                     ; 1636
     cmp byte [byte bp+0x6], 0x0                 ; 1639
     jne short FINANCE_1641                      ; 163D
     jmp short FINANCE_164C                      ; 163F
 FINANCE_1641:
     push cs                                     ; 1641
-    call near FINANCE_0000                      ; 1642
+    call near ReadPageKey                       ; 1642
     cmp byte [LastKey], 0xD                     ; 1645
     je short FINANCE_162E                       ; 164A
 FINANCE_164C:
     leave                                       ; 164C
     retf 0x4                                    ; 164D
 
-FINANCE_1650:
+CopyMarks:
     enter 0x6, 0                                ; 1650
     mov word [byte bp-0x2], strict word 0x1     ; 1654
     jmp short FINANCE_165E                      ; 1659
@@ -2511,7 +2564,7 @@ FINANCE_16EB:
     leave                                       ; 16EB
     ret 0x2                                     ; 16EC
 
-FINANCE_16EF:
+DrawTie:
     enter 0x4, 0                                ; 16EF
     mov ax, word [byte bp+0xC]                  ; 16F3
     RR mov, si, ax                              ; 16F6
@@ -2529,7 +2582,7 @@ FINANCE_16EF:
     push word [byte bp+0xC]                     ; 1718
     push word [es:di]                           ; 171B
     push word [byte bp+0x4]                     ; 171E
-    call far COMPET_15DD                        ; 1721
+    call far DrawGame                           ; 1721
     cmp word [byte bp+0xA], strict byte 0x0     ; 1726
     je short FINANCE_1742                       ; 172A
     push word [byte bp+0xE]                     ; 172C
@@ -2539,12 +2592,12 @@ FINANCE_16EF:
     push es                                     ; 1738
     push di                                     ; 1739
     push word [byte bp+0x4]                     ; 173A
-    call far COMPET_181B                        ; 173D
+    call far DrawTwoLegs                        ; 173D
 FINANCE_1742:
     leave                                       ; 1742
     ret 0xC                                     ; 1743
 
-FINANCE_1746:
+DrawRound:
     enter 0x108, 0                              ; 1746
     xor ax, ax                                  ; 174A
     mov word [byte bp-0x4], ax                  ; 174C
@@ -2600,7 +2653,7 @@ FINANCE_17AC:
     push ss                                     ; 17CF
     push di                                     ; 17D0
     push word [byte bp+0x6]                     ; 17D1
-    call near FINANCE_16EF                      ; 17D4
+    call near DrawTie                           ; 17D4
     les di, [byte bp-0xC]                       ; 17D7
     mov al, byte [es:byte di+0x2]               ; 17DA
     and al, 0xF                                 ; 17DE
@@ -2641,7 +2694,7 @@ FINANCE_1834:
     jmp near FINANCE_1766                       ; 183B
 FINANCE_183E:
     push word [byte bp+0xC]                     ; 183E
-    call near FINANCE_1650                      ; 1841
+    call near CopyMarks                         ; 1841
     cmp word [byte bp-0x4], strict byte 0x0     ; 1844
     jbe short FINANCE_188A                      ; 1848
     mov di, word [byte bp+0x4]                  ; 184A
@@ -2662,7 +2715,7 @@ FINANCE_185F:
     push ax                                     ; 186E
     mov al, byte [byte bp+0xC]                  ; 186F
     push ax                                     ; 1872
-    call far COMPET_1211                        ; 1873
+    call far CupTitle                           ; 1873
     mov al, byte [byte bp-0x6]                  ; 1878
     push ax                                     ; 187B
     mov al, byte [byte bp-0x8]                  ; 187C
@@ -2675,7 +2728,7 @@ FINANCE_188A:
     leave                                       ; 188A
     ret 0xA                                     ; 188B
 
-FINANCE_188E:
+ListDomesticCup:
     enter 0xA, 0                                ; 188E
     les di, [GameState]                         ; 1892
     mov word [byte bp-0xA], di                  ; 1896
@@ -2727,23 +2780,23 @@ FINANCE_18F7:
     push ax                                     ; 1905
     push strict byte 0x0                        ; 1906
     mov di, word [byte bp-0x2]                  ; 1908
-    mov al, byte [word di+g_0328+31]            ; 190B
+    mov al, byte [word di+CupListRows-1]        ; 190B
     xor ah, ah                                  ; 190F
     push ax                                     ; 1911
     mov di, word [byte bp-0x2]                  ; 1912
-    mov al, byte [word di+raw_034C+1]           ; 1915
+    mov al, byte [word di+CupListColumns-1]     ; 1915
     xor ah, ah                                  ; 1919
     push ax                                     ; 191B
     mov di, word [byte bp+0x4]                  ; 191C
     push di                                     ; 191F
-    call near FINANCE_1746                      ; 1920
+    call near DrawRound                         ; 1920
 FINANCE_1923:
     cmp word [byte bp-0x2], strict byte 0x5     ; 1923
     jne short FINANCE_18D9                      ; 1927
     leave                                       ; 1929
     ret 0x2                                     ; 192A
 
-FINANCE_192D:
+ListEuropeanCup:
     enter 0x4, 0                                ; 192D
     les di, [GameState]                         ; 1931
     mov word [byte bp-0x4], di                  ; 1935
@@ -2762,45 +2815,45 @@ FINANCE_192D:
     jb short FINANCE_196F                       ; 1956
     push strict byte 0x14                       ; 1958
     push strict byte 0x16                       ; 195A
-    mov al, byte [g_0348]                       ; 195C
+    mov al, byte [CupListRows]                  ; 195C
     xor ah, ah                                  ; 195F
     push ax                                     ; 1961
-    mov al, byte [g_034E]                       ; 1962
+    mov al, byte [CupListColumns]               ; 1962
     xor ah, ah                                  ; 1965
     push ax                                     ; 1967
     mov di, word [byte bp+0x4]                  ; 1968
     push di                                     ; 196B
-    call near FINANCE_1746                      ; 196C
+    call near DrawRound                         ; 196C
 FINANCE_196F:
     les di, [byte bp-0x4]                       ; 196F
     cmp byte [es:di], 0x16                      ; 1972
     jb short FINANCE_198F                       ; 1976
     push strict byte 0x1B                       ; 1978
     push strict byte 0x21                       ; 197A
-    mov al, byte [g_0348]                       ; 197C
+    mov al, byte [CupListRows]                  ; 197C
     xor ah, ah                                  ; 197F
     push ax                                     ; 1981
-    mov al, byte [g_034F]                       ; 1982
+    mov al, byte [CupListColumns+1]             ; 1982
     xor ah, ah                                  ; 1985
     push ax                                     ; 1987
     mov di, word [byte bp+0x4]                  ; 1988
     push di                                     ; 198B
-    call near FINANCE_1746                      ; 198C
+    call near DrawRound                         ; 198C
 FINANCE_198F:
     les di, [byte bp-0x4]                       ; 198F
     cmp byte [es:di], 0x21                      ; 1992
     jb short FINANCE_19AF                       ; 1996
     push strict byte 0x27                       ; 1998
     push strict byte 0x2B                       ; 199A
-    mov al, byte [g_034A]                       ; 199C
+    mov al, byte [CupListRows+2]                ; 199C
     xor ah, ah                                  ; 199F
     push ax                                     ; 19A1
-    mov al, byte [g_034F]                       ; 19A2
+    mov al, byte [CupListColumns+1]             ; 19A2
     xor ah, ah                                  ; 19A5
     push ax                                     ; 19A7
     mov di, word [byte bp+0x4]                  ; 19A8
     push di                                     ; 19AB
-    call near FINANCE_1746                      ; 19AC
+    call near DrawRound                         ; 19AC
 FINANCE_19AF:
     les di, [byte bp-0x4]                       ; 19AF
     cmp byte [es:di], 0x2B                      ; 19B2
@@ -2810,35 +2863,35 @@ FINANCE_19AF:
     jne short FINANCE_19D8                      ; 19C0
     push strict byte 0x30                       ; 19C2
     push strict byte 0x0                        ; 19C4
-    mov al, byte [g_034B]                       ; 19C6
+    mov al, byte [CupListRows+3]                ; 19C6
     xor ah, ah                                  ; 19C9
     push ax                                     ; 19CB
-    mov al, byte [g_034F]                       ; 19CC
+    mov al, byte [CupListColumns+1]             ; 19CC
     xor ah, ah                                  ; 19CF
     push ax                                     ; 19D1
     push di                                     ; 19D2
-    call near FINANCE_1746                      ; 19D3
+    call near DrawRound                         ; 19D3
     jmp short FINANCE_19EF                      ; 19D6
 FINANCE_19D8:
     push strict byte 0x30                       ; 19D8
     push strict byte 0x35                       ; 19DA
-    mov al, byte [g_034B]                       ; 19DC
+    mov al, byte [CupListRows+3]                ; 19DC
     xor ah, ah                                  ; 19DF
     push ax                                     ; 19E1
-    mov al, byte [g_034F]                       ; 19E2
+    mov al, byte [CupListColumns+1]             ; 19E2
     xor ah, ah                                  ; 19E5
     push ax                                     ; 19E7
     mov di, word [byte bp+0x4]                  ; 19E8
     push di                                     ; 19EB
-    call near FINANCE_1746                      ; 19EC
+    call near DrawRound                         ; 19EC
 FINANCE_19EF:
     leave                                       ; 19EF
     ret 0x2                                     ; 19F0
 
-FINANCE_19F3:
+ListGroup:
     enter 0xC, 0                                ; 19F3
     mov di, word [byte bp+0x6]                  ; 19F7
-    cmp byte [word di+g_DCA6-1], 0x0            ; 19FA
+    cmp byte [word di+GroupClubs-1], 0x0        ; 19FA
     jne short FINANCE_1A04                      ; 19FF
     jmp near FINANCE_1AA6                       ; 1A01
 FINANCE_1A04:
@@ -2849,7 +2902,7 @@ FINANCE_1A04:
 FINANCE_1A0D:
     cbw                                         ; 1A0D
     RR mov, di, ax                              ; 1A0E
-    mov al, byte [word di+g_0354]               ; 1A10
+    mov al, byte [word di+GroupRows]            ; 1A10
     xor ah, ah                                  ; 1A14
     mov word [byte bp-0x6], ax                  ; 1A16
     mov word [byte bp-0x2], strict word 0x1     ; 1A19
@@ -2869,14 +2922,14 @@ FINANCE_1A39:
     inc word [byte bp-0x4]                      ; 1A39
 FINANCE_1A3C:
     mov di, word [byte bp-0x2]                  ; 1A3C
-    mov al, byte [word di+g_A25C-1]             ; 1A3F
+    mov al, byte [word di+GroupWeeks-1]         ; 1A3F
     xor ah, ah                                  ; 1A43
     RR mov, si, ax                              ; 1A45
     shl ax, 0x1                                 ; 1A47
     add ax, si                                  ; 1A49
     RR mov, dx, ax                              ; 1A4B
     mov di, word [byte bp-0x4]                  ; 1A4D
-    mov al, byte [word di+g_DCA6-1]             ; 1A50
+    mov al, byte [word di+GroupClubs-1]         ; 1A50
     xor ah, ah                                  ; 1A54
     imul ax, ax, strict word 0xAE               ; 1A56
     les di, [Fixtures]                          ; 1A5A
@@ -2889,18 +2942,18 @@ FINANCE_1A3C:
     jne short FINANCE_1A95                      ; 1A6E
     inc word [byte bp-0x6]                      ; 1A70
     mov di, word [byte bp-0x4]                  ; 1A73
-    mov al, byte [word di+g_DCA6-1]             ; 1A76
+    mov al, byte [word di+GroupClubs-1]         ; 1A76
     xor ah, ah                                  ; 1A7A
     push ax                                     ; 1A7C
     mov di, word [byte bp-0x2]                  ; 1A7D
-    mov al, byte [word di+g_A25C-1]             ; 1A80
+    mov al, byte [word di+GroupWeeks-1]         ; 1A80
     xor ah, ah                                  ; 1A84
     push ax                                     ; 1A86
     push word [byte bp-0x6]                     ; 1A87
-    mov al, byte [g_034F]                       ; 1A8A
+    mov al, byte [CupListColumns+1]             ; 1A8A
     xor ah, ah                                  ; 1A8D
     push ax                                     ; 1A8F
-    call far COMPET_15DD                        ; 1A90
+    call far DrawGame                           ; 1A90
 FINANCE_1A95:
     mov ax, word [byte bp-0x4]                  ; 1A95
     cmp ax, word [byte bp-0x8]                  ; 1A98
@@ -2913,7 +2966,7 @@ FINANCE_1AA6:
     leave                                       ; 1AA6
     ret 0x4                                     ; 1AA7
 
-FINANCE_1AAA:
+ListGroupCup:
     push bp                                     ; 1AAA
     mov bp, sp                                  ; 1AAB
     push strict byte 0x0                        ; 1AAD
@@ -2932,7 +2985,7 @@ FINANCE_1AAA:
     mov al, byte [es:di]                        ; 1ACF
     xor ah, ah                                  ; 1AD2
     push ax                                     ; 1AD4
-    call far COMPET_16F8                        ; 1AD5
+    call far IsGroupWeek                        ; 1AD5
     or al, al                                   ; 1ADA
     je short FINANCE_1AED                       ; 1ADC
     mov di, Screen_59A6                         ; 1ADE
@@ -2945,38 +2998,38 @@ FINANCE_1AAA:
 FINANCE_1AED:
     push strict byte 0x14                       ; 1AED
     push strict byte 0x16                       ; 1AEF
-    mov al, byte [g_0348]                       ; 1AF1
+    mov al, byte [CupListRows]                  ; 1AF1
     xor ah, ah                                  ; 1AF4
     push ax                                     ; 1AF6
-    mov al, byte [g_034E]                       ; 1AF7
+    mov al, byte [CupListColumns]               ; 1AF7
     xor ah, ah                                  ; 1AFA
     push ax                                     ; 1AFC
     mov di, word [byte bp+0x4]                  ; 1AFD
     push di                                     ; 1B00
-    call near FINANCE_1746                      ; 1B01
+    call near DrawRound                         ; 1B01
     push strict byte 0x1                        ; 1B04
     push bp                                     ; 1B06
-    call near FINANCE_19F3                      ; 1B07
+    call near ListGroup                         ; 1B07
     push strict byte 0x5                        ; 1B0A
     push bp                                     ; 1B0C
-    call near FINANCE_19F3                      ; 1B0D
+    call near ListGroup                         ; 1B0D
     les di, [GameState]                         ; 1B10
     cmp byte [es:di], 0x35                      ; 1B14
     jb short FINANCE_1B2D                       ; 1B18
     push strict byte 0x39                       ; 1B1A
     push strict byte 0x0                        ; 1B1C
     push strict byte 0x17                       ; 1B1E
-    mov al, byte [g_034E]                       ; 1B20
+    mov al, byte [CupListColumns]               ; 1B20
     xor ah, ah                                  ; 1B23
     push ax                                     ; 1B25
     mov di, word [byte bp+0x4]                  ; 1B26
     push di                                     ; 1B29
-    call near FINANCE_1746                      ; 1B2A
+    call near DrawRound                         ; 1B2A
 FINANCE_1B2D:
     leave                                       ; 1B2D
     ret 0x2                                     ; 1B2E
 
-FINANCE_1B31:
+ShowCup:
     enter 0x2, 0                                ; 1B31
 FINANCE_1B35:
     mov word [TextColour], strict word 0x7      ; 1B35
@@ -2986,19 +3039,19 @@ FINANCE_1B35:
     cmp al, 0x4                                 ; 1B42
     ja short FINANCE_1B4C                       ; 1B44
     push bp                                     ; 1B46
-    call near FINANCE_188E                      ; 1B47
+    call near ListDomesticCup                   ; 1B47
     jmp short FINANCE_1B5C                      ; 1B4A
 FINANCE_1B4C:
     cmp byte [byte bp+0x8], 0x6                 ; 1B4C
     jne short FINANCE_1B58                      ; 1B50
     push bp                                     ; 1B52
-    call near FINANCE_1AAA                      ; 1B53
+    call near ListGroupCup                      ; 1B53
     jmp short FINANCE_1B5C                      ; 1B56
 FINANCE_1B58:
     push bp                                     ; 1B58
-    call near FINANCE_192D                      ; 1B59
+    call near ListEuropeanCup                   ; 1B59
 FINANCE_1B5C:
-    cmp byte [g_02D6], 0x0                      ; 1B5C
+    cmp byte [DrawingCup], 0x0                  ; 1B5C
     je short FINANCE_1B74                       ; 1B61
     mov di, Screen_4EAE                         ; 1B63
     push ds                                     ; 1B66
@@ -3032,14 +3085,14 @@ FINANCE_1B89:
     jmp short FINANCE_1BB0                      ; 1BA3
 FINANCE_1BA5:
     push cs                                     ; 1BA5
-    call near FINANCE_0000                      ; 1BA6
+    call near ReadPageKey                       ; 1BA6
     cmp byte [LastKey], 0xD                     ; 1BA9
     je short FINANCE_1B35                       ; 1BAE
 FINANCE_1BB0:
     leave                                       ; 1BB0
     retf 0x4                                    ; 1BB1
 
-FINANCE_1BB4:
+AnyFinalist:
     enter 0x8, 0                                ; 1BB4
     les di, [GameState]                         ; 1BB8
     mov word [byte bp-0x8], di                  ; 1BBC
@@ -3063,7 +3116,7 @@ FINANCE_1BE3:
     leave                                       ; 1BEC
     ret                                         ; 1BED
 
-FINANCE_1BEE:
+WasFinalist:
     enter 0x4, 0                                ; 1BEE
     mov byte [byte bp-0x1], 0x0                 ; 1BF2
     mov word [byte bp-0x4], strict word 0x1     ; 1BF6
@@ -3086,7 +3139,7 @@ FINANCE_1C17:
     leave                                       ; 1C20
     ret 0x4                                     ; 1C21
 
-FINANCE_1C24:
+GiveExtraPlaces:
     enter 0x8, 0                                ; 1C24
     les di, [GameState]                         ; 1C28
     mov word [byte bp-0x8], di                  ; 1C2C
@@ -3109,7 +3162,7 @@ FINANCE_1C50:
     push ax                                     ; 1C59
     mov di, word [byte bp+0x4]                  ; 1C5A
     push di                                     ; 1C5D
-    call near FINANCE_1BEE                      ; 1C5E
+    call near WasFinalist                       ; 1C5E
     or al, al                                   ; 1C61
     je short FINANCE_1C6A                       ; 1C63
     dec word [byte bp-0x4]                      ; 1C65
@@ -3119,7 +3172,7 @@ FINANCE_1C6A:
     mov ax, word [byte bp-0x2]                  ; 1C6D
     les di, [byte bp-0x8]                       ; 1C70
     RR add, di, ax                              ; 1C73
-    mov byte [es:byte di+TGameState.Unknown09+9], dl; 1C75
+    mov byte [es:byte di+TGameState.CupFinalists+3], dl; 1C75
     dec word [byte bp-0x4]                      ; 1C79
 FINANCE_1C7C:
     cmp word [byte bp-0x2], strict byte 0x6     ; 1C7C
@@ -3127,7 +3180,7 @@ FINANCE_1C7C:
     leave                                       ; 1C82
     ret 0x2                                     ; 1C83
 
-FINANCE_1C86:
+CollectFinalists:
     enter 0xE, 0                                ; 1C86
     les di, [GameState]                         ; 1C8A
     mov word [byte bp-0xE], di                  ; 1C8E
@@ -3202,16 +3255,16 @@ FINANCE_1D02:
 FINANCE_1D3C:
     cmp word [byte bp-0x4], strict byte 0x5     ; 1D3C
     jne short FINANCE_1CFF                      ; 1D40
-    call near FINANCE_1BB4                      ; 1D42
+    call near AnyFinalist                       ; 1D42
     or al, al                                   ; 1D45
     je short FINANCE_1D4D                       ; 1D47
     push bp                                     ; 1D49
-    call near FINANCE_1C24                      ; 1D4A
+    call near GiveExtraPlaces                   ; 1D4A
 FINANCE_1D4D:
     leave                                       ; 1D4D
     ret                                         ; 1D4E
 
-FINANCE_1D4F:
+CheckRecordPlayers:
     enter 0x2, 0                                ; 1D4F
     mov word [byte bp-0x2], strict word 0x1     ; 1D53
     jmp short FINANCE_1D5D                      ; 1D58
@@ -3233,14 +3286,14 @@ FINANCE_1D5D:
     push strict byte 0x0                        ; 1D7F
     push strict byte 0x0                        ; 1D81
     push strict byte 0x0                        ; 1D83
-    call far COMPET_6388                        ; 1D85
+    call far CheckRecords                       ; 1D85
 FINANCE_1D8A:
     cmp word [byte bp-0x2], strict byte 0x14    ; 1D8A
     jne short FINANCE_1D5A                      ; 1D8E
     leave                                       ; 1D90
     ret 0x6                                     ; 1D91
 
-FINANCE_1D94:
+DrawRecordGame:
     enter 0x4, 0                                ; 1D94
     les di, [byte bp+0x8]                       ; 1D98
     mov word [byte bp-0x4], di                  ; 1D9B
@@ -3252,12 +3305,12 @@ FINANCE_1DA9:
     push strict byte 0x0                        ; 1DA9
     push word [byte bp+0x6]                     ; 1DAB
     push strict byte 0x3D                       ; 1DAE
-    call far COMPET_0E43                        ; 1DB0
+    call far DrawClubName                       ; 1DB0
     les di, [byte bp-0x4]                       ; 1DB5
     mov al, byte [es:byte di+0x1]               ; 1DB8
     cbw                                         ; 1DBC
     RR mov, di, ax                              ; 1DBD
-    mov al, byte [word di+g_A23C]               ; 1DBF
+    mov al, byte [word di+DivisionColours]      ; 1DBF
     push ax                                     ; 1DC3
     les di, [byte bp-0x4]                       ; 1DC4
     mov al, byte [es:di]                        ; 1DC7
@@ -3281,14 +3334,14 @@ FINANCE_1DA9:
     push ax                                     ; 1DF4
     push word [byte bp+0x6]                     ; 1DF5
     push strict byte 0x38                       ; 1DF8
-    call far COMPET_14A2                        ; 1DFA
+    call far DrawResult                         ; 1DFA
 FINANCE_1DFF:
     leave                                       ; 1DFF
     ret 0x8                                     ; 1E00
 FINANCE_1E03:
     db 0x01,' '  ; 1E03
 
-FINANCE_1E05:
+DrawRecordPlayer:
     enter 0x204, 0                              ; 1E05
     les di, [byte bp+0x8]                       ; 1E09
     mov word [byte bp-0x4], di                  ; 1E0C
@@ -3319,7 +3372,7 @@ FINANCE_1E1B:
     push di                                     ; 1E4D
     les di, [byte bp-0x4]                       ; 1E4E
     push word [es:di]                           ; 1E51
-    call far COMPET_443C                        ; 1E54
+    call far PlayerName                         ; 1E54
     call far SYSTEM_0BD2                        ; 1E59
     mov al, byte [byte bp+0x6]                  ; 1E5E
     push ax                                     ; 1E61
@@ -3348,10 +3401,10 @@ FINANCE_1E94:
     leave                                       ; 1E94
     ret 0x8                                     ; 1E95
 
-FINANCE_1E98:
+ShowTeamHistory:
     enter 0x11A, 0                              ; 1E98
     imul ax, word [byte bp+0x6], strict byte 0x2E; 1E9C
-    les di, [ClubForms]                         ; 1EA0
+    les di, [ClubHistories]                     ; 1EA0
     RR add, di, ax                              ; 1EA4
     add di, strict word 0xFFD2                  ; 1EA6
     mov word [byte bp-0x1A], di                 ; 1EAA
@@ -3378,7 +3431,7 @@ FINANCE_1ED7:
     mov al, byte [byte bp-0x1]                  ; 1ED7
     cbw                                         ; 1EDA
     RR mov, di, ax                              ; 1EDB
-    mov al, byte [word di+g_A23C]               ; 1EDD
+    mov al, byte [word di+DivisionColours]      ; 1EDD
     push ax                                     ; 1EE1
     mov al, byte [byte bp-0x1]                  ; 1EE2
     cbw                                         ; 1EE5
@@ -3423,7 +3476,7 @@ FINANCE_1ED7:
     push word [byte bp+0x6]                     ; 1F3E
     push strict byte 0xE                        ; 1F41
     push strict byte 0x3F                       ; 1F43
-    call far COMPET_0E43                        ; 1F45
+    call far DrawClubName                       ; 1F45
     mov byte [byte bp-0x2], 0x0                 ; 1F4A
     jmp short FINANCE_1F53                      ; 1F4E
 FINANCE_1F50:
@@ -3436,7 +3489,7 @@ FINANCE_1F53:
     cbw                                         ; 1F5C
     les di, [byte bp-0x1A]                      ; 1F5D
     RR add, di, ax                              ; 1F60
-    mov al, byte [es:byte di+0x5]               ; 1F62
+    mov al, byte [es:byte di+TClubHistory.DomesticCups]; 1F62
     xor ah, ah                                  ; 1F66
     xor dx, dx                                  ; 1F68
     push dx                                     ; 1F6A
@@ -3446,7 +3499,7 @@ FINANCE_1F53:
     mov al, byte [byte bp-0x2]                  ; 1F73
     cbw                                         ; 1F76
     RR mov, di, ax                              ; 1F77
-    mov al, byte [word di+g_0356]               ; 1F79
+    mov al, byte [word di+CupColumns]           ; 1F79
     push ax                                     ; 1F7D
     mov di, WorkPage                            ; 1F7E
     push ds                                     ; 1F81
@@ -3459,7 +3512,7 @@ FINANCE_1F53:
     cbw                                         ; 1F91
     les di, [byte bp-0x1A]                      ; 1F92
     RR add, di, ax                              ; 1F95
-    mov al, byte [es:byte di+0x7]               ; 1F97
+    mov al, byte [es:byte di+TClubHistory.EuropeanCups]; 1F97
     xor ah, ah                                  ; 1F9B
     xor dx, dx                                  ; 1F9D
     push dx                                     ; 1F9F
@@ -3469,7 +3522,7 @@ FINANCE_1F53:
     mov al, byte [byte bp-0x2]                  ; 1FA8
     cbw                                         ; 1FAB
     RR mov, di, ax                              ; 1FAC
-    mov al, byte [word di+g_0356]               ; 1FAE
+    mov al, byte [word di+CupColumns]           ; 1FAE
     push ax                                     ; 1FB2
     mov di, WorkPage                            ; 1FB3
     push ds                                     ; 1FB6
@@ -3481,7 +3534,7 @@ FINANCE_1F53:
     push ss                                     ; 1FC7
     push di                                     ; 1FC8
     les di, [byte bp-0x1A]                      ; 1FC9
-    mov al, byte [es:byte di+0x9]               ; 1FCC
+    mov al, byte [es:byte di+TClubHistory.MostPoints]; 1FCC
     xor ah, ah                                  ; 1FD0
     xor dx, dx                                  ; 1FD2
     push dx                                     ; 1FD4
@@ -3497,7 +3550,7 @@ FINANCE_1F53:
     push ss                                     ; 1FED
     push di                                     ; 1FEE
     les di, [byte bp-0x1A]                      ; 1FEF
-    mov ax, word [es:byte di+0xA]               ; 1FF2
+    mov ax, word [es:byte di+TClubHistory.MostGoals]; 1FF2
     xor dx, dx                                  ; 1FF6
     push dx                                     ; 1FF8
     push ax                                     ; 1FF9
@@ -3520,7 +3573,7 @@ FINANCE_2016:
     cbw                                         ; 201F
     les di, [byte bp-0x1A]                      ; 2020
     RR add, di, ax                              ; 2023
-    mov al, byte [es:byte di+0xC]               ; 2025
+    mov al, byte [es:byte di+TClubHistory.Wins] ; 2025
     xor ah, ah                                  ; 2029
     xor dx, dx                                  ; 202B
     push dx                                     ; 202D
@@ -3530,7 +3583,7 @@ FINANCE_2016:
     mov al, byte [byte bp-0x2]                  ; 2036
     cbw                                         ; 2039
     RR mov, di, ax                              ; 203A
-    mov al, byte [word di+g_0358]               ; 203C
+    mov al, byte [word di+StreakColumns]        ; 203C
     push ax                                     ; 2040
     mov di, WorkPage                            ; 2041
     push ds                                     ; 2044
@@ -3543,7 +3596,7 @@ FINANCE_2016:
     cbw                                         ; 2054
     les di, [byte bp-0x1A]                      ; 2055
     RR add, di, ax                              ; 2058
-    mov al, byte [es:byte di+0xE]               ; 205A
+    mov al, byte [es:byte di+TClubHistory.Defeats]; 205A
     xor ah, ah                                  ; 205E
     xor dx, dx                                  ; 2060
     push dx                                     ; 2062
@@ -3553,7 +3606,7 @@ FINANCE_2016:
     mov al, byte [byte bp-0x2]                  ; 206B
     cbw                                         ; 206E
     RR mov, di, ax                              ; 206F
-    mov al, byte [word di+g_0358]               ; 2071
+    mov al, byte [word di+StreakColumns]        ; 2071
     push ax                                     ; 2075
     mov di, WorkPage                            ; 2076
     push ds                                     ; 2079
@@ -3566,7 +3619,7 @@ FINANCE_2016:
     cbw                                         ; 2089
     les di, [byte bp-0x1A]                      ; 208A
     RR add, di, ax                              ; 208D
-    mov al, byte [es:byte di+0x10]              ; 208F
+    mov al, byte [es:byte di+TClubHistory.WithoutWin]; 208F
     xor ah, ah                                  ; 2093
     xor dx, dx                                  ; 2095
     push dx                                     ; 2097
@@ -3576,7 +3629,7 @@ FINANCE_2016:
     mov al, byte [byte bp-0x2]                  ; 20A0
     cbw                                         ; 20A3
     RR mov, di, ax                              ; 20A4
-    mov al, byte [word di+g_0358]               ; 20A6
+    mov al, byte [word di+StreakColumns]        ; 20A6
     push ax                                     ; 20AA
     mov di, WorkPage                            ; 20AB
     push ds                                     ; 20AE
@@ -3589,7 +3642,7 @@ FINANCE_2016:
     cbw                                         ; 20BE
     les di, [byte bp-0x1A]                      ; 20BF
     RR add, di, ax                              ; 20C2
-    mov al, byte [es:byte di+0x12]              ; 20C4
+    mov al, byte [es:byte di+TClubHistory.WithoutDefeat]; 20C4
     xor ah, ah                                  ; 20C8
     xor dx, dx                                  ; 20CA
     push dx                                     ; 20CC
@@ -3599,7 +3652,7 @@ FINANCE_2016:
     mov al, byte [byte bp-0x2]                  ; 20D5
     cbw                                         ; 20D8
     RR mov, di, ax                              ; 20D9
-    mov al, byte [word di+g_0358]               ; 20DB
+    mov al, byte [word di+StreakColumns]        ; 20DB
     push ax                                     ; 20DF
     mov di, WorkPage                            ; 20E0
     push ds                                     ; 20E3
@@ -3615,14 +3668,14 @@ FINANCE_20F3:
     push di                                     ; 20FB
     push strict byte 0x7                        ; 20FC
     push bp                                     ; 20FE
-    call near FINANCE_1D94                      ; 20FF
+    call near DrawRecordGame                    ; 20FF
     les di, [byte bp-0x1A]                      ; 2102
     add di, strict word 0x18                    ; 2105
     push es                                     ; 2109
     push di                                     ; 210A
     push strict byte 0xA                        ; 210B
     push bp                                     ; 210D
-    call near FINANCE_1D94                      ; 210E
+    call near DrawRecordGame                    ; 210E
     les di, [byte bp-0x1A]                      ; 2111
     add di, strict word 0x1C                    ; 2114
     push es                                     ; 2118
@@ -3657,9 +3710,9 @@ FINANCE_20F3:
     add di, strict word 0xFFC2                  ; 215D
     push es                                     ; 2161
     push di                                     ; 2162
-    call near FINANCE_1D4F                      ; 2163
+    call near CheckRecordPlayers                ; 2163
     push word [byte bp+0x6]                     ; 2166
-    call far COMPET_0DDA                        ; 2169
+    call far IsManaged                          ; 2169
     or al, al                                   ; 216E
     je short FINANCE_2197                       ; 2170
     push word [byte bp+0x6]                     ; 2172
@@ -3678,7 +3731,7 @@ FINANCE_2182:
     add di, strict word 0x30                    ; 218E
     push es                                     ; 2192
     push di                                     ; 2193
-    call near FINANCE_1D4F                      ; 2194
+    call near CheckRecordPlayers                ; 2194
 FINANCE_2197:
     les di, [byte bp-0x1A]                      ; 2197
     add di, strict word 0x1C                    ; 219A
@@ -3686,21 +3739,21 @@ FINANCE_2197:
     push di                                     ; 219F
     push strict byte 0x13                       ; 21A0
     push bp                                     ; 21A2
-    call near FINANCE_1E05                      ; 21A3
+    call near DrawRecordPlayer                  ; 21A3
     les di, [byte bp-0x1A]                      ; 21A6
     add di, strict word 0x22                    ; 21A9
     push es                                     ; 21AD
     push di                                     ; 21AE
     push strict byte 0x14                       ; 21AF
     push bp                                     ; 21B1
-    call near FINANCE_1E05                      ; 21B2
+    call near DrawRecordPlayer                  ; 21B2
     les di, [byte bp-0x1A]                      ; 21B5
     add di, strict word 0x28                    ; 21B8
     push es                                     ; 21BC
     push di                                     ; 21BD
     push strict byte 0x15                       ; 21BE
     push bp                                     ; 21C0
-    call near FINANCE_1E05                      ; 21C1
+    call near DrawRecordPlayer                  ; 21C1
     lea di, [byte bp-0xA]                       ; 21C4
     push ss                                     ; 21C7
     push di                                     ; 21C8
@@ -3731,148 +3784,148 @@ FINANCE_2197:
     leave                                       ; 2203
     retf 0x2                                    ; 2204
 
-FINANCE_2207:
+RecordCups:
     enter 0xA, 0                                ; 2207
     les di, [SeasonRecords]                     ; 220B
     mov word [byte bp-0x6], di                  ; 220F
     mov word [byte bp-0x4], es                  ; 2212
     les di, [GameState]                         ; 2215
-    mov al, byte [es:byte di+TGameState.Unknown09+6]; 2219
+    mov al, byte [es:byte di+TGameState.CupFinalists]; 2219
     push ax                                     ; 221D
     les di, [GameState]                         ; 221E
-    mov al, byte [es:byte di+TGameState.Unknown09+6]; 2222
+    mov al, byte [es:byte di+TGameState.CupFinalists]; 2222
     xor ah, ah                                  ; 2226
     push ax                                     ; 2228
     push strict byte 0x25                       ; 2229
-    call far COMPET_1695                        ; 222B
+    call far IsWinner                           ; 222B
     cbw                                         ; 2230
     les di, [byte bp-0x6]                       ; 2231
     RR add, di, ax                              ; 2234
     pop ax                                      ; 2236
     mov byte [es:di], al                        ; 2237
     les di, [GameState]                         ; 223A
-    mov al, byte [es:byte di+TGameState.Unknown09+7]; 223E
+    mov al, byte [es:byte di+TGameState.CupFinalists+1]; 223E
     push ax                                     ; 2242
     les di, [GameState]                         ; 2243
-    mov al, byte [es:byte di+TGameState.Unknown09+7]; 2247
+    mov al, byte [es:byte di+TGameState.CupFinalists+1]; 2247
     xor ah, ah                                  ; 224B
     push ax                                     ; 224D
     push strict byte 0x25                       ; 224E
-    call far COMPET_1695                        ; 2250
+    call far IsWinner                           ; 2250
     cbw                                         ; 2255
     les di, [byte bp-0x6]                       ; 2256
     RR add, di, ax                              ; 2259
     pop ax                                      ; 225B
     mov byte [es:di], al                        ; 225C
     les di, [GameState]                         ; 225F
-    mov al, byte [es:byte di+TGameState.Unknown09+8]; 2263
+    mov al, byte [es:byte di+TGameState.CupFinalists+2]; 2263
     push ax                                     ; 2267
     les di, [GameState]                         ; 2268
-    mov al, byte [es:byte di+TGameState.Unknown09+8]; 226C
+    mov al, byte [es:byte di+TGameState.CupFinalists+2]; 226C
     xor ah, ah                                  ; 2270
     push ax                                     ; 2272
     push strict byte 0x33                       ; 2273
-    call far COMPET_1695                        ; 2275
+    call far IsWinner                           ; 2275
     cbw                                         ; 227A
     les di, [byte bp-0x6]                       ; 227B
     RR add, di, ax                              ; 227E
     pop ax                                      ; 2280
     mov byte [es:byte di+0x2], al               ; 2281
     les di, [GameState]                         ; 2285
-    mov al, byte [es:byte di+TGameState.Unknown09+9]; 2289
+    mov al, byte [es:byte di+TGameState.CupFinalists+3]; 2289
     push ax                                     ; 228D
     les di, [GameState]                         ; 228E
-    mov al, byte [es:byte di+TGameState.Unknown09+9]; 2292
+    mov al, byte [es:byte di+TGameState.CupFinalists+3]; 2292
     xor ah, ah                                  ; 2296
     push ax                                     ; 2298
     push strict byte 0x33                       ; 2299
-    call far COMPET_1695                        ; 229B
+    call far IsWinner                           ; 229B
     cbw                                         ; 22A0
     les di, [byte bp-0x6]                       ; 22A1
     RR add, di, ax                              ; 22A4
     pop ax                                      ; 22A6
     mov byte [es:byte di+0x2], al               ; 22A7
     les di, [GameState]                         ; 22AB
-    mov al, byte [es:byte di+TGameState.Unknown09]; 22AF
+    mov al, byte [es:byte di+TGameState.EuroFinalists]; 22AF
     push ax                                     ; 22B3
     les di, [GameState]                         ; 22B4
-    mov al, byte [es:byte di+TGameState.Unknown09]; 22B8
+    mov al, byte [es:byte di+TGameState.EuroFinalists]; 22B8
     xor ah, ah                                  ; 22BC
     push ax                                     ; 22BE
     push strict byte 0x39                       ; 22BF
-    call far COMPET_1695                        ; 22C1
+    call far IsWinner                           ; 22C1
     cbw                                         ; 22C6
     les di, [byte bp-0x6]                       ; 22C7
     RR add, di, ax                              ; 22CA
     pop ax                                      ; 22CC
     mov byte [es:byte di+0x6], al               ; 22CD
     les di, [GameState]                         ; 22D1
-    mov al, byte [es:byte di+TGameState.Unknown09+1]; 22D5
+    mov al, byte [es:byte di+TGameState.EuroFinalists+1]; 22D5
     push ax                                     ; 22D9
     les di, [GameState]                         ; 22DA
-    mov al, byte [es:byte di+TGameState.Unknown09+1]; 22DE
+    mov al, byte [es:byte di+TGameState.EuroFinalists+1]; 22DE
     xor ah, ah                                  ; 22E2
     push ax                                     ; 22E4
     push strict byte 0x39                       ; 22E5
-    call far COMPET_1695                        ; 22E7
+    call far IsWinner                           ; 22E7
     cbw                                         ; 22EC
     les di, [byte bp-0x6]                       ; 22ED
     RR add, di, ax                              ; 22F0
     pop ax                                      ; 22F2
     mov byte [es:byte di+0x6], al               ; 22F3
     les di, [GameState]                         ; 22F7
-    mov al, byte [es:byte di+TGameState.Unknown09+2]; 22FB
+    mov al, byte [es:byte di+TGameState.EuroFinalists+2]; 22FB
     push ax                                     ; 22FF
     les di, [GameState]                         ; 2300
-    mov al, byte [es:byte di+TGameState.Unknown09+2]; 2304
+    mov al, byte [es:byte di+TGameState.EuroFinalists+2]; 2304
     xor ah, ah                                  ; 2308
     push ax                                     ; 230A
     push strict byte 0x30                       ; 230B
-    call far COMPET_1695                        ; 230D
+    call far IsWinner                           ; 230D
     cbw                                         ; 2312
     les di, [byte bp-0x6]                       ; 2313
     RR add, di, ax                              ; 2316
     pop ax                                      ; 2318
     mov byte [es:byte di+0x8], al               ; 2319
     les di, [GameState]                         ; 231D
-    mov al, byte [es:byte di+TGameState.Unknown09+3]; 2321
+    mov al, byte [es:byte di+TGameState.EuroFinalists+3]; 2321
     push ax                                     ; 2325
     les di, [GameState]                         ; 2326
-    mov al, byte [es:byte di+TGameState.Unknown09+3]; 232A
+    mov al, byte [es:byte di+TGameState.EuroFinalists+3]; 232A
     xor ah, ah                                  ; 232E
     push ax                                     ; 2330
     push strict byte 0x30                       ; 2331
-    call far COMPET_1695                        ; 2333
+    call far IsWinner                           ; 2333
     cbw                                         ; 2338
     les di, [byte bp-0x6]                       ; 2339
     RR add, di, ax                              ; 233C
     pop ax                                      ; 233E
     mov byte [es:byte di+0x8], al               ; 233F
     les di, [GameState]                         ; 2343
-    mov al, byte [es:byte di+TGameState.Unknown09+4]; 2347
+    mov al, byte [es:byte di+TGameState.EuroFinalists+4]; 2347
     push ax                                     ; 234B
     les di, [GameState]                         ; 234C
-    mov al, byte [es:byte di+TGameState.Unknown09+4]; 2350
+    mov al, byte [es:byte di+TGameState.EuroFinalists+4]; 2350
     xor ah, ah                                  ; 2354
     push ax                                     ; 2356
     push strict byte 0x30                       ; 2357
     push strict byte 0x35                       ; 2359
-    call far COMPET_1A3A                        ; 235B
+    call far IsAggregateWinner                  ; 235B
     cbw                                         ; 2360
     les di, [byte bp-0x6]                       ; 2361
     RR add, di, ax                              ; 2364
     pop ax                                      ; 2366
     mov byte [es:byte di+0xA], al               ; 2367
     les di, [GameState]                         ; 236B
-    mov al, byte [es:byte di+TGameState.Unknown09+5]; 236F
+    mov al, byte [es:byte di+TGameState.EuroFinalists+5]; 236F
     push ax                                     ; 2373
     les di, [GameState]                         ; 2374
-    mov al, byte [es:byte di+TGameState.Unknown09+5]; 2378
+    mov al, byte [es:byte di+TGameState.EuroFinalists+5]; 2378
     xor ah, ah                                  ; 237C
     push ax                                     ; 237E
     push strict byte 0x30                       ; 237F
     push strict byte 0x35                       ; 2381
-    call far COMPET_1A3A                        ; 2383
+    call far IsAggregateWinner                  ; 2383
     cbw                                         ; 2388
     les di, [byte bp-0x6]                       ; 2389
     RR add, di, ax                              ; 238C
@@ -3899,7 +3952,7 @@ FINANCE_23AB:
     les di, [byte bp-0x6]                       ; 23B7
     RR add, di, ax                              ; 23BA
     RR add, di, dx                              ; 23BC
-    mov al, byte [es:byte di-0x6]               ; 23BE
+    mov al, byte [es:byte di+TSeasonRecord.Own+12-TSeasonRecord_size]; 23BE
     xor ah, ah                                  ; 23C2
     imul ax, ax, strict byte 0x3E               ; 23C4
     les di, [Clubs]                             ; 23C7
@@ -3907,7 +3960,7 @@ FINANCE_23AB:
     mov al, byte [es:byte di+TClub.Division-TClub_size]; 23CD
     cbw                                         ; 23D1
     RR mov, di, ax                              ; 23D2
-    mov cl, byte [word di+g_A23C]               ; 23D4
+    mov cl, byte [word di+DivisionColours]      ; 23D4
     mov al, byte [byte bp-0x2]                  ; 23D8
     cbw                                         ; 23DB
     RR mov, dx, ax                              ; 23DC
@@ -3944,10 +3997,10 @@ FINANCE_2413:
     les di, [byte bp-0x6]                       ; 241F
     RR add, di, ax                              ; 2422
     RR add, di, dx                              ; 2424
-    mov al, byte [es:byte di-0x6]               ; 2426
+    mov al, byte [es:byte di+TSeasonRecord.Own+12-TSeasonRecord_size]; 2426
     xor ah, ah                                  ; 242A
     imul ax, ax, strict byte 0x2E               ; 242C
-    les di, [ClubForms]                         ; 242F
+    les di, [ClubHistories]                     ; 242F
     RR add, di, ax                              ; 2433
     add di, strict word 0xFFD2                  ; 2435
     mov word [byte bp-0xA], di                  ; 2439
@@ -3957,14 +4010,14 @@ FINANCE_2413:
     mov al, byte [byte bp-0x2]                  ; 2445
     cbw                                         ; 2448
     RR add, di, ax                              ; 2449
-    inc byte [es:byte di+0x5]                   ; 244B
+    inc byte [es:byte di+TClubHistory.DomesticCups]; 244B
     jmp short FINANCE_245E                      ; 244F
 FINANCE_2451:
     mov al, byte [byte bp-0x2]                  ; 2451
     cbw                                         ; 2454
     les di, [byte bp-0xA]                       ; 2455
     RR add, di, ax                              ; 2458
-    inc byte [es:byte di+0x7]                   ; 245A
+    inc byte [es:byte di+TClubHistory.EuropeanCups]; 245A
 FINANCE_245E:
     cmp byte [byte bp-0x2], 0x1                 ; 245E
     jne short FINANCE_2410                      ; 2462
@@ -3974,7 +4027,7 @@ FINANCE_2464:
     leave                                       ; 246A
     ret 0x2                                     ; 246B
 
-FINANCE_246E:
+RecordTopThree:
     enter 0x6, 0                                ; 246E
     les di, [SeasonRecords]                     ; 2472
     mov word [byte bp-0x6], di                  ; 2476
@@ -3987,7 +4040,7 @@ FINANCE_2485:
     mov al, byte [byte bp-0x1]                  ; 2485
     cbw                                         ; 2488
     RR mov, di, ax                              ; 2489
-    mov al, byte [word di+g_035A]               ; 248B
+    mov al, byte [word di+DivisionTops]         ; 248B
     xor ah, ah                                  ; 248F
     RR mov, di, ax                              ; 2491
     add di, strict word ClubOrder-1             ; 2493
@@ -4018,16 +4071,16 @@ FINANCE_2485:
     mov al, byte [es:byte di+0x18]              ; 24CA
     xor ah, ah                                  ; 24CE
     imul ax, ax, strict byte 0x2E               ; 24D0
-    les di, [ClubForms]                         ; 24D3
+    les di, [ClubHistories]                     ; 24D3
     RR add, di, ax                              ; 24D7
     RR add, di, dx                              ; 24D9
-    inc byte [es:byte di-0x2E]                  ; 24DB
+    inc byte [es:byte di+TClubHistory.Titles-TClubHistory_size]; 24DB
     cmp byte [byte bp-0x1], 0x4                 ; 24DF
     jne short FINANCE_2482                      ; 24E3
     leave                                       ; 24E5
     ret 0x2                                     ; 24E6
 
-FINANCE_24E9:
+RecordTables:
     enter 0x6, 0                                ; 24E9
     mov word [byte bp-0x2], strict word 0x1     ; 24ED
     jmp short FINANCE_24F7                      ; 24F2
@@ -4047,39 +4100,39 @@ FINANCE_24F7:
     mov al, byte [word di+ClubOrder-1]          ; 2516
     xor ah, ah                                  ; 251A
     imul ax, ax, strict byte 0x2E               ; 251C
-    les di, [ClubForms]                         ; 251F
+    les di, [ClubHistories]                     ; 251F
     RR add, di, ax                              ; 2523
-    mov al, byte [es:byte di-0x25]              ; 2525
+    mov al, byte [es:byte di+TClubHistory.MostPoints-TClubHistory_size]; 2525
     les di, [byte bp-0x6]                       ; 2529
-    cmp al, byte [es:byte di+TTableRow.Unknown00+1]; 252C
+    cmp al, byte [es:byte di+TTableRow.Points]  ; 252C
     jae short FINANCE_254C                      ; 2530
-    mov dl, byte [es:byte di+TTableRow.Unknown00+1]; 2532
+    mov dl, byte [es:byte di+TTableRow.Points]  ; 2532
     mov di, word [byte bp-0x2]                  ; 2536
     mov al, byte [word di+ClubOrder-1]          ; 2539
     xor ah, ah                                  ; 253D
     imul ax, ax, strict byte 0x2E               ; 253F
-    les di, [ClubForms]                         ; 2542
+    les di, [ClubHistories]                     ; 2542
     RR add, di, ax                              ; 2546
-    mov byte [es:byte di-0x25], dl              ; 2548
+    mov byte [es:byte di+TClubHistory.MostPoints-TClubHistory_size], dl; 2548
 FINANCE_254C:
     mov di, word [byte bp-0x2]                  ; 254C
     mov al, byte [word di+ClubOrder-1]          ; 254F
     xor ah, ah                                  ; 2553
     imul ax, ax, strict byte 0x2E               ; 2555
-    les di, [ClubForms]                         ; 2558
+    les di, [ClubHistories]                     ; 2558
     RR add, di, ax                              ; 255C
-    mov ax, word [es:byte di-0x24]              ; 255E
+    mov ax, word [es:byte di+TClubHistory.MostGoals-TClubHistory_size]; 255E
     les di, [byte bp-0x6]                       ; 2562
-    cmp ax, word [es:byte di+TTableRow.Unknown08]; 2565
+    cmp ax, word [es:byte di+TTableRow.GoalsFor]; 2565
     jae short FINANCE_2585                      ; 2569
-    mov dx, word [es:byte di+TTableRow.Unknown08]; 256B
+    mov dx, word [es:byte di+TTableRow.GoalsFor]; 256B
     mov di, word [byte bp-0x2]                  ; 256F
     mov al, byte [word di+ClubOrder-1]          ; 2572
     xor ah, ah                                  ; 2576
     imul ax, ax, strict byte 0x2E               ; 2578
-    les di, [ClubForms]                         ; 257B
+    les di, [ClubHistories]                     ; 257B
     RR add, di, ax                              ; 257F
-    mov word [es:byte di-0x24], dx              ; 2581
+    mov word [es:byte di+TClubHistory.MostGoals-TClubHistory_size], dx; 2581
 FINANCE_2585:
     cmp word [byte bp-0x2], strict word 0xB0    ; 2585
     je short FINANCE_258F                       ; 258A
@@ -4088,7 +4141,7 @@ FINANCE_258F:
     leave                                       ; 258F
     ret 0x2                                     ; 2590
 
-FINANCE_2593:
+CountRounds:
     enter 0xA, 0                                ; 2593
     xor ax, ax                                  ; 2597
     mov word [byte bp-0x4], ax                  ; 2599
@@ -4122,13 +4175,13 @@ FINANCE_25D4:
     leave                                       ; 25E3
     ret 0x6                                     ; 25E4
 
-FINANCE_25E7:
+RecordManagers:
     enter 0xE, 0                                ; 25E7
     les di, [SeasonRecords]                     ; 25EB
     mov word [byte bp-0x8], di                  ; 25EF
     mov word [byte bp-0x6], es                  ; 25F2
     les di, [GameState]                         ; 25F5
-    mov al, byte [es:byte di+TGameState.Unknown03]; 25F9
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 25F9
     xor ah, ah                                  ; 25FD
     mov word [byte bp-0xA], ax                  ; 25FF
     mov ax, 0x1                                 ; 2602
@@ -4189,7 +4242,7 @@ FINANCE_2685:
     push ax                                     ; 2698
     mov di, word [byte bp+0x4]                  ; 2699
     push di                                     ; 269C
-    call near FINANCE_2593                      ; 269D
+    call near CountRounds                       ; 269D
     RR mov, dl, al                              ; 26A0
     mov al, byte [byte bp-0x3]                  ; 26A2
     cbw                                         ; 26A5
@@ -4208,7 +4261,7 @@ FINANCE_26BF:
     leave                                       ; 26BF
     ret 0x2                                     ; 26C0
 
-FINANCE_26C3:
+RecordSeason:
     enter 0x8, 0                                ; 26C3
     les di, [SeasonRecords]                     ; 26C7
     push es                                     ; 26CB
@@ -4226,19 +4279,19 @@ FINANCE_26C3:
     push strict byte 0x0                        ; 26E7
     call far STUDIO_0222                        ; 26E9
     les di, [GameState]                         ; 26EE
-    mov al, byte [es:byte di+TGameState.Unknown01]; 26F2
+    mov al, byte [es:byte di+TGameState.Season] ; 26F2
     xor ah, ah                                  ; 26F6
     add ax, word [LeagueYear]                   ; 26F8
     les di, [SeasonRecords]                     ; 26FC
     mov word [es:byte di+0x27], ax              ; 2700
     push bp                                     ; 2704
-    call near FINANCE_24E9                      ; 2705
+    call near RecordTables                      ; 2705
     push bp                                     ; 2708
-    call near FINANCE_2207                      ; 2709
+    call near RecordCups                        ; 2709
     push bp                                     ; 270C
-    call near FINANCE_246E                      ; 270D
+    call near RecordTopThree                    ; 270D
     push bp                                     ; 2710
-    call near FINANCE_25E7                      ; 2711
+    call near RecordManagers                    ; 2711
     mov word [byte bp-0x2], strict word 0x1     ; 2714
     jmp short FINANCE_271E                      ; 2719
 FINANCE_271B:
@@ -4257,13 +4310,13 @@ FINANCE_271E:
     add di, strict word 0xFFC2                  ; 273A
     push es                                     ; 273E
     push di                                     ; 273F
-    call near FINANCE_1D4F                      ; 2740
+    call near CheckRecordPlayers                ; 2740
     cmp word [byte bp-0x2], strict word 0xB0    ; 2743
     jne short FINANCE_271B                      ; 2748
     les di, [GameState]                         ; 274A
     mov word [byte bp-0x6], di                  ; 274E
     mov word [byte bp-0x4], es                  ; 2751
-    mov al, byte [es:byte di+TGameState.Unknown03]; 2754
+    mov al, byte [es:byte di+TGameState.ManagerCount]; 2754
     xor ah, ah                                  ; 2758
     mov word [byte bp-0x8], ax                  ; 275A
     mov ax, 0x1                                 ; 275D
@@ -4292,7 +4345,7 @@ FINANCE_276D:
     add di, strict word 0x30                    ; 2797
     push es                                     ; 279B
     push di                                     ; 279C
-    call near FINANCE_1D4F                      ; 279D
+    call near CheckRecordPlayers                ; 279D
 FINANCE_27A0:
     mov ax, word [byte bp-0x2]                  ; 27A0
     cmp ax, word [byte bp-0x8]                  ; 27A3
@@ -4301,17 +4354,17 @@ FINANCE_27A8:
     leave                                       ; 27A8
     retf                                        ; 27A9
 
-FINANCE_27AA:
+SwapPlaces:
     enter 0x6, 0                                ; 27AA
     les di, [GameState]                         ; 27AE
     mov word [byte bp-0x6], di                  ; 27B2
     mov word [byte bp-0x4], es                  ; 27B5
     mov di, word [byte bp+0x6]                  ; 27B8
-    add di, strict word g_D4FC-1                ; 27BB
+    add di, strict word Entrants-1              ; 27BB
     push ds                                     ; 27BF
     push di                                     ; 27C0
     mov di, word [byte bp+0x8]                  ; 27C1
-    add di, strict word g_D4FC-1                ; 27C4
+    add di, strict word Entrants-1              ; 27C4
     push ds                                     ; 27C8
     push di                                     ; 27C9
     push strict byte 0x1                        ; 27CA
@@ -4348,7 +4401,7 @@ FINANCE_2801:
 FINANCE_2817:
     cbw                                         ; 2817
     RR mov, di, ax                              ; 2818
-    mov dl, byte [word di+g_0360]               ; 281A
+    mov dl, byte [word di+PlaceShifts]          ; 281A
     mov ax, word [byte bp-0x2]                  ; 281E
     les di, [byte bp-0x6]                       ; 2821
     RR add, di, ax                              ; 2824
@@ -4361,7 +4414,7 @@ FINANCE_2832:
     leave                                       ; 2832
     ret 0x6                                     ; 2833
 
-FINANCE_2836:
+MoveDivisions:
     enter 0xA, 0                                ; 2836
     les di, [GameState]                         ; 283A
     mov word [byte bp-0xA], di                  ; 283E
@@ -4386,7 +4439,7 @@ FINANCE_2867:
     RR add, di, ax                              ; 286D
     mov al, byte [es:byte di+TGameState.ManagerStaff+3]; 286F
     mov di, word [byte bp-0x4]                  ; 2873
-    cmp al, byte [word di+g_D4FC-1]             ; 2876
+    cmp al, byte [word di+Entrants-1]           ; 2876
     jne short FINANCE_2890                      ; 287A
     mov dl, byte [byte bp-0x4]                  ; 287C
     mov ax, word [byte bp-0x2]                  ; 287F
@@ -4411,19 +4464,19 @@ FINANCE_28AE:
     inc word [byte bp-0x2]                      ; 28AE
 FINANCE_28B1:
     mov di, word [byte bp-0x6]                  ; 28B1
-    mov al, byte [word di+g_02D8-1]             ; 28B4
+    mov al, byte [word di+DivisionStarts-1]     ; 28B4
     xor ah, ah                                  ; 28B8
     add ax, word [byte bp-0x2]                  ; 28BA
     push ax                                     ; 28BD
     mov di, word [byte bp-0x6]                  ; 28BE
-    mov al, byte [word di+g_02D8-1]             ; 28C1
+    mov al, byte [word di+DivisionStarts-1]     ; 28C1
     xor ah, ah                                  ; 28C5
     sub ax, strict word 0x3                     ; 28C7
     add ax, word [byte bp-0x2]                  ; 28CA
     push ax                                     ; 28CD
     mov di, word [byte bp+0x4]                  ; 28CE
     push di                                     ; 28D1
-    call near FINANCE_27AA                      ; 28D2
+    call near SwapPlaces                        ; 28D2
     cmp word [byte bp-0x2], strict byte 0x3     ; 28D5
     jne short FINANCE_28AE                      ; 28D9
     cmp word [byte bp-0x6], strict byte 0x3     ; 28DB
@@ -4431,7 +4484,7 @@ FINANCE_28B1:
     leave                                       ; 28E1
     ret 0x2                                     ; 28E2
 
-FINANCE_28E5:
+MoveForeignDown:
     enter 0x6, 0                                ; 28E5
 FINANCE_28E9:
     mov byte [byte bp-0x5], 0x1                 ; 28E9
@@ -4444,7 +4497,7 @@ FINANCE_28F7:
     mov al, byte [word di+ClubOrder-1]          ; 28FA
     xor ah, ah                                  ; 28FE
     push ax                                     ; 2900
-    call far COMPET_1AEE                        ; 2901
+    call far InLeagueNation                     ; 2901
     or al, al                                   ; 2906
     jne short FINANCE_2946                      ; 2908
     mov byte [byte bp-0x5], 0x0                 ; 290A
@@ -4477,7 +4530,7 @@ FINANCE_2946:
     leave                                       ; 2952
     ret 0x2                                     ; 2953
 
-FINANCE_2956:
+MoveNewcomersUp:
     enter 0x8, 0                                ; 2956
     mov word [byte bp-0x6], strict word 0x11    ; 295A
 FINANCE_295F:
@@ -4503,7 +4556,7 @@ FINANCE_2974:
     mov al, byte [word di+ClubOrder-1]          ; 2990
     xor ah, ah                                  ; 2994
     push ax                                     ; 2996
-    call far COMPET_1AEE                        ; 2997
+    call far InLeagueNation                     ; 2997
     or al, al                                   ; 299C
     je short FINANCE_29D4                       ; 299E
     mov byte [byte bp-0x7], 0x0                 ; 29A0
@@ -4536,7 +4589,7 @@ FINANCE_29E3:
     leave                                       ; 29E3
     ret 0x2                                     ; 29E4
 
-FINANCE_29E7:
+FetchNewcomers:
     enter 0x6, 0                                ; 29E7
 FINANCE_29EB:
     mov byte [byte bp-0x5], 0x1                 ; 29EB
@@ -4549,7 +4602,7 @@ FINANCE_29F9:
     mov al, byte [word di+ClubOrder-1]          ; 29FC
     xor ah, ah                                  ; 2A00
     push ax                                     ; 2A02
-    call far COMPET_1AEE                        ; 2A03
+    call far InLeagueNation                     ; 2A03
     or al, al                                   ; 2A08
     je short FINANCE_2A62                       ; 2A0A
     mov di, word [byte bp-0x2]                  ; 2A0C
@@ -4594,12 +4647,12 @@ FINANCE_2A72:
     leave                                       ; 2A72
     ret 0x2                                     ; 2A73
 
-FINANCE_2A76:
+OrderClubs:
     enter 0xA, 0                                ; 2A76
     les di, [GameState]                         ; 2A7A
     mov word [byte bp-0xA], di                  ; 2A7E
     mov word [byte bp-0x8], es                  ; 2A81
-    mov di, g_D4FC                              ; 2A84
+    mov di, Entrants                            ; 2A84
     push ds                                     ; 2A87
     push di                                     ; 2A88
     mov di, ClubOrder                           ; 2A89
@@ -4629,7 +4682,7 @@ FINANCE_2AA0:
     mov ax, word [byte bp-0x2]                  ; 2AC5
     les di, [byte bp-0xA]                       ; 2AC8
     RR add, di, ax                              ; 2ACB
-    mov al, byte [es:byte di+TGameState.Unknown09+9]; 2ACD
+    mov al, byte [es:byte di+TGameState.CupFinalists+3]; 2ACD
     xor ah, ah                                  ; 2AD1
     RR mov, di, ax                              ; 2AD3
     add di, strict word ClubOrder-1             ; 2AD5
@@ -4642,36 +4695,36 @@ FINANCE_2AE2:
     jne short FINANCE_2A9D                      ; 2AE6
     mov di, word [byte bp+0x4]                  ; 2AE8
     push di                                     ; 2AEB
-    call near FINANCE_28E5                      ; 2AEC
+    call near MoveForeignDown                   ; 2AEC
     mov di, word [byte bp+0x4]                  ; 2AEF
     push di                                     ; 2AF2
-    call near FINANCE_2956                      ; 2AF3
+    call near MoveNewcomersUp                   ; 2AF3
     mov di, word [byte bp+0x4]                  ; 2AF6
     push di                                     ; 2AF9
-    call near FINANCE_29E7                      ; 2AFA
+    call near FetchNewcomers                    ; 2AFA
     leave                                       ; 2AFD
     ret 0x2                                     ; 2AFE
 
-FINANCE_2B01:
+StartNewOrder:
     push bp                                     ; 2B01
     mov bp, sp                                  ; 2B02
-    call near FINANCE_1C86                      ; 2B04
+    call near CollectFinalists                  ; 2B04
     mov di, ClubOrder                           ; 2B07
     push ds                                     ; 2B0A
     push di                                     ; 2B0B
-    mov di, g_D4FC                              ; 2B0C
+    mov di, Entrants                            ; 2B0C
     push ds                                     ; 2B0F
     push di                                     ; 2B10
     push strict word 0xB0                       ; 2B11
     call far STUDIO_01C2                        ; 2B14
     push bp                                     ; 2B19
-    call near FINANCE_2836                      ; 2B1A
+    call near MoveDivisions                     ; 2B1A
     push bp                                     ; 2B1D
-    call near FINANCE_2A76                      ; 2B1E
+    call near OrderClubs                        ; 2B1E
     leave                                       ; 2B21
     retf                                        ; 2B22
 
-FINANCE_2B23:
+NeedsPosition:
     enter 0x10, 0                               ; 2B23
     imul ax, word [byte bp+0x6], strict byte 0x3E; 2B27
     les di, [Clubs]                             ; 2B2B
@@ -4711,7 +4764,7 @@ FINANCE_2B7E:
     jne short FINANCE_2B56                      ; 2B84
 FINANCE_2B86:
     mov di, word [byte bp+0x4]                  ; 2B86
-    mov al, byte [word di+g_0362]               ; 2B89
+    mov al, byte [word di+PositionNeeds]        ; 2B89
     xor ah, ah                                  ; 2B8D
     cmp ax, word [byte bp-0x6]                  ; 2B8F
     mov al, 0x0                                 ; 2B92
@@ -4723,7 +4776,7 @@ FINANCE_2B97:
     leave                                       ; 2B9D
     ret 0x4                                     ; 2B9E
 
-FINANCE_2BA1:
+FindBuyer:
     enter 0x110, 0                              ; 2BA1
     mov ax, word [byte bp+0x4]                  ; 2BA5
     shl ax, 0x3                                 ; 2BA8
@@ -4744,7 +4797,7 @@ FINANCE_2BA1:
     jmp near FINANCE_2CE3                       ; 2BD4
 FINANCE_2BD7:
     push word [byte bp-0x4]                     ; 2BD7
-    call far COMPET_0DDA                        ; 2BDA
+    call far IsManaged                          ; 2BDA
     or al, al                                   ; 2BDF
     je short FINANCE_2BE6                       ; 2BE1
     jmp near FINANCE_2CE3                       ; 2BE3
@@ -4758,21 +4811,21 @@ FINANCE_2BE6:
     mov al, byte [es:byte di+TClub.Division]    ; 2BFA
     cbw                                         ; 2BFE
     RR mov, di, ax                              ; 2BFF
-    mov al, byte [word di+g_A262]               ; 2C01
+    mov al, byte [word di+SquadLimits]          ; 2C01
     les di, [byte bp-0x10]                      ; 2C05
     cmp al, byte [es:byte di+TClub.SquadCount]  ; 2C08
     jae short FINANCE_2C11                      ; 2C0C
     jmp near FINANCE_2CE3                       ; 2C0E
 FINANCE_2C11:
     les di, [byte bp-0xC]                       ; 2C11
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 2C14
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 2C14
     xor ah, ah                                  ; 2C18
     sub ax, strict word 0x50                    ; 2C1A
     RR mov, cx, ax                              ; 2C1D
     imul ax, word [byte bp-0x4], strict byte 0x3E; 2C1F
     les di, [Clubs]                             ; 2C23
     RR add, di, ax                              ; 2C27
-    mov al, byte [es:byte di+TClub.Unknown33-TClub_size]; 2C29
+    mov al, byte [es:byte di+TClub.Rank-TClub_size]; 2C29
     xor ah, ah                                  ; 2C2D
     RR mov, dx, ax                              ; 2C2F
     mov ax, 0xB1                                ; 2C31
@@ -4838,7 +4891,7 @@ FINANCE_2CA8:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 2CCF
     xor ah, ah                                  ; 2CD3
     push ax                                     ; 2CD5
-    call near FINANCE_2B23                      ; 2CD6
+    call near NeedsPosition                     ; 2CD6
     or al, al                                   ; 2CD9
     je short FINANCE_2CE3                       ; 2CDB
     mov ax, word [byte bp-0x4]                  ; 2CDD
@@ -4848,7 +4901,7 @@ FINANCE_2CE3:
     leave                                       ; 2CE6
     ret 0x2                                     ; 2CE7
 
-FINANCE_2CEA:
+SignPlayer:
     enter 0x8, 0                                ; 2CEA
     imul ax, word [byte bp+0xC], strict byte 0x3E; 2CEE
     les di, [Clubs]                             ; 2CF2
@@ -4880,7 +4933,7 @@ FINANCE_2CEA:
     leave                                       ; 2D41
     retf 0xA                                    ; 2D42
 
-FINANCE_2D45:
+NeedsKeeper:
     enter 0xA, 0                                ; 2D45
     imul ax, word [byte bp+0x4], strict byte 0x3E; 2D49
     les di, [Clubs]                             ; 2D4D
@@ -4919,7 +4972,7 @@ FINANCE_2D9E:
     mov al, byte [es:byte di+TClub.Division]    ; 2DA7
     cbw                                         ; 2DAB
     RR mov, di, ax                              ; 2DAC
-    mov al, byte [word di+g_0370]               ; 2DAE
+    mov al, byte [word di+KeeperNeeds]          ; 2DAE
     xor ah, ah                                  ; 2DB2
     cmp ax, word [byte bp-0x6]                  ; 2DB4
     mov al, 0x0                                 ; 2DB7
@@ -4931,7 +4984,7 @@ FINANCE_2DBC:
     leave                                       ; 2DC2
     ret 0x2                                     ; 2DC3
 
-FINANCE_2DC6:
+RemovePlayer:
     enter 0xC, 0                                ; 2DC6
     imul ax, word [byte bp+0x6], strict byte 0x3E; 2DCA
     les di, [Clubs]                             ; 2DCE
@@ -4942,7 +4995,7 @@ FINANCE_2DC6:
     push word [byte bp+0x8]                     ; 2DDE
     push es                                     ; 2DE1
     push di                                     ; 2DE2
-    call far COMPET_5BAF                        ; 2DE3
+    call far SquadSlot                          ; 2DE3
     mov word [byte bp-0x2], ax                  ; 2DE8
     mov ax, word [byte bp-0x2]                  ; 2DEB
     shl ax, 0x1                                 ; 2DEE
@@ -4960,7 +5013,7 @@ FINANCE_2DC6:
     cmp byte [es:byte di+TPlayer.Position], 0x0 ; 2E11
     jne short FINANCE_2E43                      ; 2E16
     push word [byte bp+0x6]                     ; 2E18
-    call near FINANCE_2D45                      ; 2E1B
+    call near NeedsKeeper                       ; 2E1B
     or al, al                                   ; 2E1E
     je short FINANCE_2E43                       ; 2E20
 FINANCE_2E22:
@@ -4973,7 +5026,7 @@ FINANCE_2E22:
     mov al, byte [es:byte di+TPlayer.Position]  ; 2E34
     xor ah, ah                                  ; 2E38
     push ax                                     ; 2E3A
-    call far COMPET_60B1                        ; 2E3B
+    call far CreatePlayer                       ; 2E3B
     jmp near FINANCE_2FAD                       ; 2E40
 FINANCE_2E43:
     cmp word [byte bp-0x2], strict byte 0xB     ; 2E43
@@ -4982,7 +5035,7 @@ FINANCE_2E43:
     mov word [byte bp-0x4], ax                  ; 2E4C
     jmp near FINANCE_2F4D                       ; 2E4F
 FINANCE_2E52:
-    mov di, g_D076                              ; 2E52
+    mov di, ReserveByPosition                   ; 2E52
     push ds                                     ; 2E55
     push di                                     ; 2E56
     push strict byte 0xE                        ; 2E57
@@ -5012,7 +5065,7 @@ FINANCE_2E7C:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 2E96
     xor ah, ah                                  ; 2E9A
     RR mov, di, ax                              ; 2E9C
-    mov byte [word di+g_D076], dl               ; 2E9E
+    mov byte [word di+ReserveByPosition], dl    ; 2E9E
     mov ax, word [byte bp-0x6]                  ; 2EA2
     cmp ax, word [byte bp-0xC]                  ; 2EA5
     jne short FINANCE_2E79                      ; 2EA8
@@ -5021,7 +5074,7 @@ FINANCE_2EAA:
     les di, [byte bp-0xA]                       ; 2EAD
     push es                                     ; 2EB0
     push di                                     ; 2EB1
-    call far MATCH_9882                         ; 2EB2
+    call far FindReserve                        ; 2EB2
     mov word [byte bp-0x4], ax                  ; 2EB7
     cmp word [byte bp-0x4], strict byte 0x0     ; 2EBA
     jne short FINANCE_2EFB                      ; 2EBE
@@ -5123,7 +5176,7 @@ FINANCE_2FAD:
     leave                                       ; 2FAD
     retf 0x4                                    ; 2FAE
 
-FINANCE_2FB1:
+ShowPlayerNotice:
     enter 0x104, 0                              ; 2FB1
     mov ax, word [byte bp+0x4]                  ; 2FB5
     shl ax, 0x3                                 ; 2FB8
@@ -5131,10 +5184,10 @@ FINANCE_2FB1:
     RR add, di, ax                              ; 2FBF
     mov word [byte bp-0x4], di                  ; 2FC1
     mov word [byte bp-0x2], es                  ; 2FC4
-    mov byte [g_9A2A], 0x0                      ; 2FC7
+    mov byte [OtherPlayerView], 0x0             ; 2FC7
 FINANCE_2FCC:
     push word [byte bp+0x4]                     ; 2FCC
-    call far MATCH_95B3                         ; 2FCF
+    call far DrawPlayerPanel                    ; 2FCF
     les di, [byte bp+0x6]                       ; 2FD4
     push es                                     ; 2FD7
     push di                                     ; 2FD8
@@ -5154,7 +5207,7 @@ FINANCE_2FCC:
     mov al, byte [es:byte di+TPlayer.Position]  ; 2FF8
     xor ah, ah                                  ; 2FFC
     push ax                                     ; 2FFE
-    call far COMPET_718B                        ; 2FFF
+    call far NameColour                         ; 2FFF
     push ax                                     ; 3004
     lea di, [word bp+0xFEFC]                    ; 3005
     push ss                                     ; 3009
@@ -5175,7 +5228,7 @@ FINANCE_2FCC:
     push ss                                     ; 302F
     push di                                     ; 3030
     push word [byte bp+0x4]                     ; 3031
-    call far COMPET_443C                        ; 3034
+    call far PlayerName                         ; 3034
     push strict byte 0x7                        ; 3039
     push strict byte 0x3D                       ; 303B
     mov di, WorkPage                            ; 303D
@@ -5193,12 +5246,12 @@ FINANCE_2FCC:
     call far ReadKey                            ; 305B
     cmp byte [LastKey], 0xD                     ; 3060
     jne short FINANCE_3074                      ; 3065
-    cmp byte [g_9A2A], 0x0                      ; 3067
+    cmp byte [OtherPlayerView], 0x0             ; 3067
     mov al, 0x0                                 ; 306C
     jne short FINANCE_3071                      ; 306E
     inc ax                                      ; 3070
 FINANCE_3071:
-    mov byte [g_9A2A], al                       ; 3071
+    mov byte [OtherPlayerView], al              ; 3071
 FINANCE_3074:
     cmp byte [LastKey], 0xD                     ; 3074
     jne short FINANCE_307E                      ; 3079
@@ -5207,7 +5260,7 @@ FINANCE_307E:
     leave                                       ; 307E
     ret 0xA                                     ; 307F
 
-FINANCE_3082:
+AskAboutPlayer:
     enter 0x2, 0                                ; 3082
 FINANCE_3086:
     les di, [byte bp+0xC]                       ; 3086
@@ -5217,7 +5270,7 @@ FINANCE_3086:
     push es                                     ; 308E
     push di                                     ; 308F
     push word [byte bp+0x6]                     ; 3090
-    call near FINANCE_2FB1                      ; 3093
+    call near ShowPlayerNotice                  ; 3093
     mov al, byte [LastKey]                      ; 3096
     push ax                                     ; 3099
     call far SYSTEM_1986                        ; 309A
@@ -5239,7 +5292,7 @@ FINANCE_30C1:
     leave                                       ; 30C7
     retf 0xA                                    ; 30C8
 
-FINANCE_30CB:
+EndContract:
     push bp                                     ; 30CB
     mov bp, sp                                  ; 30CC
     mov di, Screen_211A                         ; 30CE
@@ -5250,14 +5303,14 @@ FINANCE_30CB:
     push di                                     ; 30D7
     push word [byte bp+0xA]                     ; 30D8
     push cs                                     ; 30DB
-    call near FINANCE_3082                      ; 30DC
+    call near AskAboutPlayer                    ; 30DC
     or al, al                                   ; 30DF
     jne short FINANCE_3100                      ; 30E1
     les di, [byte bp+0x6]                       ; 30E3
     push es                                     ; 30E6
     push di                                     ; 30E7
     push word [byte bp+0x4]                     ; 30E8
-    call far COMPET_66FE                        ; 30EB
+    call far DropPlayer                         ; 30EB
     imul ax, word [byte bp+0xC], strict byte 0x3E; 30F0
     les di, [Clubs]                             ; 30F4
     RR add, di, ax                              ; 30F8
@@ -5267,7 +5320,7 @@ FINANCE_3100:
     push word [byte bp+0xA]                     ; 3100
     push strict byte 0x0                        ; 3103
     push strict byte 0x0                        ; 3105
-    call far MATCH_C0A3                         ; 3107
+    call far MakeContract                       ; 3107
     or al, al                                   ; 310C
     jne short FINANCE_311F                      ; 310E
     imul ax, word [byte bp+0xA], strict byte 0xF; 3110
@@ -5278,7 +5331,7 @@ FINANCE_311F:
     leave                                       ; 311F
     ret 0xA                                     ; 3120
 
-FINANCE_3123:
+AgeSquad:
     enter 0xC, 0                                ; 3123
     mov word [byte bp-0x2], strict word 0x1     ; 3127
     jmp short FINANCE_3131                      ; 312C
@@ -5322,13 +5375,13 @@ FINANCE_3145:
     les di, [byte bp+0x6]                       ; 3196
     RR add, di, ax                              ; 3199
     push word [es:byte di-0x2]                  ; 319B
-    call far COMPET_5406                        ; 319F
+    call far RestPlayer                         ; 319F
     push strict byte 0x20                       ; 31A4
     call far RandomNumber                       ; 31A6
     les di, [byte bp-0x8]                       ; 31AB
-    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 31AE
+    mov byte [es:byte di+TPlayerRecord.Confidence], al; 31AE
     les di, [byte bp-0xC]                       ; 31B2
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 31B5
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 31B5
     xor ah, ah                                  ; 31B9
     add ax, strict word 0x6                     ; 31BB
     RR mov, dx, ax                              ; 31BE
@@ -5346,15 +5399,15 @@ FINANCE_31CD:
     les di, [byte bp+0x6]                       ; 31DC
     RR add, di, ax                              ; 31DF
     push word [es:byte di-0x2]                  ; 31E1
-    call far COMPET_51E4                        ; 31E5
+    call far MoveSkill                          ; 31E5
     les di, [byte bp-0xC]                       ; 31EA
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 31ED
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 31ED
     les di, [byte bp-0x8]                       ; 31F1
-    mov byte [es:byte di+TPlayerRecord.Unknown09], al; 31F4
+    mov byte [es:byte di+TPlayerRecord.Wage], al; 31F4
     jmp short FINANCE_3265                      ; 31F8
 FINANCE_31FA:
     les di, [byte bp-0xC]                       ; 31FA
-    mov al, byte [es:byte di+TPlayer.Unknown02] ; 31FD
+    mov al, byte [es:byte di+TPlayer.PeakAge]   ; 31FD
     xor ah, ah                                  ; 3201
     add ax, strict word 0x5                     ; 3203
     RR mov, dx, ax                              ; 3206
@@ -5373,7 +5426,7 @@ FINANCE_31FA:
     les di, [byte bp+0x6]                       ; 3221
     RR add, di, ax                              ; 3224
     push word [es:byte di-0x2]                  ; 3226
-    call near FINANCE_2FB1                      ; 322A
+    call near ShowPlayerNotice                  ; 322A
     jmp short FINANCE_3265                      ; 322D
 FINANCE_322F:
     les di, [byte bp-0xC]                       ; 322F
@@ -5395,7 +5448,7 @@ FINANCE_322F:
     push es                                     ; 325D
     push di                                     ; 325E
     push word [byte bp-0x2]                     ; 325F
-    call near FINANCE_30CB                      ; 3262
+    call near EndContract                       ; 3262
 FINANCE_3265:
     jmp short FINANCE_32D6                      ; 3265
 FINANCE_3267:
@@ -5416,9 +5469,9 @@ FINANCE_3267:
     mov al, byte [es:byte di+TPlayer.Position]  ; 328E
     xor ah, ah                                  ; 3292
     push ax                                     ; 3294
-    call far COMPET_60B1                        ; 3295
+    call far CreatePlayer                       ; 3295
     push word [byte bp-0x4]                     ; 329A
-    call far COMPET_66CB                        ; 329D
+    call far ErasePlayer                        ; 329D
     jmp short FINANCE_32D6                      ; 32A2
 FINANCE_32A4:
     mov di, Screen_2098                         ; 32A4
@@ -5428,12 +5481,12 @@ FINANCE_32A4:
     push ds                                     ; 32AC
     push di                                     ; 32AD
     push word [byte bp-0x4]                     ; 32AE
-    call near FINANCE_2FB1                      ; 32B1
+    call near ShowPlayerNotice                  ; 32B1
     les di, [byte bp+0x6]                       ; 32B4
     push es                                     ; 32B7
     push di                                     ; 32B8
     push word [byte bp-0x2]                     ; 32B9
-    call far COMPET_66FE                        ; 32BC
+    call far DropPlayer                         ; 32BC
     les di, [byte bp-0xC]                       ; 32C1
     mov al, byte [es:di]                        ; 32C4
     xor ah, ah                                  ; 32C7
@@ -5449,7 +5502,7 @@ FINANCE_32DF:
     leave                                       ; 32DF
     ret 0x6                                     ; 32E0
 
-FINANCE_32E3:
+AgePlayers:
     enter 0x4, 0                                ; 32E3
     mov word [byte bp-0x2], strict word 0x1     ; 32E7
     jmp short FINANCE_32F1                      ; 32EC
@@ -5460,7 +5513,7 @@ FINANCE_32F1:
     mov al, byte [word di+ClubOrder-1]          ; 32F4
     xor ah, ah                                  ; 32F8
     push ax                                     ; 32FA
-    call far COMPET_0DDA                        ; 32FB
+    call far IsManaged                          ; 32FB
     mov byte [byte bp-0x3], al                  ; 3300
     cmp byte [byte bp-0x3], 0x0                 ; 3303
     je short FINANCE_3324                       ; 3307
@@ -5486,7 +5539,7 @@ FINANCE_3324:
     push es                                     ; 333A
     push di                                     ; 333B
     push bp                                     ; 333C
-    call near FINANCE_3123                      ; 333D
+    call near AgeSquad                          ; 333D
     cmp byte [byte bp-0x3], 0x0                 ; 3340
     je short FINANCE_336C                       ; 3344
     mov di, word [byte bp-0x2]                  ; 3346
@@ -5505,7 +5558,7 @@ FINANCE_3356:
     push es                                     ; 3366
     push di                                     ; 3367
     push bp                                     ; 3368
-    call near FINANCE_3123                      ; 3369
+    call near AgeSquad                          ; 3369
 FINANCE_336C:
     cmp word [byte bp-0x2], strict word 0xB0    ; 336C
     je short FINANCE_3376                       ; 3371
@@ -5514,7 +5567,7 @@ FINANCE_3376:
     leave                                       ; 3376
     retf                                        ; 3377
 
-FINANCE_3378:
+OfferSpare:
     enter 0x6, 0                                ; 3378
     mov ax, word [byte bp+0x4]                  ; 337C
     shl ax, 0x3                                 ; 337F
@@ -5584,7 +5637,7 @@ FINANCE_342B:
     leave                                       ; 342B
     ret 0x2                                     ; 342C
 
-FINANCE_342F:
+RaisePrice:
     push bp                                     ; 342F
     mov bp, sp                                  ; 3430
     imul ax, word [byte bp+0xA], strict byte 0xF; 3432
@@ -5608,7 +5661,7 @@ FINANCE_346B:
     leave                                       ; 346B
     retf 0x6                                    ; 346C
 
-FINANCE_346F:
+DrawTransferNews:
     enter 0x102, 0                              ; 346F
     mov di, word [byte bp+0x4]                  ; 3473
     inc word [ss:byte di-0xE]                   ; 3476
@@ -5636,11 +5689,11 @@ FINANCE_34A9:
     push strict byte 0x0                        ; 34A9
     push word [byte bp-0x2]                     ; 34AB
     push strict byte 0x21                       ; 34AE
-    call far COMPET_0E43                        ; 34B0
+    call far DrawClubName                       ; 34B0
     push strict byte 0x0                        ; 34B5
     push word [byte bp-0x2]                     ; 34B7
     push strict byte 0x36                       ; 34BA
-    call far COMPET_0E43                        ; 34BC
+    call far DrawClubName                       ; 34BC
     cmp word [byte bp-0x2], strict byte 0xE     ; 34C1
     jne short FINANCE_34A6                      ; 34C5
     mov di, word [byte bp+0x4]                  ; 34C7
@@ -5661,7 +5714,7 @@ FINANCE_34DD:
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 34F3
     xor ah, ah                                  ; 34F7
     push ax                                     ; 34F9
-    call far COMPET_718B                        ; 34FA
+    call far NameColour                         ; 34FA
     push ax                                     ; 34FF
     lea di, [word bp+0xFEFE]                    ; 3500
     push ss                                     ; 3504
@@ -5684,7 +5737,7 @@ FINANCE_34DD:
     push ss                                     ; 3530
     push di                                     ; 3531
     push word [byte bp+0x6]                     ; 3532
-    call far COMPET_443C                        ; 3535
+    call far PlayerName                         ; 3535
     mov di, word [byte bp+0x4]                  ; 353A
     mov al, byte [ss:byte di-0x2]               ; 353D
     push ax                                     ; 3541
@@ -5697,17 +5750,17 @@ FINANCE_34DD:
     push word [ss:byte di-0x8]                  ; 3551
     push word [ss:byte di-0x2]                  ; 3555
     push strict byte 0x21                       ; 3559
-    call far COMPET_0E43                        ; 355B
+    call far DrawClubName                       ; 355B
     mov di, word [byte bp+0x4]                  ; 3560
     push word [ss:byte di-0x6]                  ; 3563
     push word [ss:byte di-0x2]                  ; 3567
     push strict byte 0x36                       ; 356B
-    call far COMPET_0E43                        ; 356D
+    call far DrawClubName                       ; 356D
 FINANCE_3572:
     leave                                       ; 3572
     ret 0x4                                     ; 3573
 
-FINANCE_3576:
+MovePlayer:
     push bp                                     ; 3576
     mov bp, sp                                  ; 3577
     mov ax, word [byte bp+0x6]                  ; 3579
@@ -5720,7 +5773,7 @@ FINANCE_3576:
     mov word [ss:byte di-0x8], ax               ; 358D
     push word [byte bp+0x6]                     ; 3591
     push di                                     ; 3594
-    call near FINANCE_346F                      ; 3595
+    call near DrawTransferNews                  ; 3595
     push word [byte bp+0x6]                     ; 3598
     mov di, word [byte bp+0x4]                  ; 359B
     push word [ss:byte di-0x6]                  ; 359E
@@ -5739,9 +5792,9 @@ FINANCE_3576:
     push es                                     ; 35C7
     push di                                     ; 35C8
     push cs                                     ; 35C9
-    call near FINANCE_2CEA                      ; 35CA
+    call near SignPlayer                        ; 35CA
     push word [byte bp+0x6]                     ; 35CD
-    call far COMPET_6498                        ; 35D0
+    call far SetContract                        ; 35D0
     mov ax, word [byte bp+0x6]                  ; 35D5
     shl ax, 0x3                                 ; 35D8
     les di, [Players]                           ; 35DB
@@ -5753,12 +5806,12 @@ FINANCE_3576:
     je short FINANCE_35F7                       ; 35EF
 FINANCE_35F1:
     push word [byte bp+0x6]                     ; 35F1
-    call near FINANCE_3378                      ; 35F4
+    call near OfferSpare                        ; 35F4
 FINANCE_35F7:
     leave                                       ; 35F7
     ret 0x4                                     ; 35F8
 
-FINANCE_35FB:
+DrawOffer:
     enter 0x104, 0                              ; 35FB
     mov di, word [byte bp+0x4]                  ; 35FF
     mov ax, word [ss:byte di+0x6]               ; 3602
@@ -5776,7 +5829,7 @@ FINANCE_35FB:
     call far DrawScreen                         ; 361F
     mov di, word [byte bp+0x4]                  ; 3624
     push word [ss:byte di+0x6]                  ; 3627
-    call far COMPET_47BD                        ; 362B
+    call far PriceOf                            ; 362B
     mov di, word [byte bp+0x4]                  ; 3630
     mov word [ss:byte di-0x8], ax               ; 3633
     mov word [ss:byte di-0x6], dx               ; 3637
@@ -5785,7 +5838,7 @@ FINANCE_35FB:
     push strict byte 0x3                        ; 3642
     call far RandomNumber                       ; 3644
     RR mov, di, ax                              ; 3649
-    mov al, byte [word di+g_037A-1]             ; 364B
+    mov al, byte [word di+OfferFactors-1]       ; 364B
     xor ah, ah                                  ; 364F
     xor dx, dx                                  ; 3651
     mov di, word [byte bp+0x4]                  ; 3653
@@ -5806,7 +5859,7 @@ FINANCE_367A:
     push ss                                     ; 3685
     push di                                     ; 3686
     push cs                                     ; 3687
-    call near FINANCE_342F                      ; 3688
+    call near RaisePrice                        ; 3688
 FINANCE_368B:
     mov di, word [byte bp+0x4]                  ; 368B
     push word [ss:byte di+0x6]                  ; 368E
@@ -5814,14 +5867,14 @@ FINANCE_368B:
     mov al, byte [es:byte di+TPlayer.Position]  ; 3695
     xor ah, ah                                  ; 3699
     push ax                                     ; 369B
-    call far COMPET_718B                        ; 369C
+    call far NameColour                         ; 369C
     push ax                                     ; 36A1
     lea di, [word bp+0xFEFC]                    ; 36A2
     push ss                                     ; 36A6
     push di                                     ; 36A7
     mov di, word [byte bp+0x4]                  ; 36A8
     push word [ss:byte di+0x6]                  ; 36AB
-    call far COMPET_443C                        ; 36AF
+    call far PlayerName                         ; 36AF
     push strict byte 0x19                       ; 36B4
     mov al, byte [byte bp+0x6]                  ; 36B6
     push ax                                     ; 36B9
@@ -5836,7 +5889,7 @@ FINANCE_36C8:
 FINANCE_36CE:
     db 0x1B,'Your chairman overrules you'  ; 36CE
 
-FINANCE_36EA:
+AskOffer:
     enter 0x114, 0                              ; 36EA
     mov ax, word [byte bp+0x6]                  ; 36EE
     shl ax, 0x3                                 ; 36F1
@@ -5881,13 +5934,13 @@ FINANCE_3746:
 FINANCE_3752:
     mov byte [byte bp-0x3], al                  ; 3752
     les di, [byte bp-0x10]                      ; 3755
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 3758
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 3758
     xor ah, ah                                  ; 375C
     mov word [byte bp-0xC], ax                  ; 375E
     push word [byte bp+0x6]                     ; 3761
-    call far COMPET_4937                        ; 3764
+    call far SkillGuess                         ; 3764
     les di, [byte bp-0x10]                      ; 3769
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 376C
+    mov byte [es:byte di+TPlayer.Skill], al     ; 376C
     cmp byte [byte bp-0x2], 0x0                 ; 3770
     je short FINANCE_3783                       ; 3774
     mov di, Screen_2030                         ; 3776
@@ -5895,7 +5948,7 @@ FINANCE_3752:
     push di                                     ; 377A
     push strict byte 0x16                       ; 377B
     push bp                                     ; 377D
-    call near FINANCE_35FB                      ; 377E
+    call near DrawOffer                         ; 377E
     jmp short FINANCE_378E                      ; 3781
 FINANCE_3783:
     mov di, Screen_2060                         ; 3783
@@ -5903,14 +5956,14 @@ FINANCE_3783:
     push di                                     ; 3787
     push strict byte 0x1                        ; 3788
     push bp                                     ; 378A
-    call near FINANCE_35FB                      ; 378B
+    call near DrawOffer                         ; 378B
 FINANCE_378E:
     mov al, byte [byte bp-0xC]                  ; 378E
     les di, [byte bp-0x10]                      ; 3791
-    mov byte [es:byte di+TPlayer.Unknown04], al ; 3794
+    mov byte [es:byte di+TPlayer.Skill], al     ; 3794
 FINANCE_3798:
     push word [byte bp+0x6]                     ; 3798
-    call far MATCH_95B3                         ; 379B
+    call far DrawPlayerPanel                    ; 379B
     mov di, Screen_2828                         ; 37A0
     push ds                                     ; 37A3
     push di                                     ; 37A4
@@ -5922,7 +5975,7 @@ FINANCE_3798:
     push word [ss:byte di-0x6]                  ; 37B2
     push strict byte 0x4                        ; 37B6
     push strict byte 0x3D                       ; 37B8
-    call far COMPET_0E43                        ; 37BA
+    call far DrawClubName                       ; 37BA
     cmp byte [byte bp-0x2], 0x0                 ; 37BF
     jne short FINANCE_37E9                      ; 37C3
     mov di, Screen_2004                         ; 37C5
@@ -5948,7 +6001,7 @@ FINANCE_37E9:
     mov al, byte [es:byte di+TPlayer.Position]  ; 37EF
     xor ah, ah                                  ; 37F3
     push ax                                     ; 37F5
-    call far COMPET_718B                        ; 37F6
+    call far NameColour                         ; 37F6
     push ax                                     ; 37FB
     lea di, [word bp+0xFEEC]                    ; 37FC
     push ss                                     ; 3800
@@ -5969,7 +6022,7 @@ FINANCE_37E9:
     push ss                                     ; 3826
     push di                                     ; 3827
     push word [byte bp+0x6]                     ; 3828
-    call far COMPET_443C                        ; 382B
+    call far PlayerName                         ; 382B
     push strict byte 0x12                       ; 3830
     push strict byte 0x45                       ; 3832
     mov di, WorkPage                            ; 3834
@@ -5981,7 +6034,7 @@ FINANCE_37E9:
     push word [byte bp-0x8]                     ; 3847
     push strict byte 0xC                        ; 384A
     push strict byte 0x4C                       ; 384C
-    call far COMPET_0F7E                        ; 384E
+    call far DrawMoney                          ; 384E
     les di, [WorkPage]                          ; 3853
     push es                                     ; 3857
     push di                                     ; 3858
@@ -6016,12 +6069,12 @@ FINANCE_38A0:
     mov al, byte [LastKey]                      ; 38A3
     cmp al, 0xD                                 ; 38A6
     jne short FINANCE_38B9                      ; 38A8
-    cmp byte [g_9A2A], 0x0                      ; 38AA
+    cmp byte [OtherPlayerView], 0x0             ; 38AA
     mov al, 0x0                                 ; 38AF
     jne short FINANCE_38B4                      ; 38B1
     inc ax                                      ; 38B3
 FINANCE_38B4:
-    mov byte [g_9A2A], al                       ; 38B4
+    mov byte [OtherPlayerView], al              ; 38B4
     jmp short FINANCE_38ED                      ; 38B7
 FINANCE_38B9:
     cmp al, 0x59                                ; 38B9
@@ -6040,7 +6093,7 @@ FINANCE_38D1:
     cmp byte [byte bp-0x2], 0x0                 ; 38D1
     je short FINANCE_38ED                       ; 38D5
     push word [byte bp-0xA]                     ; 38D7
-    call far COMPET_3615                        ; 38DA
+    call far IsOverdrawn                        ; 38DA
     push ax                                     ; 38DF
     mov di, FINANCE_36CE                        ; 38E0
     push cs                                     ; 38E3
@@ -6076,11 +6129,11 @@ FINANCE_3913:
     push word [byte bp-0xA]                     ; 392A
     mov di, word [byte bp+0x4]                  ; 392D
     push word [ss:byte di-0x6]                  ; 3930
-    call far COMPET_6388                        ; 3934
+    call far CheckRecords                       ; 3934
     push word [byte bp+0x6]                     ; 3939
     mov di, word [byte bp+0x4]                  ; 393C
     push di                                     ; 393F
-    call near FINANCE_3576                      ; 3940
+    call near MovePlayer                        ; 3940
     push word [byte bp+0x6]                     ; 3943
     mov di, word [byte bp+0x4]                  ; 3946
     imul ax, word [ss:byte di-0x8], strict byte 0x3E; 3949
@@ -6089,7 +6142,7 @@ FINANCE_3913:
     add di, strict word 0xFFC2                  ; 3954
     push es                                     ; 3958
     push di                                     ; 3959
-    call far COMPET_5BAF                        ; 395A
+    call far SquadSlot                          ; 395A
     or ax, ax                                   ; 395F
     je short FINANCE_399B                       ; 3961
     push word [byte bp+0x6]                     ; 3963
@@ -6100,7 +6153,7 @@ FINANCE_3913:
     add di, strict word 0xFFC2                  ; 3974
     push es                                     ; 3978
     push di                                     ; 3979
-    call far COMPET_5BAF                        ; 397A
+    call far SquadSlot                          ; 397A
     shl ax, 0x1                                 ; 397F
     RR mov, dx, ax                              ; 3981
     mov di, word [byte bp+0x4]                  ; 3983
@@ -6119,7 +6172,7 @@ FINANCE_399B:
     add di, strict word 0x30                    ; 39A8
     push es                                     ; 39AC
     push di                                     ; 39AD
-    call far COMPET_5BAF                        ; 39AE
+    call far SquadSlot                          ; 39AE
     shl ax, 0x1                                 ; 39B3
     RR mov, dx, ax                              ; 39B5
     imul ax, word [byte bp-0xA], strict byte 0x28; 39B7
@@ -6127,7 +6180,7 @@ FINANCE_399B:
     RR add, di, ax                              ; 39BF
     RR add, di, dx                              ; 39C1
     xor ax, ax                                  ; 39C3
-    mov word [es:byte di+TGameState.Unknown09+37], ax; 39C5
+    mov word [es:byte di+TGameState.Unknown21+13], ax; 39C5
 FINANCE_39C9:
     mov di, word [byte bp+0x4]                  ; 39C9
     imul ax, word [ss:byte di-0x8], strict byte 0x3E; 39CC
@@ -6139,8 +6192,8 @@ FINANCE_39C9:
     imul ax, word [byte bp-0xA], strict byte 0x5E; 39E1
     les di, [Managers]                          ; 39E5
     RR add, di, ax                              ; 39E9
-    add word [es:byte di+TManager.Money+40-TManager_size], cx; 39EB
-    adc word [es:byte di+TManager.Money+42-TManager_size], bx; 39EF
+    add word [es:byte di+TManager.PlayersSold-TManager_size], cx; 39EB
+    adc word [es:byte di+TManager.PlayersSold+2-TManager_size], bx; 39EF
     mov cx, word [byte bp-0x8]                  ; 39F3
     mov bx, word [byte bp-0x6]                  ; 39F6
     imul ax, word [byte bp-0xA], strict word 0x233A; 39F9
@@ -6155,15 +6208,15 @@ FINANCE_3A19:
     leave                                       ; 3A19
     ret 0x4                                     ; 3A1A
 
-FINANCE_3A1D:
+SellListed:
     enter 0x16, 0                               ; 3A1D
-    cmp word [g_D686], strict byte 0x0          ; 3A21
+    cmp word [TransferCount], strict byte 0x0   ; 3A21
     jne short FINANCE_3A2B                      ; 3A26
     jmp near FINANCE_3B5E                       ; 3A28
 FINANCE_3A2B:
     xor ax, ax                                  ; 3A2B
     mov word [byte bp-0xE], ax                  ; 3A2D
-    mov ax, word [g_D686]                       ; 3A30
+    mov ax, word [TransferCount]                ; 3A30
     mov word [byte bp-0x12], ax                 ; 3A33
     mov ax, 0x1                                 ; 3A36
     cmp ax, word [byte bp-0x12]                 ; 3A39
@@ -6179,14 +6232,14 @@ FINANCE_3A49:
     mov word [byte bp-0xC], ax                  ; 3A4B
     mov di, word [byte bp-0x4]                  ; 3A4E
     shl di, 0x1                                 ; 3A51
-    mov ax, word [word di+g_D1DC-2]             ; 3A53
+    mov ax, word [word di+TransferList-2]       ; 3A53
     shl ax, 0x3                                 ; 3A57
     les di, [Players]                           ; 3A5A
     RR add, di, ax                              ; 3A5E
     mov al, byte [es:di]                        ; 3A60
     xor ah, ah                                  ; 3A63
     push ax                                     ; 3A65
-    call far COMPET_0DDA                        ; 3A66
+    call far IsManaged                          ; 3A66
     mov byte [byte bp-0xF], al                  ; 3A6B
     cmp byte [byte bp-0xF], 0x0                 ; 3A6E
     je short FINANCE_3A7B                       ; 3A72
@@ -6201,14 +6254,14 @@ FINANCE_3A7B:
 FINANCE_3A88:
     cbw                                         ; 3A88
     RR mov, di, ax                              ; 3A89
-    mov al, byte [word di+g_0378]               ; 3A8B
+    mov al, byte [word di+BuyerTries]           ; 3A8B
     xor ah, ah                                  ; 3A8F
     mov word [byte bp-0xA], ax                  ; 3A91
 FINANCE_3A94:
     mov di, word [byte bp-0x4]                  ; 3A94
     shl di, 0x1                                 ; 3A97
-    push word [word di+g_D1DC-2]                ; 3A99
-    call near FINANCE_2BA1                      ; 3A9D
+    push word [word di+TransferList-2]          ; 3A99
+    call near FindBuyer                         ; 3A9D
     mov word [byte bp-0x6], ax                  ; 3AA0
     inc word [byte bp-0xC]                      ; 3AA3
     cmp word [byte bp-0x6], strict byte 0x0     ; 3AA6
@@ -6223,17 +6276,17 @@ FINANCE_3AB4:
     je short FINANCE_3ACF                       ; 3ABE
     mov di, word [byte bp-0x4]                  ; 3AC0
     shl di, 0x1                                 ; 3AC3
-    push word [word di+g_D1DC-2]                ; 3AC5
+    push word [word di+TransferList-2]          ; 3AC5
     push bp                                     ; 3AC9
-    call near FINANCE_36EA                      ; 3ACA
+    call near AskOffer                          ; 3ACA
     jmp short FINANCE_3B32                      ; 3ACD
 FINANCE_3ACF:
     mov di, word [byte bp-0x4]                  ; 3ACF
     shl di, 0x1                                 ; 3AD2
-    push word [word di+g_D1DC-2]                ; 3AD4
+    push word [word di+TransferList-2]          ; 3AD4
     mov di, word [byte bp-0x4]                  ; 3AD8
     shl di, 0x1                                 ; 3ADB
-    mov ax, word [word di+g_D1DC-2]             ; 3ADD
+    mov ax, word [word di+TransferList-2]       ; 3ADD
     shl ax, 0x3                                 ; 3AE1
     les di, [Players]                           ; 3AE4
     RR add, di, ax                              ; 3AE8
@@ -6243,21 +6296,21 @@ FINANCE_3ACF:
     push strict byte 0x0                        ; 3AF0
     push strict byte 0x0                        ; 3AF2
     push strict byte 0x0                        ; 3AF4
-    call far COMPET_6388                        ; 3AF6
+    call far CheckRecords                       ; 3AF6
     mov di, word [byte bp-0x4]                  ; 3AFB
     shl di, 0x1                                 ; 3AFE
-    push word [word di+g_D1DC-2]                ; 3B00
+    push word [word di+TransferList-2]          ; 3B00
     push bp                                     ; 3B04
-    call near FINANCE_3576                      ; 3B05
+    call near MovePlayer                        ; 3B05
     mov di, word [byte bp-0x4]                  ; 3B08
     shl di, 0x1                                 ; 3B0B
-    push word [word di+g_D1DC-2]                ; 3B0D
+    push word [word di+TransferList-2]          ; 3B0D
     push word [byte bp-0x8]                     ; 3B11
     push cs                                     ; 3B14
-    call near FINANCE_2DC6                      ; 3B15
+    call near RemovePlayer                      ; 3B15
     mov di, word [byte bp-0x4]                  ; 3B18
     shl di, 0x1                                 ; 3B1B
-    mov ax, word [word di+g_D1DC-2]             ; 3B1D
+    mov ax, word [word di+TransferList-2]       ; 3B1D
     shl ax, 0x3                                 ; 3B21
     les di, [Players]                           ; 3B24
     RR add, di, ax                              ; 3B28
@@ -6288,7 +6341,7 @@ FINANCE_3B5E:
 FINANCE_3B60:
     db 0x0A,'Not enough'  ; 3B60
 
-FINANCE_3B6B:
+OfferTrialContract:
     enter 0x10C, 0                              ; 3B6B
     mov ax, word [byte bp+0x6]                  ; 3B6F
     shl ax, 0x3                                 ; 3B72
@@ -6304,16 +6357,16 @@ FINANCE_3B6B:
     mov byte [byte bp-0x1], 0x0                 ; 3B91
     mov byte [es:byte di+TPlayerRecord.ContractStatus], 0x1; 3B95
     les di, [byte bp-0x8]                       ; 3B9A
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 3B9D
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 3B9D
     les di, [byte bp-0xC]                       ; 3BA1
-    mov byte [es:byte di+TPlayerRecord.Unknown09], al; 3BA4
+    mov byte [es:byte di+TPlayerRecord.Wage], al; 3BA4
     push word [byte bp+0x6]                     ; 3BA8
-    call far COMPET_4937                        ; 3BAB
+    call far SkillGuess                         ; 3BAB
     mov byte [byte bp-0x3], al                  ; 3BB0
     les di, [byte bp-0xC]                       ; 3BB3
-    mov byte [es:byte di+TPlayerRecord.Unknown09], 0x14; 3BB6
+    mov byte [es:byte di+TPlayerRecord.Wage], 0x14; 3BB6
     les di, [byte bp-0x8]                       ; 3BBB
-    mov al, byte [es:byte di+TPlayer.Unknown04] ; 3BBE
+    mov al, byte [es:byte di+TPlayer.Skill]     ; 3BBE
     mov byte [byte bp-0x2], al                  ; 3BC2
     mov di, Screen_145E                         ; 3BC5
     push ds                                     ; 3BC8
@@ -6324,7 +6377,7 @@ FINANCE_3B6B:
     call far DrawScreen                         ; 3BCF
 FINANCE_3BD4:
     push word [byte bp+0x6]                     ; 3BD4
-    call far MATCH_95B3                         ; 3BD7
+    call far DrawPlayerPanel                    ; 3BD7
     mov di, Screen_2FA4                         ; 3BDC
     push ds                                     ; 3BDF
     push di                                     ; 3BE0
@@ -6340,13 +6393,13 @@ FINANCE_3BD4:
     mov al, byte [es:byte di+TPlayer.Position]  ; 3BFA
     xor ah, ah                                  ; 3BFE
     push ax                                     ; 3C00
-    call far COMPET_718B                        ; 3C01
+    call far NameColour                         ; 3C01
     push ax                                     ; 3C06
     lea di, [word bp+0xFEF4]                    ; 3C07
     push ss                                     ; 3C0B
     push di                                     ; 3C0C
     push word [byte bp+0x6]                     ; 3C0D
-    call far COMPET_443C                        ; 3C10
+    call far PlayerName                         ; 3C10
     push strict byte 0x6                        ; 3C15
     push strict byte 0x3B                       ; 3C17
     mov di, WorkPage                            ; 3C19
@@ -6360,7 +6413,7 @@ FINANCE_3BD4:
     mov al, byte [byte bp-0x2]                  ; 3C2B
     xor ah, ah                                  ; 3C2E
     push ax                                     ; 3C30
-    call far COMPET_479C                        ; 3C31
+    call far WageOf                             ; 3C31
     push dx                                     ; 3C36
     push ax                                     ; 3C37
     call far NumberString                       ; 3C38
@@ -6395,12 +6448,12 @@ FINANCE_3C7C:
 FINANCE_3C8A:
     cmp byte [LastKey], 0xD                     ; 3C8A
     jne short FINANCE_3C9E                      ; 3C8F
-    cmp byte [g_9A2A], 0x0                      ; 3C91
+    cmp byte [OtherPlayerView], 0x0             ; 3C91
     mov al, 0x0                                 ; 3C96
     jne short FINANCE_3C9B                      ; 3C98
     inc ax                                      ; 3C9A
 FINANCE_3C9B:
-    mov byte [g_9A2A], al                       ; 3C9B
+    mov byte [OtherPlayerView], al              ; 3C9B
 FINANCE_3C9E:
     lea di, [byte bp-0x2]                       ; 3C9E
     push ss                                     ; 3CA1
@@ -6443,7 +6496,7 @@ FINANCE_3CD2:
     call far ReadKey                            ; 3CF0
     mov al, byte [byte bp-0x2]                  ; 3CF5
     les di, [byte bp-0xC]                       ; 3CF8
-    mov byte [es:byte di+TPlayerRecord.Unknown09], al; 3CFB
+    mov byte [es:byte di+TPlayerRecord.Wage], al; 3CFB
     mov byte [byte bp-0x1], 0x1                 ; 3CFF
 FINANCE_3D03:
     mov al, byte [byte bp-0x1]                  ; 3D03

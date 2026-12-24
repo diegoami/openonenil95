@@ -9,18 +9,18 @@ from unicorn import x86_const as X
 
 
 ESCAPE = 1
-MOST_KEYS, MOST_POLLS = 400, 20000      # a program that asks for more is lost
+MOST_KEYS, MOST_POLLS = 1200, 20000     # a program that asks for more is lost
 
 
 class Devices:
     """keys: [(polls before it is there, code)], then Escape for ever. files: {name: contents}.
     faults: {DOS function: error code}. printer: status in AH of INT 17h/2. short: bytes missing from each
-    write. break_at: this write and all later ones fail."""
+    write. break_at: this write and all later ones fail. end: stop the program when the keys are used up."""
 
-    def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0):
+    def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False):
         self.keys, self.files, self.faults = list(keys), dict(files or {}), dict(faults or {})
         self.printer, self.step, self.short, self.break_at = printer, step, short, break_at
-        self.written = 0
+        self.written, self.end = 0, end
         self.log, self.open, self.polls, self.taken = [], {}, 0, 0
         self.wait = self.keys[0][0] if self.keys else 0
         self.lost = False
@@ -44,6 +44,10 @@ class Devices:
 
     def read_key(self, m, page, last_key):
         self.taken += 1
+        if self.end and not self.keys:
+            self.log.append(("end", self.display(m, page)))
+            m.stop()
+            return
         code = self.keys.pop(0)[1] if self.keys else ESCAPE
         self.wait = self.keys[0][0] if self.keys else 0
         self.log.append(("key", code, self.display(m, page)))

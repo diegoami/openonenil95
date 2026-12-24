@@ -4,92 +4,93 @@
 # base: bytes by which indexed code addresses the item below its start (its lower bound times its strides).
 # "extent to the next item" is an inference; so is the lower bound that goes with it. Unnamed items are g_OFFSET.
 0000	raw_0000	raw[2]	95-direct	0	no reference found
-0002	g_0002	array[0..1] of byte	95-direct	0	indexed at 0005:097C; extent to the next item
+0002	LastClubPage	array[0..1] of byte	95-direct	0	first line of the last page, without and with foreign clubs, 0005:097C; extent to the next item
 0004	SaleWords	array[0..1] of string[6]	95-direct	0	text and stride
-0012	g_0012	array[0..1] of byte	95-direct	0	indexed at 0005:0CDB; extent to the next item
+0012	SaleColours	array[0..1] of byte	95-direct	0	by TTransfer.Kind, 0005:0CDB; extent to the next item
 0014	FromToWords	array[0..1] of string[4]	95-direct	0	text and stride
-001E	g_001E	array[0..1] of byte	95-direct	0	indexed at 0005:0F21; extent to the next item
-0020	g_0020	byte	95-direct	0	byte access at 0005:10F6
+001E	PercentColumns	array[0..1] of byte	95-direct	0	goalkeeper last, 0005:0F21; extent to the next item
+0020	SwitchLine	byte	95-direct	0	line of the Game configuration menu, 0005:10F6
 0021	pad_0021	raw[1]	95-direct	0	alignment
-0022	g_0022	array[1..6] of byte	95-direct	1	size and stride in the code
-0028	g_0028	byte	95-direct	0	byte access at 0005:158C
+0022	SwitchRows	array[1..6] of byte	95-direct	1	rows of its lines, 0005:10FD
+0028	ArchiveLine	byte	95-direct	0	line of the stored season menu, 0005:158C
 0029	pad_0029	raw[1]	95-direct	0	alignment
-002A	g_002A	array[1..7] of byte	95-direct	1	size and stride in the code
+002A	ArchiveRows	array[1..7] of byte	95-direct	1	rows of its lines, 0005:1590
 0031	pad_0031	raw[1]	95-direct	0	alignment
 0032	CupStageNames	array[1..10] of string[13]	95-direct	14	text and stride
-00BE	g_00BE	array[1..10] of byte	95-direct	1	indexed at 0005:16F5; extent to the next item
-00C8	g_00C8	array[1..10] of byte	95-direct	1	indexed at 0005:1703; extent to the next item
-00D2	g_00D2	array[1..8] of byte	95-direct	1	indexed at 0005:189B; extent to the next item
-00DA	g_00DA	array[0..1] of byte	95-direct	0	indexed at 0005:18A8; extent to the next item
-00DC	g_00DC	array[1..4] of byte	95-direct	1	indexed at 0005:1938; extent to the next item
-00E0	g_00E0	byte	95-direct	0	byte access at 0005:1BDE
+00BE	CupStages	array[1..10] of byte	95-direct	1	index of CupStageNames by round, 0005:16F5; extent to the next item
+00C8	CupStages6	array[1..10] of byte	95-direct	1	the same for competition 6, 0005:1703; extent to the next item
+00D2	CupRows	array[1..8] of byte	95-direct	1	rows of the season history by competition, 0005:18A2; extent to the next item
+00DA	FinalistColumns	array[0..1] of byte	95-direct	0	runner-up and winner, 0005:18AD; extent to the next item
+00DC	TopThreeColumns	array[1..4] of byte	95-direct	1	0005:193C; extent to the next item
+00E0	MenuLine	byte	95-direct	0	line of the main menu, 0005:1BDE
 00E1	pad_00E1	raw[1]	95-direct	0	alignment
-00E2	g_00E2	byte	95-direct	0	byte access at 0005:02FB
+00E2	FixtureStart	byte	95-direct	0	first week of the fixture list, 0005:02FB
 00E3	pad_00E3	raw[1]	95-direct	0	alignment
 00E4	StaffScopeNames	array[0..2] of string[8]	95-direct	0	text and stride
 00FF	pad_00FF	raw[1]	95-direct	0	alignment
-0100	g_0100	array[5..12] of longint	95-direct	20	size and stride in the code
-0120	g_0120	array[1..2] of byte	95-direct	1	indexed at 01EE:07F2; extent to the next item
-0122	g_0122	array[0..1] of byte	95-direct	0	indexed at 01EE:1699; extent to the next item
-0124	g_0124	array[0..1] of byte	95-direct	0	indexed at 01EE:167F; extent to the next item
-0126	g_0126	array[1..38] of byte	95-direct	1	indexed at 01EE:1641; extent to the next item
-014C	g_014C	array[1..38] of byte	95-direct	1	indexed at 01EE:1827; extent to the next item
-0172	g_0172	array[1..38] of byte	95-direct	1	indexed at 01EE:183E; extent to the next item
-0198	g_0198	array[1..38] of byte	95-direct	1	indexed at 01EE:164E; extent to the next item
-01BE	g_01BE	array[1..37] of byte	95-direct	1	indexed at 01EE:17F4; extent to the next item
-01E3	g_01E3	byte	95-direct	0	byte access at 01EE:110F
-01E4	g_01E4	array[1..4] of byte	95-direct	1	indexed at 01EE:110F; extent to the next item
-01E8	g_01E8	word	95-direct	0	access at 01EE:12E0
-01EA	g_01EA	word	95-direct	0	access at 01EE:12D8
-01EC	g_01EC	array[1..9] of longint	95-direct	4	size and stride in the code
-0210	g_0210	array[1..2] of byte	95-direct	1	indexed at 01EE:146C; extent to the next item
-0212	g_0212	array[0..1] of byte	95-direct	0	indexed at 01EE:2029; extent to the next item
-0214	g_0214	array[0..5] of byte	95-direct	0	indexed at 01EE:2057; extent to the next item
-021A	g_021A	array[0..7] of byte	95-direct	0	indexed at 01EE:2376; extent to the next item
-0222	g_0222	array[1..16] of byte	95-direct	1	indexed at 01EE:2631; extent to the next item
-0232	g_0232	set	95-direct	0	size and stride in the code
-0252	g_0252	set	95-direct	0	size and stride in the code
-0272	g_0272	array[0..4] of word	95-direct	0	size and stride in the code
-027C	g_027C	word	95-direct	0	word access at 01EE:338F
-027E	g_027E	byte	95-direct	0	byte access at 01EE:2F99
-027F	g_027F	byte	95-direct	0	byte access at 01EE:2F67
-0280	g_0280	array[1..3] of word	95-direct	2	size and stride in the code
+0100	OfferSteps	array[5..12] of longint	95-direct	20	by key code, 01EE:0C6A
+0120	OtherManager	array[1..2] of byte	95-direct	1	2 for 1 and 1 for 2, 01EE:07D7; extent to the next item
+0122	ScoutMarks	array[0..1] of byte	95-direct	0	a cross and a tick, 01EE:1693; extent to the next item
+0124	ScoutColours	array[0..1] of byte	95-direct	0	01EE:1682; extent to the next item
+0126	ScoutRows	array[1..38] of byte	95-direct	1	by line of the scout screen, 01EE:1650; extent to the next item
+014C	ScoutLeft	array[1..38] of byte	95-direct	1	line to the left, 01EE:1826; extent to the next item
+0172	ScoutRight	array[1..38] of byte	95-direct	1	line to the right, 01EE:183A; extent to the next item
+0198	ScoutColumns	array[1..38] of byte	95-direct	1	01EE:1656; extent to the next item
+01BE	ScoutWidths	array[1..37] of byte	95-direct	1	01EE:17EE; extent to the next item
+01E3	ScoutLine	byte	95-direct	0	line of the scout screen, then of the list, 01EE:15EB
+01E4	AgeLimits	array[1..8] of byte	95-direct	1	01EE:10FE
+01EC	PriceLimits	array[1..9] of longint	95-direct	4	01EE:12B5
+0210	ManagerBeside	array[1..2] of byte	95-direct	1	01EE:146C; extent to the next item
+0212	MoveRows	array[0..1] of byte	95-direct	0	01EE:2013; extent to the next item
+0214	MoveColumns	array[0..5] of byte	95-direct	0	by division, 01EE:202E; extent to the next item
+021A	SupportBase	array[0..7] of byte	95-direct	0	by division, 01EE:2380; extent to the next item
+0222	RatingSteps	array[1..16] of byte	95-direct	1	01EE:2624; extent to the next item
+0232	RaisedPlaces	set	95-direct	0	a set of places in ClubOrder, 01EE:267B
+0252	LoweredPlaces	set	95-direct	0	a set of places in ClubOrder, 01EE:26A6
+0272	FirstStaff	array[0..4] of word	95-direct	0	by kind, 01EE:2E72
+027C	StaffTop	word	95-direct	0	01EE:3388
+027E	StaffLine	byte	95-direct	0	01EE:33E5
+027F	StaffKind	byte	95-direct	0	1 assistant, 2 physio, 3 scout, 01EE:2F72
+0280	StaffBefore	array[1..3] of word	95-direct	2	number before the first of a kind, 01EE:2F98
 0286	StaffGroupTitles	array[1..3] of string[12]	95-direct	13	text and stride
 02AD	pad_02AD	raw[1]	95-direct	0	alignment
-02AE	g_02AE	array[1..8] of byte	95-direct	1	indexed at 01EE:37CE; extent to the next item
-02B6	g_02B6	array[1..6] of byte	95-direct	1	indexed at 01EE:3F7C; extent to the next item
-02BC	g_02BC	array[0..1] of byte	95-direct	0	indexed at 01EE:47FE; extent to the next item
-02BE	g_02BE	array[1..12] of byte	95-direct	1	indexed at 01EE:49B7; extent to the next item
-02CA	g_02CA	array[1..10] of byte	95-direct	1	indexed at 01EE:4917; extent to the next item
-02D4	g_02D4	array[0..1] of byte	95-direct	0	indexed at 01EE:4937; extent to the next item
-02D6	g_02D6	byte	95-direct	0	byte access at 06E4:0BAF
+02AE	StaffSwapPlaces	array[1..4] of byte	95-direct	1	before sixteen clubs whose staff may change, 01EE:37BF
+02B2	FirstEuropeanCups	array[17..20] of byte	95-direct	17	by place in ClubOrder at the start of a game, 01EE:3D1D
+02B6	DivisionFirst	array[1..6] of byte	95-direct	1	first line of a division in Entrants, 01EE:3F78; extent to the next item
+02BC	GroupTableRows	array[0..1] of byte	95-direct	0	01EE:47F6; extent to the next item
+02BE	CupPageWeeks	array[1..12] of byte	95-direct	1	first week a page of the cup results is there, 01EE:49B7; extent to the next item
+02CA	CupPageCups	array[1..10] of byte	95-direct	1	01EE:491B; extent to the next item
+02D4	FirstRoundWeeks	array[0..1] of byte	95-direct	0	cups 3 and 4, 01EE:4935; extent to the next item
+02D6	DrawingCup	byte	95-direct	0	1 while a cup draw is shown, 06E4:0BAF
 02D7	pad_02D7	raw[1]	95-direct	0	alignment
-02D8	g_02D8	array[1..4] of byte	95-direct	1	indexed at 06E4:28B4; extent to the next item
-02DC	g_02DC	array[0..5] of byte	95-direct	0	indexed at 06E4:01FF; extent to the next item
-02E2	g_02E2	array[0..5] of byte	95-direct	0	indexed at 06E4:035F; extent to the next item
-02E8	g_02E8	array[0..5] of byte	95-direct	0	indexed at 06E4:0319; extent to the next item
-02EE	g_02EE	array[0..4, 1..3] of byte	95-direct	1	size and stride in the code
+02D8	DivisionStarts	array[1..4] of byte	95-direct	1	place before the last three of a division, 06E4:28B6; extent to the next item
+02DC	StaffRates	array[0..5] of byte	95-direct	0	by TStaff.Kind, 06E4:01F3; extent to the next item
+02E2	RadioChances	array[0..5] of byte	95-direct	0	one in so many by division, 06E4:0361; extent to the next item
+02E8	TVChances	array[0..5] of byte	95-direct	0	one in so many by division, 06E4:031B; extent to the next item
+02EE	LeaguePrizes	array[0..4, 1..3] of byte	95-direct	1	thousands by division and place, 06E4:0560
 02FD	pad_02FD	raw[1]	95-direct	0	alignment
-02FE	g_02FE	array[0..41] of byte	95-direct	0	indexed at 06E4:05FE; extent to the next item
-0328	g_0328	array[1..32] of byte	95-direct	1	indexed at 06E4:12DA; extent to the next item
-0348	g_0348	byte	95-direct	0	byte access at 06E4:195C
-0349	raw_0349	raw[1]	95-direct	0	no reference found
-034A	g_034A	byte	95-direct	0	byte access at 06E4:199C
-034B	g_034B	byte	95-direct	0	byte access at 06E4:19C6
-034C	raw_034C	raw[2]	95-direct	0	no reference found
-034E	g_034E	byte	95-direct	0	byte access at 06E4:1962
-034F	g_034F	byte	95-direct	0	byte access at 06E4:1982
-0350	raw_0350	raw[4]	95-direct	0	no reference found
-0354	g_0354	array[0..1] of byte	95-direct	0	indexed at 06E4:1A10; extent to the next item
-0356	g_0356	array[0..1] of byte	95-direct	0	indexed at 06E4:1F79; extent to the next item
-0358	g_0358	array[0..1] of byte	95-direct	0	indexed at 06E4:203C; extent to the next item
-035A	g_035A	array[0..5] of byte	95-direct	0	indexed at 06E4:248B; extent to the next item
-0360	g_0360	array[0..1] of byte	95-direct	0	indexed at 06E4:281A; extent to the next item
-0362	g_0362	array[0..13] of byte	95-direct	0	indexed at 06E4:2B89; extent to the next item
-0370	g_0370	array[0..7] of byte	95-direct	0	indexed at 06E4:2DAE; extent to the next item
-0378	g_0378	array[0..1] of byte	95-direct	0	indexed at 06E4:3A8B; extent to the next item
-037A	g_037A	array[1..4] of byte	95-direct	1	indexed at 06E4:364B; extent to the next item
-037E	g_037E	byte	95-direct	0	byte access at 01EE:1013
+02FE	SponsorRates	array[0..5] of byte	95-direct	0	thousands by division, 06E4:0608; ends at the next table
+0304	NextCupWeeks	array[8..46] of byte	95-direct	8	the week of a cup's next round by week, 06E4:1071
+032B	pad_032B	raw[1]	95-direct	0	alignment
+032C	GroupRounds	array[1..4, 1..4] of byte	95-direct	5	round of a group game by home and away place, 06E4:12F6
+033C	Cup3Weeks	array[1..5] of byte	95-direct	1	addressed at 06E4:18B4 and by round
+0341	pad_0341	raw[1]	95-direct	0	alignment
+0342	Cup4Weeks	array[1..5] of byte	95-direct	1	addressed at 06E4:18C7 and by round
+0347	pad_0347	raw[1]	95-direct	0	alignment
+0348	CupListRows	array[1..5] of byte	95-direct	1	by round, 06E4:190D; single elements at 06E4:1943-1AEA
+034D	pad_034D	raw[1]	95-direct	0	alignment
+034E	CupListColumns	array[1..5] of byte	95-direct	1	by round, 06E4:1917
+0353	pad_0353	raw[1]	95-direct	0	alignment
+0354	GroupRows	array[0..1] of byte	95-direct	0	row above each group, 06E4:1A0B; extent to the next item
+0356	CupColumns	array[0..1] of byte	95-direct	0	lost finals and wins, 06E4:1F6A; extent to the next item
+0358	StreakColumns	array[0..1] of byte	95-direct	0	most and now, 06E4:2021; extent to the next item
+035A	DivisionTops	array[0..5] of byte	95-direct	0	first place of a division, 06E4:2481; extent to the next item
+0360	PlaceShifts	array[0..1] of byte	95-direct	0	down or up by three, 06E4:2818; extent to the next item
+0362	PositionNeeds	array[0..13] of byte	95-direct	0	players wanted by position, 06E4:2B8E; extent to the next item
+0370	KeeperNeeds	array[0..7] of byte	95-direct	0	by division, 06E4:2DB0; extent to the next item
+0378	BuyerTries	array[0..1] of byte	95-direct	0	after and before week 5, 06E4:3A8A; extent to the next item
+037A	OfferFactors	array[1..4] of byte	95-direct	1	tenths of the price, 06E4:363F; extent to the next item
+037E	SkillsLine	byte	95-direct	0	line of the skills screen, 01EE:1006
 037F	pad_037F	raw[1]	95-direct	0	alignment
 0380	g_0380	word	95-direct	0	word access at 0AB5:06DA
 0382	CommentaryTexts	array[0..67] of string[20]	95-direct	0	text and stride
@@ -210,7 +211,7 @@
 0D72	g_0D72	array[0..1] of byte	95-direct	0	indexed at 1994:122A; extent to the next item
 0D74	g_0D74	array[0..1] of byte	95-direct	0	indexed at 1994:179D
 0D76	g_0D76	array[1..13] of word	95-direct	2	indexed by Position at 1994:1B31; extent to the next item
-0D90	g_0D90	byte	95-direct	0	byte access at 0005:087C
+0D90	ClubView	byte	95-direct	0	1..3, stepped at 1B51:3068
 0D91	g_0D91	byte	95-direct	0	byte access at 0AB5:8A12
 0D92	g_0D92	array[14..20] of byte	95-direct	14	indexed by squad slot at 1B51:56E1 and 6A26; extent to the next item
 0D99	pad_0D99	raw[1]	95-direct	0	alignment
@@ -491,7 +492,7 @@
 8323	pad_8323	raw[1]	95-direct	0	alignment
 8324	Screen_8324	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 8605	pad_8605	raw[1]	95-direct	0	alignment
-8606	g_8606	byte	95-direct	0	byte access at 0005:081F
+8606	ArchiveOpen	byte	95-direct	0	1 while a stored season is shown, 0005:154E
 8607	pad_8607	raw[1]	95-direct	0	alignment
 8608	TacticsWords	array[1..8, 0..1] of string[15]	95-direct	32	text and stride
 8708	PositionColours	array[0..13] of byte	95-direct	0	colour of a player name by Position, 1994:0688
@@ -512,19 +513,19 @@
 957E	g_957E	array[0..13, 1..22] of byte	95-direct	1	size and stride in the code
 96B2	g_96B2	array[0..16, 1..22] of byte	95-direct	1	size and stride in the code
 9828	g_9828	array[0..256] of word	95-direct	0	size and stride in the code
-9A2A	g_9A2A	byte	95-direct	0	byte access at 01EE:0BCB
+9A2A	OtherPlayerView	byte	95-direct	0	switches the player panel, 1 or 0
 9A2B	pad_9A2B	raw[1]	95-direct	0	alignment
 9A2C	NationNames	array[0..128] of string[15]	95-direct	0	text and stride
-A23C	g_A23C	array[0..7] of byte	95-direct	0	indexed at 0005:18D1; extent to the next item
+A23C	DivisionColours	array[0..7] of byte	95-direct	0	0005:18CF; extent to the next item
 A244	VenueNames	array[0..2] of string[7]	95-direct	0	text and stride
-A25C	g_A25C	array[1..6] of byte	95-direct	1	indexed at 06E4:1304; extent to the next item
-A262	g_A262	array[0..7] of byte	95-direct	0	indexed at 01EE:06DF; extent to the next item
+A25C	GroupWeeks	array[1..6] of byte	95-direct	1	by round, 06E4:131C; extent to the next item
+A262	SquadLimits	array[0..7] of byte	95-direct	0	by division, 06E4:2C01; extent to the next item
 A26A	g_A26A	array[0..59] of byte	95-direct	0	indexed at 0005:0445; extent to the next item
 A2A6	g_A2A6	byte	95-direct	0	byte access at 231A:0633
 A2A7	g_A2A7	byte	95-direct	0	byte access at 231A:06A0
 A2A8	raw_A2A8	raw[34]	95-direct	0	no reference found
 A2CA	YesNoKeys	set	95-direct	0	keys Escape, N, n, Y and y accepted at 231A:0740
-A2EA	g_A2EA	array[0..1] of byte	95-direct	0	indexed at 0005:10A1; extent to the next item
+A2EA	SwitchMarks	array[0..1] of byte	95-direct	0	a cross and a tick, 0005:10A1; extent to the next item
 A2EC	SoundOff	byte	95-direct	0	nonzero skips every speaker write, 231A:0231, 0243, 1994:0103, 015E
 A2ED	pad_A2ED	raw[1]	95-direct	0	alignment
 A2EE	Screen_A2EE	screen	95-direct	0	decoded by 24AC:0000; HANG ON A TICK
@@ -537,7 +538,7 @@ A334	g_A334	byte	95-direct	0	byte access at 24AC:0657
 A335	g_A335	byte	95-direct	0	byte access at 24AC:07A8
 A336	g_A336	byte	95-direct	0	byte access at 24AC:056B
 A337	pad_A337	raw[1]	95-direct	0	alignment
-A338	g_A338	array[0..1] of shortint	95-direct	0	indexed at 01EE:18C5; extent to the next item
+A338	DownUp	array[0..1] of shortint	95-direct	0	to the other line of a pair, 01EE:18C5; extent to the next item
 A33A	g_A33A	word	95-direct	0	word access at 24AC:0395
 A33C	raw_A33C	raw[4]	95-direct	0	no reference found
 A340	ScanCodeChars	array[0..1, 1..86] of byte	95-direct	1	plain and shifted characters by scan code
@@ -626,7 +627,7 @@ CF72	g_CF72	array[1..256] of byte	95-direct	1	size and stride in the code
 D072	g_D072	word	95-direct	0	word access at 0AB5:19A4
 D074	g_D074	byte	95-direct	0	byte access at 0AB5:4E03
 D075	g_D075	byte	95-direct	0	byte access at 0AB5:8591
-D076	g_D076	array[0..13] of byte	95-direct	0	indexed at 06E4:2E52; extent to the next item
+D076	ReserveByPosition	array[0..13] of byte	95-direct	0	slot in a squad, 06E4:2E7E; extent to the next item
 D084	g_D084	byte	95-direct	0	byte access at 0AB5:E443
 D085	pad_D085	raw[1]	95-direct	0	alignment
 D086	g_D086	byte	95-direct	0	byte access at 0AB5:DD40
@@ -678,8 +679,7 @@ D128	g_D128	array[0..1] of byte	95-direct	0	indexed at 0AB5:51D0; extent to the 
 D12A	g_D12A	word	95-direct	0	access at 0AB5:16FC
 D12C	g_D12C	array[1..11] of word	95-direct	2	size and stride in the code
 D142	ManOfTheMatch	word	95-direct	0	player drawn in the MAN OF THE MATCH screen 1B30 at 1994:050B
-D144	g_D144	word	95-direct	0	word access at 0AB5:EABB
-D146	g_D146	word	95-direct	0	word access at 0AB5:0F8C
+D144	MenOfTheMatch	array[1..2] of word	95-direct	2	by manager, 01EE:0092
 D148	g_D148	array[0..1, 1..20] of word	95-direct	2	size and stride in the code
 D198	g_D198	array[0..1, 1..20] of byte	95-direct	1	size and stride in the code
 D1C0	Possession	array[0..1] of word	95-direct	0	the Possession bar of the match statistics, 1994:05E5
@@ -696,12 +696,12 @@ D1D4	g_D1D4	word	95-direct	0	word access at 1B51:3098
 D1D6	g_D1D6	word	95-direct	0	word access at 1B51:309D
 D1D8	g_D1D8	word	95-direct	0	word access at 1B51:30A7
 D1DA	g_D1DA	word	95-direct	0	word access at 01EE:03D9
-D1DC	g_D1DC	array[1..400] of word	95-direct	2	size and stride in the code
-D4FC	g_D4FC	TClubBytes	95-direct	1	size and stride in the code
+D1DC	TransferList	array[1..400] of word	95-direct	2	players offered
+D4FC	Entrants	TClubBytes	95-direct	1	clubs of a cup round, or a copy of ClubOrder
 D5AC	TopScorers	array[0..4, 1..20] of word	95-direct	2	five divisions of twenty words; stride 40
 D674	g_D674	array[0..3, 0..1] of word	95-direct	0	size and stride in the code
 D684	g_D684	word	95-direct	0	word access at 0AB5:95D5
-D686	g_D686	word	95-direct	0	word access at 01EE:01E0
+D686	TransferCount	word	95-direct	0	entries of TransferList
 D688	raw_D688	raw[4]	95-direct	0	no reference found
 D68C	g_D68C	string[80]	95-direct	0	text and stride
 D6DD	Competitive	byte	95-direct	0	0 in the friendly of the test week; then games and goals are not counted, 1994:1880, 1A78
@@ -731,15 +731,15 @@ D7CE	Results	^TResults	95-direct	0	allocated at 2307:0085; the size is also writ
 D7D2	GameState	^TGameState	95-direct	0	allocated at 2307:0092; the size is also written by the save routine 1B51:091D
 D7D6	ClubOrder	TClubBytes	95-direct	1	a permutation of 1..176 in the 95 save
 D886	ClubFormations	TClubBytes	95-direct	1	row of FormationPositions for each club, 1994:0D3E
-D936	g_D936	TClubBytes	95-direct	1	size and stride in the code
+D936	Support	TClubBytes	95-direct	1	by club, 01EE:2394
 D9E6	g_D9E6	TClubBytes	95-direct	1	size and stride in the code
 DA96	g_DA96	array[1..176, 0..2] of byte	95-direct	4	size and stride in the code
-DCA6	g_DCA6	array[1..8] of byte	95-direct	1	size and stride in the code
-DCAE	g_DCAE	array[1..8] of byte	95-direct	1	size and stride in the code
+DCA6	GroupClubs	array[1..8] of byte	95-direct	1	the eight clubs of the group stage, 06E4:126A
+DCAE	GroupOrder	array[1..8] of byte	95-direct	1	places in GroupClubs in table order, 06E4:117C
 DCB6	GroupTables	^TGroupTables	95-direct	0	allocated at 2307:009F; the size is also written by the save routine 1B51:091D
 DCBA	ManagerClubs	array[1..2] of byte	95-direct	1	11 (Manchester Utd) in the 95 save
 DCBC	SeasonRecords	^TSeasonRecords	95-direct	0	allocated at 2307:00AB; the size is also written by the save routine 1B51:091D
-DCC0	ClubForms	^TClubForms	95-direct	0	allocated at 2307:00B8; the size is also written by the save routine 1B51:091D
+DCC0	ClubHistories	^TClubHistories	95-direct	0	allocated at 2307:00B8; the size is also written by the save routine 1B51:091D
 DCC4	Managers	^TManagers	95-direct	0	allocated at 2307:00C5; the size is also written by the save routine 1B51:091D
 DCC8	Staff	^TStaffTable	95-direct	0	allocated at 2307:00D2; the size is also written by the save routine 1B51:091D
 DCCC	StaffNames	^TStaffNames	95-direct	0	allocated at 2307:00DF; the size is also written by the save routine 1B51:091D

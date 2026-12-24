@@ -2,9 +2,9 @@
 
 TPlayer.Club equ 0
 TPlayer.Age equ 1
-TPlayer.Unknown02 equ 2
+TPlayer.PeakAge equ 2
 TPlayer.Unknown03 equ 3
-TPlayer.Unknown04 equ 4
+TPlayer.Skill equ 4
 TPlayer.Unknown05 equ 5
 TPlayer.Position equ 6
 TPlayer.OwnPosition equ 7
@@ -14,10 +14,10 @@ TPlayerRecord.CareerGames equ 0
 TPlayerRecord.CareerGoals equ 2
 TPlayerRecord.SeasonGames equ 4
 TPlayerRecord.SeasonGoals equ 5
-TPlayerRecord.Unknown06 equ 6
-TPlayerRecord.Unknown07 equ 7
+TPlayerRecord.Confidence equ 6
+TPlayerRecord.Fitness equ 7
 TPlayerRecord.Unknown08 equ 8
-TPlayerRecord.Unknown09 equ 9
+TPlayerRecord.Wage equ 9
 TPlayerRecord.Unknown0A equ 10
 TPlayerRecord.Unknown0B equ 11
 TPlayerRecord.ContractWeeks equ 12
@@ -28,20 +28,27 @@ TPlayerRecord_size equ 15
 TClub.Squad equ 0
 TClub.Staff equ 40
 TClub.SquadCount equ 50
-TClub.Unknown33 equ 51
-TClub.Unknown34 equ 52
+TClub.Rank equ 51
+TClub.Rating equ 52
 TClub.Unknown35 equ 53
 TClub.Place equ 54
 TClub.Division equ 55
-TClub.Unknown38 equ 56
+TClub.EuropeanCup equ 56
 TClub.Unknown39 equ 57
-TClub.Unknown3A equ 58
-TClub.Unknown3B equ 59
+TClub.Marked equ 58
+TClub.Feeders equ 59
 TClub_size equ 62
 
-TTableRow.Unknown00 equ 0
-TTableRow.Unknown08 equ 8
-TTableRow.Unknown0A equ 10
+TTableRow.Played equ 0
+TTableRow.Points equ 1
+TTableRow.HomeWins equ 2
+TTableRow.AwayWins equ 3
+TTableRow.HomeDraws equ 4
+TTableRow.AwayDraws equ 5
+TTableRow.HomeLosses equ 6
+TTableRow.AwayLosses equ 7
+TTableRow.GoalsFor equ 8
+TTableRow.GoalsAgainst equ 10
 TTableRow_size equ 12
 
 TFixture.Kind equ 0
@@ -49,13 +56,25 @@ TFixture.Opponent equ 1
 TFixture.Venue equ 2
 TFixture_size equ 3
 
+TManagerTarget.Value equ 0
+TManagerTarget.Weeks equ 1
+TManagerTarget.Week equ 2
+TManagerTarget_size equ 3
+
 TGameState.Week equ 0
-TGameState.Unknown01 equ 1
+TGameState.Season equ 1
 TGameState.Unknown02 equ 2
-TGameState.Unknown03 equ 3
+TGameState.ManagerCount equ 3
 TGameState.ActiveManager equ 4
 TGameState.ManagerStaff equ 5
-TGameState.Unknown09 equ 9
+TGameState.EuroFinalists equ 9
+TGameState.CupFinalists equ 15
+TGameState.ExtraPlaces equ 19
+TGameState.JobOffers equ 25
+TGameState.Targets equ 27
+TGameState.Unknown21 equ 33
+TGameState.FormClubs equ 48
+TGameState.FormGames equ 68
 TGameState.SecondSquad equ 88
 TGameState.ScoutSearch equ 168
 TGameState.WatchMatch equ 242
@@ -63,14 +82,95 @@ TGameState.Options equ 243
 TGameState_size equ 247
 
 TManager.Unknown00 equ 0
-TManager.Money equ 2
+TManager.StaffSalaries equ 4
+TManager.TVCoverage equ 6
+TManager.RadioCoverage equ 10
+TManager.Sponsorship equ 14
+TManager.HandOut equ 18
+TManager.Sundries equ 22
+TManager.Gate equ 26
+TManager.GateShown equ 30
+TManager.PrizeMoney equ 34
+TManager.PrizeMoneyShown equ 38
+TManager.PlayersSold equ 42
+TManager.PlayersSoldShown equ 46
+TManager.PlayersBought equ 50
+TManager.PlayersBoughtShown equ 54
+TManager.Contracts equ 58
+TManager.ContractsShown equ 62
+TManager.Interest equ 66
+TManager.GroundMaintenance equ 70
+TManager.PlayerSalaries equ 74
+TManager.WinBonuses equ 78
+TManager.Funds equ 82
+TManager.TotalIn equ 86
+TManager.TotalOut equ 90
 TManager_size equ 94
 
 TStaff.Club equ 0
-TStaff.Unknown01 equ 1
-TStaff.Unknown02 equ 2
+TStaff.LastClub equ 1
+TStaff.Ability equ 2
 TStaff.Kind equ 3
 TStaff_size equ 4
+
+TRecordGame.Opponent equ 0
+TRecordGame.Division equ 1
+TRecordGame.Score equ 2
+TRecordGame.Unknown03 equ 3
+TRecordGame_size equ 4
+
+TRecordPlayer.Player equ 0
+TRecordPlayer.Count equ 2
+TRecordPlayer.Initial equ 4
+TRecordPlayer.Position equ 5
+TRecordPlayer_size equ 6
+
+TClubHistory.Titles equ 0
+TClubHistory.DomesticCups equ 5
+TClubHistory.EuropeanCups equ 7
+TClubHistory.MostPoints equ 9
+TClubHistory.MostGoals equ 10
+TClubHistory.Wins equ 12
+TClubHistory.Defeats equ 14
+TClubHistory.WithoutWin equ 16
+TClubHistory.WithoutDefeat equ 18
+TClubHistory.RecordWin equ 20
+TClubHistory.RecordDefeat equ 24
+TClubHistory.TopSeason equ 28
+TClubHistory.TopTotal equ 34
+TClubHistory.MostGames equ 40
+TClubHistory_size equ 46
+
+TOwnSeason.Division equ 0
+TOwnSeason.Place equ 1
+TOwnSeason.Club equ 2
+TOwnSeason.CupStages equ 3
+TOwnSeason_size equ 9
+
+TSeasonRecord.Finalists equ 0
+TSeasonRecord.FinalColours equ 12
+TSeasonRecord.TopThree equ 24
+TSeasonRecord.Year equ 39
+TSeasonRecord.Own equ 41
+TSeasonRecord_size equ 59
+
+TWeekLog.Thousands equ 0
+TWeekLog.Rest equ 1
+TWeekLog.Club equ 3
+TWeekLog_size equ 4
+
+TTransfer.Initial equ 0
+TTransfer.Player equ 1
+TTransfer.Kind equ 3
+TTransfer.Club equ 4
+TTransfer.Age equ 5
+TTransfer.Position equ 6
+TTransfer.Price equ 7
+TTransfer.Games equ 11
+TTransfer.Goals equ 13
+TTransfer.Season equ 15
+TTransfer.Week equ 17
+TTransfer_size equ 18
 
 TScorer.Player equ 0
 TScorer.Minute equ 2
