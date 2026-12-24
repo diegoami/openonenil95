@@ -3,6 +3,7 @@ import unittest
 from tests.support import ROOT
 import analyze
 import check_private
+import datatypes
 
 
 class Policy(unittest.TestCase):
@@ -11,6 +12,11 @@ class Policy(unittest.TestCase):
             self.assertIn(provenance, ("95-direct", "95-revalid"), name)
             self.assertTrue(evidence, name)
             analyze.address(address)
+
+    def test_data_names_rest_on_95_evidence(self):
+        for offset, name, _, provenance, _, evidence in datatypes.rows(ROOT / "config/data.tsv"):
+            self.assertIn(provenance, ("95-direct", "95-revalid"), name)
+            self.assertTrue(evidence, name)
 
     def test_findings_are_classified(self):
         classes = {"95-direct", "shared-confirmed", "96-only", "unverified", "corrected"}

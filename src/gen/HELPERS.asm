@@ -3,6 +3,7 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern STUDIO_0000
 extern STUDIO_01C2
 extern STUDIO_0222
@@ -47,18 +48,15 @@ extern g_A2A6
 extern g_A2A7
 extern g_A2CA
 extern g_A2EC
-extern g_A2EE
+extern Screen_A2EE
 extern g_A32E
 extern g_A330
 extern g_A332
 extern g_DD58
-extern g_DD5A
 extern g_DD5C
-extern g_DD5E
 extern g_DD60
 extern g_DD64
 extern g_DE1E
-extern g_DE20
 extern g_DE22
 extern g_DE24
 extern g_DE26
@@ -171,7 +169,7 @@ HELPERS_0083:
 HELPERS_0085:
     push bp                                     ; 0085
     mov bp, sp                                  ; 0086
-    mov di, g_A2EE                              ; 0088
+    mov di, Screen_A2EE                         ; 0088
     push ds                                     ; 008B
     push di                                     ; 008C
     mov di, g_DD58                              ; 008D
@@ -2292,13 +2290,13 @@ HELPERS_12C0:
     push bp                                     ; 12C0
     mov bp, sp                                  ; 12C1
     mov ax, word [g_DE1E]                       ; 12C3
-    mov dx, word [g_DE20]                       ; 12C6
+    mov dx, word [g_DE1E+2]                     ; 12C6
     mov word [g_DD58], ax                       ; 12CA
-    mov word [g_DD5A], dx                       ; 12CD
+    mov word [g_DD58+2], dx                     ; 12CD
     mov ax, word [g_DE22]                       ; 12D1
     mov dx, word [g_DE24]                       ; 12D4
     mov word [g_DD5C], ax                       ; 12D8
-    mov word [g_DD5E], dx                       ; 12DB
+    mov word [g_DD5C+2], dx                     ; 12DB
     mov di, g_DD60                              ; 12DF
     push ds                                     ; 12E2
     push di                                     ; 12E3

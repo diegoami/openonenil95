@@ -3,6 +3,7 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 segment EMPTYU align=16 class=GAME use16
 global EMPTYU_BASE
 EMPTYU_BASE:

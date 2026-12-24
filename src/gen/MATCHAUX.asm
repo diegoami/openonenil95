@@ -3,6 +3,7 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern DATA_BASE
 extern COMPET_0DDA
 extern COMPET_14A2
@@ -62,16 +63,16 @@ extern g_0D66
 extern g_0D70
 extern g_0D72
 extern g_0D74
-extern g_1B10
-extern g_1B30
-extern g_1CDC
-extern g_35AC
-extern g_4EDA
-extern g_6188
-extern g_66B4
+extern Screen_1B10
+extern Screen_1B30
+extern Screen_1CDC
+extern Screen_35AC
+extern Screen_4EDA
+extern Screen_6188
+extern Screen_66B4
 extern g_8708
-extern g_93F7
-extern g_9404
+extern g_93F8
+extern FormationPositions
 extern g_9828
 extern g_A2EC
 extern g_A338
@@ -92,25 +93,24 @@ extern g_D0C8
 extern g_D0C9
 extern g_D0D2
 extern g_D142
-extern g_D146
+extern g_D148
 extern g_D1C0
 extern g_D1C4
 extern g_D1D0
 extern g_D1D2
 extern g_D6DD
-extern g_D6E4
-extern g_D6E6
-extern g_D7AA
-extern g_D7B2
-extern g_D7BA
-extern g_D7BE
-extern g_D7C2
-extern g_D7CA
-extern g_D7CE
-extern g_D7D2
-extern g_D885
-extern g_DCB9
-extern g_DCC8
+extern MatchClubs
+extern PlayerInitials
+extern ClubNames
+extern Players
+extern PlayerRecords
+extern Clubs
+extern Fixtures
+extern Results
+extern GameState
+extern g_D886
+extern ManagerClubs
+extern Staff
 extern g_DD58
 extern g_DD5C
 extern g_DD64
@@ -283,8 +283,8 @@ MATCHAUX_00CD:
 MATCHAUX_00D6:
     push bp                                     ; 00D6
     mov bp, sp                                  ; 00D7
-    les di, [g_D7D2]                            ; 00D9
-    cmp byte [es:byte di+0x2], 0x0              ; 00DD
+    les di, [GameState]                         ; 00D9
+    cmp byte [es:byte di+TGameState.Unknown02], 0x0; 00DD
     jne short MATCHAUX_00E6                     ; 00E2
     jmp short MATCHAUX_00FC                     ; 00E4
 MATCHAUX_00E6:
@@ -325,8 +325,8 @@ MATCHAUX_0130:
 MATCHAUX_0134:
     push bp                                     ; 0134
     mov bp, sp                                  ; 0135
-    les di, [g_D7D2]                            ; 0137
-    cmp byte [es:byte di+0x2], 0x0              ; 013B
+    les di, [GameState]                         ; 0137
+    cmp byte [es:byte di+TGameState.Unknown02], 0x0; 013B
     jne short MATCHAUX_0144                     ; 0140
     jmp short MATCHAUX_0156                     ; 0142
 MATCHAUX_0144:
@@ -397,8 +397,8 @@ MATCHAUX_01DC:
 
 MATCHAUX_01E0:
     enter 0x6, 0                                ; 01E0
-    les di, [g_D7D2]                            ; 01E4
-    cmp byte [es:byte di+0x2], 0x0              ; 01E8
+    les di, [GameState]                         ; 01E4
+    cmp byte [es:byte di+TGameState.Unknown02], 0x0; 01E8
     jne short MATCHAUX_01F1                     ; 01ED
     jmp short MATCHAUX_0227                     ; 01EF
 MATCHAUX_01F1:
@@ -465,7 +465,7 @@ MATCHAUX_0273:
     add ax, si                                  ; 027E
     RR mov, dx, ax                              ; 0280
     imul ax, word [byte bp+0x8], strict word 0xAE; 0282
-    les di, [g_D7CA]                            ; 0287
+    les di, [Fixtures]                          ; 0287
     RR add, di, ax                              ; 028B
     RR add, di, dx                              ; 028D
     add di, strict word 0xFF4F                  ; 028F
@@ -551,7 +551,7 @@ MATCHAUX_0338:
     enter 0x100, 0                              ; 0338
     cmp byte [g_D0C7], 0xFF                     ; 033C
     jae short MATCHAUX_0398                     ; 0341
-    mov di, g_1B10                              ; 0343
+    mov di, Screen_1B10                         ; 0343
     push ds                                     ; 0346
     push di                                     ; 0347
     mov di, g_DD5C                              ; 0348
@@ -596,22 +596,22 @@ MATCHAUX_0398:
 MATCHAUX_039A:
     push bp                                     ; 039A
     mov bp, sp                                  ; 039B
-    mov di, g_1CDC                              ; 039D
+    mov di, Screen_1CDC                         ; 039D
     push ds                                     ; 03A0
     push di                                     ; 03A1
     mov di, g_DD5C                              ; 03A2
     push ds                                     ; 03A5
     push di                                     ; 03A6
     call far HELPERS_052F                       ; 03A7
-    les di, [g_D7D2]                            ; 03AC
+    les di, [GameState]                         ; 03AC
     mov al, byte [es:di]                        ; 03B0
     xor ah, ah                                  ; 03B3
     push ax                                     ; 03B5
     push cs                                     ; 03B6
     call near MATCHAUX_022B                     ; 03B7
     RR mov, dx, ax                              ; 03BA
-    imul ax, word [g_D6E6], strict byte 0x3A    ; 03BC
-    les di, [g_D7CE]                            ; 03C1
+    imul ax, word [MatchClubs+2], strict byte 0x3A; 03BC
+    les di, [Results]                           ; 03C1
     RR add, di, ax                              ; 03C5
     RR add, di, dx                              ; 03C7
     mov al, byte [es:byte di-0x3B]              ; 03C9
@@ -702,7 +702,7 @@ MATCHAUX_047D:
 MATCHAUX_0491:
     cmp byte [byte bp+0x6], 0x0                 ; 0491
     je short MATCHAUX_04A8                      ; 0495
-    mov di, g_66B4                              ; 0497
+    mov di, Screen_66B4                         ; 0497
     push ds                                     ; 049A
     push di                                     ; 049B
     mov di, g_DD5C                              ; 049C
@@ -711,7 +711,7 @@ MATCHAUX_0491:
     call far HELPERS_052F                       ; 04A1
     jmp short MATCHAUX_04B7                     ; 04A6
 MATCHAUX_04A8:
-    mov di, g_4EDA                              ; 04A8
+    mov di, Screen_4EDA                         ; 04A8
     push ds                                     ; 04AB
     push di                                     ; 04AC
     mov di, g_DD5C                              ; 04AD
@@ -719,7 +719,7 @@ MATCHAUX_04A8:
     push di                                     ; 04B1
     call far HELPERS_052F                       ; 04B2
 MATCHAUX_04B7:
-    mov di, g_35AC                              ; 04B7
+    mov di, Screen_35AC                         ; 04B7
     push ds                                     ; 04BA
     push di                                     ; 04BB
     mov di, g_DD5C                              ; 04BC
@@ -733,7 +733,7 @@ MATCHAUX_04B7:
     call near MATCHAUX_02DF                     ; 04CC
     cmp byte [g_D075], 0x0                      ; 04CF
     je short MATCHAUX_04E8                      ; 04D4
-    mov di, g_6188                              ; 04D6
+    mov di, Screen_6188                         ; 04D6
     push ds                                     ; 04D9
     push di                                     ; 04DA
     mov di, g_DD5C                              ; 04DB
@@ -743,8 +743,8 @@ MATCHAUX_04B7:
     jmp near MATCHAUX_05FB                      ; 04E5
 MATCHAUX_04E8:
     call near MATCHAUX_0338                     ; 04E8
-    push word [g_D6E6]                          ; 04EB
-    les di, [g_D7D2]                            ; 04EF
+    push word [MatchClubs+2]                    ; 04EB
+    les di, [GameState]                         ; 04EF
     mov al, byte [es:di]                        ; 04F3
     xor ah, ah                                  ; 04F6
     push ax                                     ; 04F8
@@ -756,7 +756,7 @@ MATCHAUX_04E8:
 MATCHAUX_0504:
     cmp word [g_D142], strict byte 0x0          ; 0504
     je short MATCHAUX_057A                      ; 0509
-    mov di, g_1B30                              ; 050B
+    mov di, Screen_1B30                         ; 050B
     push ds                                     ; 050E
     push di                                     ; 050F
     mov di, g_DD5C                              ; 0510
@@ -766,9 +766,9 @@ MATCHAUX_0504:
     push word [g_D142]                          ; 051A
     mov ax, word [g_D142]                       ; 051E
     shl ax, 0x3                                 ; 0521
-    les di, [g_D7BA]                            ; 0524
+    les di, [Players]                           ; 0524
     RR add, di, ax                              ; 0528
-    mov al, byte [es:byte di+0x6]               ; 052A
+    mov al, byte [es:byte di+TPlayer.Position]  ; 052A
     xor ah, ah                                  ; 052E
     push ax                                     ; 0530
     call far COMPET_718B                        ; 0531
@@ -777,7 +777,7 @@ MATCHAUX_0504:
     push ss                                     ; 053B
     push di                                     ; 053C
     mov ax, word [g_D142]                       ; 053D
-    les di, [g_D7AA]                            ; 0540
+    les di, [PlayerInitials]                    ; 0540
     RR add, di, ax                              ; 0544
     mov al, byte [es:di]                        ; 0546
     push ax                                     ; 0549
@@ -875,9 +875,9 @@ MATCHAUX_0604:
     cbw                                         ; 0612
     RR mov, di, ax                              ; 0613
     shl di, 0x1                                 ; 0615
-    mov ax, word [word di+g_D6E4]               ; 0617
+    mov ax, word [word di+MatchClubs]           ; 0617
     shl ax, 0x4                                 ; 061B
-    les di, [g_D7B2]                            ; 061E
+    les di, [ClubNames]                         ; 061E
     RR add, di, ax                              ; 0622
     add di, strict word 0xFFF0                  ; 0624
     push es                                     ; 0628
@@ -917,9 +917,9 @@ MATCHAUX_064B:
 MATCHAUX_0674:
     mov ax, word [es:di]                        ; 0674
     shl ax, 0x3                                 ; 0677
-    les di, [g_D7BA]                            ; 067A
+    les di, [Players]                           ; 067A
     RR add, di, ax                              ; 067E
-    mov al, byte [es:byte di+0x6]               ; 0680
+    mov al, byte [es:byte di+TPlayer.Position]  ; 0680
     xor ah, ah                                  ; 0684
     RR mov, di, ax                              ; 0686
     mov al, byte [word di+g_8708]               ; 0688
@@ -929,7 +929,7 @@ MATCHAUX_0674:
     push di                                     ; 0692
     les di, [byte bp-0x8]                       ; 0693
     mov ax, word [es:di]                        ; 0696
-    les di, [g_D7AA]                            ; 0699
+    les di, [PlayerInitials]                    ; 0699
     RR add, di, ax                              ; 069D
     mov al, byte [es:di]                        ; 069F
     push ax                                     ; 06A2
@@ -993,8 +993,8 @@ MATCHAUX_0730:
     cbw                                         ; 0739
     RR mov, di, ax                              ; 073A
     shl di, 0x1                                 ; 073C
-    imul ax, word [word di+g_D6E4], strict byte 0x3E; 073E
-    les di, [g_D7C2]                            ; 0743
+    imul ax, word [word di+MatchClubs], strict byte 0x3E; 073E
+    les di, [Clubs]                             ; 0743
     RR add, di, ax                              ; 0747
     add di, strict word 0xFFC2                  ; 0749
     push es                                     ; 074D
@@ -1489,13 +1489,13 @@ MATCHAUX_0C1F:
 MATCHAUX_0C23:
     enter 0x6, 0                                ; 0C23
     imul ax, word [byte bp+0x8], strict byte 0x3E; 0C27
-    les di, [g_D7C2]                            ; 0C2B
+    les di, [Clubs]                             ; 0C2B
     RR add, di, ax                              ; 0C2F
     add di, strict word 0xFFC2                  ; 0C31
     mov word [byte bp-0x6], di                  ; 0C35
     mov word [byte bp-0x4], es                  ; 0C38
     mov al, byte [byte bp+0x6]                  ; 0C3B
-    mov byte [es:byte di+0x39], al              ; 0C3E
+    mov byte [es:byte di+TClub.Unknown39], al   ; 0C3E
     mov word [byte bp-0x2], strict word 0x1     ; 0C42
     jmp short MATCHAUX_0C4C                     ; 0C47
 MATCHAUX_0C49:
@@ -1530,7 +1530,7 @@ MATCHAUX_0C87:
     cbw                                         ; 0C8A
     RR mov, di, ax                              ; 0C8B
     shl di, 0x1                                 ; 0C8D
-    push word [word di+g_D6E4]                  ; 0C8F
+    push word [word di+MatchClubs]              ; 0C8F
     call far COMPET_0DDA                        ; 0C93
     or al, al                                   ; 0C98
     je short MATCHAUX_0C9F                      ; 0C9A
@@ -1540,8 +1540,8 @@ MATCHAUX_0C9F:
     cbw                                         ; 0CA2
     RR mov, di, ax                              ; 0CA3
     shl di, 0x1                                 ; 0CA5
-    imul ax, word [word di+g_D6E4], strict byte 0x3E; 0CA7
-    les di, [g_D7C2]                            ; 0CAC
+    imul ax, word [word di+MatchClubs], strict byte 0x3E; 0CA7
+    les di, [Clubs]                             ; 0CAC
     RR add, di, ax                              ; 0CB0
     add di, strict word 0xFFC2                  ; 0CB2
     mov word [byte bp-0x8], di                  ; 0CB6
@@ -1556,25 +1556,25 @@ MATCHAUX_0CC6:
     les di, [byte bp-0x8]                       ; 0CCB
     RR add, di, ax                              ; 0CCE
     imul ax, word [es:byte di-0x2], strict byte 0xF; 0CD0
-    les di, [g_D7BE]                            ; 0CD5
+    les di, [PlayerRecords]                     ; 0CD5
     RR add, di, ax                              ; 0CD9
-    mov byte [es:byte di+0xA], 0x0              ; 0CDB
+    mov byte [es:byte di+TPlayerRecord.Unknown0A], 0x0; 0CDB
     cmp word [byte bp-0x4], strict byte 0x14    ; 0CE0
     jne short MATCHAUX_0CC3                     ; 0CE4
     mov al, byte [byte bp-0x1]                  ; 0CE6
     cbw                                         ; 0CE9
     RR mov, di, ax                              ; 0CEA
     shl di, 0x1                                 ; 0CEC
-    push word [word di+g_D6E4]                  ; 0CEE
+    push word [word di+MatchClubs]              ; 0CEE
     mov al, byte [byte bp-0x1]                  ; 0CF2
     cbw                                         ; 0CF5
     RR mov, di, ax                              ; 0CF6
     shl di, 0x1                                 ; 0CF8
-    mov di, word [word di+g_D6E4]               ; 0CFA
-    mov al, byte [word di+g_D885]               ; 0CFE
+    mov di, word [word di+MatchClubs]           ; 0CFA
+    mov al, byte [word di+g_D886-1]             ; 0CFE
     xor ah, ah                                  ; 0D02
     RR mov, di, ax                              ; 0D04
-    mov al, byte [word di+g_93F7]               ; 0D06
+    mov al, byte [word di+g_93F8-1]             ; 0D06
     push ax                                     ; 0D0A
     push cs                                     ; 0D0B
     call near MATCHAUX_0C23                     ; 0D0C
@@ -1585,7 +1585,7 @@ MATCHAUX_0CC6:
     cbw                                         ; 0D17
     RR mov, di, ax                              ; 0D18
     shl di, 0x1                                 ; 0D1A
-    push word [word di+g_D6E4]                  ; 0D1C
+    push word [word di+MatchClubs]              ; 0D1C
     call far COMPET_76B8                        ; 0D20
     mov word [byte bp-0x4], strict word 0x1     ; 0D25
     jmp short MATCHAUX_0D2F                     ; 0D2A
@@ -1597,21 +1597,21 @@ MATCHAUX_0D2F:
     cbw                                         ; 0D35
     RR mov, di, ax                              ; 0D36
     shl di, 0x1                                 ; 0D38
-    mov di, word [word di+g_D6E4]               ; 0D3A
-    mov al, byte [word di+g_D885]               ; 0D3E
+    mov di, word [word di+MatchClubs]           ; 0D3A
+    mov al, byte [word di+g_D886-1]             ; 0D3E
     xor ah, ah                                  ; 0D42
     imul di, ax, strict byte 0xE                ; 0D44
     RR add, di, dx                              ; 0D47
-    mov dl, byte [word di+g_9404]               ; 0D49
+    mov dl, byte [word di+FormationPositions-14]; 0D49
     mov ax, word [byte bp-0x4]                  ; 0D4D
     shl ax, 0x1                                 ; 0D50
     les di, [byte bp-0x8]                       ; 0D52
     RR add, di, ax                              ; 0D55
     mov ax, word [es:byte di-0x2]               ; 0D57
     shl ax, 0x3                                 ; 0D5B
-    les di, [g_D7BA]                            ; 0D5E
+    les di, [Players]                           ; 0D5E
     RR add, di, ax                              ; 0D62
-    mov byte [es:byte di+0x6], dl               ; 0D64
+    mov byte [es:byte di+TPlayer.Position], dl  ; 0D64
     cmp word [byte bp-0x4], strict byte 0xB     ; 0D68
     jne short MATCHAUX_0D2C                     ; 0D6C
 MATCHAUX_0D6E:
@@ -1653,23 +1653,23 @@ Clamp1To32_near: jmp far Clamp1To32
 MATCHAUX_0DD5:
     enter 0x6, 0                                ; 0DD5
     imul ax, word [byte bp+0x6], strict byte 0xF; 0DD9
-    les di, [g_D7BE]                            ; 0DDD
+    les di, [PlayerRecords]                     ; 0DDD
     RR add, di, ax                              ; 0DE1
     mov word [byte bp-0x6], di                  ; 0DE3
     mov word [byte bp-0x4], es                  ; 0DE6
-    cmp byte [es:byte di+0x6], 0x8              ; 0DE9
+    cmp byte [es:byte di+TPlayerRecord.Unknown06], 0x8; 0DE9
     jge short MATCHAUX_0DF7                     ; 0DEE
     mov word [byte bp-0x2], strict word 0x2     ; 0DF0
     jmp short MATCHAUX_0E1E                     ; 0DF5
 MATCHAUX_0DF7:
     les di, [byte bp-0x6]                       ; 0DF7
-    cmp byte [es:byte di+0x6], 0x10             ; 0DFA
+    cmp byte [es:byte di+TPlayerRecord.Unknown06], 0x10; 0DFA
     jge short MATCHAUX_0E08                     ; 0DFF
     mov word [byte bp-0x2], strict word 0x1     ; 0E01
     jmp short MATCHAUX_0E1E                     ; 0E06
 MATCHAUX_0E08:
     les di, [byte bp-0x6]                       ; 0E08
-    cmp byte [es:byte di+0x6], 0x18             ; 0E0B
+    cmp byte [es:byte di+TPlayerRecord.Unknown06], 0x18; 0E0B
     jge short MATCHAUX_0E19                     ; 0E10
     xor ax, ax                                  ; 0E12
     mov word [byte bp-0x2], ax                  ; 0E14
@@ -1684,7 +1684,7 @@ MATCHAUX_0E1E:
 MATCHAUX_0E25:
     enter 0x4, 0                                ; 0E25
     imul ax, word [byte bp+0xA], strict byte 0xF; 0E29
-    les di, [g_D7BE]                            ; 0E2D
+    les di, [PlayerRecords]                     ; 0E2D
     RR add, di, ax                              ; 0E31
     mov word [byte bp-0x4], di                  ; 0E33
     mov word [byte bp-0x2], es                  ; 0E36
@@ -1705,7 +1705,7 @@ MATCHAUX_0E25:
     call far HELPERS_076D                       ; 0E58
     RR mov, dx, ax                              ; 0E5D
     les di, [byte bp-0x4]                       ; 0E5F
-    mov al, byte [es:byte di+0x6]               ; 0E62
+    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 0E62
     cbw                                         ; 0E66
     RR add, ax, dx                              ; 0E67
     pop dx                                      ; 0E69
@@ -1716,7 +1716,7 @@ MATCHAUX_0E25:
     push cs                                     ; 0E70
     call near Clamp1To32_near                   ; 0E71
     les di, [byte bp-0x4]                       ; 0E74
-    mov byte [es:byte di+0x6], al               ; 0E77
+    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 0E77
     jmp near MATCHAUX_0F02                      ; 0E7B
 MATCHAUX_0E7E:
     cmp word [byte bp+0x8], strict byte 0x0     ; 0E7E
@@ -1736,7 +1736,7 @@ MATCHAUX_0E7E:
     call far HELPERS_076D                       ; 0E9D
     RR mov, dx, ax                              ; 0EA2
     les di, [byte bp-0x4]                       ; 0EA4
-    mov al, byte [es:byte di+0x6]               ; 0EA7
+    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 0EA7
     cbw                                         ; 0EAB
     RR sub, ax, dx                              ; 0EAC
     pop dx                                      ; 0EAE
@@ -1747,7 +1747,7 @@ MATCHAUX_0E7E:
     push cs                                     ; 0EB5
     call near Clamp1To32_near                   ; 0EB6
     les di, [byte bp-0x4]                       ; 0EB9
-    mov byte [es:byte di+0x6], al               ; 0EBC
+    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 0EBC
     jmp short MATCHAUX_0F02                     ; 0EC0
 MATCHAUX_0EC2:
     push word [byte bp+0xA]                     ; 0EC2
@@ -1768,7 +1768,7 @@ MATCHAUX_0EC2:
     call far HELPERS_076D                       ; 0EDF
     RR mov, dx, ax                              ; 0EE4
     les di, [byte bp-0x4]                       ; 0EE6
-    mov al, byte [es:byte di+0x6]               ; 0EE9
+    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 0EE9
     cbw                                         ; 0EED
     RR add, ax, dx                              ; 0EEE
     pop dx                                      ; 0EF0
@@ -1779,7 +1779,7 @@ MATCHAUX_0EC2:
     push cs                                     ; 0EF7
     call near Clamp1To32_near                   ; 0EF8
     les di, [byte bp-0x4]                       ; 0EFB
-    mov byte [es:byte di+0x6], al               ; 0EFE
+    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 0EFE
 MATCHAUX_0F02:
     leave                                       ; 0F02
     ret 0x8                                     ; 0F03
@@ -1796,7 +1796,7 @@ MATCHAUX_0F14:
     RR mov, dx, ax                              ; 0F19
     mov di, word [byte bp+0x4]                  ; 0F1B
     imul ax, word [ss:byte di+0x8], strict byte 0x3E; 0F1E
-    les di, [g_D7C2]                            ; 0F23
+    les di, [Clubs]                             ; 0F23
     RR add, di, ax                              ; 0F27
     RR add, di, dx                              ; 0F29
     push word [es:byte di-0x40]                 ; 0F2B
@@ -1814,7 +1814,7 @@ MATCHAUX_0F14:
     RR mov, dx, ax                              ; 0F49
     mov di, word [byte bp+0x4]                  ; 0F4B
     imul ax, word [ss:byte di+0x6], strict byte 0x3E; 0F4E
-    les di, [g_D7C2]                            ; 0F53
+    les di, [Clubs]                             ; 0F53
     RR add, di, ax                              ; 0F57
     RR add, di, dx                              ; 0F59
     push word [es:byte di-0x40]                 ; 0F5B
@@ -1842,9 +1842,9 @@ MATCHAUX_0F8B:
     jb short MATCHAUX_0FB0                      ; 0F8F
     push strict byte 0x3                        ; 0F91
     imul ax, word [byte bp+0x8], strict byte 0xF; 0F93
-    les di, [g_D7BE]                            ; 0F97
+    les di, [PlayerRecords]                     ; 0F97
     RR add, di, ax                              ; 0F9B
-    mov al, byte [es:byte di+0xB]               ; 0F9D
+    mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 0F9D
     xor ah, ah                                  ; 0FA1
     push ax                                     ; 0FA3
     call far STUDIO_0259                        ; 0FA4
@@ -1854,17 +1854,17 @@ MATCHAUX_0F8B:
 MATCHAUX_0FB0:
     mov ax, word [byte bp+0x8]                  ; 0FB0
     shl ax, 0x3                                 ; 0FB3
-    les di, [g_D7BA]                            ; 0FB6
+    les di, [Players]                           ; 0FB6
     RR add, di, ax                              ; 0FBA
-    cmp byte [es:byte di+0x7], 0x0              ; 0FBC
+    cmp byte [es:byte di+TPlayer.OwnPosition], 0x0; 0FBC
     jne short MATCHAUX_0FEE                     ; 0FC1
     mov ax, word [byte bp+0x8]                  ; 0FC3
     shl ax, 0x3                                 ; 0FC6
-    les di, [g_D7BA]                            ; 0FC9
+    les di, [Players]                           ; 0FC9
     RR add, di, ax                              ; 0FCD
     mov al, byte [es:di]                        ; 0FCF
     xor ah, ah                                  ; 0FD2
-    cmp ax, word [g_D6E4]                       ; 0FD4
+    cmp ax, word [MatchClubs]                   ; 0FD4
     mov al, 0x0                                 ; 0FD8
     jne short MATCHAUX_0FDD                     ; 0FDA
     inc ax                                      ; 0FDC
@@ -1881,11 +1881,11 @@ MATCHAUX_0FEE:
     RR mov, dx, ax                              ; 0FF3
     mov ax, word [byte bp+0x8]                  ; 0FF5
     shl ax, 0x3                                 ; 0FF8
-    les di, [g_D7BA]                            ; 0FFB
+    les di, [Players]                           ; 0FFB
     RR add, di, ax                              ; 0FFF
     mov al, byte [es:di]                        ; 1001
     xor ah, ah                                  ; 1004
-    cmp ax, word [g_D6E6]                       ; 1006
+    cmp ax, word [MatchClubs+2]                 ; 1006
     mov al, 0x0                                 ; 100A
     jne short MATCHAUX_100F                     ; 100C
     inc ax                                      ; 100E
@@ -1893,7 +1893,7 @@ MATCHAUX_100F:
     cbw                                         ; 100F
     imul di, ax, strict byte 0x28               ; 1010
     RR add, di, dx                              ; 1013
-    mov ax, word [word di+g_D146]               ; 1015
+    mov ax, word [word di+g_D148-2]             ; 1015
     sub ax, strict word 0x37                    ; 1019
     mov word [byte bp-0x4], ax                  ; 101C
 MATCHAUX_101F:
@@ -1940,7 +1940,7 @@ MATCHAUX_1088:
     mov word [byte bp-0x2], strict word 0x3     ; 1088
 MATCHAUX_108D:
     imul ax, word [byte bp+0x8], strict byte 0xF; 108D
-    les di, [g_D7BE]                            ; 1091
+    les di, [PlayerRecords]                     ; 1091
     RR add, di, ax                              ; 1095
     mov word [byte bp-0x8], di                  ; 1097
     mov word [byte bp-0x6], es                  ; 109A
@@ -1951,7 +1951,7 @@ MATCHAUX_108D:
     call near MATCHAUX_0DD5                     ; 10A8
     RR mov, dx, ax                              ; 10AB
     les di, [byte bp-0x8]                       ; 10AD
-    mov al, byte [es:byte di+0x6]               ; 10B0
+    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 10B0
     cbw                                         ; 10B4
     add ax, word [byte bp-0x2]                  ; 10B5
     RR add, ax, dx                              ; 10B8
@@ -1959,7 +1959,7 @@ MATCHAUX_108D:
     push cs                                     ; 10BB
     call near Clamp1To32_near                   ; 10BC
     les di, [byte bp-0x8]                       ; 10BF
-    mov byte [es:byte di+0x6], al               ; 10C2
+    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 10C2
 MATCHAUX_10C6:
     leave                                       ; 10C6
     ret 0x6                                     ; 10C7
@@ -1976,7 +1976,7 @@ MATCHAUX_10D8:
     RR mov, dx, ax                              ; 10DD
     mov di, word [byte bp+0x4]                  ; 10DF
     imul ax, word [ss:byte di+0x8], strict byte 0x3E; 10E2
-    les di, [g_D7C2]                            ; 10E7
+    les di, [Clubs]                             ; 10E7
     RR add, di, ax                              ; 10EB
     RR add, di, dx                              ; 10ED
     push word [es:byte di-0x40]                 ; 10EF
@@ -1988,7 +1988,7 @@ MATCHAUX_10D8:
     RR mov, dx, ax                              ; 10FF
     mov di, word [byte bp+0x4]                  ; 1101
     imul ax, word [ss:byte di+0x6], strict byte 0x3E; 1104
-    les di, [g_D7C2]                            ; 1109
+    les di, [Clubs]                             ; 1109
     RR add, di, ax                              ; 110D
     RR add, di, dx                              ; 110F
     push word [es:byte di-0x40]                 ; 1111
@@ -2087,7 +2087,7 @@ MATCHAUX_11EC:
     enter 0x8, 0                                ; 11EC
     mov ax, word [byte bp+0x6]                  ; 11F0
     shl ax, 0x3                                 ; 11F3
-    les di, [g_D7BA]                            ; 11F6
+    les di, [Players]                           ; 11F6
     RR add, di, ax                              ; 11FA
     mov word [byte bp-0x8], di                  ; 11FC
     mov word [byte bp-0x6], es                  ; 11FF
@@ -2096,11 +2096,11 @@ MATCHAUX_11EC:
     mov byte [byte bp+0x4], 0x1                 ; 1208
 MATCHAUX_120C:
     les di, [byte bp-0x8]                       ; 120C
-    mov al, byte [es:byte di+0x2]               ; 120F
+    mov al, byte [es:byte di+TPlayer.Unknown02] ; 120F
     xor ah, ah                                  ; 1213
     add ax, strict word 0x3                     ; 1215
     RR mov, dx, ax                              ; 1218
-    mov al, byte [es:byte di+0x1]               ; 121A
+    mov al, byte [es:byte di+TPlayer.Age]       ; 121A
     xor ah, ah                                  ; 121E
     RR cmp, ax, dx                              ; 1220
     mov al, 0x0                                 ; 1222
@@ -2117,11 +2117,11 @@ MATCHAUX_1227:
     RR cmp, ax, dx                              ; 1236
     jle short MATCHAUX_125F                     ; 1238
     les di, [byte bp-0x8]                       ; 123A
-    mov al, byte [es:byte di+0x2]               ; 123D
+    mov al, byte [es:byte di+TPlayer.Unknown02] ; 123D
     xor ah, ah                                  ; 1241
     add ax, strict word 0x3                     ; 1243
     RR mov, dx, ax                              ; 1246
-    mov al, byte [es:byte di+0x1]               ; 1248
+    mov al, byte [es:byte di+TPlayer.Age]       ; 1248
     xor ah, ah                                  ; 124C
     RR cmp, ax, dx                              ; 124E
     mov al, 0x0                                 ; 1250
@@ -2134,18 +2134,18 @@ MATCHAUX_1255:
     mov byte [byte bp+0x4], al                  ; 125C
 MATCHAUX_125F:
     les di, [byte bp-0x8]                       ; 125F
-    cmp byte [es:byte di+0x1], 0x13             ; 1262
+    cmp byte [es:byte di+TPlayer.Age], 0x13     ; 1262
     jbe short MATCHAUX_12B1                     ; 1267
     mov al, byte [es:di]                        ; 1269
     xor ah, ah                                  ; 126C
     imul ax, ax, strict byte 0x3E               ; 126E
-    les di, [g_D7C2]                            ; 1271
+    les di, [Clubs]                             ; 1271
     RR add, di, ax                              ; 1275
-    mov ax, word [es:byte di-0x12]              ; 1277
+    mov ax, word [es:byte di+TClub.Staff+4-TClub_size]; 1277
     shl ax, 0x2                                 ; 127B
-    les di, [g_DCC8]                            ; 127E
+    les di, [Staff]                             ; 127E
     RR add, di, ax                              ; 1282
-    mov al, byte [es:byte di+0x2]               ; 1284
+    mov al, byte [es:byte di+TStaff.Unknown02]  ; 1284
     xor ah, ah                                  ; 1288
     shr ax, 0x5                                 ; 128A
     add ax, strict word 0x1B                    ; 128D
@@ -2175,7 +2175,7 @@ MATCHAUX_12B1:
 MATCHAUX_12BE:
     enter 0x4, 0                                ; 12BE
     imul ax, word [byte bp+0x6], strict byte 0xF; 12C2
-    les di, [g_D7BE]                            ; 12C6
+    les di, [PlayerRecords]                     ; 12C6
     RR add, di, ax                              ; 12CA
     mov word [byte bp-0x4], di                  ; 12CC
     mov word [byte bp-0x2], es                  ; 12CF
@@ -2192,7 +2192,7 @@ MATCHAUX_12BE:
     call far HELPERS_00F8                       ; 12EA
     push strict byte 0x6                        ; 12EF
     les di, [byte bp-0x4]                       ; 12F1
-    mov al, byte [es:byte di+0xB]               ; 12F4
+    mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 12F4
     xor ah, ah                                  ; 12F8
     push ax                                     ; 12FA
     call far STUDIO_0259                        ; 12FB
@@ -2213,7 +2213,7 @@ MATCHAUX_1314:
     call far HELPERS_00F8                       ; 131F
     push strict byte 0x5                        ; 1324
     les di, [byte bp-0x4]                       ; 1326
-    mov al, byte [es:byte di+0xB]               ; 1329
+    mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 1329
     xor ah, ah                                  ; 132D
     push ax                                     ; 132F
     call far STUDIO_0259                        ; 1330
@@ -2221,7 +2221,7 @@ MATCHAUX_1314:
     je short MATCHAUX_1380                      ; 1337
     push strict byte 0x4                        ; 1339
     les di, [byte bp-0x4]                       ; 133B
-    mov al, byte [es:byte di+0xB]               ; 133E
+    mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 133E
     xor ah, ah                                  ; 1342
     push ax                                     ; 1344
     call far STUDIO_0259                        ; 1345
@@ -2261,12 +2261,12 @@ MATCHAUX_1394:
     enter 0xC, 0                                ; 1394
     mov ax, word [byte bp+0x6]                  ; 1398
     shl ax, 0x3                                 ; 139B
-    les di, [g_D7BA]                            ; 139E
+    les di, [Players]                           ; 139E
     RR add, di, ax                              ; 13A2
     mov word [byte bp-0x4], di                  ; 13A4
     mov word [byte bp-0x2], es                  ; 13A7
     imul ax, word [byte bp+0x6], strict byte 0xF; 13AA
-    les di, [g_D7BE]                            ; 13AE
+    les di, [PlayerRecords]                     ; 13AE
     RR add, di, ax                              ; 13B2
     mov word [byte bp-0x8], di                  ; 13B4
     mov word [byte bp-0x6], es                  ; 13B7
@@ -2274,11 +2274,11 @@ MATCHAUX_1394:
     mov al, byte [es:di]                        ; 13BD
     xor ah, ah                                  ; 13C0
     imul ax, ax, strict byte 0x3E               ; 13C2
-    les di, [g_D7C2]                            ; 13C5
+    les di, [Clubs]                             ; 13C5
     RR add, di, ax                              ; 13C9
     add di, strict word 0xFFC2                  ; 13CB
     les di, [byte bp-0x8]                       ; 13CF
-    mov byte [es:byte di+0x8], 0x0              ; 13D2
+    mov byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 13D2
     push word [byte bp+0x6]                     ; 13D7
     call far COMPET_4D6C                        ; 13DA
     xor ah, ah                                  ; 13DF
@@ -2288,7 +2288,7 @@ MATCHAUX_1394:
     push ax                                     ; 13E8
     call far HELPERS_076D                       ; 13E9
     les di, [byte bp-0x8]                       ; 13EE
-    mov byte [es:byte di+0xE], al               ; 13F1
+    mov byte [es:byte di+TPlayerRecord.Unknown0E], al; 13F1
     leave                                       ; 13F5
     retf 0x2                                    ; 13F6
 
@@ -2296,12 +2296,12 @@ MATCHAUX_13F9:
     enter 0xA, 0                                ; 13F9
     mov ax, word [byte bp+0x4]                  ; 13FD
     shl ax, 0x3                                 ; 1400
-    les di, [g_D7BA]                            ; 1403
+    les di, [Players]                           ; 1403
     RR add, di, ax                              ; 1407
     mov word [byte bp-0x6], di                  ; 1409
     mov word [byte bp-0x4], es                  ; 140C
     imul ax, word [byte bp+0x4], strict byte 0xF; 140F
-    les di, [g_D7BE]                            ; 1413
+    les di, [PlayerRecords]                     ; 1413
     RR add, di, ax                              ; 1417
     mov word [byte bp-0xA], di                  ; 1419
     mov word [byte bp-0x8], es                  ; 141C
@@ -2316,37 +2316,37 @@ MATCHAUX_13F9:
     RR add, ax, dx                              ; 1434
     RR mov, dx, ax                              ; 1436
     les di, [byte bp-0xA]                       ; 1438
-    mov al, byte [es:byte di+0x7]               ; 143B
+    mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 143B
     cbw                                         ; 143F
     RR add, ax, dx                              ; 1440
     push ax                                     ; 1442
     call near MATCHAUX_11EC                     ; 1443
     les di, [byte bp-0xA]                       ; 1446
-    mov byte [es:byte di+0x7], al               ; 1449
+    mov byte [es:byte di+TPlayerRecord.Unknown07], al; 1449
     les di, [byte bp-0x6]                       ; 144D
     mov al, byte [es:di]                        ; 1450
     xor ah, ah                                  ; 1453
     imul ax, ax, strict byte 0x3E               ; 1455
-    les di, [g_D7C2]                            ; 1458
+    les di, [Clubs]                             ; 1458
     RR add, di, ax                              ; 145C
-    mov ax, word [es:byte di-0x12]              ; 145E
+    mov ax, word [es:byte di+TClub.Staff+4-TClub_size]; 145E
     shl ax, 0x2                                 ; 1462
-    les di, [g_DCC8]                            ; 1465
+    les di, [Staff]                             ; 1465
     RR add, di, ax                              ; 1469
-    mov al, byte [es:byte di+0x2]               ; 146B
+    mov al, byte [es:byte di+TStaff.Unknown02]  ; 146B
     xor ah, ah                                  ; 146F
     shr ax, 0x5                                 ; 1471
     inc ax                                      ; 1474
     push ax                                     ; 1475
     call far HELPERS_076D                       ; 1476
     les di, [byte bp-0xA]                       ; 147B
-    sub byte [es:byte di+0xE], al               ; 147E
-    cmp byte [es:byte di+0xE], 0x0              ; 1482
+    sub byte [es:byte di+TPlayerRecord.Unknown0E], al; 147E
+    cmp byte [es:byte di+TPlayerRecord.Unknown0E], 0x0; 1482
     jge short MATCHAUX_148E                     ; 1487
-    mov byte [es:byte di+0xE], 0x0              ; 1489
+    mov byte [es:byte di+TPlayerRecord.Unknown0E], 0x0; 1489
 MATCHAUX_148E:
     les di, [byte bp-0xA]                       ; 148E
-    cmp byte [es:byte di+0xE], 0x0              ; 1491
+    cmp byte [es:byte di+TPlayerRecord.Unknown0E], 0x0; 1491
     mov al, 0x0                                 ; 1496
     jne short MATCHAUX_149B                     ; 1498
     inc ax                                      ; 149A
@@ -2359,11 +2359,11 @@ MATCHAUX_149B:
 MATCHAUX_14A5:
     enter 0x4, 0                                ; 14A5
     imul ax, word [byte bp+0x6], strict byte 0xF; 14A9
-    les di, [g_D7BE]                            ; 14AD
+    les di, [PlayerRecords]                     ; 14AD
     RR add, di, ax                              ; 14B1
     mov word [byte bp-0x4], di                  ; 14B3
     mov word [byte bp-0x2], es                  ; 14B6
-    cmp byte [es:byte di+0x8], 0x0              ; 14B9
+    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 14B9
     jle short MATCHAUX_152B                     ; 14BE
     cmp byte [byte bp+0x4], 0x0                 ; 14C0
     je short MATCHAUX_14F4                      ; 14C4
@@ -2375,7 +2375,7 @@ MATCHAUX_14A5:
     call far HELPERS_076D                       ; 14D3
     RR mov, dx, ax                              ; 14D8
     les di, [byte bp-0x4]                       ; 14DA
-    mov al, byte [es:byte di+0x7]               ; 14DD
+    mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 14DD
     cbw                                         ; 14E1
     RR add, ax, dx                              ; 14E2
     pop dx                                      ; 14E4
@@ -2383,7 +2383,7 @@ MATCHAUX_14A5:
     push ax                                     ; 14E7
     call near MATCHAUX_11EC                     ; 14E8
     les di, [byte bp-0x4]                       ; 14EB
-    mov byte [es:byte di+0x7], al               ; 14EE
+    mov byte [es:byte di+TPlayerRecord.Unknown07], al; 14EE
     jmp short MATCHAUX_152B                     ; 14F2
 MATCHAUX_14F4:
     push word [byte bp+0x6]                     ; 14F4
@@ -2394,7 +2394,7 @@ MATCHAUX_14F4:
     call far HELPERS_076D                       ; 1501
     RR mov, dx, ax                              ; 1506
     les di, [byte bp-0x4]                       ; 1508
-    mov al, byte [es:byte di+0x7]               ; 150B
+    mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 150B
     cbw                                         ; 150F
     RR add, ax, dx                              ; 1510
     pop dx                                      ; 1512
@@ -2402,13 +2402,13 @@ MATCHAUX_14F4:
     push ax                                     ; 1515
     call near MATCHAUX_11EC                     ; 1516
     les di, [byte bp-0x4]                       ; 1519
-    mov byte [es:byte di+0x7], al               ; 151C
-    cmp byte [es:byte di+0x7], 0x19             ; 1520
+    mov byte [es:byte di+TPlayerRecord.Unknown07], al; 151C
+    cmp byte [es:byte di+TPlayerRecord.Unknown07], 0x19; 1520
     jge short MATCHAUX_152B                     ; 1525
-    inc byte [es:byte di+0x7]                   ; 1527
+    inc byte [es:byte di+TPlayerRecord.Unknown07]; 1527
 MATCHAUX_152B:
     les di, [byte bp-0x4]                       ; 152B
-    cmp byte [es:byte di+0x8], 0x0              ; 152E
+    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 152E
     jg short MATCHAUX_153F                      ; 1533
     push word [byte bp+0x6]                     ; 1535
     call near MATCHAUX_13F9                     ; 1538
@@ -2416,8 +2416,8 @@ MATCHAUX_152B:
     je short MATCHAUX_154A                      ; 153D
 MATCHAUX_153F:
     les di, [byte bp-0x4]                       ; 153F
-    mov al, byte [es:byte di+0x7]               ; 1542
-    mov byte [es:byte di+0x8], al               ; 1546
+    mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 1542
+    mov byte [es:byte di+TPlayerRecord.Unknown08], al; 1546
 MATCHAUX_154A:
     leave                                       ; 154A
     ret 0x4                                     ; 154B
@@ -2426,19 +2426,19 @@ MATCHAUX_154E:
     enter 0xA, 0                                ; 154E
     mov ax, word [byte bp+0x6]                  ; 1552
     shl ax, 0x3                                 ; 1555
-    les di, [g_D7BA]                            ; 1558
+    les di, [Players]                           ; 1558
     RR add, di, ax                              ; 155C
     mov word [byte bp-0x6], di                  ; 155E
     mov word [byte bp-0x4], es                  ; 1561
     imul ax, word [byte bp+0x6], strict byte 0xF; 1564
-    les di, [g_D7BE]                            ; 1568
+    les di, [PlayerRecords]                     ; 1568
     RR add, di, ax                              ; 156C
     mov word [byte bp-0xA], di                  ; 156E
     mov word [byte bp-0x8], es                  ; 1571
     cmp byte [byte bp+0x4], 0x0                 ; 1574
     jne short MATCHAUX_158C                     ; 1578
     push strict byte 0x2                        ; 157A
-    mov al, byte [es:byte di+0xB]               ; 157C
+    mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 157C
     xor ah, ah                                  ; 1580
     push ax                                     ; 1582
     call far STUDIO_0259                        ; 1583
@@ -2446,13 +2446,13 @@ MATCHAUX_154E:
     je short MATCHAUX_15D0                      ; 158A
 MATCHAUX_158C:
     les di, [byte bp-0x6]                       ; 158C
-    mov al, byte [es:byte di+0x4]               ; 158F
+    mov al, byte [es:byte di+TPlayer.Unknown04] ; 158F
     xor ah, ah                                  ; 1593
     mov word [byte bp-0x2], ax                  ; 1595
     push word [byte bp+0x6]                     ; 1598
     call far COMPET_51E4                        ; 159B
     les di, [byte bp-0x6]                       ; 15A0
-    mov al, byte [es:byte di+0x4]               ; 15A3
+    mov al, byte [es:byte di+TPlayer.Unknown04] ; 15A3
     xor ah, ah                                  ; 15A7
     cmp ax, word [byte bp-0x2]                  ; 15A9
     jbe short MATCHAUX_15B3                     ; 15AC
@@ -2460,7 +2460,7 @@ MATCHAUX_158C:
     jmp short MATCHAUX_15C4                     ; 15B1
 MATCHAUX_15B3:
     les di, [byte bp-0x6]                       ; 15B3
-    mov al, byte [es:byte di+0x4]               ; 15B6
+    mov al, byte [es:byte di+TPlayer.Unknown04] ; 15B6
     xor ah, ah                                  ; 15BA
     cmp ax, word [byte bp-0x2]                  ; 15BC
     jae short MATCHAUX_15C4                     ; 15BF
@@ -2468,21 +2468,21 @@ MATCHAUX_15B3:
 MATCHAUX_15C4:
     mov al, byte [byte bp-0x2]                  ; 15C4
     les di, [byte bp-0x6]                       ; 15C7
-    mov byte [es:byte di+0x4], al               ; 15CA
+    mov byte [es:byte di+TPlayer.Unknown04], al ; 15CA
     jmp short MATCHAUX_15F6                     ; 15CE
 MATCHAUX_15D0:
     les di, [byte bp-0xA]                       ; 15D0
-    cmp byte [es:byte di+0xC], 0x0              ; 15D3
+    cmp byte [es:byte di+TPlayerRecord.ContractWeeks], 0x0; 15D3
     jbe short MATCHAUX_15F6                     ; 15D8
     les di, [byte bp-0x6]                       ; 15DA
-    cmp byte [es:byte di+0x4], 0x51             ; 15DD
+    cmp byte [es:byte di+TPlayer.Unknown04], 0x51; 15DD
     jbe short MATCHAUX_15F6                     ; 15E2
     push strict byte 0x4                        ; 15E4
     call far Studio_OneIn                       ; 15E6
     or al, al                                   ; 15EB
     je short MATCHAUX_15F6                      ; 15ED
     les di, [byte bp-0x6]                       ; 15EF
-    dec byte [es:byte di+0x4]                   ; 15F2
+    dec byte [es:byte di+TPlayer.Unknown04]     ; 15F2
 MATCHAUX_15F6:
     leave                                       ; 15F6
     ret 0x4                                     ; 15F7
@@ -2494,7 +2494,7 @@ MATCHAUX_15FA:
 MATCHAUX_1605:
     inc word [byte bp-0x4]                      ; 1605
 MATCHAUX_1608:
-    les di, [g_D7D2]                            ; 1608
+    les di, [GameState]                         ; 1608
     mov al, byte [es:di]                        ; 160C
     xor ah, ah                                  ; 160F
     RR mov, si, ax                              ; 1611
@@ -2502,13 +2502,13 @@ MATCHAUX_1608:
     add ax, si                                  ; 1615
     RR mov, dx, ax                              ; 1617
     imul ax, word [byte bp-0x4], strict word 0xAE; 1619
-    les di, [g_D7CA]                            ; 161E
+    les di, [Fixtures]                          ; 161E
     RR add, di, ax                              ; 1622
     RR add, di, dx                              ; 1624
     cmp byte [es:word di+0xFF50], 0x0           ; 1626
     jne short MATCHAUX_16A5                     ; 162C
     imul ax, word [byte bp-0x4], strict byte 0x3E; 162E
-    les di, [g_D7C2]                            ; 1632
+    les di, [Clubs]                             ; 1632
     RR add, di, ax                              ; 1636
     add di, strict word 0xFFC2                  ; 1638
     mov word [byte bp-0x8], di                  ; 163C
@@ -2529,11 +2529,11 @@ MATCHAUX_164C:
     les di, [byte bp-0x8]                       ; 1662
     RR add, di, ax                              ; 1665
     imul ax, word [es:byte di-0x2], strict byte 0xF; 1667
-    les di, [g_D7BE]                            ; 166C
+    les di, [PlayerRecords]                     ; 166C
     RR add, di, ax                              ; 1670
     mov word [byte bp-0xC], di                  ; 1672
     mov word [byte bp-0xA], es                  ; 1675
-    cmp byte [es:byte di+0x8], 0x0              ; 1678
+    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 1678
     jne short MATCHAUX_169F                     ; 167D
     mov ax, word [byte bp-0x2]                  ; 167F
     shl ax, 0x1                                 ; 1682
@@ -2544,8 +2544,8 @@ MATCHAUX_164C:
     or al, al                                   ; 1690
     je short MATCHAUX_169F                      ; 1692
     les di, [byte bp-0xC]                       ; 1694
-    mov al, byte [es:byte di+0x7]               ; 1697
-    mov byte [es:byte di+0x8], al               ; 169B
+    mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 1697
+    mov byte [es:byte di+TPlayerRecord.Unknown08], al; 169B
 MATCHAUX_169F:
     cmp word [byte bp-0x2], strict byte 0x14    ; 169F
     jne short MATCHAUX_1649                     ; 16A3
@@ -2559,11 +2559,11 @@ MATCHAUX_16AF:
 
 MATCHAUX_16B1:
     enter 0x10, 0                               ; 16B1
-    les di, [g_D7D2]                            ; 16B5
+    les di, [GameState]                         ; 16B5
     mov word [byte bp-0x8], di                  ; 16B9
     mov word [byte bp-0x6], es                  ; 16BC
     mov di, word [byte bp+0x6]                  ; 16BF
-    cmp byte [word di+g_DCB9], 0x0              ; 16C2
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 16C2
     jne short MATCHAUX_16CC                     ; 16C7
     jmp near MATCHAUX_1868                      ; 16C9
 MATCHAUX_16CC:
@@ -2575,10 +2575,10 @@ MATCHAUX_16CC:
     add ax, si                                  ; 16D8
     RR mov, dx, ax                              ; 16DA
     mov di, word [byte bp+0x6]                  ; 16DC
-    mov al, byte [word di+g_DCB9]               ; 16DF
+    mov al, byte [word di+ManagerClubs-1]       ; 16DF
     xor ah, ah                                  ; 16E3
     imul ax, ax, strict word 0xAE               ; 16E5
-    les di, [g_D7CA]                            ; 16E9
+    les di, [Fixtures]                          ; 16E9
     RR add, di, ax                              ; 16ED
     RR add, di, dx                              ; 16EF
     cmp byte [es:word di+0xFF50], 0x0           ; 16F1
@@ -2599,7 +2599,7 @@ MATCHAUX_1709:
     les di, [byte bp-0x8]                       ; 1714
     RR add, di, ax                              ; 1717
     RR add, di, dx                              ; 1719
-    cmp word [es:byte di+0x2E], strict byte 0x0 ; 171B
+    cmp word [es:byte di+TGameState.Unknown09+37], strict byte 0x0; 171B
     jne short MATCHAUX_1725                     ; 1720
     jmp near MATCHAUX_185F                      ; 1722
 MATCHAUX_1725:
@@ -2610,8 +2610,8 @@ MATCHAUX_1725:
     les di, [byte bp-0x8]                       ; 1730
     RR add, di, ax                              ; 1733
     RR add, di, dx                              ; 1735
-    imul ax, word [es:byte di+0x2E], strict byte 0xF; 1737
-    les di, [g_D7BE]                            ; 173C
+    imul ax, word [es:byte di+TGameState.Unknown09+37], strict byte 0xF; 1737
+    les di, [PlayerRecords]                     ; 173C
     RR add, di, ax                              ; 1740
     mov word [byte bp-0xC], di                  ; 1742
     mov word [byte bp-0xA], es                  ; 1745
@@ -2622,27 +2622,27 @@ MATCHAUX_1725:
     les di, [byte bp-0x8]                       ; 1753
     RR add, di, ax                              ; 1756
     RR add, di, dx                              ; 1758
-    mov ax, word [es:byte di+0x2E]              ; 175A
+    mov ax, word [es:byte di+TGameState.Unknown09+37]; 175A
     shl ax, 0x3                                 ; 175E
-    les di, [g_D7BA]                            ; 1761
+    les di, [Players]                           ; 1761
     RR add, di, ax                              ; 1765
     mov word [byte bp-0x10], di                 ; 1767
     mov word [byte bp-0xE], es                  ; 176A
     les di, [byte bp-0xC]                       ; 176D
-    cmp byte [es:byte di+0x8], 0x0              ; 1770
+    cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 1770
     jne short MATCHAUX_178D                     ; 1775
-    mov al, byte [es:byte di+0x6]               ; 1777
+    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 1777
     cbw                                         ; 177B
     add ax, strict word 0xFFFF                  ; 177C
     push ax                                     ; 177F
     push cs                                     ; 1780
     call near Clamp1To32_near                   ; 1781
     les di, [byte bp-0xC]                       ; 1784
-    mov byte [es:byte di+0x6], al               ; 1787
+    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 1787
     jmp short MATCHAUX_17CC                     ; 178B
 MATCHAUX_178D:
     les di, [byte bp-0x10]                      ; 178D
-    cmp byte [es:byte di+0x1], 0x12             ; 1790
+    cmp byte [es:byte di+TPlayer.Age], 0x12     ; 1790
     mov al, 0x0                                 ; 1795
     jae short MATCHAUX_179A                     ; 1797
     inc ax                                      ; 1799
@@ -2658,7 +2658,7 @@ MATCHAUX_179A:
     call far HELPERS_076D                       ; 17AC
     RR mov, dx, ax                              ; 17B1
     les di, [byte bp-0xC]                       ; 17B3
-    mov al, byte [es:byte di+0x6]               ; 17B6
+    mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 17B6
     cbw                                         ; 17BA
     RR add, ax, dx                              ; 17BB
     pop dx                                      ; 17BD
@@ -2667,10 +2667,10 @@ MATCHAUX_179A:
     push cs                                     ; 17C1
     call near Clamp1To32_near                   ; 17C2
     les di, [byte bp-0xC]                       ; 17C5
-    mov byte [es:byte di+0x6], al               ; 17C8
+    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 17C8
 MATCHAUX_17CC:
     les di, [byte bp-0x10]                      ; 17CC
-    cmp byte [es:byte di+0x1], 0x12             ; 17CF
+    cmp byte [es:byte di+TPlayer.Age], 0x12     ; 17CF
     jae short MATCHAUX_17F5                     ; 17D4
     mov ax, word [byte bp-0x2]                  ; 17D6
     shl ax, 0x1                                 ; 17D9
@@ -2679,7 +2679,7 @@ MATCHAUX_17CC:
     les di, [byte bp-0x8]                       ; 17E1
     RR add, di, ax                              ; 17E4
     RR add, di, dx                              ; 17E6
-    push word [es:byte di+0x2E]                 ; 17E8
+    push word [es:byte di+TGameState.Unknown09+37]; 17E8
     mov al, byte [byte bp-0x3]                  ; 17EC
     push ax                                     ; 17EF
     call near MATCHAUX_14A5                     ; 17F0
@@ -2692,7 +2692,7 @@ MATCHAUX_17F5:
     les di, [byte bp-0x8]                       ; 1800
     RR add, di, ax                              ; 1803
     RR add, di, dx                              ; 1805
-    push word [es:byte di+0x2E]                 ; 1807
+    push word [es:byte di+TGameState.Unknown09+37]; 1807
     cmp byte [byte bp-0x3], 0x0                 ; 180B
     mov al, 0x0                                 ; 180F
     jne short MATCHAUX_1814                     ; 1811
@@ -2710,9 +2710,9 @@ MATCHAUX_1818:
     les di, [byte bp-0x8]                       ; 1829
     RR add, di, ax                              ; 182C
     RR add, di, dx                              ; 182E
-    push word [es:byte di+0x2E]                 ; 1830
+    push word [es:byte di+TGameState.Unknown09+37]; 1830
     les di, [byte bp-0x10]                      ; 1834
-    cmp byte [es:byte di+0x1], 0x12             ; 1837
+    cmp byte [es:byte di+TPlayer.Age], 0x12     ; 1837
     mov al, 0x0                                 ; 183C
     jae short MATCHAUX_1841                     ; 183E
     inc ax                                      ; 1840
@@ -2726,7 +2726,7 @@ MATCHAUX_1841:
     les di, [byte bp-0x8]                       ; 1850
     RR add, di, ax                              ; 1853
     RR add, di, dx                              ; 1855
-    push word [es:byte di+0x2E]                 ; 1857
+    push word [es:byte di+TGameState.Unknown09+37]; 1857
     push cs                                     ; 185B
     call near MATCHAUX_12BE                     ; 185C
 MATCHAUX_185F:
@@ -2740,7 +2740,7 @@ MATCHAUX_1868:
 MATCHAUX_186C:
     enter 0x4, 0                                ; 186C
     imul ax, word [byte bp+0x6], strict byte 0xF; 1870
-    les di, [g_D7BE]                            ; 1874
+    les di, [PlayerRecords]                     ; 1874
     RR add, di, ax                              ; 1878
     mov word [byte bp-0x4], di                  ; 187A
     mov word [byte bp-0x2], es                  ; 187D
@@ -2749,7 +2749,7 @@ MATCHAUX_186C:
     jmp short MATCHAUX_1893                     ; 1887
 MATCHAUX_1889:
     les di, [byte bp-0x4]                       ; 1889
-    inc byte [es:byte di+0x4]                   ; 188C
+    inc byte [es:byte di+TPlayerRecord.Unknown04]; 188C
     inc word [es:di]                            ; 1890
 MATCHAUX_1893:
     leave                                       ; 1893
@@ -2758,7 +2758,7 @@ MATCHAUX_1893:
 MATCHAUX_1897:
     enter 0x12, 0                               ; 1897
     imul ax, word [byte bp+0xA], strict byte 0x3E; 189B
-    les di, [g_D7C2]                            ; 189F
+    les di, [Clubs]                             ; 189F
     RR add, di, ax                              ; 18A3
     add di, strict word 0xFFC2                  ; 18A5
     mov word [byte bp-0xA], di                  ; 18A9
@@ -2784,14 +2784,14 @@ MATCHAUX_18D8:
     les di, [byte bp-0xA]                       ; 18DD
     RR add, di, ax                              ; 18E0
     imul ax, word [es:byte di-0x2], strict byte 0xF; 18E2
-    les di, [g_D7BE]                            ; 18E7
+    les di, [PlayerRecords]                     ; 18E7
     RR add, di, ax                              ; 18EB
     mov word [byte bp-0xE], di                  ; 18ED
     mov word [byte bp-0xC], es                  ; 18F0
     cmp word [byte bp-0x2], strict byte 0xC     ; 18F3
     jb short MATCHAUX_190E                      ; 18F7
     push strict byte 0x3                        ; 18F9
-    mov al, byte [es:byte di+0xB]               ; 18FB
+    mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 18FB
     xor ah, ah                                  ; 18FF
     push ax                                     ; 1901
     call far STUDIO_0259                        ; 1902
@@ -2824,13 +2824,13 @@ MATCHAUX_1927:
     RR add, di, ax                              ; 1948
     mov ax, word [es:byte di-0x2]               ; 194A
     shl ax, 0x3                                 ; 194E
-    les di, [g_D7BA]                            ; 1951
+    les di, [Players]                           ; 1951
     RR add, di, ax                              ; 1955
-    cmp byte [es:byte di+0x1], 0x12             ; 1957
+    cmp byte [es:byte di+TPlayer.Age], 0x12     ; 1957
     jae short MATCHAUX_1969                     ; 195C
-    cmp byte [es:byte di+0x3], 0xFF             ; 195E
+    cmp byte [es:byte di+TPlayer.Unknown03], 0xFF; 195E
     jae short MATCHAUX_1969                     ; 1963
-    inc byte [es:byte di+0x3]                   ; 1965
+    inc byte [es:byte di+TPlayer.Unknown03]     ; 1965
 MATCHAUX_1969:
     mov ax, word [byte bp-0x2]                  ; 1969
     shl ax, 0x1                                 ; 196C
@@ -2900,9 +2900,9 @@ MATCHAUX_19BE:
     RR add, di, ax                              ; 1A09
     mov ax, word [es:byte di-0x2]               ; 1A0B
     shl ax, 0x3                                 ; 1A0F
-    les di, [g_D7BA]                            ; 1A12
+    les di, [Players]                           ; 1A12
     RR add, di, ax                              ; 1A16
-    cmp byte [es:byte di+0x1], 0x13             ; 1A18
+    cmp byte [es:byte di+TPlayer.Age], 0x13     ; 1A18
     jbe short MATCHAUX_1A32                     ; 1A1D
     mov ax, word [byte bp-0x2]                  ; 1A1F
     shl ax, 0x1                                 ; 1A22
@@ -2929,10 +2929,10 @@ MATCHAUX_1A32:
     RR add, di, ax                              ; 1A58
     mov ax, word [es:byte di-0x2]               ; 1A5A
     shl ax, 0x3                                 ; 1A5E
-    les di, [g_D7BA]                            ; 1A61
+    les di, [Players]                           ; 1A61
     RR add, di, ax                              ; 1A65
-    mov al, byte [es:byte di+0x7]               ; 1A67
-    mov byte [es:byte di+0x6], al               ; 1A6B
+    mov al, byte [es:byte di+TPlayer.OwnPosition]; 1A67
+    mov byte [es:byte di+TPlayer.Position], al  ; 1A6B
 MATCHAUX_1A6F:
     cmp word [byte bp-0x2], strict byte 0x14    ; 1A6F
     je short MATCHAUX_1A78                      ; 1A73
@@ -2949,13 +2949,13 @@ MATCHAUX_1A8C:
     les di, [byte bp-0xA]                       ; 1A8C
     mov ax, word [es:di]                        ; 1A8F
     shl ax, 0x3                                 ; 1A92
-    les di, [g_D7BA]                            ; 1A95
+    les di, [Players]                           ; 1A95
     RR add, di, ax                              ; 1A99
     mov word [byte bp-0xE], di                  ; 1A9B
     mov word [byte bp-0xC], es                  ; 1A9E
     les di, [byte bp-0xA]                       ; 1AA1
     imul ax, word [es:di], strict byte 0xF      ; 1AA4
-    les di, [g_D7BE]                            ; 1AA8
+    les di, [PlayerRecords]                     ; 1AA8
     RR add, di, ax                              ; 1AAC
     mov word [byte bp-0x12], di                 ; 1AAE
     mov word [byte bp-0x10], es                 ; 1AB1
@@ -2994,13 +2994,13 @@ MATCHAUX_1AF8:
     mov word [byte bp-0x4], ax                  ; 1B0B
     mov ax, word [byte bp-0x4]                  ; 1B0E
     shl ax, 0x3                                 ; 1B11
-    les di, [g_D7BA]                            ; 1B14
+    les di, [Players]                           ; 1B14
     RR add, di, ax                              ; 1B18
     mov word [byte bp-0xE], di                  ; 1B1A
     mov word [byte bp-0xC], es                  ; 1B1D
-    cmp byte [es:byte di+0x7], 0x0              ; 1B20
+    cmp byte [es:byte di+TPlayer.OwnPosition], 0x0; 1B20
     je short MATCHAUX_1B92                      ; 1B25
-    mov al, byte [es:byte di+0x6]               ; 1B27
+    mov al, byte [es:byte di+TPlayer.Position]  ; 1B27
     xor ah, ah                                  ; 1B2B
     RR mov, di, ax                              ; 1B2D
     shl di, 0x1                                 ; 1B2F
@@ -3016,12 +3016,12 @@ MATCHAUX_1AF8:
     RR cmp, ax, dx                              ; 1B4B
     jle short MATCHAUX_1B92                     ; 1B4D
     imul ax, word [byte bp-0x4], strict byte 0xF; 1B4F
-    les di, [g_D7BE]                            ; 1B53
+    les di, [PlayerRecords]                     ; 1B53
     RR add, di, ax                              ; 1B57
     mov word [byte bp-0x12], di                 ; 1B59
     mov word [byte bp-0x10], es                 ; 1B5C
-    inc byte [es:byte di+0x5]                   ; 1B5F
-    inc word [es:byte di+0x2]                   ; 1B63
+    inc byte [es:byte di+TPlayerRecord.Unknown05]; 1B5F
+    inc word [es:byte di+TPlayerRecord.CareerGoals]; 1B63
     les di, [byte bp-0xE]                       ; 1B67
     mov al, byte [es:byte di+0x6]               ; 1B6A
     xor ah, ah                                  ; 1B6E
@@ -3048,14 +3048,14 @@ MATCHAUX_1B95:
 MATCHAUX_1B99:
     enter 0x2, 0                                ; 1B99
     imul ax, word [byte bp+0x8], strict byte 0x3E; 1B9D
-    les di, [g_D7C2]                            ; 1BA1
+    les di, [Clubs]                             ; 1BA1
     RR add, di, ax                              ; 1BA5
-    cmp byte [es:byte di-0x4], 0x0              ; 1BA7
+    cmp byte [es:byte di+TClub.Unknown3A-TClub_size], 0x0; 1BA7
     jne short MATCHAUX_1BC3                     ; 1BAC
     imul ax, word [byte bp+0x6], strict byte 0x3E; 1BAE
-    les di, [g_D7C2]                            ; 1BB2
+    les di, [Clubs]                             ; 1BB2
     RR add, di, ax                              ; 1BB6
-    cmp byte [es:byte di-0x4], 0x0              ; 1BB8
+    cmp byte [es:byte di+TClub.Unknown3A-TClub_size], 0x0; 1BB8
     jne short MATCHAUX_1BC3                     ; 1BBD
     mov al, 0x0                                 ; 1BBF
     jmp short MATCHAUX_1BC5                     ; 1BC1

@@ -1,9 +1,14 @@
 {
  "counts": {
+  "record_field_operands": 1417,
   "native": 57757,
   "macro": 4461,
   "code_segment_db_bytes": 3488,
-  "data_db_bytes": 42288,
+  "data_untyped_bytes": 257,
+  "data_extent_inferred_bytes": 2078,
+  "data_typed_bytes": 10461,
+  "data_padding_bytes": 106,
+  "data_screen_bytes": 29386,
   "recovered_asm_bytes": 266
  },
  "fallback": []

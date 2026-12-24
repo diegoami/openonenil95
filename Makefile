@@ -6,7 +6,7 @@ GAMEDIR  ?= $(dir $(ORIGINAL))
 ORIGINAL96 ?= .cache/ref96/1-0.EXE
 
 .PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify differential \
-        run-compare edition-delta progress test check-private clean
+        run-compare edition-delta check-records progress test check-private clean
 
 help:
 	@echo "bootstrap         check nasm and install the pinned Python packages"
@@ -20,6 +20,7 @@ help:
 	@echo "differential  (*) run original and Pascal routines side by side under Unicorn"
 	@echo "run-compare   (*) play one match week in DOSBox: original, rebuilt, mixed"
 	@echo "edition-delta (*) refresh inventory/edition-delta.tsv (also needs the 96 executable)"
+	@echo "check-records (*) check the record types against the 95 code and save"
 	@echo "progress      (*) measure and write inventory/progress.json and routines.tsv"
 	@echo "test              public tests; private ones run when the original is present"
 	@echo "check-private     refuse tracked game bytes"
@@ -65,6 +66,9 @@ run-compare: $(ORIGINAL)
 
 edition-delta: $(ORIGINAL)
 	$(PYTHON) tools/edition_delta.py $(ORIGINAL) $(ORIGINAL96) inventory/edition-delta.tsv
+
+check-records: $(ORIGINAL)
+	$(PYTHON) tools/savefile.py $(ORIGINAL) $(GAMEDIR)SAVE1.1-0 $(GAMEDIR)ENGL-94.DAT
 
 progress: $(ORIGINAL)
 	$(PYTHON) tools/progress.py $(ORIGINAL)

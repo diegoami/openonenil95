@@ -1,0 +1,145 @@
+{ The records of One-Nil 95, declared once.
+
+  tools/records.py reads the declarations below for the generated disassembly, for the checks on the
+  95 executable and save, and for the size table; Free Pascal compiles this unit and checks the sizes.
+  Sizes and strides come from the code that indexes the arrays. A field has a meaning only where a
+  95 save or a 95 run shows it (docs/r2-data.md); a field that is not understood is called UnknownNN,
+  NN being its offset in hexadecimal. }
+unit GameData;
+{$mode fpc}
+{$packrecords 1}
+interface
+
+const
+  PlayerCount = 3920;
+  ClubCount = 176;
+  WeekCount = 58;
+  StaffCount = 1000;
+
+type
+  TPlayer = packed record            { 8 bytes }
+    Club: Byte;                      { 0 = none; equals the club whose squad lists him }
+    Age: Byte;                       { from the league file }
+    Unknown02: Byte;
+    Unknown03: Byte;                 { from the league file }
+    Unknown04: Byte;
+    Unknown05: Byte;
+    Position: Byte;                  { index of PositionNames; 0 = goalkeeper }
+    OwnPosition: Byte;               { index of PositionNames; equal to Position in the 95 save }
+  end;
+
+  TPlayerRecord = packed record      { 15 bytes }
+    CareerGames: Word;
+    CareerGoals: Word;               { conceded, for a goalkeeper }
+    Unknown04: Byte;
+    Unknown05: Byte;
+    Unknown06: Byte;
+    Unknown07: Byte;
+    Unknown08: ShortInt;
+    Unknown09: Byte;
+    Unknown0A: Byte;
+    Unknown0B: Byte;
+    ContractWeeks: Byte;             { one less after each week played }
+    ContractStatus: Byte;            { index of ContractStatusNames; 2 = listed }
+    Unknown0E: ShortInt;
+  end;
+
+  TClub = packed record              { 62 bytes }
+    Squad: array[1..20] of Word;     { player numbers; 0 = empty }
+    Staff: array[0..4] of Word;      { manager, assistant, physio, scout, chairman }
+    SquadCount: Byte;
+    Unknown33: Byte;
+    Unknown34: Byte;
+    Unknown35: Byte;
+    Place: Byte;                     { in its division, from 1 }
+    Division: ShortInt;              { index of DivisionNames }
+    Unknown38: Byte;
+    Unknown39: Byte;
+    Unknown3A: Byte;
+    Unknown3B: array[0..2] of Byte;
+  end;
+
+  TTableRow = packed record          { 12 bytes: a club's row in a league or group table }
+    Unknown00: array[0..7] of Byte;
+    Unknown08: Word;
+    Unknown0A: Word;
+  end;
+
+  TFixture = packed record           { 3 bytes }
+    Kind: Byte;                      { index of CompetitionNames }
+    Opponent: Byte;                  { club number; the opponent's entry for the week names this club }
+    Venue: Byte;                     { low nibble 0 away, 1 home; high nibble 4 once played }
+  end;
+  TClubFixtures = array[1..WeekCount] of TFixture;
+  TClubResults = array[1..WeekCount] of Byte;     { goals for in the low nibble, against in the high }
+
+  TGameState = packed record         { 247 bytes }
+    Week: Byte;                      { weeks played }
+    Unknown01: Byte;
+    Unknown02: Byte;
+    Unknown03: Byte;
+    ActiveManager: Byte;             { 1 or 2 }
+    ManagerStaff: array[1..2] of Word;            { staff numbers }
+    Unknown09: array[0..78] of Byte;
+    SecondSquad: array[1..2, 1..20] of Word;      { a manager's further player list }
+    ScoutSearch: array[1..2] of array[0..36] of Byte;
+    WatchMatch: Boolean;
+    Options: array[1..4] of Boolean; { the other switches of the Game configuration menu }
+  end;
+
+  TManager = packed record           { 94 bytes }
+    Unknown00: Word;
+    Money: array[1..23] of LongInt;  { 21 is the cash the main screen shows }
+  end;
+
+  TStaff = packed record             { 4 bytes }
+    Club: Byte;
+    Unknown01: Byte;
+    Unknown02: Byte;
+    Kind: Byte;                      { 0 manager, 1 assistant, 2 physio, 3 scout, 4 chairman }
+  end;
+
+  TClubForm = array[0..45] of Byte;
+  TSeasonRecord = array[0..58] of Byte;
+  TManagerLog = array[0..231] of Byte;
+  TManagerBlock = array[0..9017] of Byte;
+  TClubName = string[15];
+  TStaffName = string[10];
+
+  TMatchPlayer = array[0..24] of Byte;            { one of the 22 on the pitch }
+  TScorer = array[0..2] of Byte;
+  TPathRecord = array[0..81] of Byte;             { a DOS path split by the studio library }
+
+  { The blocks Allocate_World reserves and the save writes; sizes checked in both places. }
+  TPlayers = array[0..PlayerCount] of TPlayer;
+  TPlayerRecords = array[0..PlayerCount] of TPlayerRecord;
+  TClubs = array[1..ClubCount] of TClub;
+  TLeagueTable = array[1..ClubCount] of TTableRow;
+  TFixtures = array[1..ClubCount] of TClubFixtures;
+  TResults = array[1..ClubCount] of TClubResults;
+  TGroupTables = array[1..8] of TTableRow;
+  TSeasonRecords = array[1..30] of TSeasonRecord;
+  TClubForms = array[1..ClubCount] of TClubForm;
+  TManagers = array[1..2] of TManager;
+  TStaffTable = array[0..StaffCount] of TStaff;
+  TStaffNames = array[0..StaffCount] of TStaffName;
+  TStaffBytes = array[0..StaffCount] of Byte;
+  TManagerLogs = array[1..2] of TManagerLog;
+  TManagerBlocks = array[1..2] of TManagerBlock;
+  TPlayerBytes = array[0..PlayerCount] of Byte;
+  TPlayerNameOffsets = array[0..PlayerCount + 1] of Word;
+  TClubNames = array[1..ClubCount] of TClubName;
+  TClubBytes = array[1..ClubCount] of Byte;
+
+implementation
+
+{$if SizeOf(TPlayer) <> 8} {$fatal TPlayer} {$endif}
+{$if SizeOf(TPlayerRecord) <> 15} {$fatal TPlayerRecord} {$endif}
+{$if SizeOf(TClub) <> 62} {$fatal TClub} {$endif}
+{$if SizeOf(TTableRow) <> 12} {$fatal TTableRow} {$endif}
+{$if SizeOf(TClubFixtures) <> 174} {$fatal TClubFixtures} {$endif}
+{$if SizeOf(TGameState) <> 247} {$fatal TGameState} {$endif}
+{$if SizeOf(TManager) <> 94} {$fatal TManager} {$endif}
+{$if SizeOf(TStaff) <> 4} {$fatal TStaff} {$endif}
+
+end.

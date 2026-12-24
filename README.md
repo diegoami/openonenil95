@@ -14,12 +14,13 @@ builds from this repository's source alone. No gameplay changes, no modernisatio
 | Rebuilt program | `build/1-095.EXE`: the unpacked program reproduced exactly (207,472 image bytes, 2,649 relocations, entry, stack, allocation). It runs in DOSBox with the original data |
 | How | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
 | Source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen` |
+| Data | the whole data segment is declared and typed: screens and texts are readable, 257 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
 | High-level source | the same 7 routines in Pascal, compiled into a mixed build that plays a match week and writes the same save |
 | Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
 Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
-Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain) and
-[docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits).
+Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain),
+[docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits) and [docs/r2-data.md](docs/r2-data.md) (data and records).
 
 ## Build
 
@@ -39,6 +40,7 @@ With the owner's private `1-095.EXE`, the generated source can be derived again:
 ```sh
 make fetch            # private Drive folder -> .cache/orig, or set ORIGINAL=/path/1-095.EXE
 make analyze          # original -> src/gen; `git diff` stays empty
+make check-records    # record types against the code and a 95 save
 ```
 
 The mixed build with compiled Pascal, and its comparison with the original:
@@ -59,7 +61,7 @@ make run-compare      # one match week in DOSBox: original, rebuilt, mixed
 | --- | --- |
 | `src/asm`, `src/pas` | hand-written recovered source: matching assembly, and Pascal |
 | `src/gen` | generated disassembly, one module per original segment; not edited by hand |
-| `config/` | segments, names with their evidence, reviewed code addresses, recovered ranges, link order |
+| `config/` | segments, the data segment item by item (`data.tsv`), names with their evidence, reviewed code addresses, recovered ranges, link order |
 | `inventory/` | measured progress, every routine, inherited findings by provenance, the 95/96 delta |
 | `tools/` | analysis, source generator, OMF linker, verification, emulator and DOSBox comparison |
 | `build/`, `.cache/` | ignored: executables, screenshots and the private originals |

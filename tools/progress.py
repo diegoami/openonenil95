@@ -15,9 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import analyze  # noqa: E402
+import datatypes  # noqa: E402
 import differential  # noqa: E402
 import emu  # noqa: E402
 import mz  # noqa: E402
+import records  # noqa: E402
 import unpack  # noqa: E402
 import verify  # noqa: E402
 
@@ -83,6 +85,10 @@ def main():
     for s, x, y in p.gaps():
         gaps[classify_gap(p.image[16 * s + x:16 * s + y])] += y - x
     data = len(p.image) - 16 * p.ds
+    items = list(datatypes.DataMap(p.ds).items.values())
+    types = records.game_types()
+    fields = [f for n in types.names if types.names[n][0] == "record" for f, _, _ in types.layout(n)]
+    known = [f for f in fields if not f.startswith("Unknown") and f != "Options"]
     source_bytes = sum(e - o for _, o, e in files)
     provenance = Counter(r[1] for r in analyze.rows(ROOT / "inventory/findings.tsv"))
     total = len(p.image)
@@ -95,10 +101,23 @@ def main():
             "code_bytes": dict(sorted(code_bytes.items())),
             "code_segment_strings_bytes": gaps["strings"],
             "code_segment_padding_bytes": gaps["padding"],
+            "data_segment": {
+                "stored_screens_bytes": generated["data_screen_bytes"],
+                "typed_bytes": generated["data_typed_bytes"],
+                "typed_with_inferred_extent_bytes": generated["data_extent_inferred_bytes"],
+                "alignment_bytes": generated["data_padding_bytes"],
+                "items_declared": len(items),
+                "items_named": sum(not i.generic for i in items),
+                "uninitialised_bytes": datatypes.SIZE - data,
+                "uninitialised_not_understood_bytes": sum(
+                    types.size(i.kind) for i in items if i.offset >= data and i.kind[0] == "raw"),
+            },
+            "record_field_operands_named": generated["record_field_operands"],
+            "record_fields_understood": f"{len(known)} of {len(fields)}",
         },
         "unknown": {
             "code_segment_constants_unclassified_bytes": gaps["unclassified"],
-            "initialised_data_without_recovered_types_bytes": data,
+            "initialised_data_not_understood_bytes": generated["data_untyped_bytes"],
         },
         "routines_identified": dict(sorted(routines.items())),
         "routines_named": sum(1 for a_ in names if a_[0] != p.ds),

@@ -1,4 +1,4 @@
-# Names given to routines and data. provenance:
+# Names given to routines (data: config/data.tsv). provenance:
 #   95-direct    established on 1-095.EXE in this repository
 #   95-revalid   found by onenil-archaeology on 96, re-established here on 95
 #   95-inherited onenil-archaeology's claim about 95, not re-established here
@@ -17,8 +17,6 @@
 24AC:0D3F	Studio_CoinFlip	95-revalid	F02 item 4 (96: 24BC:0D3F)
 24AC:1EEE	Studio_Init	95-direct	second call of the entry point
 244A:000D	Crt_Init	95-direct	third call of the entry point
-2854:A51C	RandSeed	95-direct	written by System_Randomize and stepped by System_NextRandom
-2854:DE84	StudioSeedPtr	95-revalid	F02 item 4; far pointer loaded by Studio_Random, set to RandSeed at 24AC:1F1F
 1994:081B	Pitch_Within39x9	95-direct	1994:081B-0848: |low byte| <= 9 and |high byte| <= 39, both signed; run on 95 bytes
 1994:084B	Pitch_Within37x8	95-revalid	F261, F355 (96: 1998:084B); 1994:084B-0878, run on 95 bytes
 1994:0DAE	Clamp1To32	95-revalid	F195 C2 (96: 1998:0DAE): the comparison is signed; run on 95 bytes

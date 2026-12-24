@@ -9,11 +9,23 @@
       "studio": 7646
     },
     "code_segment_strings_bytes": 2981,
-    "code_segment_padding_bytes": 86
+    "code_segment_padding_bytes": 86,
+    "data_segment": {
+      "stored_screens_bytes": 29386,
+      "typed_bytes": 10461,
+      "typed_with_inferred_extent_bytes": 2078,
+      "alignment_bytes": 106,
+      "items_declared": 844,
+      "items_named": 73,
+      "uninitialised_bytes": 22096,
+      "uninitialised_not_understood_bytes": 6111
+    },
+    "record_field_operands_named": 1417,
+    "record_fields_understood": "25 of 56"
   },
   "unknown": {
     "code_segment_constants_unclassified_bytes": 421,
-    "initialised_data_without_recovered_types_bytes": 42288
+    "initialised_data_not_understood_bytes": 257
   },
   "routines_identified": {
     "game": 744,
@@ -54,8 +66,8 @@
     "95-direct": 5,
     "96-only": 4,
     "corrected": 2,
-    "shared-confirmed": 3,
-    "unverified": 5
+    "shared-confirmed": 5,
+    "unverified": 4
   },
   "edition_delta_routines": {
     "identical": 907,

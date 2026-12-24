@@ -3,6 +3,7 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern CAREER_0B57
 extern CAREER_1B52
 extern SEASON_3CDA

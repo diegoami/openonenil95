@@ -5,7 +5,8 @@ rebuilds One-Nil 95, `1-095.EXE`; research serves that goal.
 
 1. **The edition is 95.** One-Nil 96 (`1-0.EXE`) and its findings, F40 included, are leads. A 96
    finding enters this repository as code or a name only after it is re-established on 95; its class
-   goes in `inventory/findings.tsv` and `config/symbols.tsv`.
+   goes in `inventory/findings.tsv`, and in `config/symbols.tsv` (code) or `config/data.tsv` (data). A record
+   field without 95 evidence stays `UnknownNN` in `src/pas/gamedata.pas`.
 2. **The original decides.** `make verify` must keep passing: generated and hand-written assembly
    reproduces the unpacked program byte for byte. High-level source that does not match bytes goes in
    the mixed build and needs a differential run against the original machine code.

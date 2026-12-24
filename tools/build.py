@@ -33,13 +33,15 @@ def main():
     sources.append(ROOT / "src/asm/stack.asm")
     if mixed:
         sources.append(ROOT / "src/asm/fpc_support.asm")
+    exe = BUILD / f"1-095{tag}.EXE"
+    exe.unlink(missing_ok=True)         # a failed build must not leave an older program to verify
     objects = BUILD / f"obj{tag}"
     objects.mkdir(parents=True, exist_ok=True)
     for old in objects.iterdir():
         old.unlink()
     targets = [objects / (s.stem + ".obj") for s in sources]
     with ThreadPoolExecutor() as pool:
-        list(pool.map(lambda st: run(["nasm", "-f", "obj", *(["-DMIXED"] if mixed else []), "-I", "src/include/", "-I", "src/asm/",
+        list(pool.map(lambda st: run(["nasm", "-f", "obj", *(["-DMIXED"] if mixed else []), "-I", "src/include/", "-I", "src/asm/", "-I", "src/gen/",
                                       "-o", st[1], st[0]]), zip(sources, targets)))
     if mixed:
         if not (FPC / "ppcross8086").exists():
@@ -48,7 +50,6 @@ def main():
             run([FPC / "ppcross8086", "-n", "-Tmsdos", "-Cp80286", "-WmLarge", "-O2", f"-Fu{FPC / 'units'}",
                  f"-FE{objects}", unit])
             targets.append(objects / (unit.stem + ".o"))
-    exe = BUILD / f"1-095{tag}.EXE"
     run([sys.executable, "tools/omflink.py", "config/link.json", exe, *targets, "--map",
          BUILD / f"1-095{tag}.map"])
     print(f"{exe.relative_to(ROOT)}: {exe.stat().st_size} bytes")

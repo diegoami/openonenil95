@@ -3,14 +3,12 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern DATA_BASE
 extern System_Halt
 extern SYSTEM_056C
 extern SYSTEM_0571
-extern g_0049
-extern g_004A
-extern g_0050
-extern g_0063
+extern CupStageNames
 extern g_A522
 extern g_A526
 extern g_A528
@@ -30,8 +28,8 @@ extern g_DE15
 extern g_DE16
 extern g_DE17
 extern g_DE18
-extern g_F926
-extern g_FA26
+extern InputFile
+extern OutputFile
 segment CRT align=16 class=RUNTIME use16
 global CRT_BASE
 CRT_BASE:
@@ -48,21 +46,21 @@ Crt_Init:
     push bp                                     ; 000D
     mov bp, sp                                  ; 000E
     call near CRT_003B                          ; 0010
-    mov di, g_F926                              ; 0013
+    mov di, InputFile                           ; 0013
     push ds                                     ; 0016
     push di                                     ; 0017
     push cs                                     ; 0018
     call near CRT_033C                          ; 0019
-    mov di, g_F926                              ; 001C
+    mov di, InputFile                           ; 001C
     push ds                                     ; 001F
     push di                                     ; 0020
     call far SYSTEM_056C                        ; 0021
-    mov di, g_FA26                              ; 0026
+    mov di, OutputFile                          ; 0026
     push ds                                     ; 0029
     push di                                     ; 002A
     push cs                                     ; 002B
     call near CRT_033C                          ; 002C
-    mov di, g_FA26                              ; 002F
+    mov di, OutputFile                          ; 002F
     push ds                                     ; 0032
     push di                                     ; 0033
     call far SYSTEM_0571                        ; 0034
@@ -678,7 +676,7 @@ CRT_050A:
 CRT_0511:
     push ds                                     ; 0511
     mov ds, word [g_A522]                       ; 0512
-    mov dx, word [g_0050]                       ; 0516
+    mov dx, word [CupStageNames+30]             ; 0516
     pop ds                                      ; 051A
     RR mov, bx, dx                              ; 051B
     RR mov, si, di                              ; 051D
@@ -736,13 +734,13 @@ CRT_0577:
     call near CRT_05AC                          ; 0579
     push ds                                     ; 057C
     mov ds, word [g_A522]                       ; 057D
-    mov word [g_0050], dx                       ; 0581
+    mov word [CupStageNames+30], dx             ; 0581
     RR mov, al, dh                              ; 0585
-    mul byte [g_004A]                           ; 0587
+    mul byte [CupStageNames+24]                 ; 0587
     RR xor, dh, dh                              ; 058B
     RR add, ax, dx                              ; 058D
     RR mov, cx, ax                              ; 058F
-    mov dx, word [g_0063]                       ; 0591
+    mov dx, word [CupStageNames+49]             ; 0591
     mov al, 0xE                                 ; 0595
     out dx, al                                  ; 0597
     jmp short CRT_059A                          ; 0598
@@ -779,14 +777,14 @@ CRT_05AC:
     push ds                                     ; 05B9
     mov ds, word [g_A522]                       ; 05BA
     RR mov, al, bh                              ; 05BE
-    mul byte [g_004A]                           ; 05C0
+    mul byte [CupStageNames+24]                 ; 05C0
     RR xor, bh, bh                              ; 05C4
     RR add, ax, bx                              ; 05C6
     shl ax, 0x1                                 ; 05C8
     RR mov, di, ax                              ; 05CA
-    mov dx, word [g_0063]                       ; 05CC
+    mov dx, word [CupStageNames+49]             ; 05CC
     add dx, strict byte 0x6                     ; 05D0
-    cmp byte [g_0049], 0x7                      ; 05D3
+    cmp byte [CupStageNames+23], 0x7            ; 05D3
     pop ds                                      ; 05D8
     mov ax, word [g_A528]                       ; 05D9
     jne short CRT_05E1                          ; 05DC

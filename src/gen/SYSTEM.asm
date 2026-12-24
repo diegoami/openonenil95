@@ -3,8 +3,9 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern DATA_BASE
-extern g_0080
+extern CupStageNames
 extern g_A4E2
 extern g_A4E8
 extern g_A4EA
@@ -17,19 +18,15 @@ extern g_A4FA
 extern g_A4FC
 extern g_A4FE
 extern g_A500
-extern g_A502
 extern g_A508
 extern g_A50A
-extern g_A50C
-extern g_A50E
-extern g_A510
-extern g_A512
-extern g_A514
-extern g_A516
+extern ExitProc
+extern ExitCode
+extern ErrorAddr
+extern PrefixSeg
 extern g_A51A
 extern RandSeed
-extern g_A51E
-extern g_A52A
+extern Test8086
 extern g_FB72
 segment SYSTEM align=16 class=RUNTIME use16
 global SYSTEM_BASE
@@ -77,7 +74,7 @@ global SYSTEM_1986
 System_Init:
     mov dx, seg DATA_BASE                       ; 0000
     mov ds, dx                                  ; 0003
-    mov word [g_A516], es                       ; 0005
+    mov word [PrefixSeg], es                    ; 0005
     RR xor, bp, bp                              ; 0009
     call near SYSTEM_1999                       ; 000B
     call near SYSTEM_00B1                       ; 000E
@@ -93,8 +90,8 @@ System_Init:
     mov word [g_A4EC], ax                       ; 0028
     mov word [g_A4F6], ax                       ; 002B
     mov word [g_A4FA], ax                       ; 002E
-    mov word [g_A502], ax                       ; 0031
-    mov es, word [g_A516]                       ; 0034
+    mov word [g_A500+2], ax                     ; 0031
+    mov es, word [PrefixSeg]                    ; 0034
     mov ax, word [es:word 0x0002]               ; 0038
     mov word [g_A4FE], ax                       ; 003C
     mov word [g_A508], strict word 0xD6         ; 003F
@@ -176,7 +173,7 @@ SYSTEM_00B1:
     je short SYSTEM_00D2                        ; 00CF
     inc ax                                      ; 00D1
 SYSTEM_00D2:
-    mov byte [g_A52A], al                       ; 00D2
+    mov byte [Test8086], al                     ; 00D2
     ret                                         ; 00D5
 
 SYSTEM_00D6:
@@ -231,7 +228,7 @@ SYSTEM_011A:
     mov dx, seg DATA_BASE                       ; 011A
     mov ds, dx                                  ; 011D
     sti                                         ; 011F
-    mov word [g_A510], ax                       ; 0120
+    mov word [ExitCode], ax                     ; 0120
     RR mov, ax, cx                              ; 0123
     RR or, ax, bx                               ; 0125
     je short SYSTEM_0166                        ; 0127
@@ -261,18 +258,18 @@ SYSTEM_015B:
     RR mov, cx, ax                              ; 015B
     mov bx, es                                  ; 015D
 SYSTEM_015F:
-    sub bx, word [g_A516]                       ; 015F
+    sub bx, word [PrefixSeg]                    ; 015F
     sub bx, strict byte 0x10                    ; 0163
 SYSTEM_0166:
-    mov word [g_A512], cx                       ; 0166
-    mov word [g_A514], bx                       ; 016A
-    les bx, [g_A50C]                            ; 016E
+    mov word [ErrorAddr], cx                    ; 0166
+    mov word [ErrorAddr+2], bx                  ; 016A
+    les bx, [ExitProc]                          ; 016E
     mov ax, es                                  ; 0172
     RR or, ax, bx                               ; 0174
     je short SYSTEM_018B                        ; 0176
     RR xor, ax, ax                              ; 0178
-    mov word [g_A50C], ax                       ; 017A
-    mov word [g_A50E], ax                       ; 017D
+    mov word [ExitProc], ax                     ; 017A
+    mov word [ExitProc+2], ax                   ; 017D
     mov word [g_A51A], ax                       ; 0180
     mov ax, 0x16E                               ; 0183
     push cs                                     ; 0186
@@ -305,25 +302,25 @@ SYSTEM_01A7:
     pop ds                                      ; 01B1
     add di, strict byte 0x4                     ; 01B2
     loop SYSTEM_01A7                            ; 01B5
-    mov ax, word [g_A512]                       ; 01B7
-    or ax, word [g_A514]                        ; 01BA
+    mov ax, word [ErrorAddr]                    ; 01B7
+    or ax, word [ErrorAddr+2]                   ; 01BA
     je short SYSTEM_01E9                        ; 01BE
     mov bx, 0x24C                               ; 01C0
     call near SYSTEM_01F0                       ; 01C3
-    mov ax, word [g_A510]                       ; 01C6
+    mov ax, word [ExitCode]                     ; 01C6
     call near SYSTEM_01FE                       ; 01C9
     mov bx, 0x25B                               ; 01CC
     call near SYSTEM_01F0                       ; 01CF
-    mov ax, word [g_A514]                       ; 01D2
+    mov ax, word [ErrorAddr+2]                  ; 01D2
     call near SYSTEM_0218                       ; 01D5
     mov al, 0x3A                                ; 01D8
     call near SYSTEM_0232                       ; 01DA
-    mov ax, word [g_A512]                       ; 01DD
+    mov ax, word [ErrorAddr]                    ; 01DD
     call near SYSTEM_0218                       ; 01E0
     mov bx, 0x260                               ; 01E3
     call near SYSTEM_01F0                       ; 01E6
 SYSTEM_01E9:
-    mov ax, word [g_A510]                       ; 01E9
+    mov ax, word [ExitCode]                     ; 01E9
     mov ah, 0x4C                                ; 01EC
     int 0x21                                    ; 01EE
 
@@ -427,7 +424,7 @@ SYSTEM_02CB:
     mov word [g_A4F8], di                       ; 02D4
     mov word [g_A4FA], es                       ; 02D8
     mov word [g_A500], di                       ; 02DC
-    mov word [g_A502], es                       ; 02E0
+    mov word [g_A500+2], es                     ; 02E0
     retf 0x4                                    ; 02E4
 
 SYSTEM_02E7:
@@ -1224,7 +1221,7 @@ SYSTEM_08B3:
     cmp al, 0x3                                 ; 08B7
     mov ax, 0x0                                 ; 08B9
     jb short SYSTEM_08E3                        ; 08BC
-    mov es, word [g_A516]                       ; 08BE
+    mov es, word [PrefixSeg]                    ; 08BE
     mov es, word [es:word 0x002C]               ; 08C2
     RR xor, di, di                              ; 08C7
     cld                                         ; 08C9
@@ -1261,7 +1258,7 @@ SYSTEM_08F3:
     retf                                        ; 08F9
 
 SYSTEM_08FA:
-    mov es, word [g_A516]                       ; 08FA
+    mov es, word [PrefixSeg]                    ; 08FA
     mov di, 0x80                                ; 08FE
     mov cl, byte [es:di]                        ; 0901
     RR xor, ch, ch                              ; 0904
@@ -1436,7 +1433,7 @@ SYSTEM_0A12:
     retf 0xA                                    ; 0A27
 
 SYSTEM_0A2A:
-    cmp byte [g_A52A], 0x2                      ; 0A2A
+    cmp byte [Test8086], 0x2                    ; 0A2A
     jb short SYSTEM_0A4C                        ; 0A2F
     shl eax, 0x10                               ; 0A31
     shrd eax, edx, 0x10                         ; 0A35
@@ -1464,7 +1461,7 @@ SYSTEM_0A4C:
     retf                                        ; 0A66
 
 SYSTEM_0A67:
-    cmp byte [g_A52A], 0x2                      ; 0A67
+    cmp byte [Test8086], 0x2                    ; 0A67
     jb short SYSTEM_0A95                        ; 0A6C
     shl eax, 0x10                               ; 0A6E
     shrd eax, edx, 0x10                         ; 0A72
@@ -1556,7 +1553,7 @@ SYSTEM_0B0B:
     retf                                        ; 0B0C
 
 SYSTEM_0B0D:
-    cmp byte [g_A52A], 0x2                      ; 0B0D
+    cmp byte [Test8086], 0x2                    ; 0B0D
     jb short SYSTEM_0B24                        ; 0B12
     shl edx, 0x10                               ; 0B14
     RR mov, dx, ax                              ; 0B18
@@ -1576,7 +1573,7 @@ SYSTEM_0B2F:
     retf                                        ; 0B2F
 
 SYSTEM_0B30:
-    cmp byte [g_A52A], 0x2                      ; 0B30
+    cmp byte [Test8086], 0x2                    ; 0B30
     jb short SYSTEM_0B47                        ; 0B35
     shl edx, 0x10                               ; 0B37
     RR mov, dx, ax                              ; 0B3B
@@ -2149,7 +2146,7 @@ SYSTEM_0F8A:
 SYSTEM_0F8C:
     RR cmp, bx, ax                              ; 0F8C
     je short SYSTEM_0FB0                        ; 0F8E
-    cmp byte [word bx+di+g_0080], 0x1A          ; 0F90
+    cmp byte [word bx+di+CupStageNames+78], 0x1A; 0F90
     je short SYSTEM_0F9A                        ; 0F95
     inc bx                                      ; 0F97
     jmp short SYSTEM_0F8C                       ; 0F98
@@ -3230,7 +3227,7 @@ SYSTEM_17BB:
 
 System_NextRandom:
     mov ax, word [RandSeed]                     ; 17E2
-    mov bx, word [g_A51E]                       ; 17E5
+    mov bx, word [RandSeed+2]                   ; 17E5
     RR mov, cx, ax                              ; 17E9
     mul word [cs:word 0x1818]                   ; 17EB
     shl cx, 0x1                                 ; 17F0
@@ -3249,7 +3246,7 @@ System_NextRandom:
     add ax, strict word 0x1                     ; 180A
     adc dx, strict byte 0x0                     ; 180D
     mov word [RandSeed], ax                     ; 1810
-    mov word [g_A51E], dx                       ; 1813
+    mov word [RandSeed+2], dx                   ; 1813
     ret                                         ; 1817
     db 0x05,0x84  ; 1818
 
@@ -3257,7 +3254,7 @@ System_Randomize:
     mov ah, 0x2C                                ; 181A
     int 0x21                                    ; 181C
     mov word [RandSeed], cx                     ; 181E
-    mov word [g_A51E], dx                       ; 1822
+    mov word [RandSeed+2], dx                   ; 1822
     retf                                        ; 1826
 
 SYSTEM_1827:

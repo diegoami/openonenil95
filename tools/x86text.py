@@ -41,8 +41,9 @@ def near_target(ins):
     return None
 
 
-def render(ins, *, near=None, disp=None, imm=None, far=None):
-    """`near`, `disp`, `imm` and `far` are optional symbolic replacements for the operand value."""
+def render(ins, *, near=None, disp=None, imm=None, far=None, field=None):
+    """`near`, `disp`, `imm` and `far` are optional symbolic replacements for the operand value;
+    `field` is one for the displacement of a based operand, whatever its width."""
     raw = bytes(ins.bytes)
     prefixes, op = split_prefix(raw)
     seg = next((SEGMENT_PREFIX[p] for p in prefixes if p in SEGMENT_PREFIX), None)
@@ -108,7 +109,9 @@ def render(ins, *, near=None, disp=None, imm=None, far=None):
             else:
                 mod = ins.modrm >> 6
                 inner = "+".join(parts)
-                if mod == 1:
+                if field and mod:
+                    inner = f"{'byte' if mod == 1 else 'word'} {inner}+{field}"
+                elif mod == 1:
                     signed = value - 0x10000 if value & 0x8000 else value
                     inner = f"byte {inner}{'-' if signed < 0 else '+'}0x{abs(signed):X}"
                 elif mod == 2:

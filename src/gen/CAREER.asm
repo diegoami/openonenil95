@@ -3,6 +3,7 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern SEASON_0EA4
 extern SEASON_0F98
 extern SEASON_1569
@@ -75,73 +76,76 @@ extern SYSTEM_0C6F
 extern SYSTEM_0CFB
 extern SYSTEM_1986
 extern g_0002
+extern SaleWords
 extern g_0012
+extern FromToWords
 extern g_001E
 extern g_0020
-extern g_0021
-extern g_0027
+extern g_0022
 extern g_0028
-extern g_0029
-extern g_00BD
-extern g_00C7
-extern g_00D1
+extern g_002A
+extern CupStageNames
+extern g_00BE
+extern g_00C8
+extern g_00D2
 extern g_00DA
-extern g_00DB
+extern g_00DC
 extern g_00E0
 extern g_00E2
 extern g_0D90
 extern g_0DA2
-extern g_132E
-extern g_145E
-extern g_1AD6
-extern g_226C
-extern g_3138
-extern g_4342
-extern g_45E6
-extern g_49B2
-extern g_49E8
-extern g_4B7A
-extern g_4C4A
-extern g_4C6E
-extern g_4F5E
-extern g_5066
-extern g_516E
-extern g_55D6
-extern g_59EE
-extern g_5A28
-extern g_5A4E
-extern g_6322
-extern g_63A8
-extern g_6AEE
-extern g_7148
-extern g_7C7E
-extern g_8324
+extern Screen_132E
+extern Screen_145E
+extern Screen_1AD6
+extern Screen_226C
+extern Screen_3138
+extern Screen_4342
+extern Screen_45E6
+extern Screen_49B2
+extern Screen_49E8
+extern Screen_4B7A
+extern Screen_4C4A
+extern Screen_4C6E
+extern Screen_4F5E
+extern Screen_5066
+extern Screen_516E
+extern Screen_55D6
+extern Screen_59EE
+extern Screen_5A28
+extern Screen_5A4E
+extern Screen_6322
+extern Screen_63A8
+extern Screen_6AEE
+extern Screen_7148
+extern Screen_7C7E
+extern Screen_8324
 extern g_8606
 extern g_8708
+extern PositionNames
 extern g_A23C
+extern VenueNames
 extern g_A26A
 extern g_A2EA
-extern g_D731
-extern g_D7B2
-extern g_D7B6
-extern g_D7C2
-extern g_D7CA
-extern g_D7CE
-extern g_D7D2
-extern g_D7D5
-extern g_D7D6
-extern g_DCB9
-extern g_DCBA
-extern g_DCBC
-extern g_DCC4
-extern g_DCCC
-extern g_DCD0
-extern g_DCD4
-extern g_DCD8
-extern g_DCDA
-extern g_DCDC
+extern GamePath
+extern ClubNames
+extern ClubNations
+extern Clubs
+extern Fixtures
+extern Results
+extern GameState
+extern ClubOrder
+extern ManagerClubs
+extern SeasonRecords
+extern Managers
+extern StaffNames
+extern StaffNations
+extern StaffInitials
+extern LeagueNation
+extern LeagueYear
+extern ManagerLogs
 extern g_DCE0
-extern g_DCE2
+extern ManagerBlocks
+extern DivisionNames
 extern g_DD58
 extern g_DD5C
 extern g_DD64
@@ -177,7 +181,7 @@ CAREER_001A:
     push ss                                     ; 0026
     push di                                     ; 0027
     mov ax, word [byte bp+0xE]                  ; 0028
-    les di, [g_DCD4]                            ; 002B
+    les di, [StaffInitials]                     ; 002B
     RR add, di, ax                              ; 002F
     mov al, byte [es:di]                        ; 0031
     push ax                                     ; 0034
@@ -187,7 +191,7 @@ CAREER_001A:
     push di                                     ; 003E
     call far SYSTEM_0BD2                        ; 003F
     imul ax, word [byte bp+0xE], strict byte 0xB; 0044
-    les di, [g_DCCC]                            ; 0048
+    les di, [StaffNames]                        ; 0048
     RR add, di, ax                              ; 004C
     push es                                     ; 004E
     push di                                     ; 004F
@@ -224,7 +228,7 @@ CAREER_007A:
 CAREER_0095:
     mov dl, byte [byte bp-0x1B]                 ; 0095
     mov ax, word [byte bp+0xE]                  ; 0098
-    les di, [g_DCD4]                            ; 009B
+    les di, [StaffInitials]                     ; 009B
     RR add, di, ax                              ; 009F
     mov byte [es:di], dl                        ; 00A1
     lea di, [byte bp-0x1C]                      ; 00A4
@@ -241,21 +245,21 @@ CAREER_00B4:
     push ax                                     ; 00B7
     call far SYSTEM_0CFB                        ; 00B8
     imul ax, word [byte bp+0xE], strict byte 0xB; 00BD
-    les di, [g_DCCC]                            ; 00C1
+    les di, [StaffNames]                        ; 00C1
     RR add, di, ax                              ; 00C5
     mov al, byte [es:byte di+0x1]               ; 00C7
     push ax                                     ; 00CB
     call far SYSTEM_1986                        ; 00CC
     RR mov, dl, al                              ; 00D1
     imul ax, word [byte bp+0xE], strict byte 0xB; 00D3
-    les di, [g_DCCC]                            ; 00D7
+    les di, [StaffNames]                        ; 00D7
     RR add, di, ax                              ; 00DB
     mov byte [es:byte di+0x1], dl               ; 00DD
     lea di, [byte bp-0x1C]                      ; 00E1
     push ss                                     ; 00E4
     push di                                     ; 00E5
     imul ax, word [byte bp+0xE], strict byte 0xB; 00E6
-    les di, [g_DCCC]                            ; 00EA
+    les di, [StaffNames]                        ; 00EA
     RR add, di, ax                              ; 00EE
     push es                                     ; 00F0
     push di                                     ; 00F1
@@ -265,7 +269,7 @@ CAREER_00B4:
     je short CAREER_010E                        ; 00FD
     mov dl, byte [byte bp+0x4]                  ; 00FF
     mov ax, word [byte bp+0xE]                  ; 0102
-    les di, [g_DCD0]                            ; 0105
+    les di, [StaffNations]                      ; 0105
     RR add, di, ax                              ; 0109
     mov byte [es:di], dl                        ; 010B
 CAREER_010E:
@@ -289,12 +293,12 @@ CAREER_012A:
 
 CAREER_0149:
     enter 0x4, 0                                ; 0149
-    les di, [g_D7D2]                            ; 014D
+    les di, [GameState]                         ; 014D
     mov word [byte bp-0x4], di                  ; 0151
     mov word [byte bp-0x2], es                  ; 0154
-    cmp byte [es:byte di+0x4], 0x2              ; 0157
+    cmp byte [es:byte di+TGameState.ActiveManager], 0x2; 0157
     jne short CAREER_0168                       ; 015C
-    mov al, byte [g_DCBA]                       ; 015E
+    mov al, byte [ManagerClubs]                 ; 015E
     xor ah, ah                                  ; 0161
     cmp ax, word [byte bp+0x8]                  ; 0163
     je short CAREER_016C                        ; 0166
@@ -320,10 +324,10 @@ CAREER_0180:
     je short CAREER_019E                        ; 018A
     mov dl, byte [byte bp+0x8]                  ; 018C
     les di, [byte bp-0x4]                       ; 018F
-    mov al, byte [es:byte di+0x4]               ; 0192
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0192
     xor ah, ah                                  ; 0196
     RR mov, di, ax                              ; 0198
-    mov byte [word di+g_DCB9], dl               ; 019A
+    mov byte [word di+ManagerClubs-1], dl       ; 019A
 CAREER_019E:
     leave                                       ; 019E
     ret 0x6                                     ; 019F
@@ -334,19 +338,19 @@ CAREER_01B6:
 
 CAREER_01D0:
     enter 0x208, 0                              ; 01D0
-    les di, [g_D7D2]                            ; 01D4
+    les di, [GameState]                         ; 01D4
     mov word [byte bp-0x8], di                  ; 01D8
     mov word [byte bp-0x6], es                  ; 01DB
     mov byte [byte bp-0x1], 0x0                 ; 01DE
-    mov al, byte [es:byte di+0x4]               ; 01E2
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 01E2
     xor ah, ah                                  ; 01E6
     RR add, di, ax                              ; 01E8
-    mov al, byte [es:byte di+0x18]              ; 01EA
+    mov al, byte [es:byte di+TGameState.Unknown09+15]; 01EA
     xor ah, ah                                  ; 01EE
     cmp ax, word [byte bp+0x4]                  ; 01F0
     je short CAREER_0212                        ; 01F3
     les di, [byte bp-0x8]                       ; 01F5
-    mov al, byte [es:byte di+0x4]               ; 01F8
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 01F8
     xor ah, ah                                  ; 01FC
     shl ax, 0x1                                 ; 01FE
     RR add, di, ax                              ; 0200
@@ -367,7 +371,7 @@ CAREER_0218:
     push di                                     ; 021E
     mov ax, word [byte bp+0x4]                  ; 021F
     shl ax, 0x4                                 ; 0222
-    les di, [g_D7B2]                            ; 0225
+    les di, [ClubNames]                         ; 0225
     RR add, di, ax                              ; 0229
     add di, strict word 0xFFF0                  ; 022B
     push es                                     ; 022F
@@ -385,7 +389,7 @@ CAREER_0218:
     push di                                     ; 024E
     mov ax, word [byte bp+0x4]                  ; 024F
     shl ax, 0x4                                 ; 0252
-    les di, [g_D7B2]                            ; 0255
+    les di, [ClubNames]                         ; 0255
     RR add, di, ax                              ; 0259
     add di, strict word 0xFFF0                  ; 025B
     push es                                     ; 025F
@@ -409,19 +413,19 @@ CAREER_0285:
     mov ax, word [byte bp-0x4]                  ; 0285
     les di, [byte bp-0x8]                       ; 0288
     RR add, di, ax                              ; 028B
-    mov al, byte [es:byte di+0x18]              ; 028D
+    mov al, byte [es:byte di+TGameState.Unknown09+15]; 028D
     xor ah, ah                                  ; 0291
     cmp ax, word [byte bp+0x4]                  ; 0293
     jne short CAREER_02A5                       ; 0296
     mov ax, word [byte bp-0x4]                  ; 0298
     les di, [byte bp-0x8]                       ; 029B
     RR add, di, ax                              ; 029E
-    mov byte [es:byte di+0x18], 0x0             ; 02A0
+    mov byte [es:byte di+TGameState.Unknown09+15], 0x0; 02A0
 CAREER_02A5:
     cmp word [byte bp-0x4], strict byte 0x2     ; 02A5
     jne short CAREER_0282                       ; 02A9
     les di, [byte bp-0x8]                       ; 02AB
-    mov al, byte [es:byte di+0x4]               ; 02AE
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 02AE
     xor ah, ah                                  ; 02B2
     push ax                                     ; 02B4
     push word [byte bp+0x4]                     ; 02B5
@@ -436,21 +440,21 @@ CAREER_02C8:
 
 CAREER_02CA:
     enter 0x116, 0                              ; 02CA
-    mov di, g_4F5E                              ; 02CE
+    mov di, Screen_4F5E                         ; 02CE
     push ds                                     ; 02D1
     push di                                     ; 02D2
     mov di, g_DD5C                              ; 02D3
     push ds                                     ; 02D6
     push di                                     ; 02D7
     call far HELPERS_052F                       ; 02D8
-    mov di, g_1AD6                              ; 02DD
+    mov di, Screen_1AD6                         ; 02DD
     push ds                                     ; 02E0
     push di                                     ; 02E1
     mov di, g_DD5C                              ; 02E2
     push ds                                     ; 02E5
     push di                                     ; 02E6
     call far HELPERS_052F                       ; 02E7
-    mov di, g_6322                              ; 02EC
+    mov di, Screen_6322                         ; 02EC
     push ds                                     ; 02EF
     push di                                     ; 02F0
     mov di, g_DD5C                              ; 02F1
@@ -505,22 +509,22 @@ CAREER_0360:
     add ax, si                                  ; 0367
     RR mov, dx, ax                              ; 0369
     imul ax, word [byte bp+0x4], strict word 0xAE; 036B
-    les di, [g_D7CA]                            ; 0370
+    les di, [Fixtures]                          ; 0370
     RR add, di, ax                              ; 0374
     RR add, di, dx                              ; 0376
     add di, strict word 0xFF4F                  ; 0378
     mov word [byte bp-0x12], di                 ; 037C
     mov word [byte bp-0x10], es                 ; 037F
-    les di, [g_D7D2]                            ; 0382
+    les di, [GameState]                         ; 0382
     mov al, byte [es:di]                        ; 0386
     xor ah, ah                                  ; 0389
     inc ax                                      ; 038B
     cmp ax, word [byte bp-0x2]                  ; 038C
     jne short CAREER_03B9                       ; 038F
     imul ax, word [byte bp+0x4], strict byte 0x3E; 0391
-    les di, [g_D7C2]                            ; 0395
+    les di, [Clubs]                             ; 0395
     RR add, di, ax                              ; 0399
-    cmp byte [es:byte di-0x4], 0x0              ; 039B
+    cmp byte [es:byte di+TClub.Unknown3A-TClub_size], 0x0; 039B
     je short CAREER_03B9                        ; 03A0
     push strict byte 0xF                        ; 03A2
     mov di, CAREER_02C8                         ; 03A4
@@ -544,7 +548,7 @@ CAREER_03C7:
     shl ax, 0x2                                 ; 03CA
     RR mov, dx, ax                              ; 03CD
     imul ax, word [byte bp-0x6], strict word 0xE8; 03CF
-    les di, [g_DCDC]                            ; 03D4
+    les di, [ManagerLogs]                       ; 03D4
     RR add, di, ax                              ; 03D8
     RR add, di, dx                              ; 03DA
     mov al, byte [es:word di+0xFF17]            ; 03DC
@@ -557,7 +561,7 @@ CAREER_03EB:
     shl ax, 0x2                                 ; 03EE
     RR mov, dx, ax                              ; 03F1
     imul ax, word [byte bp-0x6], strict word 0xE8; 03F3
-    les di, [g_DCDC]                            ; 03F8
+    les di, [ManagerLogs]                       ; 03F8
     RR add, di, ax                              ; 03FC
     RR add, di, dx                              ; 03FE
     add di, strict word 0xFF14                  ; 0400
@@ -649,7 +653,7 @@ CAREER_0494:
     xor ah, ah                                  ; 04DE
     RR mov, di, ax                              ; 04E0
     shl di, 0x3                                 ; 04E2
-    add di, strict word 0xA244                  ; 04E5
+    add di, strict word VenueNames              ; 04E5
     push ds                                     ; 04E9
     push di                                     ; 04EA
     mov al, byte [byte bp-0x4]                  ; 04EB
@@ -669,7 +673,7 @@ CAREER_04FB:
     jle short CAREER_052E                       ; 050C
     mov dx, word [byte bp-0x2]                  ; 050E
     imul ax, word [byte bp+0x4], strict byte 0x3A; 0511
-    les di, [g_D7CE]                            ; 0515
+    les di, [Results]                           ; 0515
     RR add, di, ax                              ; 0519
     RR add, di, dx                              ; 051B
     mov al, byte [es:byte di-0x3B]              ; 051D
@@ -698,17 +702,17 @@ CAREER_0540:
     add ax, word [byte bp+0x6]                  ; 0553
     shr ax, 0x1                                 ; 0556
     RR mov, di, ax                              ; 0558
-    mov al, byte [word di+g_D7D5]               ; 055A
+    mov al, byte [word di+ClubOrder-1]          ; 055A
     xor ah, ah                                  ; 055E
-    les di, [g_D7B6]                            ; 0560
+    les di, [ClubNations]                       ; 0560
     RR add, di, ax                              ; 0564
     mov al, byte [es:byte di-0x1]               ; 0566
     mov byte [byte bp-0x7], al                  ; 056A
 CAREER_056D:
     mov di, word [byte bp-0x2]                  ; 056D
-    mov al, byte [word di+g_D7D5]               ; 0570
+    mov al, byte [word di+ClubOrder-1]          ; 0570
     xor ah, ah                                  ; 0574
-    les di, [g_D7B6]                            ; 0576
+    les di, [ClubNations]                       ; 0576
     RR add, di, ax                              ; 057A
     mov al, byte [es:byte di-0x1]               ; 057C
     cmp al, byte [byte bp-0x7]                  ; 0580
@@ -717,9 +721,9 @@ CAREER_056D:
     jmp short CAREER_056D                       ; 0588
 CAREER_058A:
     mov di, word [byte bp-0x4]                  ; 058A
-    mov al, byte [word di+g_D7D5]               ; 058D
+    mov al, byte [word di+ClubOrder-1]          ; 058D
     xor ah, ah                                  ; 0591
-    les di, [g_D7B6]                            ; 0593
+    les di, [ClubNations]                       ; 0593
     RR add, di, ax                              ; 0597
     mov al, byte [es:byte di-0x1]               ; 0599
     cmp al, byte [byte bp-0x7]                  ; 059D
@@ -731,16 +735,16 @@ CAREER_05A7:
     cmp ax, word [byte bp-0x4]                  ; 05AA
     ja short CAREER_05D9                        ; 05AD
     mov di, word [byte bp-0x2]                  ; 05AF
-    mov al, byte [word di+g_D7D5]               ; 05B2
+    mov al, byte [word di+ClubOrder-1]          ; 05B2
     xor ah, ah                                  ; 05B6
     mov word [byte bp-0x6], ax                  ; 05B8
     mov di, word [byte bp-0x4]                  ; 05BB
-    mov al, byte [word di+g_D7D5]               ; 05BE
+    mov al, byte [word di+ClubOrder-1]          ; 05BE
     mov di, word [byte bp-0x2]                  ; 05C2
-    mov byte [word di+g_D7D5], al               ; 05C5
+    mov byte [word di+ClubOrder-1], al          ; 05C5
     mov al, byte [byte bp-0x6]                  ; 05C9
     mov di, word [byte bp-0x4]                  ; 05CC
-    mov byte [word di+g_D7D5], al               ; 05CF
+    mov byte [word di+ClubOrder-1], al          ; 05CF
     inc word [byte bp-0x2]                      ; 05D3
     dec word [byte bp-0x4]                      ; 05D6
 CAREER_05D9:
@@ -776,7 +780,7 @@ CAREER_061A:
     inc word [byte bp-0x2]                      ; 061A
 CAREER_061D:
     mov di, word [byte bp-0x2]                  ; 061D
-    mov al, byte [word di+g_D7D5]               ; 0620
+    mov al, byte [word di+ClubOrder-1]          ; 0620
     xor ah, ah                                  ; 0624
     push ax                                     ; 0626
     call far COMPET_1AEE                        ; 0627
@@ -796,7 +800,7 @@ CAREER_0643:
 
 CAREER_0645:
     enter 0x100, 0                              ; 0645
-    mov di, g_7148                              ; 0649
+    mov di, Screen_7148                         ; 0649
     push ds                                     ; 064C
     push di                                     ; 064D
     mov di, g_DD5C                              ; 064E
@@ -807,8 +811,8 @@ CAREER_0645:
     lea di, [word bp+0xFF00]                    ; 065A
     push ss                                     ; 065E
     push di                                     ; 065F
-    les di, [g_D7D2]                            ; 0660
-    mov al, byte [es:byte di+0x4]               ; 0664
+    les di, [GameState]                         ; 0660
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0664
     xor ah, ah                                  ; 0668
     xor dx, dx                                  ; 066A
     push dx                                     ; 066C
@@ -825,7 +829,7 @@ CAREER_0645:
 
 CAREER_0685:
     enter 0xA, 0                                ; 0685
-    les di, [g_D7D2]                            ; 0689
+    les di, [GameState]                         ; 0689
     mov word [byte bp-0xA], di                  ; 068D
     mov word [byte bp-0x8], es                  ; 0690
     mov di, word [byte bp+0x4]                  ; 0693
@@ -841,13 +845,13 @@ CAREER_0685:
     shl ax, 0x1                                 ; 06B3
     add ax, si                                  ; 06B5
     RR mov, dx, ax                              ; 06B7
-    mov al, byte [es:byte di+0x4]               ; 06B9
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 06B9
     xor ah, ah                                  ; 06BD
     RR mov, di, ax                              ; 06BF
-    mov al, byte [word di+g_DCB9]               ; 06C1
+    mov al, byte [word di+ManagerClubs-1]       ; 06C1
     xor ah, ah                                  ; 06C5
     imul ax, ax, strict word 0xAE               ; 06C7
-    les di, [g_D7CA]                            ; 06CB
+    les di, [Fixtures]                          ; 06CB
     RR add, di, ax                              ; 06CF
     RR add, di, dx                              ; 06D1
     mov al, byte [es:word di+0xFF50]            ; 06D3
@@ -856,10 +860,10 @@ CAREER_0685:
     jmp short CAREER_06F3                       ; 06DD
 CAREER_06DF:
     les di, [byte bp-0xA]                       ; 06DF
-    mov al, byte [es:byte di+0x4]               ; 06E2
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 06E2
     xor ah, ah                                  ; 06E6
     RR mov, di, ax                              ; 06E8
-    mov al, byte [word di+g_DCB9]               ; 06EA
+    mov al, byte [word di+ManagerClubs-1]       ; 06EA
     xor ah, ah                                  ; 06EE
     mov word [byte bp-0x2], ax                  ; 06F0
 CAREER_06F3:
@@ -877,7 +881,7 @@ CAREER_0710:
     inc word [byte bp-0x6]                      ; 0710
 CAREER_0713:
     mov di, word [byte bp-0x6]                  ; 0713
-    mov al, byte [word di+g_D7D5]               ; 0716
+    mov al, byte [word di+ClubOrder-1]          ; 0716
     xor ah, ah                                  ; 071A
     cmp ax, word [byte bp-0x2]                  ; 071C
     jne short CAREER_0727                       ; 071F
@@ -911,7 +915,7 @@ CAREER_0759:
 
 CAREER_075D:
     enter 0x4, 0                                ; 075D
-    les di, [g_D7D2]                            ; 0761
+    les di, [GameState]                         ; 0761
     mov word [byte bp-0x4], di                  ; 0765
     mov word [byte bp-0x2], es                  ; 0768
     cmp byte [es:di], 0x10                      ; 076B
@@ -938,7 +942,7 @@ CAREER_079D:
 
 CAREER_07A1:
     enter 0x1BE, 0                              ; 07A1
-    mov di, g_D7D6                              ; 07A5
+    mov di, ClubOrder                           ; 07A5
     push ds                                     ; 07A8
     push di                                     ; 07A9
     lea di, [word bp+0xFF42]                    ; 07AA
@@ -994,7 +998,7 @@ CAREER_0803:
     add ax, word [byte bp-0x8]                  ; 0810
     dec ax                                      ; 0813
     RR mov, di, ax                              ; 0814
-    mov al, byte [word di+g_D7D5]               ; 0816
+    mov al, byte [word di+ClubOrder-1]          ; 0816
     xor ah, ah                                  ; 081A
     mov word [byte bp-0xA], ax                  ; 081C
     cmp byte [g_8606], 0x0                      ; 081F
@@ -1057,7 +1061,7 @@ CAREER_0895:
 CAREER_08A1:
     cmp byte [byte bp-0x5], 0x0                 ; 08A1
     je short CAREER_08B6                        ; 08A5
-    mov di, g_63A8                              ; 08A7
+    mov di, Screen_63A8                         ; 08A7
     push ds                                     ; 08AA
     push di                                     ; 08AB
     mov di, g_DD5C                              ; 08AC
@@ -1237,7 +1241,7 @@ CAREER_0A30:
     cmp byte [byte bp+0x6], 0x0                 ; 0A34
     jne short CAREER_0A53                       ; 0A38
     imul ax, word [byte bp-0xA], strict byte 0x3E; 0A3A
-    les di, [g_D7C2]                            ; 0A3E
+    les di, [Clubs]                             ; 0A3E
     RR add, di, ax                              ; 0A42
     add di, strict word 0xFFC2                  ; 0A44
     push es                                     ; 0A48
@@ -1281,7 +1285,7 @@ CAREER_0A88:
     lea di, [word bp+0xFF42]                    ; 0A88
     push ss                                     ; 0A8C
     push di                                     ; 0A8D
-    mov di, g_D7D6                              ; 0A8E
+    mov di, ClubOrder                           ; 0A8E
     push ds                                     ; 0A91
     push di                                     ; 0A92
     push strict word 0xB0                       ; 0A93
@@ -1293,14 +1297,14 @@ CAREER_0A9F:
 
 CAREER_0AA0:
     enter 0x6, 0                                ; 0AA0
-    mov di, g_226C                              ; 0AA4
+    mov di, Screen_226C                         ; 0AA4
     push ds                                     ; 0AA7
     push di                                     ; 0AA8
     mov di, g_DD5C                              ; 0AA9
     push ds                                     ; 0AAC
     push di                                     ; 0AAD
     call far HELPERS_052F                       ; 0AAE
-    mov di, g_49B2                              ; 0AB3
+    mov di, Screen_49B2                         ; 0AB3
     push ds                                     ; 0AB6
     push di                                     ; 0AB7
     mov di, g_DD5C                              ; 0AB8
@@ -1323,14 +1327,14 @@ CAREER_0AA0:
     push di                                     ; 0AE1
     push strict byte 0x0                        ; 0AE2
     call near CAREER_0002                       ; 0AE4
-    mov di, g_3138                              ; 0AE7
+    mov di, Screen_3138                         ; 0AE7
     push ds                                     ; 0AEA
     push di                                     ; 0AEB
     mov di, g_DD5C                              ; 0AEC
     push ds                                     ; 0AEF
     push di                                     ; 0AF0
     call far HELPERS_052F                       ; 0AF1
-    mov di, g_145E                              ; 0AF6
+    mov di, Screen_145E                         ; 0AF6
     push ds                                     ; 0AF9
     push di                                     ; 0AFA
     mov di, g_DD5C                              ; 0AFB
@@ -1346,13 +1350,13 @@ CAREER_0AA0:
     push strict word 0xFA0                      ; 0B11
     call far SYSTEM_0A12                        ; 0B14
     mov ax, word [byte bp+0x4]                  ; 0B19
-    les di, [g_DCD0]                            ; 0B1C
+    les di, [StaffNations]                      ; 0B1C
     RR add, di, ax                              ; 0B20
     mov ax, di                                  ; 0B22
     mov dx, es                                  ; 0B24
     mov word [byte bp-0x4], ax                  ; 0B26
     mov word [byte bp-0x2], dx                  ; 0B29
-    mov al, byte [g_DCD8]                       ; 0B2C
+    mov al, byte [LeagueNation]                 ; 0B2C
     les di, [byte bp-0x4]                       ; 0B2F
     mov byte [es:di], al                        ; 0B32
     les di, [byte bp-0x4]                       ; 0B35
@@ -1371,66 +1375,66 @@ CAREER_0B53:
 
 CAREER_0B57:
     enter 0x4, 0                                ; 0B57
-    les di, [g_D7D2]                            ; 0B5B
+    les di, [GameState]                         ; 0B5B
     mov word [byte bp-0x4], di                  ; 0B5F
     mov word [byte bp-0x2], es                  ; 0B62
-    mov byte [es:byte di+0x4], 0x0              ; 0B65
+    mov byte [es:byte di+TGameState.ActiveManager], 0x0; 0B65
 CAREER_0B6A:
     les di, [byte bp-0x4]                       ; 0B6A
-    inc byte [es:byte di+0x4]                   ; 0B6D
+    inc byte [es:byte di+TGameState.ActiveManager]; 0B6D
     push strict byte 0x0                        ; 0B71
     push cs                                     ; 0B73
     call near CAREER_07A1                       ; 0B74
     les di, [byte bp-0x4]                       ; 0B77
-    mov al, byte [es:byte di+0x4]               ; 0B7A
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0B7A
     xor ah, ah                                  ; 0B7E
     RR mov, di, ax                              ; 0B80
-    cmp byte [word di+g_DCB9], 0x0              ; 0B82
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 0B82
     jne short CAREER_0B90                       ; 0B87
     xor ax, ax                                  ; 0B89
     call far System_Halt                        ; 0B8B
 CAREER_0B90:
     les di, [byte bp-0x4]                       ; 0B90
-    mov al, byte [es:byte di+0x4]               ; 0B93
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0B93
     xor ah, ah                                  ; 0B97
     RR mov, di, ax                              ; 0B99
-    mov al, byte [word di+g_DCB9]               ; 0B9B
+    mov al, byte [word di+ManagerClubs-1]       ; 0B9B
     xor ah, ah                                  ; 0B9F
     imul ax, ax, strict byte 0x3E               ; 0BA1
-    les di, [g_D7C2]                            ; 0BA4
+    les di, [Clubs]                             ; 0BA4
     RR add, di, ax                              ; 0BA8
-    mov dx, word [es:byte di-0x16]              ; 0BAA
+    mov dx, word [es:byte di+TClub.Staff-TClub_size]; 0BAA
     les di, [byte bp-0x4]                       ; 0BAE
-    mov al, byte [es:byte di+0x4]               ; 0BB1
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0BB1
     xor ah, ah                                  ; 0BB5
     shl ax, 0x1                                 ; 0BB7
     RR add, di, ax                              ; 0BB9
     mov word [es:byte di+0x3], dx               ; 0BBB
     les di, [byte bp-0x4]                       ; 0BBF
-    mov al, byte [es:byte di+0x4]               ; 0BC2
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0BC2
     xor ah, ah                                  ; 0BC6
     shl ax, 0x1                                 ; 0BC8
     RR add, di, ax                              ; 0BCA
     push word [es:byte di+0x3]                  ; 0BCC
     call near CAREER_0AA0                       ; 0BD0
     les di, [byte bp-0x4]                       ; 0BD3
-    mov al, byte [es:byte di+0x4]               ; 0BD6
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0BD6
     xor ah, ah                                  ; 0BDA
     RR mov, di, ax                              ; 0BDC
-    mov al, byte [word di+g_DCB9]               ; 0BDE
+    mov al, byte [word di+ManagerClubs-1]       ; 0BDE
     xor ah, ah                                  ; 0BE2
     imul ax, ax, strict byte 0x3E               ; 0BE4
-    les di, [g_D7C2]                            ; 0BE7
+    les di, [Clubs]                             ; 0BE7
     RR add, di, ax                              ; 0BEB
-    mov byte [es:byte di-0x4], 0x1              ; 0BED
+    mov byte [es:byte di+TClub.Unknown3A-TClub_size], 0x1; 0BED
     les di, [byte bp-0x4]                       ; 0BF2
-    mov al, byte [es:byte di+0x4]               ; 0BF5
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0BF5
     xor ah, ah                                  ; 0BF9
     push ax                                     ; 0BFB
     call far SEASON_27E1                        ; 0BFC
     les di, [byte bp-0x4]                       ; 0C01
-    mov al, byte [es:byte di+0x4]               ; 0C04
-    cmp al, byte [es:byte di+0x3]               ; 0C08
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0C04
+    cmp al, byte [es:byte di+TGameState.Unknown03]; 0C08
     je short CAREER_0C11                        ; 0C0C
     jmp near CAREER_0B6A                        ; 0C0E
 CAREER_0C11:
@@ -1446,7 +1450,7 @@ CAREER_0C1C:
 
 CAREER_0C1E:
     enter 0x20E, 0                              ; 0C1E
-    mov di, g_4B7A                              ; 0C22
+    mov di, Screen_4B7A                         ; 0C22
     push ds                                     ; 0C25
     push di                                     ; 0C26
     mov di, g_DD5C                              ; 0C27
@@ -1497,11 +1501,11 @@ CAREER_0C8B:
 CAREER_0C92:
     imul ax, word [byte bp-0x2], strict byte 0x12; 0C92
     RR mov, dx, ax                              ; 0C96
-    les di, [g_D7D2]                            ; 0C98
-    mov al, byte [es:byte di+0x4]               ; 0C9C
+    les di, [GameState]                         ; 0C98
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0C9C
     xor ah, ah                                  ; 0CA0
     imul ax, ax, strict word 0x233A             ; 0CA2
-    les di, [g_DCE2]                            ; 0CA6
+    les di, [ManagerBlocks]                     ; 0CA6
     RR add, di, ax                              ; 0CAA
     RR add, di, dx                              ; 0CAC
     add di, strict word 0xDCC6                  ; 0CAE
@@ -1511,7 +1515,7 @@ CAREER_0C92:
     ja short CAREER_0CC2                        ; 0CBD
     jmp near CAREER_0F6C                        ; 0CBF
 CAREER_0CC2:
-    mov di, g_7C7E                              ; 0CC2
+    mov di, Screen_7C7E                         ; 0CC2
     push ds                                     ; 0CC5
     push di                                     ; 0CC6
     mov di, g_DD5C                              ; 0CC7
@@ -1527,7 +1531,7 @@ CAREER_0CC2:
     lea di, [word bp+0xFEF2]                    ; 0CE0
     push ss                                     ; 0CE4
     push di                                     ; 0CE5
-    mov ax, word [g_DCDA]                       ; 0CE6
+    mov ax, word [LeagueYear]                   ; 0CE6
     les di, [byte bp-0xE]                       ; 0CE9
     add ax, word [es:byte di+0xF]               ; 0CEC
     dec ax                                      ; 0CF0
@@ -1543,7 +1547,7 @@ CAREER_0CC2:
     lea di, [word bp+0xFDF2]                    ; 0D05
     push ss                                     ; 0D09
     push di                                     ; 0D0A
-    mov ax, word [g_DCDA]                       ; 0D0B
+    mov ax, word [LeagueYear]                   ; 0D0B
     les di, [byte bp-0xE]                       ; 0D0E
     add ax, word [es:byte di+0xF]               ; 0D11
     dec ax                                      ; 0D15
@@ -1578,7 +1582,7 @@ CAREER_0CC2:
     mov al, byte [es:byte di+0x3]               ; 0D5C
     cbw                                         ; 0D60
     imul di, ax, strict byte 0x7                ; 0D61
-    add di, strict word 0x4                     ; 0D64
+    add di, strict word SaleWords               ; 0D64
     push ds                                     ; 0D68
     push di                                     ; 0D69
     mov al, byte [byte bp-0x4]                  ; 0D6A
@@ -1623,7 +1627,7 @@ CAREER_0CC2:
     shl di, 0x1                                 ; 0DCA
     shl di, 0x1                                 ; 0DCC
     add di, si                                  ; 0DCE
-    add di, strict word 0x14                    ; 0DD0
+    add di, strict word FromToWords             ; 0DD0
     push ds                                     ; 0DD4
     push di                                     ; 0DD5
     mov al, byte [byte bp-0x4]                  ; 0DD6
@@ -1637,7 +1641,7 @@ CAREER_0CC2:
     mov al, byte [es:byte di+0x4]               ; 0DE9
     xor ah, ah                                  ; 0DED
     shl ax, 0x4                                 ; 0DEF
-    les di, [g_D7B2]                            ; 0DF2
+    les di, [ClubNames]                         ; 0DF2
     RR add, di, ax                              ; 0DF6
     add di, strict word 0xFFF0                  ; 0DF8
     push es                                     ; 0DFC
@@ -1780,7 +1784,7 @@ CAREER_0F1E:
     mov al, byte [es:byte di+0x6]               ; 0F40
     xor ah, ah                                  ; 0F44
     imul di, ax, strict byte 0x13               ; 0F46
-    add di, strict word 0x8724                  ; 0F49
+    add di, strict word PositionNames           ; 0F49
     push ds                                     ; 0F4D
     push di                                     ; 0F4E
     mov ax, word [byte bp-0x4]                  ; 0F4F
@@ -1814,11 +1818,11 @@ CAREER_0F8B:
 CAREER_0F8E:
     imul ax, word [byte bp-0x6], strict byte 0x12; 0F8E
     RR mov, dx, ax                              ; 0F92
-    les di, [g_D7D2]                            ; 0F94
-    mov al, byte [es:byte di+0x4]               ; 0F98
+    les di, [GameState]                         ; 0F94
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 0F98
     xor ah, ah                                  ; 0F9C
     imul ax, ax, strict word 0x233A             ; 0F9E
-    les di, [g_DCE2]                            ; 0FA2
+    les di, [ManagerBlocks]                     ; 0FA2
     RR add, di, ax                              ; 0FA6
     RR add, di, dx                              ; 0FA8
     cmp word [es:word di+0xDCD5], strict byte 0x0; 0FAA
@@ -1948,13 +1952,13 @@ CAREER_108F:
 
 CAREER_10BF:
     enter 0xA, 0                                ; 10BF
-    les di, [g_D7D2]                            ; 10C3
-    les di, [g_D7D2]                            ; 10C7
+    les di, [GameState]                         ; 10C3
+    les di, [GameState]                         ; 10C7
     lea ax, [es:word di+0x00F2]                 ; 10CB
     mov dx, es                                  ; 10D0
     mov word [byte bp-0x4], ax                  ; 10D2
     mov word [byte bp-0x2], dx                  ; 10D5
-    mov di, g_145E                              ; 10D8
+    mov di, Screen_145E                         ; 10D8
     push ds                                     ; 10DB
     push di                                     ; 10DC
     mov di, g_DD5C                              ; 10DD
@@ -1962,7 +1966,7 @@ CAREER_10BF:
     push di                                     ; 10E1
     call far HELPERS_052F                       ; 10E2
 CAREER_10E7:
-    mov di, g_49E8                              ; 10E7
+    mov di, Screen_49E8                         ; 10E7
     push ds                                     ; 10EA
     push di                                     ; 10EB
     mov di, g_DD5C                              ; 10EC
@@ -1972,7 +1976,7 @@ CAREER_10E7:
     mov al, byte [g_0020]                       ; 10F6
     xor ah, ah                                  ; 10F9
     RR mov, di, ax                              ; 10FB
-    mov al, byte [word di+g_0021]               ; 10FD
+    mov al, byte [word di+g_0022-1]             ; 10FD
     xor ah, ah                                  ; 1101
     push ax                                     ; 1103
     push strict byte 0x3A                       ; 1104
@@ -1989,7 +1993,7 @@ CAREER_1117:
     mov al, byte [es:byte di-0x1]               ; 111F
     push ax                                     ; 1123
     mov di, word [byte bp-0x6]                  ; 1124
-    mov al, byte [word di+g_0021]               ; 1127
+    mov al, byte [word di+g_0022-1]             ; 1127
     xor ah, ah                                  ; 112B
     push ax                                     ; 112D
     push bp                                     ; 112E
@@ -1997,7 +2001,7 @@ CAREER_1117:
     cmp word [byte bp-0x6], strict byte 0x5     ; 1132
     jne short CAREER_1114                       ; 1136
     push strict byte 0x1                        ; 1138
-    mov al, byte [g_0027]                       ; 113A
+    mov al, byte [g_0022+5]                     ; 113A
     xor ah, ah                                  ; 113D
     push ax                                     ; 113F
     push bp                                     ; 1140
@@ -2041,10 +2045,10 @@ CAREER_1195:
 
 CAREER_1197:
     enter 0x206, 0                              ; 1197
-    les di, [g_D7D2]                            ; 119B
+    les di, [GameState]                         ; 119B
     mov word [byte bp-0x6], di                  ; 119F
     mov word [byte bp-0x4], es                  ; 11A2
-    mov di, g_6AEE                              ; 11A5
+    mov di, Screen_6AEE                         ; 11A5
     push ds                                     ; 11A8
     push di                                     ; 11A9
     mov di, g_DD5C                              ; 11AA
@@ -2052,20 +2056,20 @@ CAREER_1197:
     push di                                     ; 11AE
     call far HELPERS_052F                       ; 11AF
     les di, [byte bp-0x6]                       ; 11B4
-    mov al, byte [es:byte di+0x4]               ; 11B7
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 11B7
     xor ah, ah                                  ; 11BB
     RR mov, di, ax                              ; 11BD
-    mov al, byte [word di+g_DCB9]               ; 11BF
+    mov al, byte [word di+ManagerClubs-1]       ; 11BF
     xor ah, ah                                  ; 11C3
     mov word [byte bp-0x2], ax                  ; 11C5
     push strict byte 0x7                        ; 11C8
     les di, [byte bp-0x6]                       ; 11CA
-    mov al, byte [es:byte di+0x4]               ; 11CD
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 11CD
     xor ah, ah                                  ; 11D1
     shl ax, 0x1                                 ; 11D3
     RR add, di, ax                              ; 11D5
     imul ax, word [es:byte di+0x3], strict byte 0xB; 11D7
-    les di, [g_DCCC]                            ; 11DC
+    les di, [StaffNames]                        ; 11DC
     RR add, di, ax                              ; 11E0
     push es                                     ; 11E2
     push di                                     ; 11E3
@@ -2076,10 +2080,10 @@ CAREER_1197:
     push di                                     ; 11EC
     call far HELPERS_041B                       ; 11ED
     les di, [byte bp-0x6]                       ; 11F2
-    mov al, byte [es:byte di+0x4]               ; 11F5
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 11F5
     xor ah, ah                                  ; 11F9
     RR mov, di, ax                              ; 11FB
-    cmp byte [word di+g_DCB9], 0x0              ; 11FD
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 11FD
     jne short CAREER_1207                       ; 1202
     jmp near CAREER_1449                        ; 1204
 CAREER_1207:
@@ -2087,13 +2091,13 @@ CAREER_1207:
     push ss                                     ; 120B
     push di                                     ; 120C
     les di, [byte bp-0x6]                       ; 120D
-    mov al, byte [es:byte di+0x4]               ; 1210
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1210
     xor ah, ah                                  ; 1214
     imul ax, ax, strict byte 0x5E               ; 1216
-    les di, [g_DCC4]                            ; 1219
+    les di, [Managers]                          ; 1219
     RR add, di, ax                              ; 121D
-    push word [es:byte di-0xA]                  ; 121F
-    push word [es:byte di-0xC]                  ; 1223
+    push word [es:byte di+TManager.Money+82-TManager_size]; 121F
+    push word [es:byte di+TManager.Money+80-TManager_size]; 1223
     call far COMPET_0EF5                        ; 1227
     push strict byte 0x7                        ; 122C
     push strict byte 0x3                        ; 122E
@@ -2109,9 +2113,9 @@ CAREER_1207:
     push ss                                     ; 124A
     push di                                     ; 124B
     imul ax, word [byte bp-0x2], strict byte 0x3E; 124C
-    les di, [g_D7C2]                            ; 1250
+    les di, [Clubs]                             ; 1250
     RR add, di, ax                              ; 1254
-    mov al, byte [es:byte di-0x8]               ; 1256
+    mov al, byte [es:byte di+TClub.Place-TClub_size]; 1256
     xor ah, ah                                  ; 125A
     xor dx, dx                                  ; 125C
     push dx                                     ; 125E
@@ -2128,9 +2132,9 @@ CAREER_1207:
     push ss                                     ; 1279
     push di                                     ; 127A
     les di, [byte bp-0x6]                       ; 127B
-    mov al, byte [es:byte di+0x1]               ; 127E
+    mov al, byte [es:byte di+TGameState.Unknown01]; 127E
     xor ah, ah                                  ; 1282
-    add ax, word [g_DCDA]                       ; 1284
+    add ax, word [LeagueYear]                   ; 1284
     dec ax                                      ; 1288
     dec ax                                      ; 1289
     xor dx, dx                                  ; 128A
@@ -2145,9 +2149,9 @@ CAREER_1207:
     push ss                                     ; 12A1
     push di                                     ; 12A2
     les di, [byte bp-0x6]                       ; 12A3
-    mov al, byte [es:byte di+0x1]               ; 12A6
+    mov al, byte [es:byte di+TGameState.Unknown01]; 12A6
     xor ah, ah                                  ; 12AA
-    add ax, word [g_DCDA]                       ; 12AC
+    add ax, word [LeagueYear]                   ; 12AC
     dec ax                                      ; 12B0
     push ax                                     ; 12B1
     call far COMPET_00C1                        ; 12B2
@@ -2171,7 +2175,7 @@ CAREER_1207:
     add ax, si                                  ; 12DF
     RR mov, dx, ax                              ; 12E1
     imul ax, word [byte bp-0x2], strict word 0xAE; 12E3
-    les di, [g_D7CA]                            ; 12E8
+    les di, [Fixtures]                          ; 12E8
     RR add, di, ax                              ; 12EC
     RR add, di, dx                              ; 12EE
     mov al, byte [es:word di+0xFF4F]            ; 12F0
@@ -2208,25 +2212,25 @@ CAREER_132C:
     add ax, si                                  ; 1339
     RR mov, dx, ax                              ; 133B
     imul ax, word [byte bp-0x2], strict word 0xAE; 133D
-    les di, [g_D7CA]                            ; 1342
+    les di, [Fixtures]                          ; 1342
     RR add, di, ax                              ; 1346
     RR add, di, dx                              ; 1348
     mov al, byte [es:word di+0xFF50]            ; 134A
     xor ah, ah                                  ; 134F
     mov word [byte bp-0x2], ax                  ; 1351
     imul ax, word [byte bp-0x2], strict byte 0x3E; 1354
-    les di, [g_D7C2]                            ; 1358
+    les di, [Clubs]                             ; 1358
     RR add, di, ax                              ; 135C
-    mov byte [es:byte di-0x4], 0x1              ; 135E
+    mov byte [es:byte di+TClub.Unknown3A-TClub_size], 0x1; 135E
     push word [byte bp-0x2]                     ; 1363
     push strict byte 0xD                        ; 1366
     push strict byte 0x3                        ; 1368
     call far COMPET_0E43                        ; 136A
     imul ax, word [byte bp-0x2], strict byte 0x3E; 136F
-    les di, [g_D7C2]                            ; 1373
+    les di, [Clubs]                             ; 1373
     RR add, di, ax                              ; 1377
-    imul ax, word [es:byte di-0x16], strict byte 0xB; 1379
-    les di, [g_DCCC]                            ; 137E
+    imul ax, word [es:byte di+TClub.Staff-TClub_size], strict byte 0xB; 1379
+    les di, [StaffNames]                        ; 137E
     RR add, di, ax                              ; 1382
     push es                                     ; 1384
     push di                                     ; 1385
@@ -2237,13 +2241,13 @@ CAREER_132C:
     push di                                     ; 138E
     call far HELPERS_039D                       ; 138F
     imul ax, word [byte bp-0x2], strict byte 0x3E; 1394
-    les di, [g_D7C2]                            ; 1398
+    les di, [Clubs]                             ; 1398
     RR add, di, ax                              ; 139C
-    mov al, byte [es:byte di-0x7]               ; 139E
+    mov al, byte [es:byte di+TClub.Division-TClub_size]; 139E
     cbw                                         ; 13A2
     RR mov, di, ax                              ; 13A3
     shl di, 0x4                                 ; 13A5
-    add di, strict word 0xDCE6                  ; 13A8
+    add di, strict word DivisionNames           ; 13A8
     push ds                                     ; 13AC
     push di                                     ; 13AD
     push strict byte 0x11                       ; 13AE
@@ -2253,17 +2257,17 @@ CAREER_132C:
     push di                                     ; 13B6
     call far HELPERS_039D                       ; 13B7
     imul ax, word [byte bp-0x2], strict byte 0x3E; 13BC
-    les di, [g_D7C2]                            ; 13C0
+    les di, [Clubs]                             ; 13C0
     RR add, di, ax                              ; 13C4
-    cmp byte [es:byte di-0x7], 0x5              ; 13C6
+    cmp byte [es:byte di+TClub.Division-TClub_size], 0x5; 13C6
     jge short CAREER_13FA                       ; 13CB
     lea di, [word bp+0xFEFA]                    ; 13CD
     push ss                                     ; 13D1
     push di                                     ; 13D2
     imul ax, word [byte bp-0x2], strict byte 0x3E; 13D3
-    les di, [g_D7C2]                            ; 13D7
+    les di, [Clubs]                             ; 13D7
     RR add, di, ax                              ; 13DB
-    mov al, byte [es:byte di-0x8]               ; 13DD
+    mov al, byte [es:byte di+TClub.Place-TClub_size]; 13DD
     xor ah, ah                                  ; 13E1
     xor dx, dx                                  ; 13E3
     push dx                                     ; 13E5
@@ -2285,13 +2289,13 @@ CAREER_13FA:
     shl ax, 0x1                                 ; 1407
     add ax, si                                  ; 1409
     RR mov, dx, ax                              ; 140B
-    mov al, byte [es:byte di+0x4]               ; 140D
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 140D
     xor ah, ah                                  ; 1411
     RR mov, di, ax                              ; 1413
-    mov al, byte [word di+g_DCB9]               ; 1415
+    mov al, byte [word di+ManagerClubs-1]       ; 1415
     xor ah, ah                                  ; 1419
     imul ax, ax, strict word 0xAE               ; 141B
-    les di, [g_D7CA]                            ; 141F
+    les di, [Fixtures]                          ; 141F
     RR add, di, ax                              ; 1423
     RR add, di, dx                              ; 1425
     mov al, byte [es:word di+0xFF51]            ; 1427
@@ -2299,7 +2303,7 @@ CAREER_13FA:
     xor ah, ah                                  ; 142E
     RR mov, di, ax                              ; 1430
     shl di, 0x3                                 ; 1432
-    add di, strict word 0xA244                  ; 1435
+    add di, strict word VenueNames              ; 1435
     push ds                                     ; 1439
     push di                                     ; 143A
     push strict byte 0x16                       ; 143B
@@ -2314,10 +2318,10 @@ CAREER_1449:
 
 CAREER_144B:
     enter 0x4, 0                                ; 144B
-    les di, [g_D7D2]                            ; 144F
+    les di, [GameState]                         ; 144F
     mov word [byte bp-0x4], di                  ; 1453
     mov word [byte bp-0x2], es                  ; 1456
-    mov di, g_5066                              ; 1459
+    mov di, Screen_5066                         ; 1459
     push ds                                     ; 145C
     push di                                     ; 145D
     mov di, g_DD5C                              ; 145E
@@ -2325,12 +2329,12 @@ CAREER_144B:
     push di                                     ; 1462
     call far HELPERS_052F                       ; 1463
     les di, [byte bp-0x4]                       ; 1468
-    mov al, byte [es:byte di+0x4]               ; 146B
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 146B
     xor ah, ah                                  ; 146F
     RR add, di, ax                              ; 1471
-    cmp byte [es:byte di+0x18], 0x0             ; 1473
+    cmp byte [es:byte di+TGameState.Unknown09+15], 0x0; 1473
     jne short CAREER_148B                       ; 1478
-    mov di, g_516E                              ; 147A
+    mov di, Screen_516E                         ; 147A
     push ds                                     ; 147D
     push di                                     ; 147E
     mov di, g_DD5C                              ; 147F
@@ -2339,7 +2343,7 @@ CAREER_144B:
     call far HELPERS_052F                       ; 1484
     jmp short CAREER_14B5                       ; 1489
 CAREER_148B:
-    mov di, g_55D6                              ; 148B
+    mov di, Screen_55D6                         ; 148B
     push ds                                     ; 148E
     push di                                     ; 148F
     mov di, g_DD5C                              ; 1490
@@ -2347,10 +2351,10 @@ CAREER_148B:
     push di                                     ; 1494
     call far HELPERS_052F                       ; 1495
     les di, [byte bp-0x4]                       ; 149A
-    mov al, byte [es:byte di+0x4]               ; 149D
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 149D
     xor ah, ah                                  ; 14A1
     RR add, di, ax                              ; 14A3
-    mov al, byte [es:byte di+0x18]              ; 14A5
+    mov al, byte [es:byte di+TGameState.Unknown09+15]; 14A5
     xor ah, ah                                  ; 14A9
     push ax                                     ; 14AB
     push strict byte 0xE                        ; 14AC
@@ -2400,26 +2404,26 @@ CAREER_1513:
 CAREER_1525:
     mov byte [byte bp-0x10], 0x0                ; 1525
     call far COMPET_0D48                        ; 1529
-    les di, [g_D7D2]                            ; 152E
-    mov al, byte [es:byte di+0x4]               ; 1532
+    les di, [GameState]                         ; 152E
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1532
     mov byte [byte bp-0xF], al                  ; 1536
     lea di, [byte bp-0xE]                       ; 1539
     push ss                                     ; 153C
     push di                                     ; 153D
     call far COMPET_799E                        ; 153E
     mov al, byte [byte bp-0xF]                  ; 1543
-    les di, [g_D7D2]                            ; 1546
-    mov byte [es:byte di+0x4], al               ; 154A
+    les di, [GameState]                         ; 1546
+    mov byte [es:byte di+TGameState.ActiveManager], al; 154A
     mov byte [g_8606], 0x1                      ; 154E
 CAREER_1553:
-    mov di, g_4C6E                              ; 1553
+    mov di, Screen_4C6E                         ; 1553
     push ds                                     ; 1556
     push di                                     ; 1557
     mov di, g_DD5C                              ; 1558
     push ds                                     ; 155B
     push di                                     ; 155C
     call far HELPERS_052F                       ; 155D
-    mov di, g_4342                              ; 1562
+    mov di, Screen_4342                         ; 1562
     push ds                                     ; 1565
     push di                                     ; 1566
     mov di, g_DD5C                              ; 1567
@@ -2440,7 +2444,7 @@ CAREER_1553:
     mov al, byte [g_0028]                       ; 158C
     xor ah, ah                                  ; 158F
     RR mov, di, ax                              ; 1591
-    mov al, byte [word di+g_0029]               ; 1593
+    mov al, byte [word di+g_002A-1]             ; 1593
     xor ah, ah                                  ; 1597
     push ax                                     ; 1599
     push strict byte 0x3B                       ; 159A
@@ -2456,33 +2460,33 @@ CAREER_1553:
     push ds                                     ; 15B3
     push di                                     ; 15B4
     call far HELPERS_0507                       ; 15B5
-    les di, [g_D7D2]                            ; 15BA
-    mov al, byte [es:byte di+0x4]               ; 15BE
+    les di, [GameState]                         ; 15BA
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 15BE
     xor ah, ah                                  ; 15C2
     RR mov, di, ax                              ; 15C4
-    cmp byte [word di+g_DCB9], 0x0              ; 15C6
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 15C6
     jne short CAREER_15D2                       ; 15CB
     call near CAREER_144B                       ; 15CD
     jmp short CAREER_15EC                       ; 15D0
 CAREER_15D2:
-    les di, [g_D7D2]                            ; 15D2
-    mov al, byte [es:byte di+0x4]               ; 15D6
+    les di, [GameState]                         ; 15D2
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 15D6
     xor ah, ah                                  ; 15DA
     RR mov, di, ax                              ; 15DC
-    mov al, byte [word di+g_DCB9]               ; 15DE
+    mov al, byte [word di+ManagerClubs-1]       ; 15DE
     xor ah, ah                                  ; 15E2
     push ax                                     ; 15E4
     push strict byte 0x1                        ; 15E5
     call far COMPET_33BA                        ; 15E7
 CAREER_15EC:
-    mov di, g_6322                              ; 15EC
+    mov di, Screen_6322                         ; 15EC
     push ds                                     ; 15EF
     push di                                     ; 15F0
     mov di, g_DD5C                              ; 15F1
     push ds                                     ; 15F4
     push di                                     ; 15F5
     call far HELPERS_052F                       ; 15F6
-    mov di, g_4C4A                              ; 15FB
+    mov di, Screen_4C4A                         ; 15FB
     push ds                                     ; 15FE
     push di                                     ; 15FF
     mov di, g_DD5C                              ; 1600
@@ -2553,7 +2557,7 @@ CAREER_1690:
     mov byte [g_DE88], 0x0                      ; 1690
     mov byte [g_DE8A], 0x0                      ; 1695
     call far STUDIO_1054                        ; 169A
-    mov di, g_D731                              ; 169F
+    mov di, GamePath+69                         ; 169F
     push ds                                     ; 16A2
     push di                                     ; 16A3
     call far COMPET_799E                        ; 16A4
@@ -2569,7 +2573,7 @@ CAREER_16B7:
     mov al, byte [ss:byte di-0x1]               ; 16BE
     xor ah, ah                                  ; 16C2
     imul ax, ax, strict byte 0x3B               ; 16C4
-    les di, [g_DCBC]                            ; 16C7
+    les di, [SeasonRecords]                     ; 16C7
     RR add, di, ax                              ; 16CB
     add di, strict word 0xFFC5                  ; 16CD
     mov word [byte bp-0x6], di                  ; 16D1
@@ -2588,20 +2592,20 @@ CAREER_16EC:
     cmp byte [byte bp+0x6], 0x6                 ; 16EC
     je short CAREER_1700                        ; 16F0
     mov di, word [byte bp+0x8]                  ; 16F2
-    mov al, byte [word di+g_00BD]               ; 16F5
+    mov al, byte [word di+g_00BE-1]             ; 16F5
     xor ah, ah                                  ; 16F9
     mov word [byte bp-0x2], ax                  ; 16FB
     jmp short CAREER_170C                       ; 16FE
 CAREER_1700:
     mov di, word [byte bp+0x8]                  ; 1700
-    mov al, byte [word di+g_00C7]               ; 1703
+    mov al, byte [word di+g_00C8-1]             ; 1703
     xor ah, ah                                  ; 1707
     mov word [byte bp-0x2], ax                  ; 1709
 CAREER_170C:
     cmp word [byte bp-0x2], strict byte 0x8     ; 170C
     jne short CAREER_1740                       ; 1710
-    les di, [g_D7D2]                            ; 1712
-    mov al, byte [es:byte di+0x4]               ; 1716
+    les di, [GameState]                         ; 1712
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1716
     xor ah, ah                                  ; 171A
     imul ax, ax, strict byte 0x9                ; 171C
     les di, [byte bp-0x6]                       ; 171F
@@ -2618,7 +2622,7 @@ CAREER_170C:
     mov word [byte bp-0x2], strict word 0xA     ; 173B
 CAREER_1740:
     imul di, word [byte bp-0x2], strict byte 0xE; 1740
-    add di, strict word 0x24                    ; 1744
+    add di, strict word CupStageNames-14        ; 1744
     push ds                                     ; 1748
     push di                                     ; 1749
     les di, [byte bp+0xA]                       ; 174A
@@ -2635,7 +2639,7 @@ CAREER_175A:
     mov al, byte [ss:byte di-0x1]               ; 1761
     xor ah, ah                                  ; 1765
     imul ax, ax, strict byte 0x3B               ; 1767
-    les di, [g_DCBC]                            ; 176A
+    les di, [SeasonRecords]                     ; 176A
     RR add, di, ax                              ; 176E
     add di, strict word 0xFFC5                  ; 1770
     mov word [byte bp-0x4], di                  ; 1774
@@ -2644,8 +2648,8 @@ CAREER_175A:
     push word [byte bp+0x8]                     ; 177C
     push word [byte bp+0x6]                     ; 177F
     call far COMPET_0E43                        ; 1782
-    les di, [g_D7D2]                            ; 1787
-    mov al, byte [es:byte di+0x4]               ; 178B
+    les di, [GameState]                         ; 1787
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 178B
     xor ah, ah                                  ; 178F
     imul ax, ax, strict byte 0x9                ; 1791
     les di, [byte bp-0x4]                       ; 1794
@@ -2662,7 +2666,7 @@ CAREER_17AC:
 CAREER_17B2:
     mov ax, word [byte bp+0xC]                  ; 17B2
     shl ax, 0x4                                 ; 17B5
-    les di, [g_D7B2]                            ; 17B8
+    les di, [ClubNames]                         ; 17B8
     RR add, di, ax                              ; 17BC
     add di, strict word 0xFFF0                  ; 17BE
     push es                                     ; 17C2
@@ -2686,7 +2690,7 @@ CAREER_17DC:
     mov al, byte [ss:byte di-0x1]               ; 17E3
     xor ah, ah                                  ; 17E7
     imul ax, ax, strict byte 0x3B               ; 17E9
-    les di, [g_DCBC]                            ; 17EC
+    les di, [SeasonRecords]                     ; 17EC
     RR add, di, ax                              ; 17F0
     add di, strict word 0xFFC5                  ; 17F2
     mov word [byte bp-0xA], di                  ; 17F6
@@ -2761,7 +2765,7 @@ CAREER_1861:
     mov al, byte [byte bp-0x2]                  ; 1895
     cbw                                         ; 1898
     RR mov, di, ax                              ; 1899
-    mov al, byte [word di+g_00D1]               ; 189B
+    mov al, byte [word di+g_00D2-1]             ; 189B
     xor ah, ah                                  ; 189F
     push ax                                     ; 18A1
     mov al, byte [byte bp-0x1]                  ; 18A2
@@ -2792,7 +2796,7 @@ CAREER_18CB:
     cbw                                         ; 18D9
     RR mov, di, ax                              ; 18DA
     shl di, 0x4                                 ; 18DC
-    add di, strict word 0xDCE6                  ; 18DF
+    add di, strict word DivisionNames           ; 18DF
     push ds                                     ; 18E3
     push di                                     ; 18E4
     mov al, byte [byte bp-0x3]                  ; 18E5
@@ -2832,7 +2836,7 @@ CAREER_1904:
     add ax, strict word 0x11                    ; 1931
     push ax                                     ; 1934
     mov di, word [byte bp-0x6]                  ; 1935
-    mov al, byte [word di+g_00DB]               ; 1938
+    mov al, byte [word di+g_00DC-1]             ; 1938
     xor ah, ah                                  ; 193C
     push ax                                     ; 193E
     mov di, word [byte bp+0x4]                  ; 193F
@@ -2844,8 +2848,8 @@ CAREER_1904:
     je short CAREER_1955                        ; 1950
     jmp near CAREER_18C8                        ; 1952
 CAREER_1955:
-    les di, [g_D7D2]                            ; 1955
-    mov al, byte [es:byte di+0x4]               ; 1959
+    les di, [GameState]                         ; 1955
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1959
     xor ah, ah                                  ; 195D
     imul ax, ax, strict byte 0x9                ; 195F
     les di, [byte bp-0xA]                       ; 1962
@@ -2924,7 +2928,7 @@ CAREER_19D9:
     mov al, byte [byte bp-0x2]                  ; 1A0E
     cbw                                         ; 1A11
     RR mov, di, ax                              ; 1A12
-    mov al, byte [word di+g_00D1]               ; 1A14
+    mov al, byte [word di+g_00D2-1]             ; 1A14
     push ax                                     ; 1A18
     push strict byte 0x3B                       ; 1A19
     mov di, g_DD5C                              ; 1A1B
@@ -2951,7 +2955,7 @@ CAREER_1A76:
     inc word [byte bp-0x4]                      ; 1A76
 CAREER_1A79:
     imul ax, word [byte bp-0x4], strict byte 0x3B; 1A79
-    les di, [g_DCBC]                            ; 1A7D
+    les di, [SeasonRecords]                     ; 1A7D
     RR add, di, ax                              ; 1A81
     cmp byte [es:byte di-0x23], 0x0             ; 1A83
     je short CAREER_1A8D                        ; 1A88
@@ -2975,7 +2979,7 @@ CAREER_1A9C:
 CAREER_1AAE:
     mov byte [byte bp-0x1], 0x1                 ; 1AAE
 CAREER_1AB2:
-    mov di, g_8324                              ; 1AB2
+    mov di, Screen_8324                         ; 1AB2
     push ds                                     ; 1AB5
     push di                                     ; 1AB6
     mov di, g_DD5C                              ; 1AB7
@@ -3009,7 +3013,7 @@ CAREER_1AB2:
     mov al, byte [byte bp-0x1]                  ; 1B00
     xor ah, ah                                  ; 1B03
     imul ax, ax, strict byte 0x3B               ; 1B05
-    les di, [g_DCBC]                            ; 1B08
+    les di, [SeasonRecords]                     ; 1B08
     RR add, di, ax                              ; 1B0C
     mov ax, word [es:byte di-0x14]              ; 1B0E
     dec ax                                      ; 1B12
@@ -3039,18 +3043,18 @@ CAREER_1B40:
 
 CAREER_1B52:
     enter 0x106, 0                              ; 1B52
-    les di, [g_D7D2]                            ; 1B56
+    les di, [GameState]                         ; 1B56
     mov word [byte bp-0x6], di                  ; 1B5A
     mov word [byte bp-0x4], es                  ; 1B5D
 CAREER_1B60:
-    mov di, g_45E6                              ; 1B60
+    mov di, Screen_45E6                         ; 1B60
     push ds                                     ; 1B63
     push di                                     ; 1B64
     mov di, g_DD5C                              ; 1B65
     push ds                                     ; 1B68
     push di                                     ; 1B69
     call far HELPERS_052F                       ; 1B6A
-    mov di, g_4342                              ; 1B6F
+    mov di, Screen_4342                         ; 1B6F
     push ds                                     ; 1B72
     push di                                     ; 1B73
     mov di, g_DD5C                              ; 1B74
@@ -3058,9 +3062,9 @@ CAREER_1B60:
     push di                                     ; 1B78
     call far HELPERS_052F                       ; 1B79
     les di, [byte bp-0x6]                       ; 1B7E
-    cmp byte [es:byte di+0x3], 0x1              ; 1B81
+    cmp byte [es:byte di+TGameState.Unknown03], 0x1; 1B81
     jne short CAREER_1B99                       ; 1B86
-    mov di, g_5A28                              ; 1B88
+    mov di, Screen_5A28                         ; 1B88
     push ds                                     ; 1B8B
     push di                                     ; 1B8C
     mov di, g_DD5C                              ; 1B8D
@@ -3070,9 +3074,9 @@ CAREER_1B60:
     jmp short CAREER_1BC3                       ; 1B97
 CAREER_1B99:
     les di, [byte bp-0x6]                       ; 1B99
-    cmp byte [es:byte di+0x4], 0x1              ; 1B9C
+    cmp byte [es:byte di+TGameState.ActiveManager], 0x1; 1B9C
     jne short CAREER_1BB4                       ; 1BA1
-    mov di, g_5A4E                              ; 1BA3
+    mov di, Screen_5A4E                         ; 1BA3
     push ds                                     ; 1BA6
     push di                                     ; 1BA7
     mov di, g_DD5C                              ; 1BA8
@@ -3081,7 +3085,7 @@ CAREER_1B99:
     call far HELPERS_052F                       ; 1BAD
     jmp short CAREER_1BC3                       ; 1BB2
 CAREER_1BB4:
-    mov di, g_59EE                              ; 1BB4
+    mov di, Screen_59EE                         ; 1BB4
     push ds                                     ; 1BB7
     push di                                     ; 1BB8
     mov di, g_DD5C                              ; 1BB9
@@ -3109,31 +3113,31 @@ CAREER_1BC3:
     call far HELPERS_0203                       ; 1BEB
     call near CAREER_1197                       ; 1BF0
     les di, [byte bp-0x6]                       ; 1BF3
-    mov al, byte [es:byte di+0x4]               ; 1BF6
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1BF6
     xor ah, ah                                  ; 1BFA
     RR mov, di, ax                              ; 1BFC
-    cmp byte [word di+g_DCB9], 0x0              ; 1BFE
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 1BFE
     jne short CAREER_1C0A                       ; 1C03
     call near CAREER_144B                       ; 1C05
     jmp short CAREER_1C23                       ; 1C08
 CAREER_1C0A:
     les di, [byte bp-0x6]                       ; 1C0A
-    mov al, byte [es:byte di+0x4]               ; 1C0D
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1C0D
     xor ah, ah                                  ; 1C11
     RR mov, di, ax                              ; 1C13
-    mov al, byte [word di+g_DCB9]               ; 1C15
+    mov al, byte [word di+ManagerClubs-1]       ; 1C15
     xor ah, ah                                  ; 1C19
     push ax                                     ; 1C1B
     push strict byte 0x1                        ; 1C1C
     call far COMPET_33BA                        ; 1C1E
 CAREER_1C23:
     les di, [byte bp-0x6]                       ; 1C23
-    mov al, byte [es:byte di+0x4]               ; 1C26
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1C26
     xor ah, ah                                  ; 1C2A
     RR mov, di, ax                              ; 1C2C
-    cmp byte [word di+g_DCB9], 0x0              ; 1C2E
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 1C2E
     jne short CAREER_1C46                       ; 1C33
-    mov di, g_145E                              ; 1C35
+    mov di, Screen_145E                         ; 1C35
     push ds                                     ; 1C38
     push di                                     ; 1C39
     mov di, g_DD5C                              ; 1C3A
@@ -3142,7 +3146,7 @@ CAREER_1C23:
     call far HELPERS_052F                       ; 1C3F
     jmp short CAREER_1C55                       ; 1C44
 CAREER_1C46:
-    mov di, g_132E                              ; 1C46
+    mov di, Screen_132E                         ; 1C46
     push ds                                     ; 1C49
     push di                                     ; 1C4A
     mov di, g_DD5C                              ; 1C4B
@@ -3163,7 +3167,7 @@ CAREER_1C72:
     cmp byte [g_00E0], 0x2                      ; 1C72
     jne short CAREER_1C8F                       ; 1C77
     les di, [byte bp-0x6]                       ; 1C79
-    cmp byte [es:byte di+0x4], 0x2              ; 1C7C
+    cmp byte [es:byte di+TGameState.ActiveManager], 0x2; 1C7C
     je short CAREER_1C8F                        ; 1C81
     mov al, byte [g_DE88]                       ; 1C83
     push ax                                     ; 1C86
@@ -3191,16 +3195,16 @@ CAREER_1CBC:
     cmp al, 0x54                                ; 1CC5
     jne short CAREER_1CF5                       ; 1CC7
     les di, [byte bp-0x6]                       ; 1CC9
-    mov al, byte [es:byte di+0x4]               ; 1CCC
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1CCC
     xor ah, ah                                  ; 1CD0
     RR mov, di, ax                              ; 1CD2
-    cmp byte [word di+g_DCB9], 0x0              ; 1CD4
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 1CD4
     je short CAREER_1CF5                        ; 1CD9
     les di, [byte bp-0x6]                       ; 1CDB
-    mov al, byte [es:byte di+0x4]               ; 1CDE
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1CDE
     xor ah, ah                                  ; 1CE2
     RR mov, di, ax                              ; 1CE4
-    mov al, byte [word di+g_DCB9]               ; 1CE6
+    mov al, byte [word di+ManagerClubs-1]       ; 1CE6
     xor ah, ah                                  ; 1CEA
     push ax                                     ; 1CEC
     call far MATCH_966F                         ; 1CED
@@ -3214,14 +3218,14 @@ CAREER_1CFF:
     cmp al, 0x1                                 ; 1D02
     jne short CAREER_1D3B                       ; 1D04
     les di, [byte bp-0x6]                       ; 1D06
-    cmp byte [es:byte di+0x3], 0x1              ; 1D09
+    cmp byte [es:byte di+TGameState.Unknown03], 0x1; 1D09
     je short CAREER_1D17                        ; 1D0E
-    cmp byte [es:byte di+0x4], 0x2              ; 1D10
+    cmp byte [es:byte di+TGameState.ActiveManager], 0x2; 1D10
     jne short CAREER_1D31                       ; 1D15
 CAREER_1D17:
     call far SEASON_4CD8                        ; 1D17
-    les di, [g_D7D2]                            ; 1D1C
-    cmp byte [es:word di+0x00F4], 0x0           ; 1D20
+    les di, [GameState]                         ; 1D1C
+    cmp byte [es:word di+TGameState.Options+1], 0x0; 1D20
     je short CAREER_1D2F                        ; 1D26
     push strict byte -0x31                      ; 1D28
     call far HELPERS_0783                       ; 1D2A
@@ -3229,24 +3233,24 @@ CAREER_1D2F:
     jmp short CAREER_1D38                       ; 1D2F
 CAREER_1D31:
     les di, [byte bp-0x6]                       ; 1D31
-    inc byte [es:byte di+0x4]                   ; 1D34
+    inc byte [es:byte di+TGameState.ActiveManager]; 1D34
 CAREER_1D38:
     jmp near CAREER_1E7D                        ; 1D38
 CAREER_1D3B:
     cmp al, 0x2                                 ; 1D3B
     jne short CAREER_1D4E                       ; 1D3D
     les di, [byte bp-0x6]                       ; 1D3F
-    dec byte [es:byte di+0x4]                   ; 1D42
+    dec byte [es:byte di+TGameState.ActiveManager]; 1D42
     mov byte [g_00E0], 0x1                      ; 1D46
     jmp near CAREER_1E7D                        ; 1D4B
 CAREER_1D4E:
     cmp al, 0x3                                 ; 1D4E
     jne short CAREER_1D6E                       ; 1D50
     les di, [byte bp-0x6]                       ; 1D52
-    mov al, byte [es:byte di+0x4]               ; 1D55
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1D55
     xor ah, ah                                  ; 1D59
     RR mov, di, ax                              ; 1D5B
-    cmp byte [word di+g_DCB9], 0x0              ; 1D5D
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 1D5D
     je short CAREER_1D6B                        ; 1D62
     push strict byte 0x1                        ; 1D64
     call far MATCH_CBEA                         ; 1D66
@@ -3256,16 +3260,16 @@ CAREER_1D6E:
     cmp al, 0x4                                 ; 1D6E
     jne short CAREER_1DBD                       ; 1D70
     les di, [byte bp-0x6]                       ; 1D72
-    mov al, byte [es:byte di+0x4]               ; 1D75
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1D75
     xor ah, ah                                  ; 1D79
     RR mov, di, ax                              ; 1D7B
-    cmp byte [word di+g_DCB9], 0x0              ; 1D7D
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 1D7D
     je short CAREER_1DBA                        ; 1D82
     les di, [byte bp-0x6]                       ; 1D84
-    mov al, byte [es:byte di+0x4]               ; 1D87
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1D87
     xor ah, ah                                  ; 1D8B
     RR mov, di, ax                              ; 1D8D
-    mov al, byte [word di+g_DCB9]               ; 1D8F
+    mov al, byte [word di+ManagerClubs-1]       ; 1D8F
     xor ah, ah                                  ; 1D93
     push ax                                     ; 1D95
     les di, [byte bp-0x6]                       ; 1D96
@@ -3300,10 +3304,10 @@ CAREER_1DD5:
     cmp al, 0x7                                 ; 1DD5
     jne short CAREER_1DF3                       ; 1DD7
     les di, [byte bp-0x6]                       ; 1DD9
-    mov al, byte [es:byte di+0x4]               ; 1DDC
+    mov al, byte [es:byte di+TGameState.ActiveManager]; 1DDC
     xor ah, ah                                  ; 1DE0
     RR mov, di, ax                              ; 1DE2
-    cmp byte [word di+g_DCB9], 0x0              ; 1DE4
+    cmp byte [word di+ManagerClubs-1], 0x0      ; 1DE4
     je short CAREER_1DF0                        ; 1DE9
     call far SEASON_3524                        ; 1DEB
 CAREER_1DF0:

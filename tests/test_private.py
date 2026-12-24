@@ -6,9 +6,11 @@ from pathlib import Path
 
 from tests.support import ORIGINAL, ROOT, needs_nasm, needs_original, assemble, temporary
 import analyze
+import datatypes
 import generate
 import mz
 import omflink
+import savefile
 import unpack
 import verify
 
@@ -44,13 +46,32 @@ class Original(unittest.TestCase):
             g = generate.Generator(p, folder, recovered).run()
             self.assertEqual(g.fallback, [])
             if recovered:
-                for f in folder.glob("*.asm"):
+                for f in [*folder.glob("*.asm"), *folder.glob("*.inc")]:
                     self.assertEqual(f.read_text(), (ROOT / "src/gen" / f.name).read_text(), f"{f.name}: run `make analyze`")
             objects = [assemble(folder, f.stem, f.read_text()) for f in sorted(folder.glob("*.asm"))]
             objects.append(assemble(folder, "stack_segment", (ROOT / "src/asm/stack.asm").read_text()))
             exe, _ = omflink.link(objects, json.loads((ROOT / "config/link.json").read_text()))
             wrong, _ = verify.compare(mz.parse(exe), json.loads((ROOT / "target.json").read_text()))
             self.assertEqual(wrong, {})
+
+    def test_record_sizes_in_the_code(self):
+        p = analyze.load_program(ORIGINAL)
+        m = datatypes.DataMap(p.ds)
+        self.assertEqual(savefile.check_sizes(p, m), ([], 50))
+        m.items[0xD7BA].kind = ("pointer", "tclubs")
+        self.assertEqual(len(savefile.check_sizes(p, m)[0]), 2)
+
+    @unittest.skipUnless((ORIGINAL.parent / "SAVE1.1-0").exists(), "the private 95 save is not available")
+    def test_field_meanings_in_the_save(self):
+        p = analyze.load_program(ORIGINAL)
+        m = datatypes.DataMap(p.ds)
+        tables = {i.name: i.kind[2] - i.kind[1] + 1 for i in m.items.values() if i.kind[0] == "array"}
+        data = bytearray((ORIGINAL.parent / "SAVE1.1-0").read_bytes())
+        failing = lambda: [k for k, (a, b) in savefile.check_meanings(savefile.Save(p, m, bytes(data)), tables).items()
+                           if a != b]
+        self.assertEqual(failing(), [])
+        data[3 + 8 * 201] ^= 1          # another club for one player
+        self.assertEqual(failing(), ["Club: a squad lists exactly the players with its number"])
 
 
 if __name__ == "__main__":

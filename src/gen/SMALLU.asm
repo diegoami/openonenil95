@@ -3,29 +3,30 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern STUDIO_1485
-extern g_D7A6
-extern g_D7AA
-extern g_D7AE
-extern g_D7B2
-extern g_D7B6
-extern g_D7BA
-extern g_D7BE
-extern g_D7C2
-extern g_D7C6
-extern g_D7CA
-extern g_D7CE
-extern g_D7D2
-extern g_DCB6
-extern g_DCBC
-extern g_DCC0
-extern g_DCC4
-extern g_DCC8
-extern g_DCCC
-extern g_DCD0
-extern g_DCD4
-extern g_DCDC
-extern g_DCE2
+extern PlayerNameOffsets
+extern PlayerInitials
+extern PlayerNations
+extern ClubNames
+extern ClubNations
+extern Players
+extern PlayerRecords
+extern Clubs
+extern LeagueTable
+extern Fixtures
+extern Results
+extern GameState
+extern GroupTables
+extern SeasonRecords
+extern ClubForms
+extern Managers
+extern Staff
+extern StaffNames
+extern StaffNations
+extern StaffInitials
+extern ManagerLogs
+extern ManagerBlocks
 segment SMALLU align=16 class=GAME use16
 global SMALLU_BASE
 SMALLU_BASE:
@@ -34,112 +35,112 @@ global SMALLU_0000
 SMALLU_0000:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
-    mov di, g_D7A6                              ; 0003
+    mov di, PlayerNameOffsets                   ; 0003
     push ds                                     ; 0006
     push di                                     ; 0007
     push strict word 0x1EA4                     ; 0008
     call far STUDIO_1485                        ; 000B
-    mov di, g_D7AA                              ; 0010
+    mov di, PlayerInitials                      ; 0010
     push ds                                     ; 0013
     push di                                     ; 0014
     push strict word 0xF51                      ; 0015
     call far STUDIO_1485                        ; 0018
-    mov di, g_D7AE                              ; 001D
+    mov di, PlayerNations                       ; 001D
     push ds                                     ; 0020
     push di                                     ; 0021
     push strict word 0xF51                      ; 0022
     call far STUDIO_1485                        ; 0025
-    mov di, g_D7B2                              ; 002A
+    mov di, ClubNames                           ; 002A
     push ds                                     ; 002D
     push di                                     ; 002E
     push strict word 0xB00                      ; 002F
     call far STUDIO_1485                        ; 0032
-    mov di, g_D7B6                              ; 0037
+    mov di, ClubNations                         ; 0037
     push ds                                     ; 003A
     push di                                     ; 003B
     push strict word 0xB0                       ; 003C
     call far STUDIO_1485                        ; 003F
-    mov di, g_D7BA                              ; 0044
+    mov di, Players                             ; 0044
     push ds                                     ; 0047
     push di                                     ; 0048
     push strict word 0x7A88                     ; 0049
     call far STUDIO_1485                        ; 004C
-    mov di, g_D7BE                              ; 0051
+    mov di, PlayerRecords                       ; 0051
     push ds                                     ; 0054
     push di                                     ; 0055
     push strict word 0xE5BF                     ; 0056
     call far STUDIO_1485                        ; 0059
-    mov di, g_D7C2                              ; 005E
+    mov di, Clubs                               ; 005E
     push ds                                     ; 0061
     push di                                     ; 0062
     push strict word 0x2AA0                     ; 0063
     call far STUDIO_1485                        ; 0066
-    mov di, g_D7C6                              ; 006B
+    mov di, LeagueTable                         ; 006B
     push ds                                     ; 006E
     push di                                     ; 006F
     push strict word 0x840                      ; 0070
     call far STUDIO_1485                        ; 0073
-    mov di, g_D7CA                              ; 0078
+    mov di, Fixtures                            ; 0078
     push ds                                     ; 007B
     push di                                     ; 007C
     push strict word 0x77A0                     ; 007D
     call far STUDIO_1485                        ; 0080
-    mov di, g_D7CE                              ; 0085
+    mov di, Results                             ; 0085
     push ds                                     ; 0088
     push di                                     ; 0089
     push strict word 0x27E0                     ; 008A
     call far STUDIO_1485                        ; 008D
-    mov di, g_D7D2                              ; 0092
+    mov di, GameState                           ; 0092
     push ds                                     ; 0095
     push di                                     ; 0096
     push strict word 0xF7                       ; 0097
     call far STUDIO_1485                        ; 009A
-    mov di, g_DCB6                              ; 009F
+    mov di, GroupTables                         ; 009F
     push ds                                     ; 00A2
     push di                                     ; 00A3
     push strict byte 0x60                       ; 00A4
     call far STUDIO_1485                        ; 00A6
-    mov di, g_DCBC                              ; 00AB
+    mov di, SeasonRecords                       ; 00AB
     push ds                                     ; 00AE
     push di                                     ; 00AF
     push strict word 0x6EA                      ; 00B0
     call far STUDIO_1485                        ; 00B3
-    mov di, g_DCC0                              ; 00B8
+    mov di, ClubForms                           ; 00B8
     push ds                                     ; 00BB
     push di                                     ; 00BC
     push strict word 0x1FA0                     ; 00BD
     call far STUDIO_1485                        ; 00C0
-    mov di, g_DCC4                              ; 00C5
+    mov di, Managers                            ; 00C5
     push ds                                     ; 00C8
     push di                                     ; 00C9
     push strict word 0xBC                       ; 00CA
     call far STUDIO_1485                        ; 00CD
-    mov di, g_DCC8                              ; 00D2
+    mov di, Staff                               ; 00D2
     push ds                                     ; 00D5
     push di                                     ; 00D6
     push strict word 0xFA4                      ; 00D7
     call far STUDIO_1485                        ; 00DA
-    mov di, g_DCCC                              ; 00DF
+    mov di, StaffNames                          ; 00DF
     push ds                                     ; 00E2
     push di                                     ; 00E3
     push strict word 0x2B03                     ; 00E4
     call far STUDIO_1485                        ; 00E7
-    mov di, g_DCD0                              ; 00EC
+    mov di, StaffNations                        ; 00EC
     push ds                                     ; 00EF
     push di                                     ; 00F0
     push strict word 0x3E9                      ; 00F1
     call far STUDIO_1485                        ; 00F4
-    mov di, g_DCD4                              ; 00F9
+    mov di, StaffInitials                       ; 00F9
     push ds                                     ; 00FC
     push di                                     ; 00FD
     push strict word 0x3E9                      ; 00FE
     call far STUDIO_1485                        ; 0101
-    mov di, g_DCDC                              ; 0106
+    mov di, ManagerLogs                         ; 0106
     push ds                                     ; 0109
     push di                                     ; 010A
     push strict word 0x1D0                      ; 010B
     call far STUDIO_1485                        ; 010E
-    mov di, g_DCE2                              ; 0113
+    mov di, ManagerBlocks                       ; 0113
     push ds                                     ; 0116
     push di                                     ; 0117
     push strict word 0x4674                     ; 0118

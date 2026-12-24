@@ -31,12 +31,13 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] The rebuilt executable plays a match week in DOSBox like the original.
 - [ ] The 421 unclassified constant bytes in code segments are explained or typed (Borland real constants, vector list, emulator code).
 - [ ] Offsets that code keeps as plain numbers are symbolic, shown by a build with padding inserted inside every unit that still passes `make run-compare`.
-- [ ] The original's uninitialised data is laid out as variables, not as address labels.
+- [x] The original's uninitialised data is laid out as variables, not as address labels ([config/data.tsv](config/data.tsv); 6,111 of 22,096 bytes are declared as not understood).
 
 ## R2 Symbol, type, record and run-time recovery
 
-- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte.
-- [ ] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save.
+- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 257 bytes; 2,078 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
+- [x] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save (`make check-records`).
+- [ ] Every record field has a meaning shown on 95, or a stated reason why not. *25 of 56.*
 - [ ] Every run-time and studio-library routine the game calls is named, with its contract. Borland's run-time is replaced by Free Pascal's or by own code, or linked from a compiler the owner supplies: an owner decision, recorded here.
 - [ ] `inventory/findings.tsv`: no `unverified` entry for any finding the source relies on.
 

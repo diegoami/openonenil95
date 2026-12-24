@@ -15,7 +15,8 @@ F261, F355 (084B)	shared-confirmed	1998:084B tests a place against the pitch bou
 F07, F11 (D983)	unverified	three contests a chance decide a goal	code identical at 0AB5:D97D; no 95 run of it alone
 F09 (ratings)	unverified	four ratings per side from player values	code correspondence only
 F12, F13 (DD02)	unverified	quick step commits at most one goal	code identical at 0AB5:DCFC; no 95 run of it alone
-F03, F05 (records, save)	unverified	save of 28 blocks, 194,426 bytes; league file blocks	the 95 executable writes a save of the same size; block layout not checked
+F03, F05 (records, save)	shared-confirmed	save of 28 blocks, 194,426 bytes; league file blocks	block order and sizes read from 1B51:091D and 2307:0000; league blocks from 1B51:0730; checked on a 95 save
+F152, F156 (club, squad, position)	shared-confirmed	player byte 0 is the club, byte 7 a position; squad list of 20 words	176 of 176 squads agree on the 95 save (tools/savefile.py)
 F04 (DOSBox-X driver)	96-only	runs from DOSBox-X savestates	not used: plain DOSBox runs of 95 instead (tools/run_dosbox.py)
 F06, F08, F10 (traces)	96-only	draw traces of whole weeks	savestates and records are of 1-0.EXE
 F40 (watched reference)	96-only	complete watched match	a 1-0.EXE capture; cannot establish 95 parity

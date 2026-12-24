@@ -22,7 +22,7 @@ STACK = "segment STACK align=16 class=STACK\nresb 0x4000\n"
 def assemble(folder, name, text):
     source, out = Path(folder) / f"{name}.asm", Path(folder) / f"{name}.obj"
     source.write_text(text)
-    subprocess.run(["nasm", "-f", "obj", "-I", f"{ROOT}/src/include/", "-I", f"{ROOT}/src/asm/", "-o", out, source],
+    subprocess.run(["nasm", "-f", "obj", "-I", f"{ROOT}/src/include/", "-I", f"{ROOT}/src/asm/", "-I", f"{ROOT}/src/gen/", "-o", out, source],
                    check=True, capture_output=True, text=True)
     return out
 

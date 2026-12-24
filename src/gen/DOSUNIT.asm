@@ -3,6 +3,7 @@
 bits 16
 cpu 386
 %include "encoding.inc"
+%include "records.inc"
 extern g_F924
 segment DOSUNIT align=16 class=RUNTIME use16
 global DOSUNIT_BASE
