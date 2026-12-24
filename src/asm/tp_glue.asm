@@ -5,22 +5,47 @@
 bits 16
 cpu 286
 segment TPGLUE align=16 class=CODE use16
-extern HELPERS_07C9, COMPET_443C, COMPET_5594
+extern NumberText, COMPET_443C, COMPET_5594, SYSTEM_0B91, System_Halt
 extern SYSTEM_0A67, SYSTEM_12C6, SYSTEM_12D8, SYSTEM_12DE, SYSTEM_12EC, SYSTEM_12F8, SYSTEM_149C, SYSTEM_1545
 
-; procedure NumberText(var S: string; Value: LongInt);
-global NumberText
-NumberText:
+; function NumberString(Value: LongInt): string; the original's 231A:07C9, for the original's callers:
+; the address of the result stays on the stack. The work is done by NumberText in helpers.pas.
+global NumberString
+NumberString:
     push bp
     mov bp, sp
     push word [bp+12]
     push word [bp+10]
     push word [bp+8]
     push word [bp+6]
-    call far HELPERS_07C9
+    call far NumberText
     mov sp, bp
     pop bp
-    retf 8
+    retf 4
+
+; procedure CopyText(var Dest: string; const S: string; Index, Count: Integer);
+global CopyText
+CopyText:
+    push bp
+    mov bp, sp
+    push word [bp+16]
+    push word [bp+14]
+    push word [bp+12]
+    push word [bp+10]
+    push word [bp+8]
+    push word [bp+6]
+    call far SYSTEM_0B91
+    mov sp, bp
+    pop bp
+    retf 12
+
+; procedure HaltProgram(Code: Word); does not return.
+global HaltProgram
+HaltProgram:
+    push bp
+    mov bp, sp
+    mov ax, [bp+6]
+    call far System_Halt
 
 ; procedure Surname(var S: string; Player: Word);
 global Surname
@@ -161,3 +186,53 @@ fpc_shortstr_concat_multi:
     mov sp, bp
     pop bp
     retf 12
+
+; procedure fpc_shortstr_to_shortstr(out Dest: string; High: Integer; const S: string);
+; An assignment: S is cut at High.
+global fpc_shortstr_to_shortstr
+fpc_shortstr_to_shortstr:
+    push bp
+    mov bp, sp
+    push ds
+    cld
+    lds si, [bp+6]
+    les di, [bp+12]
+    xor ax, ax
+    lodsb
+    cmp ax, [bp+10]
+    jbe .fits
+    mov ax, [bp+10]
+.fits:
+    stosb
+    mov cx, ax
+    rep movsb
+    pop ds
+    pop bp
+    retf 10
+
+; procedure fpc_shortstr_concat(var Dest: string; High: Integer; const A, B: string);
+global fpc_shortstr_concat
+fpc_shortstr_concat:
+    push bp
+    mov bp, sp
+    sub sp, 8
+    mov ax, [bp+10]             ; an array of the two addresses for the general routine
+    mov [bp-8], ax
+    mov ax, [bp+12]
+    mov [bp-6], ax
+    mov ax, [bp+6]
+    mov [bp-4], ax
+    mov ax, [bp+8]
+    mov [bp-2], ax
+    push word [bp+18]
+    push word [bp+16]
+    push word [bp+14]
+    push ss
+    lea ax, [bp-8]
+    push ax
+    push 1
+    push cs
+    call near fpc_shortstr_concat_multi
+    mov sp, bp
+    pop bp
+    retf 14

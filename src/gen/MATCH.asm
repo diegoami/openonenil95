@@ -85,33 +85,33 @@ extern COMPET_718B
 extern COMPET_7316
 extern COMPET_76B8
 extern COMPET_7A5A
-extern HELPERS_0098
-extern HELPERS_00D5
-extern HELPERS_00F8
-extern HELPERS_011D
-extern HELPERS_0144
-extern HELPERS_01C5
-extern HELPERS_01E3
-extern HELPERS_0203
-extern HELPERS_022E
-extern HELPERS_0256
-extern HELPERS_026C
-extern HELPERS_0283
-extern HELPERS_030C
-extern HELPERS_039D
-extern HELPERS_041B
-extern HELPERS_0507
-extern HELPERS_052F
-extern HELPERS_0555
-extern HELPERS_06E5
-extern HELPERS_076D
-extern HELPERS_0783
-extern HELPERS_07C9
-extern HELPERS_099B
-extern HELPERS_0E60
-extern HELPERS_0EC4
-extern HELPERS_0F8B
-extern HELPERS_11E3
+extern ReportIf
+extern SetBit
+extern ClearBit
+extern AssignBit
+extern ToggleBit
+extern PackNibbles
+extern UnpackNibbles
+extern Highlight
+extern SpeakerOff
+extern ToggleSound
+extern FillCells
+extern DrawRight
+extern DrawRightIn
+extern DrawText
+extern DrawTextIn
+extern ClearBoxIn
+extern DrawScreen
+extern DrawPrompt
+extern Confirm
+extern RandomNumber
+extern PutKey
+extern NumberString
+extern ReadKey
+extern StepByte
+extern StepByteRound
+extern ShowAndStep
+extern WriteBlock
 extern STUDIO_005A
 extern STUDIO_01C2
 extern STUDIO_0203
@@ -431,8 +431,8 @@ extern BiosTicks
 extern StudioSeedPtr
 extern LastKey
 extern g_DE8A
-extern g_DF02
-extern g_DF04
+extern DiskError
+extern FileHandle
 segment MATCH align=16 class=GAME use16
 global MATCH_BASE
 MATCH_BASE:
@@ -519,7 +519,7 @@ MATCH_006E:
     mov ax, word [ss:byte di+0x4]               ; 00A9
     add ax, strict word 0xDF                    ; 00AD
     push ax                                     ; 00B0
-    call far HELPERS_026C                       ; 00B1
+    call far FillCells                          ; 00B1
     jmp short MATCH_00CC                        ; 00B6
 MATCH_00B8:
     mov ax, word [byte bp+0x6]                  ; 00B8
@@ -552,7 +552,7 @@ MATCH_00D6:
     mov di, VisiblePage                         ; 00F6
     push ds                                     ; 00F9
     push di                                     ; 00FA
-    call far HELPERS_052F                       ; 00FB
+    call far DrawScreen                         ; 00FB
     lea di, [word bp+0xFEF4]                    ; 0100
     push ss                                     ; 0104
     push di                                     ; 0105
@@ -560,7 +560,7 @@ MATCH_00D6:
     xor dx, dx                                  ; 0109
     push dx                                     ; 010B
     push ax                                     ; 010C
-    call far HELPERS_07C9                       ; 010D
+    call far NumberString                       ; 010D
     lea di, [byte bp-0x6]                       ; 0112
     push ss                                     ; 0115
     push di                                     ; 0116
@@ -1041,7 +1041,7 @@ MATCH_0577:
     mov di, MATCH_0502                          ; 0584
     push cs                                     ; 0587
     push di                                     ; 0588
-    call far HELPERS_06E5                       ; 0589
+    call far Confirm                            ; 0589
     or al, al                                   ; 058E
     jne short MATCH_0595                        ; 0590
     jmp near MATCH_09B9                         ; 0592
@@ -1053,17 +1053,17 @@ MATCH_0595:
     mov di, VisiblePage                         ; 059C
     push ds                                     ; 059F
     push di                                     ; 05A0
-    call far HELPERS_0555                       ; 05A1
+    call far DrawPrompt                         ; 05A1
     xor ax, ax                                  ; 05A6
-    mov word [g_DF02], ax                       ; 05A8
-    mov ax, word [g_DF04]                       ; 05AB
+    mov word [DiskError], ax                    ; 05A8
+    mov ax, word [FileHandle]                   ; 05AB
     mov word [byte bp-0x2], ax                  ; 05AE
-    mov word [g_DF04], strict word 0x4          ; 05B1
+    mov word [FileHandle], strict word 0x4      ; 05B1
     mov di, g_0970                              ; 05B7
     push ds                                     ; 05BA
     push di                                     ; 05BB
     push strict byte 0x2                        ; 05BC
-    call far HELPERS_11E3                       ; 05BE
+    call far WriteBlock                         ; 05BE
     mov byte [byte bp-0x6], al                  ; 05C3
     lea di, [word bp+0xFDF6]                    ; 05C6
     push ss                                     ; 05CA
@@ -1108,7 +1108,7 @@ MATCH_0595:
     mov al, byte [word bp+0xFF78]               ; 062F
     xor ah, ah                                  ; 0633
     push ax                                     ; 0635
-    call far HELPERS_11E3                       ; 0636
+    call far WriteBlock                         ; 0636
     mov byte [byte bp-0x6], al                  ; 063B
     lea di, [word bp+0xFCF6]                    ; 063E
     push ss                                     ; 0642
@@ -1154,14 +1154,14 @@ MATCH_0595:
     mov al, byte [word bp+0xFF78]               ; 06AC
     xor ah, ah                                  ; 06B0
     push ax                                     ; 06B2
-    call far HELPERS_11E3                       ; 06B3
+    call far WriteBlock                         ; 06B3
     or al, al                                   ; 06B8
     je short MATCH_06CC                         ; 06BA
     mov di, g_0970                              ; 06BC
     push ds                                     ; 06BF
     push di                                     ; 06C0
     push strict byte 0x2                        ; 06C1
-    call far HELPERS_11E3                       ; 06C3
+    call far WriteBlock                         ; 06C3
     or al, al                                   ; 06C8
     jne short MATCH_06D0                        ; 06CA
 MATCH_06CC:
@@ -1315,7 +1315,7 @@ MATCH_07A6:
     mov al, byte [word bp+0xFF78]               ; 0828
     xor ah, ah                                  ; 082C
     push ax                                     ; 082E
-    call far HELPERS_11E3                       ; 082F
+    call far WriteBlock                         ; 082F
     mov byte [byte bp-0x6], al                  ; 0834
 MATCH_0837:
     lea di, [word bp+0xFEF6]                    ; 0837
@@ -1366,7 +1366,7 @@ MATCH_084B:
     mov al, byte [word bp+0xFF78]               ; 08A2
     xor ah, ah                                  ; 08A6
     push ax                                     ; 08A8
-    call far HELPERS_11E3                       ; 08A9
+    call far WriteBlock                         ; 08A9
     mov byte [byte bp-0x6], al                  ; 08AE
 MATCH_08B1:
     mov ax, word [byte bp-0x4]                  ; 08B1
@@ -1380,7 +1380,7 @@ MATCH_08BD:
     push ds                                     ; 08C6
     push di                                     ; 08C7
     push strict byte 0x2                        ; 08C8
-    call far HELPERS_11E3                       ; 08CA
+    call far WriteBlock                         ; 08CA
     mov byte [byte bp-0x6], al                  ; 08CF
 MATCH_08D2:
     lea di, [word bp+0xFDF6]                    ; 08D2
@@ -1410,7 +1410,7 @@ MATCH_08D2:
     xor dx, dx                                  ; 090E
     push dx                                     ; 0910
     push ax                                     ; 0911
-    call far HELPERS_07C9                       ; 0912
+    call far NumberString                       ; 0912
     call far SYSTEM_0BD2                        ; 0917
     mov di, MATCH_0555                          ; 091C
     push cs                                     ; 091F
@@ -1436,7 +1436,7 @@ MATCH_08D2:
     xor dx, dx                                  ; 0952
     push dx                                     ; 0954
     push ax                                     ; 0955
-    call far HELPERS_07C9                       ; 0956
+    call far NumberString                       ; 0956
     call far SYSTEM_0BD2                        ; 095B
     lea di, [word bp+0xFF78]                    ; 0960
     push ss                                     ; 0964
@@ -1451,14 +1451,14 @@ MATCH_08D2:
     mov al, byte [word bp+0xFF78]               ; 097A
     xor ah, ah                                  ; 097E
     push ax                                     ; 0980
-    call far HELPERS_11E3                       ; 0981
+    call far WriteBlock                         ; 0981
     or al, al                                   ; 0986
     je short MATCH_099A                         ; 0988
     mov di, g_0972                              ; 098A
     push ds                                     ; 098D
     push di                                     ; 098E
     push strict byte 0x1                        ; 098F
-    call far HELPERS_11E3                       ; 0991
+    call far WriteBlock                         ; 0991
     or al, al                                   ; 0996
     jne short MATCH_099E                        ; 0998
 MATCH_099A:
@@ -1477,7 +1477,7 @@ MATCH_09A3:
     call far STUDIO_0702                        ; 09AE
 MATCH_09B3:
     mov ax, word [byte bp-0x2]                  ; 09B3
-    mov word [g_DF04], ax                       ; 09B6
+    mov word [FileHandle], ax                   ; 09B6
 MATCH_09B9:
     leave                                       ; 09B9
     ret                                         ; 09BA
@@ -1630,7 +1630,7 @@ MATCH_0AF9:
     mov di, VisiblePage                         ; 0B19
     push ds                                     ; 0B1C
     push di                                     ; 0B1D
-    call far HELPERS_041B                       ; 0B1E
+    call far DrawTextIn                         ; 0B1E
     cmp word [byte bp+0x6], strict byte 0x4     ; 0B23
     ja short MATCH_0B4F                         ; 0B27
     les di, [byte bp-0x28]                      ; 0B29
@@ -1649,7 +1649,7 @@ MATCH_0AF9:
     mov di, g_DD60                              ; 0B45
     push ds                                     ; 0B48
     push di                                     ; 0B49
-    call far HELPERS_041B                       ; 0B4A
+    call far DrawTextIn                         ; 0B4A
 MATCH_0B4F:
     leave                                       ; 0B4F
     ret 0x6                                     ; 0B50
@@ -1691,14 +1691,14 @@ MATCH_0B8A:
     mov di, VisiblePage                         ; 0BA4
     push ds                                     ; 0BA7
     push di                                     ; 0BA8
-    call far HELPERS_052F                       ; 0BA9
+    call far DrawScreen                         ; 0BA9
     mov di, Screen_1A82                         ; 0BAE
     push ds                                     ; 0BB1
     push di                                     ; 0BB2
     mov di, VisiblePage                         ; 0BB3
     push ds                                     ; 0BB6
     push di                                     ; 0BB7
-    call far HELPERS_052F                       ; 0BB8
+    call far DrawScreen                         ; 0BB8
 MATCH_0BBD:
     mov ax, word [byte bp-0x2]                  ; 0BBD
     mov word [byte bp-0x4], ax                  ; 0BC0
@@ -1738,7 +1738,7 @@ MATCH_0BE2:
     mov di, VisiblePage                         ; 0C0F
     push ds                                     ; 0C12
     push di                                     ; 0C13
-    call far HELPERS_0507                       ; 0C14
+    call far ClearBoxIn                         ; 0C14
     jmp short MATCH_0C43                        ; 0C19
 MATCH_0C1B:
     push word [byte bp-0x4]                     ; 0C1B
@@ -1760,7 +1760,7 @@ MATCH_0C1B:
 MATCH_0C43:
     cmp word [byte bp-0x6], strict byte 0x1     ; 0C43
     jne short MATCH_0BCA                        ; 0C47
-    call far HELPERS_099B                       ; 0C49
+    call far ReadKey                            ; 0C49
     mov al, byte [LastKey]                      ; 0C4E
     cmp al, 0x5                                 ; 0C51
     je short MATCH_0C59                         ; 0C53
@@ -3224,7 +3224,7 @@ MATCH_19F7:
     inc word [byte bp-0x2]                      ; 19F7
 MATCH_19FA:
     push strict byte 0x10                       ; 19FA
-    call far HELPERS_076D                       ; 19FC
+    call far RandomNumber                       ; 19FC
     dec ax                                      ; 1A01
     mov di, word [byte bp-0x2]                  ; 1A02
     mov byte [word di+g_CF72-1], al             ; 1A05
@@ -3424,7 +3424,7 @@ MATCH_1BD6:
     RR mov, di, ax                              ; 1BE4
     shl di, 0x1                                 ; 1BE6
     push word [word di+g_D12C-2]                ; 1BE8
-    call far HELPERS_076D                       ; 1BEC
+    call far RandomNumber                       ; 1BEC
     cwd                                         ; 1BF1
     push dx                                     ; 1BF2
     push ax                                     ; 1BF3
@@ -4971,7 +4971,7 @@ MATCH_2836:
     mov ax, word [g_CF51]                       ; 283C
     shr ax, 0x1                                 ; 283F
     push ax                                     ; 2841
-    call far HELPERS_076D                       ; 2842
+    call far RandomNumber                       ; 2842
     add word [g_CF51], ax                       ; 2847
     jmp short MATCH_28C1                        ; 284B
 MATCH_284D:
@@ -4984,7 +4984,7 @@ MATCH_285D:
     mov ax, word [g_CF51]                       ; 285D
     shr ax, 0x1                                 ; 2860
     push ax                                     ; 2862
-    call far HELPERS_076D                       ; 2863
+    call far RandomNumber                       ; 2863
     sub word [g_CF51], ax                       ; 2868
     jmp short MATCH_28C1                        ; 286C
 MATCH_286E:
@@ -5133,7 +5133,7 @@ MATCH_299E:
     mov al, byte [es:byte di+TPlayer.Position]  ; 29BD
     xor ah, ah                                  ; 29C1
     push ax                                     ; 29C3
-    call far HELPERS_076D                       ; 29C4
+    call far RandomNumber                       ; 29C4
     push ax                                     ; 29C9
     les di, [byte bp+0x6]                       ; 29CA
     push es                                     ; 29CD
@@ -5370,7 +5370,7 @@ MATCH_2BC6:
     call near MATCH_1AE2                        ; 2BDC
     shr ax, 0x2                                 ; 2BDF
     push ax                                     ; 2BE2
-    call far HELPERS_076D                       ; 2BE3
+    call far RandomNumber                       ; 2BE3
     cwd                                         ; 2BE8
     push dx                                     ; 2BE9
     push ax                                     ; 2BEA
@@ -5788,7 +5788,7 @@ MATCH_2F16:
     xor dx, dx                                  ; 2F4D
     div cx                                      ; 2F4F
     push ax                                     ; 2F51
-    call far HELPERS_076D                       ; 2F52
+    call far RandomNumber                       ; 2F52
     cwd                                         ; 2F57
     push dx                                     ; 2F58
     push ax                                     ; 2F59
@@ -5857,7 +5857,7 @@ MATCH_2FD4:
     imul ax, ax, strict byte 0xC                ; 2FDC
     mov byte [byte bp-0x2], al                  ; 2FDF
     push strict byte 0x28                       ; 2FE2
-    call far HELPERS_076D                       ; 2FE4
+    call far RandomNumber                       ; 2FE4
     RR mov, dx, ax                              ; 2FE9
     les di, [byte bp+0x6]                       ; 2FEB
     cmp byte [es:byte di+0x1], 0x0              ; 2FEE
@@ -5874,7 +5874,7 @@ MATCH_2FF8:
     jmp short MATCH_3046                        ; 3005
 MATCH_3007:
     push strict byte 0x8                        ; 3007
-    call far HELPERS_076D                       ; 3009
+    call far RandomNumber                       ; 3009
     inc ax                                      ; 300E
     inc ax                                      ; 300F
     RR mov, dx, ax                              ; 3010
@@ -6233,14 +6233,14 @@ MATCH_32FF:
     cmp byte [es:byte di+0x13], 0x9             ; 3306
     jne short MATCH_3320                        ; 330B
     push strict byte 0x5                        ; 330D
-    call far HELPERS_076D                       ; 330F
+    call far RandomNumber                       ; 330F
     sub ax, strict word 0x3                     ; 3314
     les di, [byte bp+0x6]                       ; 3317
     mov byte [es:byte di+0xC], al               ; 331A
     jmp short MATCH_3331                        ; 331E
 MATCH_3320:
     push strict byte 0xF                        ; 3320
-    call far HELPERS_076D                       ; 3322
+    call far RandomNumber                       ; 3322
     sub ax, strict word 0x8                     ; 3327
     les di, [byte bp+0x6]                       ; 332A
     mov byte [es:byte di+0xC], al               ; 332D
@@ -6248,7 +6248,7 @@ MATCH_3331:
     jmp short MATCH_3344                        ; 3331
 MATCH_3333:
     push strict byte 0x5                        ; 3333
-    call far HELPERS_076D                       ; 3335
+    call far RandomNumber                       ; 3335
     sub ax, strict word 0x3                     ; 333A
     les di, [byte bp+0x6]                       ; 333D
     mov byte [es:byte di+0xC], al               ; 3340
@@ -6794,7 +6794,7 @@ MATCH_37A8:
     add word [byte bp-0x6], ax                  ; 3800
 MATCH_3803:
     push word [byte bp-0x6]                     ; 3803
-    call far HELPERS_076D                       ; 3806
+    call far RandomNumber                       ; 3806
     push ax                                     ; 380B
     mov di, word [byte bp+0x4]                  ; 380C
     les di, [ss:byte di+0x6]                    ; 380F
@@ -6927,7 +6927,7 @@ MATCH_3907:
     je short MATCH_3964                         ; 391E
 MATCH_3920:
     push strict byte 0x6                        ; 3920
-    call far HELPERS_076D                       ; 3922
+    call far RandomNumber                       ; 3922
     RR mov, dx, ax                              ; 3927
     les di, [byte bp-0xE]                       ; 3929
     mov al, byte [es:byte di+TPlayerRecord.Unknown08]; 392C
@@ -7230,14 +7230,14 @@ MATCH_3B8C:
     call far COMPET_4D6C                        ; 3B98
     xor ah, ah                                  ; 3B9D
     push ax                                     ; 3B9F
-    call far HELPERS_076D                       ; 3BA0
+    call far RandomNumber                       ; 3BA0
     push ax                                     ; 3BA5
     les di, [byte bp+0x6]                       ; 3BA6
     push word [es:byte di+0xE]                  ; 3BA9
     call far COMPET_4D6C                        ; 3BAD
     xor ah, ah                                  ; 3BB2
     push ax                                     ; 3BB4
-    call far HELPERS_076D                       ; 3BB5
+    call far RandomNumber                       ; 3BB5
     pop dx                                      ; 3BBA
     RR cmp, ax, dx                              ; 3BBB
     jg short MATCH_3BC3                         ; 3BBD
@@ -7513,7 +7513,7 @@ MATCH_3DC2:
     les di, [ss:byte di+0x6]                    ; 3DE5
     mov byte [es:byte di+0x9], al               ; 3DE9
     push strict byte 0x9                        ; 3DED
-    call far HELPERS_076D                       ; 3DEF
+    call far RandomNumber                       ; 3DEF
     add ax, strict word 0xFFFB                  ; 3DF4
     mov di, word [byte bp+0x4]                  ; 3DF7
     les di, [ss:byte di+0x6]                    ; 3DFA
@@ -7934,7 +7934,7 @@ MATCH_4180:
     push cs                                     ; 41A3
     call near MATCH_1AE2                        ; 41A4
     push ax                                     ; 41A7
-    call far HELPERS_076D                       ; 41A8
+    call far RandomNumber                       ; 41A8
     push ax                                     ; 41AD
     cmp byte [g_CF54], 0x0                      ; 41AE
     jne short MATCH_41CE                        ; 41B3
@@ -7973,7 +7973,7 @@ MATCH_41D0:
     pop dx                                      ; 41F8
     mul dx                                      ; 41F9
     push ax                                     ; 41FB
-    call far HELPERS_076D                       ; 41FC
+    call far RandomNumber                       ; 41FC
     pop dx                                      ; 4201
     RR cmp, ax, dx                              ; 4202
     jle short MATCH_4211                        ; 4204
@@ -8345,17 +8345,17 @@ MATCH_44D2:
     cbw                                         ; 4511
     push ax                                     ; 4512
     push strict byte 0x4                        ; 4513
-    call far HELPERS_076D                       ; 4515
+    call far RandomNumber                       ; 4515
     add ax, strict word 0x19                    ; 451A
     pop dx                                      ; 451D
     mul dx                                      ; 451E
     les di, [byte bp+0x6]                       ; 4520
     mov byte [es:byte di+0x9], al               ; 4523
     push strict byte 0x3                        ; 4527
-    call far HELPERS_076D                       ; 4529
+    call far RandomNumber                       ; 4529
     push ax                                     ; 452E
     push strict byte 0x3                        ; 452F
-    call far HELPERS_076D                       ; 4531
+    call far RandomNumber                       ; 4531
     add ax, strict word 0x0                     ; 4536
     pop dx                                      ; 4539
     RR sub, ax, dx                              ; 453A
@@ -8736,7 +8736,7 @@ MATCH_484F:
     push cs                                     ; 4873
     call near MATCH_1AE2                        ; 4874
     push ax                                     ; 4877
-    call far HELPERS_076D                       ; 4878
+    call far RandomNumber                       ; 4878
     push ax                                     ; 487D
     push strict byte 0x3                        ; 487E
     les di, [byte bp+0x6]                       ; 4880
@@ -8746,7 +8746,7 @@ MATCH_484F:
     call near MATCH_1AE2                        ; 4886
     shl ax, 0x1                                 ; 4889
     push ax                                     ; 488B
-    call far HELPERS_076D                       ; 488C
+    call far RandomNumber                       ; 488C
     pop dx                                      ; 4891
     RR cmp, ax, dx                              ; 4892
     jg short MATCH_48DD                         ; 4894
@@ -8763,7 +8763,7 @@ MATCH_4896:
     push cs                                     ; 48AD
     call near MATCH_1AE2                        ; 48AE
     push ax                                     ; 48B1
-    call far HELPERS_076D                       ; 48B2
+    call far RandomNumber                       ; 48B2
     push ax                                     ; 48B7
     push strict byte 0x2                        ; 48B8
     les di, [byte bp+0x6]                       ; 48BA
@@ -8780,7 +8780,7 @@ MATCH_48CE:
     xor ah, ah                                  ; 48CE
     RR add, ax, dx                              ; 48D0
     push ax                                     ; 48D2
-    call far HELPERS_076D                       ; 48D3
+    call far RandomNumber                       ; 48D3
     pop dx                                      ; 48D8
     RR cmp, ax, dx                              ; 48D9
     jle short MATCH_48E3                        ; 48DB
@@ -8906,7 +8906,7 @@ MATCH_49BD:
     call far WeightedDistance                   ; 49C9
     shl ax, 0x2                                 ; 49CE
     push ax                                     ; 49D1
-    call far HELPERS_076D                       ; 49D2
+    call far RandomNumber                       ; 49D2
     cwd                                         ; 49D7
     RR mov, cx, ax                              ; 49D8
     RR mov, bx, dx                              ; 49DA
@@ -8923,7 +8923,7 @@ MATCH_49BD:
     push cs                                     ; 49EF
     call near MATCH_1AE2                        ; 49F0
     push ax                                     ; 49F3
-    call far HELPERS_076D                       ; 49F4
+    call far RandomNumber                       ; 49F4
     cwd                                         ; 49F9
     pop cx                                      ; 49FA
     pop bx                                      ; 49FB
@@ -8948,7 +8948,7 @@ MATCH_4A0C:
     call near MATCH_2CB4                        ; 4A22
 MATCH_4A25:
     push strict byte 0x4                        ; 4A25
-    call far HELPERS_076D                       ; 4A27
+    call far RandomNumber                       ; 4A27
     cmp ax, strict word 0x1                     ; 4A2C
     jne short MATCH_4A5F                        ; 4A2F
     mov ax, word [g_CF4F]                       ; 4A31
@@ -9027,7 +9027,7 @@ MATCH_4AC8:
     mov al, byte [word di+g_0A9C]               ; 4ACE
     xor ah, ah                                  ; 4AD2
     push ax                                     ; 4AD4
-    call far HELPERS_076D                       ; 4AD5
+    call far RandomNumber                       ; 4AD5
     inc ax                                      ; 4ADA
     inc ax                                      ; 4ADB
     push ax                                     ; 4ADC
@@ -9637,7 +9637,7 @@ MATCH_4F95:
     xor ah, ah                                  ; 4FD5
     push ax                                     ; 4FD7
     push strict byte 0xA                        ; 4FD8
-    call far HELPERS_076D                       ; 4FDA
+    call far RandomNumber                       ; 4FDA
     inc ax                                      ; 4FDF
     pop dx                                      ; 4FE0
     RR add, ax, dx                              ; 4FE1
@@ -9662,7 +9662,7 @@ MATCH_500D:
     or al, al                                   ; 5012
     je short MATCH_504E                         ; 5014
     push strict byte 0x19                       ; 5016
-    call far HELPERS_076D                       ; 5018
+    call far RandomNumber                       ; 5018
     add ax, strict word 0xA                     ; 501D
     push ax                                     ; 5020
     les di, [byte bp-0x4]                       ; 5021
@@ -9695,7 +9695,7 @@ MATCH_504E:
     les di, [byte bp-0x4]                       ; 505B
     mov byte [es:byte di+0x9], al               ; 505E
     push strict byte 0x5                        ; 5062
-    call far HELPERS_076D                       ; 5064
+    call far RandomNumber                       ; 5064
     push ax                                     ; 5069
     call far Studio_CoinFlip                    ; 506A
     cbw                                         ; 506F
@@ -10290,7 +10290,7 @@ MATCH_558D:
     cmp al, 0x4                                 ; 55A2
     ja short MATCH_55DF                         ; 55A4
     push strict byte 0x20                       ; 55A6
-    call far HELPERS_076D                       ; 55A8
+    call far RandomNumber                       ; 55A8
     push ax                                     ; 55AD
     mov al, byte [g_D0BB]                       ; 55AE
     xor ah, ah                                  ; 55B1
@@ -10307,7 +10307,7 @@ MATCH_558D:
     push cs                                     ; 55CA
     call near MATCH_1AE2                        ; 55CB
     push ax                                     ; 55CE
-    call far HELPERS_076D                       ; 55CF
+    call far RandomNumber                       ; 55CF
     pop dx                                      ; 55D4
     RR cmp, ax, dx                              ; 55D5
     jle short MATCH_55DF                        ; 55D7
@@ -11052,7 +11052,7 @@ MATCH_5BD8:
     cbw                                         ; 5C1E
     push ax                                     ; 5C1F
     push strict byte 0x4                        ; 5C20
-    call far HELPERS_076D                       ; 5C22
+    call far RandomNumber                       ; 5C22
     pop dx                                      ; 5C27
     mul dx                                      ; 5C28
     RR mov, dx, ax                              ; 5C2A
@@ -11907,7 +11907,7 @@ MATCH_636C:
     call far STUDIO_0C58                        ; 637F
     or al, al                                   ; 6384
     je short MATCH_638D                         ; 6386
-    call far HELPERS_099B                       ; 6388
+    call far ReadKey                            ; 6388
 MATCH_638D:
     imul di, word [byte bp-0x2], strict byte 0x19; 638D
     add di, strict word g_CCF0-1                ; 6391
@@ -11978,7 +11978,7 @@ MATCH_63E3:
     add di, strict word 0xB                     ; 6433
     push es                                     ; 6437
     push di                                     ; 6438
-    call far HELPERS_00D5                       ; 6439
+    call far SetBit                             ; 6439
     les di, [byte bp+0x6]                       ; 643E
     push es                                     ; 6441
     push di                                     ; 6442
@@ -12104,13 +12104,13 @@ MATCH_6549:
     add di, strict word 0xB                     ; 655F
     push es                                     ; 6563
     push di                                     ; 6564
-    call far HELPERS_00D5                       ; 6565
+    call far SetBit                             ; 6565
     push strict byte 0x5                        ; 656A
     les di, [byte bp-0x4]                       ; 656C
     add di, strict word 0xB                     ; 656F
     push es                                     ; 6573
     push di                                     ; 6574
-    call far HELPERS_00F8                       ; 6575
+    call far ClearBit                           ; 6575
     mov al, byte [byte bp+0x6]                  ; 657A
     cbw                                         ; 657D
     imul di, ax, strict byte 0xA                ; 657E
@@ -12686,7 +12686,7 @@ MATCH_6A7A:
     mov di, WorkPage                            ; 6AA1
     push ds                                     ; 6AA4
     push di                                     ; 6AA5
-    call far HELPERS_052F                       ; 6AA6
+    call far DrawScreen                         ; 6AA6
     jmp short MATCH_6AD1                        ; 6AAB
 MATCH_6AAD:
     mov di, Screen_2E3C                         ; 6AAD
@@ -12695,7 +12695,7 @@ MATCH_6AAD:
     mov di, WorkPage                            ; 6AB2
     push ds                                     ; 6AB5
     push di                                     ; 6AB6
-    call far HELPERS_052F                       ; 6AB7
+    call far DrawScreen                         ; 6AB7
     mov al, byte [byte bp+0x4]                  ; 6ABC
     cbw                                         ; 6ABF
     RR mov, di, ax                              ; 6AC0
@@ -12724,7 +12724,7 @@ MATCH_6AD1:
     call far STUDIO_0C58                        ; 6AFE
     or al, al                                   ; 6B03
     je short MATCH_6B0E                         ; 6B05
-    call far HELPERS_099B                       ; 6B07
+    call far ReadKey                            ; 6B07
     jmp short MATCH_6B13                        ; 6B0C
 MATCH_6B0E:
     mov byte [g_DE8A], 0x1                      ; 6B0E
@@ -12789,7 +12789,7 @@ MATCH_6B95:
     jbe short MATCH_6BA7                        ; 6BA0
     mov byte [g_D0BA], 0x1                      ; 6BA2
 MATCH_6BA7:
-    call far HELPERS_022E                       ; 6BA7
+    call far SpeakerOff                         ; 6BA7
     mov al, byte [byte bp-0x5]                  ; 6BAC
     push ax                                     ; 6BAF
     mov al, byte [byte bp-0x1]                  ; 6BB0
@@ -13560,7 +13560,7 @@ MATCH_729B:
     or al, al                                   ; 729F
     jne short MATCH_72B7                        ; 72A1
     push strict byte 0x5                        ; 72A3
-    call far HELPERS_076D                       ; 72A5
+    call far RandomNumber                       ; 72A5
     mov di, word [byte bp+0x4]                  ; 72AA
     les di, [ss:byte di+0x6]                    ; 72AD
     mov byte [es:byte di+0x10], al              ; 72B1
@@ -14136,7 +14136,7 @@ MATCH_7793:
     push dx                                     ; 77A0
     push ax                                     ; 77A1
     push strict byte 0x2                        ; 77A2
-    call far HELPERS_076D                       ; 77A4
+    call far RandomNumber                       ; 77A4
     add ax, strict word 0x1E                    ; 77A9
     cwd                                         ; 77AC
     push dx                                     ; 77AD
@@ -14153,7 +14153,7 @@ MATCH_77BD:
     push dx                                     ; 77C3
     push ax                                     ; 77C4
     push strict byte 0x2                        ; 77C5
-    call far HELPERS_076D                       ; 77C7
+    call far RandomNumber                       ; 77C7
     RR mov, dx, ax                              ; 77CC
     mov ax, 0xFFE2                              ; 77CE
     RR sub, ax, dx                              ; 77D1
@@ -14264,7 +14264,7 @@ MATCH_78B7:
     mov di, VisiblePage                         ; 78D1
     push ds                                     ; 78D4
     push di                                     ; 78D5
-    call far HELPERS_041B                       ; 78D6
+    call far DrawTextIn                         ; 78D6
     jmp short MATCH_7916                        ; 78DB
 MATCH_78DD:
     push strict byte 0xE                        ; 78DD
@@ -14280,7 +14280,7 @@ MATCH_78DD:
     cwd                                         ; 78F6
     push dx                                     ; 78F7
     push ax                                     ; 78F8
-    call far HELPERS_07C9                       ; 78F9
+    call far NumberString                       ; 78F9
     mov di, MATCH_78B2                          ; 78FE
     push cs                                     ; 7901
     push di                                     ; 7902
@@ -14290,7 +14290,7 @@ MATCH_78DD:
     mov di, VisiblePage                         ; 790C
     push ds                                     ; 790F
     push di                                     ; 7910
-    call far HELPERS_041B                       ; 7911
+    call far DrawTextIn                         ; 7911
 MATCH_7916:
     call far STUDIO_0C58                        ; 7916
     or al, al                                   ; 791B
@@ -14300,8 +14300,8 @@ MATCH_7922:
     les di, [GameState]                         ; 7922
     mov word [byte bp-0x6], di                  ; 7926
     mov word [byte bp-0x4], es                  ; 7929
-    call far HELPERS_022E                       ; 792C
-    call far HELPERS_099B                       ; 7931
+    call far SpeakerOff                         ; 792C
+    call far ReadKey                            ; 7931
     mov al, byte [LastKey]                      ; 7936
     push ax                                     ; 7939
     call far SYSTEM_1986                        ; 793A
@@ -14363,7 +14363,7 @@ MATCH_79A8:
 MATCH_79AF:
     cmp al, 0xD1                                ; 79AF
     jne short MATCH_79BA                        ; 79B1
-    call far HELPERS_0256                       ; 79B3
+    call far ToggleSound                        ; 79B3
     jmp short MATCH_79D3                        ; 79B8
 MATCH_79BA:
     cmp al, 0x52                                ; 79BA
@@ -14385,7 +14385,7 @@ MATCH_79D5:
 MATCH_79DF:
     cmp byte [g_D074], 0x0                      ; 79DF
     je short MATCH_79EB                         ; 79E4
-    call far HELPERS_022E                       ; 79E6
+    call far SpeakerOff                         ; 79E6
 MATCH_79EB:
     leave                                       ; 79EB
     ret                                         ; 79EC
@@ -14718,14 +14718,14 @@ MATCH_7CA6:
     call far HideMarker                         ; 7CC3
 MATCH_7CC8:
     mov byte [g_D0B8], 0x0                      ; 7CC8
-    call far HELPERS_022E                       ; 7CCD
+    call far SpeakerOff                         ; 7CCD
     leave                                       ; 7CD2
     ret                                         ; 7CD3
 
 MATCH_7CD4:
     enter 0x6, 0                                ; 7CD4
     push strict byte 0xA                        ; 7CD8
-    call far HELPERS_076D                       ; 7CDA
+    call far RandomNumber                       ; 7CDA
     inc ax                                      ; 7CDF
     RR mov, dx, ax                              ; 7CE0
     mov al, byte [MatchGoals+1]                 ; 7CE2
@@ -14775,7 +14775,7 @@ MATCH_7D40:
     or al, al                                   ; 7D48
     je short MATCH_7D40                         ; 7D4A
 MATCH_7D4C:
-    call far HELPERS_022E                       ; 7D4C
+    call far SpeakerOff                         ; 7D4C
     leave                                       ; 7D51
     ret                                         ; 7D52
 
@@ -14798,7 +14798,7 @@ MATCH_7D73:
     or al, al                                   ; 7D7B
     je short MATCH_7D73                         ; 7D7D
 MATCH_7D7F:
-    call far HELPERS_022E                       ; 7D7F
+    call far SpeakerOff                         ; 7D7F
     leave                                       ; 7D84
     ret                                         ; 7D85
 
@@ -15000,7 +15000,7 @@ MATCH_7F61:
     mov di, WorkPage                            ; 7F6C
     push ds                                     ; 7F6F
     push di                                     ; 7F70
-    call far HELPERS_052F                       ; 7F71
+    call far DrawScreen                         ; 7F71
     mov di, word [byte bp+0x4]                  ; 7F76
     mov al, byte [ss:byte di-0x1F]              ; 7F79
     cbw                                         ; 7F7D
@@ -15026,7 +15026,7 @@ MATCH_7F61:
     mov di, WorkPage                            ; 7FAF
     push ds                                     ; 7FB2
     push di                                     ; 7FB3
-    call far HELPERS_041B                       ; 7FB4
+    call far DrawTextIn                         ; 7FB4
 MATCH_7FB9:
     mov di, Screen_1B5C                         ; 7FB9
     push ds                                     ; 7FBC
@@ -15034,7 +15034,7 @@ MATCH_7FB9:
     mov di, WorkPage                            ; 7FBE
     push ds                                     ; 7FC1
     push di                                     ; 7FC2
-    call far HELPERS_052F                       ; 7FC3
+    call far DrawScreen                         ; 7FC3
     mov al, byte [byte bp-0x5]                  ; 7FC8
     xor ah, ah                                  ; 7FCB
     shl ax, 0x1                                 ; 7FCD
@@ -15090,7 +15090,7 @@ MATCH_803B:
     push ax                                     ; 8047
     push strict byte 0x3B                       ; 8048
     push strict byte 0xE                        ; 804A
-    call far HELPERS_0203                       ; 804C
+    call far Highlight                          ; 804C
     mov di, word [byte bp+0x4]                  ; 8051
     mov al, byte [ss:byte di-0x1F]              ; 8054
     cbw                                         ; 8058
@@ -15138,12 +15138,12 @@ MATCH_80B2:
     push di                                     ; 80BD
     push strict word 0xFA0                      ; 80BE
     call far SYSTEM_0A12                        ; 80C1
-    call far HELPERS_099B                       ; 80C6
+    call far ReadKey                            ; 80C6
     lea di, [byte bp-0x5]                       ; 80CB
     push ss                                     ; 80CE
     push di                                     ; 80CF
     push strict byte 0xB                        ; 80D0
-    call far HELPERS_0EC4                       ; 80D2
+    call far StepByteRound                      ; 80D2
 MATCH_80D7:
     lea di, [word bp+0xFEF6]                    ; 80D7
     push ss                                     ; 80DB
@@ -15240,7 +15240,7 @@ MATCH_8154:
     push strict byte 0xB                        ; 81B6
     call far SYSTEM_0B6D                        ; 81B8
     push strict byte 0x6                        ; 81BD
-    call far HELPERS_0783                       ; 81BF
+    call far PutKey                             ; 81BF
     jmp short MATCH_8208                        ; 81C4
 MATCH_81C6:
     cmp byte [LastKey], 0xD                     ; 81C6
@@ -15294,7 +15294,7 @@ MATCH_823D:
     call far STUDIO_0C58                        ; 823D
     or al, al                                   ; 8242
     je short MATCH_824D                         ; 8244
-    call far HELPERS_099B                       ; 8246
+    call far ReadKey                            ; 8246
     jmp short MATCH_823D                        ; 824B
 MATCH_824D:
     mov byte [LastKey], 0x0                     ; 824D
@@ -16104,7 +16104,7 @@ MATCH_8A0F:
     mov di, WorkPage                            ; 8A28
     push ds                                     ; 8A2B
     push di                                     ; 8A2C
-    call far HELPERS_039D                       ; 8A2D
+    call far DrawText                           ; 8A2D
     jmp short MATCH_8A4F                        ; 8A32
 MATCH_8A34:
     mov al, byte [byte bp+0x6]                  ; 8A34
@@ -16118,7 +16118,7 @@ MATCH_8A34:
     mov di, WorkPage                            ; 8A45
     push ds                                     ; 8A48
     push di                                     ; 8A49
-    call far HELPERS_039D                       ; 8A4A
+    call far DrawText                           ; 8A4A
 MATCH_8A4F:
     leave                                       ; 8A4F
     ret 0x4                                     ; 8A50
@@ -16160,7 +16160,7 @@ MATCH_8A93:
     mov di, WorkPage                            ; 8AB1
     push ds                                     ; 8AB4
     push di                                     ; 8AB5
-    call far HELPERS_039D                       ; 8AB6
+    call far DrawText                           ; 8AB6
     mov di, MATCH_8A60                          ; 8ABB
     push cs                                     ; 8ABE
     push di                                     ; 8ABF
@@ -16169,7 +16169,7 @@ MATCH_8A93:
     mov di, WorkPage                            ; 8AC4
     push ds                                     ; 8AC7
     push di                                     ; 8AC8
-    call far HELPERS_039D                       ; 8AC9
+    call far DrawText                           ; 8AC9
     jmp short MATCH_8B05                        ; 8ACE
 MATCH_8AD0:
     mov di, word [byte bp+0x4]                  ; 8AD0
@@ -16271,7 +16271,7 @@ MATCH_8B73:
     mov di, WorkPage                            ; 8BBC
     push ds                                     ; 8BBF
     push di                                     ; 8BC0
-    call far HELPERS_039D                       ; 8BC1
+    call far DrawText                           ; 8BC1
     mov di, MATCH_8B09                          ; 8BC6
     push cs                                     ; 8BC9
     push di                                     ; 8BCA
@@ -16282,7 +16282,7 @@ MATCH_8B73:
     mov di, WorkPage                            ; 8BD4
     push ds                                     ; 8BD7
     push di                                     ; 8BD8
-    call far HELPERS_039D                       ; 8BD9
+    call far DrawText                           ; 8BD9
     jmp short MATCH_8C32                        ; 8BDE
 MATCH_8BE0:
     mov ax, word [byte bp+0x4]                  ; 8BE0
@@ -16315,7 +16315,7 @@ MATCH_8BE0:
     mov di, WorkPage                            ; 8C28
     push ds                                     ; 8C2B
     push di                                     ; 8C2C
-    call far HELPERS_039D                       ; 8C2D
+    call far DrawText                           ; 8C2D
 MATCH_8C32:
     cmp word [byte bp-0x2], strict byte 0x4     ; 8C32
     je short MATCH_8C3B                         ; 8C36
@@ -16371,7 +16371,7 @@ MATCH_8C6F:
     mov di, WorkPage                            ; 8CBC
     push ds                                     ; 8CBF
     push di                                     ; 8CC0
-    call far HELPERS_041B                       ; 8CC1
+    call far DrawTextIn                         ; 8CC1
     lea di, [word bp+0xFDF2]                    ; 8CC6
     push ss                                     ; 8CCA
     push di                                     ; 8CCB
@@ -16391,7 +16391,7 @@ MATCH_8C6F:
     mov di, WorkPage                            ; 8CF3
     push ds                                     ; 8CF6
     push di                                     ; 8CF7
-    call far HELPERS_039D                       ; 8CF8
+    call far DrawText                           ; 8CF8
     push strict byte 0x7                        ; 8CFD
     les di, [word bp+0xFEF6]                    ; 8CFF
     mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 8D03
@@ -16410,7 +16410,7 @@ MATCH_8C6F:
     mov di, WorkPage                            ; 8D20
     push ds                                     ; 8D23
     push di                                     ; 8D24
-    call far HELPERS_041B                       ; 8D25
+    call far DrawTextIn                         ; 8D25
 MATCH_8D2A:
     mov ax, word [byte bp+0x4]                  ; 8D2A
     shl ax, 0x3                                 ; 8D2D
@@ -16446,7 +16446,7 @@ MATCH_8D6F:
     mov di, WorkPage                            ; 8D78
     push ds                                     ; 8D7B
     push di                                     ; 8D7C
-    call far HELPERS_052F                       ; 8D7D
+    call far DrawScreen                         ; 8D7D
     cmp word [byte bp+0x4], strict byte 0x0     ; 8D82
     jne short MATCH_8D91                        ; 8D86
     mov al, 0x1                                 ; 8D88
@@ -16486,7 +16486,7 @@ MATCH_8D91:
     mov di, WorkPage                            ; 8DE2
     push ds                                     ; 8DE5
     push di                                     ; 8DE6
-    call far HELPERS_041B                       ; 8DE7
+    call far DrawTextIn                         ; 8DE7
     lea di, [word bp+0xFEF4]                    ; 8DEC
     push ss                                     ; 8DF0
     push di                                     ; 8DF1
@@ -16497,7 +16497,7 @@ MATCH_8D91:
     mov di, WorkPage                            ; 8DFE
     push ds                                     ; 8E01
     push di                                     ; 8E02
-    call far HELPERS_039D                       ; 8E03
+    call far DrawText                           ; 8E03
     les di, [byte bp-0x8]                       ; 8E08
     mov al, byte [es:byte di+TPlayer.Position]  ; 8E0B
     xor ah, ah                                  ; 8E0F
@@ -16510,7 +16510,7 @@ MATCH_8D91:
     mov di, WorkPage                            ; 8E1E
     push ds                                     ; 8E21
     push di                                     ; 8E22
-    call far HELPERS_039D                       ; 8E23
+    call far DrawText                           ; 8E23
     mov ax, word [byte bp+0x4]                  ; 8E28
     les di, [PlayerNations]                     ; 8E2B
     RR add, di, ax                              ; 8E2F
@@ -16526,7 +16526,7 @@ MATCH_8D91:
     mov di, WorkPage                            ; 8E45
     push ds                                     ; 8E48
     push di                                     ; 8E49
-    call far HELPERS_039D                       ; 8E4A
+    call far DrawText                           ; 8E4A
     mov al, 0x0                                 ; 8E4F
     or al, al                                   ; 8E51
     je short MATCH_8E61                         ; 8E53
@@ -16544,13 +16544,13 @@ MATCH_8E61:
     xor dx, dx                                  ; 8E70
     push dx                                     ; 8E72
     push ax                                     ; 8E73
-    call far HELPERS_07C9                       ; 8E74
+    call far NumberString                       ; 8E74
     push strict byte 0x2                        ; 8E79
     push strict byte 0x17                       ; 8E7B
     mov di, WorkPage                            ; 8E7D
     push ds                                     ; 8E80
     push di                                     ; 8E81
-    call far HELPERS_039D                       ; 8E82
+    call far DrawText                           ; 8E82
     lea di, [word bp+0xFEF4]                    ; 8E87
     push ss                                     ; 8E8B
     push di                                     ; 8E8C
@@ -16561,13 +16561,13 @@ MATCH_8E61:
     call far COMPET_479C                        ; 8E97
     push dx                                     ; 8E9C
     push ax                                     ; 8E9D
-    call far HELPERS_07C9                       ; 8E9E
+    call far NumberString                       ; 8E9E
     push strict byte 0x4                        ; 8EA3
     push strict byte 0x2F                       ; 8EA5
     mov di, WorkPage                            ; 8EA7
     push ds                                     ; 8EAA
     push di                                     ; 8EAB
-    call far HELPERS_039D                       ; 8EAC
+    call far DrawText                           ; 8EAC
     lea di, [word bp+0xFEF4]                    ; 8EB1
     push ss                                     ; 8EB5
     push di                                     ; 8EB6
@@ -16579,13 +16579,13 @@ MATCH_8E61:
     xor dx, dx                                  ; 8EC6
     push dx                                     ; 8EC8
     push ax                                     ; 8EC9
-    call far HELPERS_07C9                       ; 8ECA
+    call far NumberString                       ; 8ECA
     push strict byte 0x4                        ; 8ECF
     push strict byte 0x22                       ; 8ED1
     mov di, WorkPage                            ; 8ED3
     push ds                                     ; 8ED6
     push di                                     ; 8ED7
-    call far HELPERS_039D                       ; 8ED8
+    call far DrawText                           ; 8ED8
     lea di, [word bp+0xFEF4]                    ; 8EDD
     push ss                                     ; 8EE1
     push di                                     ; 8EE2
@@ -16598,13 +16598,13 @@ MATCH_8E61:
     xor dx, dx                                  ; 8EF3
     push dx                                     ; 8EF5
     push ax                                     ; 8EF6
-    call far HELPERS_07C9                       ; 8EF7
+    call far NumberString                       ; 8EF7
     push strict byte 0x4                        ; 8EFC
     push strict byte 0x25                       ; 8EFE
     mov di, WorkPage                            ; 8F00
     push ds                                     ; 8F03
     push di                                     ; 8F04
-    call far HELPERS_0283                       ; 8F05
+    call far DrawRight                          ; 8F05
     les di, [byte bp-0x8]                       ; 8F0A
     mov al, byte [es:byte di+TPlayer.Unknown02] ; 8F0D
     xor ah, ah                                  ; 8F11
@@ -16622,7 +16622,7 @@ MATCH_8E61:
     mov di, WorkPage                            ; 8F2B
     push ds                                     ; 8F2E
     push di                                     ; 8F2F
-    call far HELPERS_039D                       ; 8F30
+    call far DrawText                           ; 8F30
 MATCH_8F35:
     les di, [byte bp-0xC]                       ; 8F35
     mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 8F38
@@ -16646,7 +16646,7 @@ MATCH_8F35:
     mov di, WorkPage                            ; 8F60
     push ds                                     ; 8F63
     push di                                     ; 8F64
-    call far HELPERS_039D                       ; 8F65
+    call far DrawText                           ; 8F65
     les di, [byte bp-0xC]                       ; 8F6A
     cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 8F6D
     jne short MATCH_8F9C                        ; 8F72
@@ -16665,7 +16665,7 @@ MATCH_8F35:
     mov di, WorkPage                            ; 8F90
     push ds                                     ; 8F93
     push di                                     ; 8F94
-    call far HELPERS_039D                       ; 8F95
+    call far DrawText                           ; 8F95
     jmp short MATCH_8FC5                        ; 8F9A
 MATCH_8F9C:
     les di, [byte bp-0xC]                       ; 8F9C
@@ -16684,7 +16684,7 @@ MATCH_8F9C:
     mov di, WorkPage                            ; 8FBB
     push ds                                     ; 8FBE
     push di                                     ; 8FBF
-    call far HELPERS_039D                       ; 8FC0
+    call far DrawText                           ; 8FC0
 MATCH_8FC5:
     les di, [byte bp-0xC]                       ; 8FC5
     mov al, byte [es:byte di+TPlayerRecord.Unknown08]; 8FC8
@@ -16702,7 +16702,7 @@ MATCH_8FC5:
     mov di, WorkPage                            ; 8FE4
     push ds                                     ; 8FE7
     push di                                     ; 8FE8
-    call far HELPERS_039D                       ; 8FE9
+    call far DrawText                           ; 8FE9
     push word [byte bp+0x4]                     ; 8FEE
     call far COMPET_4D6C                        ; 8FF1
     xor ah, ah                                  ; 8FF6
@@ -16719,7 +16719,7 @@ MATCH_8FC5:
     mov di, WorkPage                            ; 900F
     push ds                                     ; 9012
     push di                                     ; 9013
-    call far HELPERS_039D                       ; 9014
+    call far DrawText                           ; 9014
     les di, [byte bp-0xC]                       ; 9019
     cmp byte [es:byte di+TPlayerRecord.Unknown06], 0x20; 901C
     jge short MATCH_9044                        ; 9021
@@ -16810,7 +16810,7 @@ MATCH_9097:
     mov di, WorkPage                            ; 90EA
     push ds                                     ; 90ED
     push di                                     ; 90EE
-    call far HELPERS_039D                       ; 90EF
+    call far DrawText                           ; 90EF
     lea di, [word bp+0xFEF4]                    ; 90F4
     push ss                                     ; 90F8
     push di                                     ; 90F9
@@ -16820,13 +16820,13 @@ MATCH_9097:
     xor dx, dx                                  ; 9103
     push dx                                     ; 9105
     push ax                                     ; 9106
-    call far HELPERS_07C9                       ; 9107
+    call far NumberString                       ; 9107
     push strict byte 0xC                        ; 910C
     push strict byte 0x13                       ; 910E
     mov di, WorkPage                            ; 9110
     push ds                                     ; 9113
     push di                                     ; 9114
-    call far HELPERS_039D                       ; 9115
+    call far DrawText                           ; 9115
     lea di, [word bp+0xFEF4]                    ; 911A
     push ss                                     ; 911E
     push di                                     ; 911F
@@ -16836,13 +16836,13 @@ MATCH_9097:
     xor dx, dx                                  ; 9129
     push dx                                     ; 912B
     push ax                                     ; 912C
-    call far HELPERS_07C9                       ; 912D
+    call far NumberString                       ; 912D
     push strict byte 0x14                       ; 9132
     push strict byte 0x13                       ; 9134
     mov di, WorkPage                            ; 9136
     push ds                                     ; 9139
     push di                                     ; 913A
-    call far HELPERS_0283                       ; 913B
+    call far DrawRight                          ; 913B
     lea di, [word bp+0xFEF4]                    ; 9140
     push ss                                     ; 9144
     push di                                     ; 9145
@@ -16851,13 +16851,13 @@ MATCH_9097:
     xor dx, dx                                  ; 914C
     push dx                                     ; 914E
     push ax                                     ; 914F
-    call far HELPERS_07C9                       ; 9150
+    call far NumberString                       ; 9150
     push strict byte 0x15                       ; 9155
     push strict byte 0x13                       ; 9157
     mov di, WorkPage                            ; 9159
     push ds                                     ; 915C
     push di                                     ; 915D
-    call far HELPERS_0283                       ; 915E
+    call far DrawRight                          ; 915E
     les di, [byte bp-0x8]                       ; 9163
     cmp byte [es:byte di+TPlayer.OwnPosition], 0x0; 9166
     je short MATCH_9170                         ; 916B
@@ -16879,7 +16879,7 @@ MATCH_9170:
     xor dx, dx                                  ; 918F
     push dx                                     ; 9191
     push ax                                     ; 9192
-    call far HELPERS_07C9                       ; 9193
+    call far NumberString                       ; 9193
     call far SYSTEM_0BD2                        ; 9198
     mov di, MATCH_8D6B                          ; 919D
     push cs                                     ; 91A0
@@ -16890,7 +16890,7 @@ MATCH_9170:
     mov di, WorkPage                            ; 91AB
     push ds                                     ; 91AE
     push di                                     ; 91AF
-    call far HELPERS_0283                       ; 91B0
+    call far DrawRight                          ; 91B0
     lea di, [word bp+0xFDF4]                    ; 91B5
     push ss                                     ; 91B9
     push di                                     ; 91BA
@@ -16906,7 +16906,7 @@ MATCH_9170:
     xor dx, dx                                  ; 91D2
     push dx                                     ; 91D4
     push ax                                     ; 91D5
-    call far HELPERS_07C9                       ; 91D6
+    call far NumberString                       ; 91D6
     call far SYSTEM_0BD2                        ; 91DB
     mov di, MATCH_8D6B                          ; 91E0
     push cs                                     ; 91E3
@@ -16917,7 +16917,7 @@ MATCH_9170:
     mov di, WorkPage                            ; 91EE
     push ds                                     ; 91F1
     push di                                     ; 91F2
-    call far HELPERS_0283                       ; 91F3
+    call far DrawRight                          ; 91F3
     jmp short MATCH_9244                        ; 91F8
 MATCH_91FA:
     lea di, [word bp+0xFEF4]                    ; 91FA
@@ -16929,13 +16929,13 @@ MATCH_91FA:
     xor dx, dx                                  ; 9209
     push dx                                     ; 920B
     push ax                                     ; 920C
-    call far HELPERS_07C9                       ; 920D
+    call far NumberString                       ; 920D
     push strict byte 0x14                       ; 9212
     push strict byte 0x1B                       ; 9214
     mov di, WorkPage                            ; 9216
     push ds                                     ; 9219
     push di                                     ; 921A
-    call far HELPERS_0283                       ; 921B
+    call far DrawRight                          ; 921B
     lea di, [word bp+0xFEF4]                    ; 9220
     push ss                                     ; 9224
     push di                                     ; 9225
@@ -16944,13 +16944,13 @@ MATCH_91FA:
     xor dx, dx                                  ; 922D
     push dx                                     ; 922F
     push ax                                     ; 9230
-    call far HELPERS_07C9                       ; 9231
+    call far NumberString                       ; 9231
     push strict byte 0x15                       ; 9236
     push strict byte 0x1B                       ; 9238
     mov di, WorkPage                            ; 923A
     push ds                                     ; 923D
     push di                                     ; 923E
-    call far HELPERS_0283                       ; 923F
+    call far DrawRight                          ; 923F
 MATCH_9244:
     les di, [byte bp-0x8]                       ; 9244
     mov al, byte [es:byte di+TPlayer.OwnPosition]; 9247
@@ -16996,7 +16996,7 @@ MATCH_9244:
     mov di, WorkPage                            ; 92AE
     push ds                                     ; 92B1
     push di                                     ; 92B2
-    call far HELPERS_0283                       ; 92B3
+    call far DrawRight                          ; 92B3
     push word [byte bp+0x4]                     ; 92B8
     call far COMPET_4E1F                        ; 92BB
     RR mov, di, ax                              ; 92C0
@@ -17012,7 +17012,7 @@ MATCH_9244:
     mov di, WorkPage                            ; 92D7
     push ds                                     ; 92DA
     push di                                     ; 92DB
-    call far HELPERS_039D                       ; 92DC
+    call far DrawText                           ; 92DC
     les di, [WorkPage]                          ; 92E1
     add di, strict word 0x412                   ; 92E5
     push es                                     ; 92E9
@@ -17054,7 +17054,7 @@ MATCH_9244:
     mov di, WorkPage                            ; 9349
     push ds                                     ; 934C
     push di                                     ; 934D
-    call far HELPERS_041B                       ; 934E
+    call far DrawTextIn                         ; 934E
     push word [byte bp+0x4]                     ; 9353
     les di, [byte bp-0x8]                       ; 9356
     mov al, byte [es:byte di+TPlayer.Position]  ; 9359
@@ -17075,7 +17075,7 @@ MATCH_9244:
     mov di, WorkPage                            ; 937F
     push ds                                     ; 9382
     push di                                     ; 9383
-    call far HELPERS_041B                       ; 9384
+    call far DrawTextIn                         ; 9384
 MATCH_9389:
     mov word [TextColour], strict word 0xE      ; 9389
     push strict byte 0x4                        ; 938F
@@ -17094,7 +17094,7 @@ MATCH_9389:
     mov di, WorkPage                            ; 93AD
     push ds                                     ; 93B0
     push di                                     ; 93B1
-    call far HELPERS_039D                       ; 93B2
+    call far DrawText                           ; 93B2
 MATCH_93B7:
     push strict byte 0x8                        ; 93B7
     les di, [byte bp-0xC]                       ; 93B9
@@ -17112,7 +17112,7 @@ MATCH_93B7:
     mov di, WorkPage                            ; 93D5
     push ds                                     ; 93D8
     push di                                     ; 93D9
-    call far HELPERS_039D                       ; 93DA
+    call far DrawText                           ; 93DA
 MATCH_93DF:
     push strict byte 0x2                        ; 93DF
     les di, [byte bp-0xC]                       ; 93E1
@@ -17130,7 +17130,7 @@ MATCH_93DF:
     mov di, WorkPage                            ; 93FD
     push ds                                     ; 9400
     push di                                     ; 9401
-    call far HELPERS_039D                       ; 9402
+    call far DrawText                           ; 9402
 MATCH_9407:
     les di, [byte bp-0xC]                       ; 9407
     cmp byte [es:byte di+TPlayerRecord.Unknown08], 0x0; 940A
@@ -17143,7 +17143,7 @@ MATCH_9407:
     mov di, WorkPage                            ; 941A
     push ds                                     ; 941D
     push di                                     ; 941E
-    call far HELPERS_039D                       ; 941F
+    call far DrawText                           ; 941F
 MATCH_9424:
     push strict byte 0x3                        ; 9424
     les di, [byte bp-0xC]                       ; 9426
@@ -17161,7 +17161,7 @@ MATCH_9424:
     mov di, WorkPage                            ; 9442
     push ds                                     ; 9445
     push di                                     ; 9446
-    call far HELPERS_039D                       ; 9447
+    call far DrawText                           ; 9447
 MATCH_944C:
     push strict byte 0x5                        ; 944C
     les di, [byte bp-0xC]                       ; 944E
@@ -17179,7 +17179,7 @@ MATCH_944C:
     mov di, WorkPage                            ; 946A
     push ds                                     ; 946D
     push di                                     ; 946E
-    call far HELPERS_039D                       ; 946F
+    call far DrawText                           ; 946F
 MATCH_9474:
     push strict byte 0x6                        ; 9474
     les di, [byte bp-0xC]                       ; 9476
@@ -17197,7 +17197,7 @@ MATCH_9474:
     mov di, WorkPage                            ; 9492
     push ds                                     ; 9495
     push di                                     ; 9496
-    call far HELPERS_039D                       ; 9497
+    call far DrawText                           ; 9497
 MATCH_949C:
     push strict byte 0x1                        ; 949C
     les di, [byte bp-0xC]                       ; 949E
@@ -17213,7 +17213,7 @@ MATCH_949C:
     mov di, WorkPage                            ; 94B6
     push ds                                     ; 94B9
     push di                                     ; 94BA
-    call far HELPERS_052F                       ; 94BB
+    call far DrawScreen                         ; 94BB
 MATCH_94C0:
     cmp byte [g_0D18], 0x0                      ; 94C0
     jne short MATCH_94CA                        ; 94C5
@@ -17241,7 +17241,7 @@ MATCH_94E4:
     mov di, WorkPage                            ; 94F6
     push ds                                     ; 94F9
     push di                                     ; 94FA
-    call far HELPERS_052F                       ; 94FB
+    call far DrawScreen                         ; 94FB
 MATCH_9500:
     cmp byte [g_D075], 0x0                      ; 9500
     je short MATCH_950A                         ; 9505
@@ -17281,7 +17281,7 @@ MATCH_9557:
     mov di, WorkPage                            ; 955C
     push ds                                     ; 955F
     push di                                     ; 9560
-    call far HELPERS_052F                       ; 9561
+    call far DrawScreen                         ; 9561
     mov ax, word [byte bp-0x4]                  ; 9566
     shl ax, 0x1                                 ; 9569
     RR mov, dx, ax                              ; 956B
@@ -17346,7 +17346,7 @@ MATCH_95D1:
     mov di, WorkPage                            ; 95F7
     push ds                                     ; 95FA
     push di                                     ; 95FB
-    call far HELPERS_052F                       ; 95FC
+    call far DrawScreen                         ; 95FC
 MATCH_9601:
     push word [g_D684]                          ; 9601
     push cs                                     ; 9605
@@ -17357,7 +17357,7 @@ MATCH_9601:
     mov di, WorkPage                            ; 960E
     push ds                                     ; 9611
     push di                                     ; 9612
-    call far HELPERS_052F                       ; 9613
+    call far DrawScreen                         ; 9613
     mov al, byte [g_0BE8]                       ; 9618
     xor ah, ah                                  ; 961B
     RR mov, di, ax                              ; 961D
@@ -17376,7 +17376,7 @@ MATCH_9601:
     push ds                                     ; 963F
     push di                                     ; 9640
     push strict byte 0x4                        ; 9641
-    call far HELPERS_0F8B                       ; 9643
+    call far ShowAndStep                        ; 9643
     cmp byte [LastKey], 0xD                     ; 9648
     jne short MATCH_965C                        ; 964D
     cmp byte [g_9A2A], 0x0                      ; 964F
@@ -17408,14 +17408,14 @@ MATCH_966F:
     mov di, WorkPage                            ; 968C
     push ds                                     ; 968F
     push di                                     ; 9690
-    call far HELPERS_052F                       ; 9691
+    call far DrawScreen                         ; 9691
     mov di, Screen_145E                         ; 9696
     push ds                                     ; 9699
     push di                                     ; 969A
     mov di, WorkPage                            ; 969B
     push ds                                     ; 969E
     push di                                     ; 969F
-    call far HELPERS_052F                       ; 96A0
+    call far DrawScreen                         ; 96A0
 MATCH_96A5:
     push word [byte bp+0x6]                     ; 96A5
     call far COMPET_3283                        ; 96A8
@@ -17425,12 +17425,12 @@ MATCH_96A5:
     push ax                                     ; 96B5
     push strict byte 0x16                       ; 96B6
     push strict byte 0x21                       ; 96B8
-    call far HELPERS_0203                       ; 96BA
+    call far Highlight                          ; 96BA
     mov di, g_0BEE                              ; 96BF
     push ds                                     ; 96C2
     push di                                     ; 96C3
     push strict byte 0x8                        ; 96C4
-    call far HELPERS_0F8B                       ; 96C6
+    call far ShowAndStep                        ; 96C6
     cmp byte [LastKey], 0x2                     ; 96CB
     jne short MATCH_96E6                        ; 96D0
     mov al, byte [g_0BEE]                       ; 96D2
@@ -17440,7 +17440,7 @@ MATCH_96A5:
     add di, strict word 0x39                    ; 96DB
     push es                                     ; 96DF
     push di                                     ; 96E0
-    call far HELPERS_0144                       ; 96E1
+    call far ToggleBit                          ; 96E1
 MATCH_96E6:
     cmp byte [g_0D91], 0x0                      ; 96E6
     je short MATCH_96F7                         ; 96EB
@@ -17464,7 +17464,7 @@ MATCH_9702:
     mov di, WorkPage                            ; 9710
     push ds                                     ; 9713
     push di                                     ; 9714
-    call far HELPERS_052F                       ; 9715
+    call far DrawScreen                         ; 9715
 MATCH_971A:
     push word [byte bp+0x8]                     ; 971A
     mov al, byte [byte bp+0x6]                  ; 971D
@@ -17487,7 +17487,7 @@ MATCH_973E:
     xor ax, ax                                  ; 9745
     mov word [ss:byte di-0x6], ax               ; 9747
     push strict byte 0x10                       ; 974B
-    call far HELPERS_076D                       ; 974D
+    call far RandomNumber                       ; 974D
     RR mov, dx, ax                              ; 9752
     mov di, word [byte bp+0x4]                  ; 9754
     mov di, word [ss:byte di-0x2]               ; 9757
@@ -17521,7 +17521,7 @@ MATCH_973E:
     or al, al                                   ; 97A8
     jne short MATCH_97CF                        ; 97AA
     push strict byte 0xA                        ; 97AC
-    call far HELPERS_076D                       ; 97AE
+    call far RandomNumber                       ; 97AE
     inc ax                                      ; 97B3
     shl ax, 0x1                                 ; 97B4
     RR mov, dx, ax                              ; 97B6
@@ -17577,7 +17577,7 @@ MATCH_9814:
     add di, strict word 0xB                     ; 9825
     push es                                     ; 9829
     push di                                     ; 982A
-    call far HELPERS_00D5                       ; 982B
+    call far SetBit                             ; 982B
     mov di, word [byte bp+0x4]                  ; 9830
     push word [ss:byte di-0x6]                  ; 9833
     call far StepPlayerFlags                    ; 9837
@@ -18345,7 +18345,7 @@ MATCH_9FD0:
     mov di, WorkPage                            ; 9FD9
     push ds                                     ; 9FDC
     push di                                     ; 9FDD
-    call far HELPERS_052F                       ; 9FDE
+    call far DrawScreen                         ; 9FDE
     mov word [byte bp-0x2], strict word 0x1     ; 9FE3
     jmp short MATCH_9FED                        ; 9FE8
 MATCH_9FEA:
@@ -18429,7 +18429,7 @@ MATCH_A0CD:
     mov di, MATCH_A068                          ; A0CE
     push cs                                     ; A0D1
     push di                                     ; A0D2
-    call far HELPERS_0098                       ; A0D3
+    call far ReportIf                           ; A0D3
     or al, al                                   ; A0D8
     jne short MATCH_A113                        ; A0DA
     lea di, [word bp+0xFDF6]                    ; A0DC
@@ -18449,7 +18449,7 @@ MATCH_A0CD:
     push word [es:byte di-0x2]                  ; A0FC
     call far COMPET_443C                        ; A100
     call far SYSTEM_0BD2                        ; A105
-    call far HELPERS_06E5                       ; A10A
+    call far Confirm                            ; A10A
     or al, al                                   ; A10F
     jne short MATCH_A116                        ; A111
 MATCH_A113:
@@ -18504,13 +18504,13 @@ MATCH_A174:
     push di                                     ; A18F
     push word [byte bp-0x2]                     ; A190
     push word [byte bp-0x4]                     ; A193
-    call far HELPERS_07C9                       ; A196
+    call far NumberString                       ; A196
     call far SYSTEM_0BD2                        ; A19B
     mov di, MATCH_A09F                          ; A1A0
     push cs                                     ; A1A3
     push di                                     ; A1A4
     call far SYSTEM_0BD2                        ; A1A5
-    call far HELPERS_06E5                       ; A1AA
+    call far Confirm                            ; A1AA
     or al, al                                   ; A1AF
     je short MATCH_A1C5                         ; A1B1
     push word [byte bp-0x6]                     ; A1B3
@@ -18600,7 +18600,7 @@ MATCH_A23C:
     add di, strict word 0x39                    ; A292
     push es                                     ; A296
     push di                                     ; A297
-    call far HELPERS_00D5                       ; A298
+    call far SetBit                             ; A298
     mov al, byte [byte bp+0x4]                  ; A29D
     cbw                                         ; A2A0
     RR mov, di, ax                              ; A2A1
@@ -18645,13 +18645,13 @@ MATCH_A2FB:
     inc word [byte bp-0x2]                      ; A2FB
 MATCH_A2FE:
     push strict byte 0x6                        ; A2FE
-    call far HELPERS_076D                       ; A300
+    call far RandomNumber                       ; A300
     push ax                                     ; A305
     les di, [byte bp-0x6]                       ; A306
     add di, strict word 0x39                    ; A309
     push es                                     ; A30D
     push di                                     ; A30E
-    call far HELPERS_00D5                       ; A30F
+    call far SetBit                             ; A30F
     cmp word [byte bp-0x2], strict byte 0x2     ; A314
     jne short MATCH_A2FB                        ; A318
     mov al, byte [byte bp+0x4]                  ; A31A
@@ -18698,23 +18698,23 @@ MATCH_A37F:
     cmp byte [byte bp+0x8], 0x0                 ; A37F
     je short MATCH_A39D                         ; A383
     push strict byte 0x6                        ; A385
-    call far HELPERS_076D                       ; A387
+    call far RandomNumber                       ; A387
     push ax                                     ; A38C
     les di, [byte bp-0x6]                       ; A38D
     add di, strict word 0x39                    ; A390
     push es                                     ; A394
     push di                                     ; A395
-    call far HELPERS_00D5                       ; A396
+    call far SetBit                             ; A396
     jmp short MATCH_A3B3                        ; A39B
 MATCH_A39D:
     push strict byte 0x6                        ; A39D
-    call far HELPERS_076D                       ; A39F
+    call far RandomNumber                       ; A39F
     push ax                                     ; A3A4
     les di, [byte bp-0x6]                       ; A3A5
     add di, strict word 0x39                    ; A3A8
     push es                                     ; A3AC
     push di                                     ; A3AD
-    call far HELPERS_00F8                       ; A3AE
+    call far ClearBit                           ; A3AE
 MATCH_A3B3:
     cmp word [byte bp-0x2], strict byte 0x3     ; A3B3
     jne short MATCH_A37C                        ; A3B7
@@ -18755,13 +18755,13 @@ MATCH_A40D:
     inc word [byte bp-0x2]                      ; A40D
 MATCH_A410:
     push strict byte 0x5                        ; A410
-    call far HELPERS_076D                       ; A412
+    call far RandomNumber                       ; A412
     push ax                                     ; A417
     les di, [byte bp-0x6]                       ; A418
     add di, strict word 0x39                    ; A41B
     push es                                     ; A41F
     push di                                     ; A420
-    call far HELPERS_00D5                       ; A421
+    call far SetBit                             ; A421
     cmp word [byte bp-0x2], strict byte 0x5     ; A426
     jne short MATCH_A40D                        ; A42A
     push strict byte 0x6                        ; A42C
@@ -18769,7 +18769,7 @@ MATCH_A410:
     add di, strict word 0x39                    ; A431
     push es                                     ; A435
     push di                                     ; A436
-    call far HELPERS_00D5                       ; A437
+    call far SetBit                             ; A437
     mov al, byte [byte bp+0x6]                  ; A43C
     cbw                                         ; A43F
     RR mov, di, ax                              ; A440
@@ -18812,13 +18812,13 @@ MATCH_A49B:
     inc word [byte bp-0x2]                      ; A49B
 MATCH_A49E:
     push strict byte 0x5                        ; A49E
-    call far HELPERS_076D                       ; A4A0
+    call far RandomNumber                       ; A4A0
     push ax                                     ; A4A5
     les di, [byte bp-0x6]                       ; A4A6
     add di, strict word 0x39                    ; A4A9
     push es                                     ; A4AD
     push di                                     ; A4AE
-    call far HELPERS_00F8                       ; A4AF
+    call far ClearBit                           ; A4AF
     cmp word [byte bp-0x2], strict byte 0x5     ; A4B4
     jne short MATCH_A49B                        ; A4B8
     push strict byte 0x6                        ; A4BA
@@ -18826,7 +18826,7 @@ MATCH_A49E:
     add di, strict word 0x39                    ; A4BF
     push es                                     ; A4C3
     push di                                     ; A4C4
-    call far HELPERS_00F8                       ; A4C5
+    call far ClearBit                           ; A4C5
     mov al, byte [byte bp+0x6]                  ; A4CA
     cbw                                         ; A4CD
     RR mov, di, ax                              ; A4CE
@@ -19585,7 +19585,7 @@ MATCH_AC01:
     mov di, MATCH_ABB6                          ; AC02
     push cs                                     ; AC05
     push di                                     ; AC06
-    call far HELPERS_0098                       ; AC07
+    call far ReportIf                           ; AC07
     or al, al                                   ; AC0C
     je short MATCH_AC12                         ; AC0E
     jmp short MATCH_AC4E                        ; AC10
@@ -19603,7 +19603,7 @@ MATCH_AC24:
     push es                                     ; AC2F
     push di                                     ; AC30
     push strict byte 0xE                        ; AC31
-    call far HELPERS_0EC4                       ; AC33
+    call far StepByteRound                      ; AC33
     les di, [byte bp-0x4]                       ; AC38
     dec byte [es:byte di+TPlayer.Position]      ; AC3B
     mov byte [LastKey], 0x0                     ; AC3F
@@ -19649,7 +19649,7 @@ MATCH_AC87:
     mov di, WorkPage                            ; AC99
     push ds                                     ; AC9C
     push di                                     ; AC9D
-    call far HELPERS_052F                       ; AC9E
+    call far DrawScreen                         ; AC9E
     mov al, byte [g_037E]                       ; ACA3
     xor ah, ah                                  ; ACA6
     shl ax, 0x1                                 ; ACA8
@@ -19666,7 +19666,7 @@ MATCH_AC87:
     mov di, WorkPage                            ; ACC2
     push ds                                     ; ACC5
     push di                                     ; ACC6
-    call far HELPERS_052F                       ; ACC7
+    call far DrawScreen                         ; ACC7
     jmp short MATCH_AD09                        ; ACCC
 MATCH_ACCE:
     cmp byte [byte bp+0x6], 0x1                 ; ACCE
@@ -19677,7 +19677,7 @@ MATCH_ACCE:
     mov di, WorkPage                            ; ACD9
     push ds                                     ; ACDC
     push di                                     ; ACDD
-    call far HELPERS_052F                       ; ACDE
+    call far DrawScreen                         ; ACDE
     jmp short MATCH_AD09                        ; ACE3
 MATCH_ACE5:
     cmp byte [byte bp+0x6], 0x2                 ; ACE5
@@ -19688,14 +19688,14 @@ MATCH_ACE5:
     mov di, WorkPage                            ; ACF0
     push ds                                     ; ACF3
     push di                                     ; ACF4
-    call far HELPERS_052F                       ; ACF5
+    call far DrawScreen                         ; ACF5
     mov di, Screen_250A                         ; ACFA
     push ds                                     ; ACFD
     push di                                     ; ACFE
     mov di, WorkPage                            ; ACFF
     push ds                                     ; AD02
     push di                                     ; AD03
-    call far HELPERS_052F                       ; AD04
+    call far DrawScreen                         ; AD04
 MATCH_AD09:
     cmp byte [g_037E], 0xE                      ; AD09
     mov al, 0x0                                 ; AD0E
@@ -19720,7 +19720,7 @@ MATCH_AD21:
     push word [byte bp-0x4]                     ; AD32
     push strict byte 0x3B                       ; AD35
     push strict byte 0xE                        ; AD37
-    call far HELPERS_0203                       ; AD39
+    call far Highlight                          ; AD39
     leave                                       ; AD3E
     retf 0x6                                    ; AD3F
     db 0x00  ; AD42
@@ -19743,7 +19743,7 @@ MATCH_AD47:
     push di                                     ; AD5F
     push strict word 0xFA0                      ; AD60
     call far SYSTEM_0A12                        ; AD63
-    call far HELPERS_099B                       ; AD68
+    call far ReadKey                            ; AD68
     mov al, byte [LastKey]                      ; AD6D
     mov byte [g_DE8A], al                       ; AD70
     mov al, byte [LastKey]                      ; AD73
@@ -19757,7 +19757,7 @@ MATCH_AD83:
     push ds                                     ; AD86
     push di                                     ; AD87
     push strict byte 0x14                       ; AD88
-    call far HELPERS_0EC4                       ; AD8A
+    call far StepByteRound                      ; AD8A
     mov al, byte [g_DE8A]                       ; AD8F
     mov byte [LastKey], al                      ; AD92
     cmp byte [LastKey], 0x1                     ; AD95
@@ -19804,7 +19804,7 @@ MATCH_ADD0:
     mov di, WorkPage                            ; ADF1
     push ds                                     ; ADF4
     push di                                     ; ADF5
-    call far HELPERS_052F                       ; ADF6
+    call far DrawScreen                         ; ADF6
     push word [byte bp+0x6]                     ; ADFB
     mov ax, word [byte bp+0x6]                  ; ADFE
     shl ax, 0x3                                 ; AE01
@@ -19825,7 +19825,7 @@ MATCH_ADD0:
     mov di, WorkPage                            ; AE29
     push ds                                     ; AE2C
     push di                                     ; AE2D
-    call far HELPERS_030C                       ; AE2E
+    call far DrawRightIn                        ; AE2E
     push word [byte bp+0x4]                     ; AE33
     mov ax, word [byte bp+0x4]                  ; AE36
     shl ax, 0x3                                 ; AE39
@@ -19846,7 +19846,7 @@ MATCH_ADD0:
     mov di, WorkPage                            ; AE61
     push ds                                     ; AE64
     push di                                     ; AE65
-    call far HELPERS_041B                       ; AE66
+    call far DrawTextIn                         ; AE66
     les di, [WorkPage]                          ; AE6B
     add di, strict word 0xF00                   ; AE6F
     push es                                     ; AE73
@@ -19862,7 +19862,7 @@ MATCH_ADD0:
     call far STUDIO_0C58                        ; AE8E
     or al, al                                   ; AE93
     je short MATCH_AE9C                         ; AE95
-    call far HELPERS_099B                       ; AE97
+    call far ReadKey                            ; AE97
 MATCH_AE9C:
     lea di, [word bp+0xFF60]                    ; AE9C
     push ss                                     ; AEA0
@@ -19891,7 +19891,7 @@ MATCH_AEB8:
     add di, strict word 0xB                     ; AED9
     push es                                     ; AEDD
     push di                                     ; AEDE
-    call far HELPERS_00D5                       ; AEDF
+    call far SetBit                             ; AEDF
     mov al, byte [byte bp+0x8]                  ; AEE4
     cbw                                         ; AEE7
     RR mov, di, ax                              ; AEE8
@@ -19903,7 +19903,7 @@ MATCH_AEB8:
     je short MATCH_AF01                         ; AEFC
     jmp near MATCH_AF82                         ; AEFE
 MATCH_AF01:
-    call far HELPERS_022E                       ; AF01
+    call far SpeakerOff                         ; AF01
     cmp byte [byte bp+0x8], 0x0                 ; AF06
     mov al, 0x0                                 ; AF0A
     jne short MATCH_AF0F                        ; AF0C
@@ -20132,7 +20132,7 @@ MATCH_B12A:
     add di, strict word 0xB                     ; B142
     push es                                     ; B146
     push di                                     ; B147
-    call far HELPERS_00F8                       ; B148
+    call far ClearBit                           ; B148
     jmp near MATCH_B26A                         ; B14D
 MATCH_B150:
     mov al, byte [byte bp-0x1]                  ; B150
@@ -20217,7 +20217,7 @@ MATCH_B204:
     add di, strict word 0xB                     ; B20F
     push es                                     ; B213
     push di                                     ; B214
-    call far HELPERS_00F8                       ; B215
+    call far ClearBit                           ; B215
     jmp short MATCH_B22C                        ; B21A
 MATCH_B21C:
     push strict byte 0x7                        ; B21C
@@ -20225,7 +20225,7 @@ MATCH_B21C:
     add di, strict word 0xB                     ; B221
     push es                                     ; B225
     push di                                     ; B226
-    call far HELPERS_00D5                       ; B227
+    call far SetBit                             ; B227
 MATCH_B22C:
     cmp word [byte bp-0x4], strict byte 0x1     ; B22C
     jbe short MATCH_B261                        ; B230
@@ -20271,14 +20271,14 @@ MATCH_B271:
     mov di, WorkPage                            ; B28F
     push ds                                     ; B292
     push di                                     ; B293
-    call far HELPERS_052F                       ; B294
+    call far DrawScreen                         ; B294
     mov di, Screen_145E                         ; B299
     push ds                                     ; B29C
     push di                                     ; B29D
     mov di, WorkPage                            ; B29E
     push ds                                     ; B2A1
     push di                                     ; B2A2
-    call far HELPERS_052F                       ; B2A3
+    call far DrawScreen                         ; B2A3
     cmp byte [g_0D91], 0x0                      ; B2A8
     je short MATCH_B2D5                         ; B2AD
     mov ax, word [byte bp+0x6]                  ; B2AF
@@ -20315,7 +20315,7 @@ MATCH_B2F0:
     push ax                                     ; B2FF
     push strict byte 0x2                        ; B300
     push strict byte 0x23                       ; B302
-    call far HELPERS_0203                       ; B304
+    call far Highlight                          ; B304
     mov di, g_0C74                              ; B309
     push ds                                     ; B30C
     push di                                     ; B30D
@@ -20323,7 +20323,7 @@ MATCH_B2F0:
     xor ah, ah                                  ; B311
     add ax, strict word 0x4                     ; B313
     push ax                                     ; B316
-    call far HELPERS_0F8B                       ; B317
+    call far ShowAndStep                        ; B317
     cmp byte [LastKey], 0x2                     ; B31C
     je short MATCH_B326                         ; B321
     jmp near MATCH_B408                         ; B323
@@ -20354,7 +20354,7 @@ MATCH_B337:
     add di, strict word 0xA                     ; B35F
     push es                                     ; B363
     push di                                     ; B364
-    call far HELPERS_00D5                       ; B365
+    call far SetBit                             ; B365
     mov al, byte [g_0C74]                       ; B36A
     xor ah, ah                                  ; B36D
     push ax                                     ; B36F
@@ -20362,7 +20362,7 @@ MATCH_B337:
     add di, strict word 0xA                     ; B373
     push es                                     ; B377
     push di                                     ; B378
-    call far HELPERS_00F8                       ; B379
+    call far ClearBit                           ; B379
     jmp near MATCH_B408                         ; B37E
 MATCH_B381:
     mov al, byte [g_0C74]                       ; B381
@@ -20382,7 +20382,7 @@ MATCH_B381:
     add di, strict word 0xA                     ; B3A3
     push es                                     ; B3A7
     push di                                     ; B3A8
-    call far HELPERS_00D5                       ; B3A9
+    call far SetBit                             ; B3A9
     jmp short MATCH_B408                        ; B3AE
 MATCH_B3B0:
     mov al, byte [g_0C74]                       ; B3B0
@@ -20393,7 +20393,7 @@ MATCH_B3B0:
     add di, strict word 0xA                     ; B3BC
     push es                                     ; B3C0
     push di                                     ; B3C1
-    call far HELPERS_00F8                       ; B3C2
+    call far ClearBit                           ; B3C2
     mov al, byte [g_0C74]                       ; B3C7
     xor ah, ah                                  ; B3CA
     push ax                                     ; B3CC
@@ -20418,7 +20418,7 @@ MATCH_B3B0:
     push ax                                     ; B3FC
     call far STUDIO_0259                        ; B3FD
     push ax                                     ; B402
-    call far HELPERS_011D                       ; B403
+    call far AssignBit                          ; B403
 MATCH_B408:
     mov al, byte [LastKey]                      ; B408
     cmp al, 0x1                                 ; B40B
@@ -20891,21 +20891,21 @@ MATCH_B873:
     mov di, WorkPage                            ; B87D
     push ds                                     ; B880
     push di                                     ; B881
-    call far HELPERS_052F                       ; B882
+    call far DrawScreen                         ; B882
     mov di, Screen_6370                         ; B887
     push ds                                     ; B88A
     push di                                     ; B88B
     mov di, WorkPage                            ; B88C
     push ds                                     ; B88F
     push di                                     ; B890
-    call far HELPERS_052F                       ; B891
+    call far DrawScreen                         ; B891
     mov di, Screen_25B2                         ; B896
     push ds                                     ; B899
     push di                                     ; B89A
     mov di, WorkPage                            ; B89B
     push ds                                     ; B89E
     push di                                     ; B89F
-    call far HELPERS_052F                       ; B8A0
+    call far DrawScreen                         ; B8A0
     cmp byte [byte bp+0x4], 0x1                 ; B8A5
     je short MATCH_B8BA                         ; B8A9
     mov di, Screen_23A4                         ; B8AB
@@ -20914,7 +20914,7 @@ MATCH_B873:
     mov di, WorkPage                            ; B8B0
     push ds                                     ; B8B3
     push di                                     ; B8B4
-    call far HELPERS_052F                       ; B8B5
+    call far DrawScreen                         ; B8B5
 MATCH_B8BA:
     mov al, byte [byte bp+0x6]                  ; B8BA
     cbw                                         ; B8BD
@@ -20955,7 +20955,7 @@ MATCH_B8D9:
     push ax                                     ; B913
     push strict byte 0x3B                       ; B914
     push strict byte 0xE                        ; B916
-    call far HELPERS_0203                       ; B918
+    call far Highlight                          ; B918
     push strict byte 0x3                        ; B91D
     mov al, byte [byte bp+0x4]                  ; B91F
     xor ah, ah                                  ; B922
@@ -20968,7 +20968,7 @@ MATCH_B8D9:
     mov di, WorkPage                            ; B931
     push ds                                     ; B934
     push di                                     ; B935
-    call far HELPERS_041B                       ; B936
+    call far DrawTextIn                         ; B936
     cmp byte [byte bp+0x4], 0x1                 ; B93B
     jne short MATCH_B954                        ; B93F
     mov di, MATCH_B6B5                          ; B941
@@ -20979,7 +20979,7 @@ MATCH_B8D9:
     mov di, WorkPage                            ; B94A
     push ds                                     ; B94D
     push di                                     ; B94E
-    call far HELPERS_039D                       ; B94F
+    call far DrawText                           ; B94F
 MATCH_B954:
     mov al, byte [byte bp+0x4]                  ; B954
     xor ah, ah                                  ; B957
@@ -20992,7 +20992,7 @@ MATCH_B954:
     mov di, WorkPage                            ; B966
     push ds                                     ; B969
     push di                                     ; B96A
-    call far HELPERS_039D                       ; B96B
+    call far DrawText                           ; B96B
     les di, [WorkPage]                          ; B970
     push es                                     ; B974
     push di                                     ; B975
@@ -21009,7 +21009,7 @@ MATCH_B954:
     mov byte [byte bp-0x3], 0x1                 ; B994
     jmp short MATCH_B9B6                        ; B998
 MATCH_B99A:
-    call far HELPERS_099B                       ; B99A
+    call far ReadKey                            ; B99A
     cmp byte [LastKey], 0x1                     ; B99F
     je short MATCH_B9B1                         ; B9A4
     cmp byte [LastKey], 0x2                     ; B9A6
@@ -21049,8 +21049,8 @@ MATCH_B9CD:
     mov di, VisiblePage                         ; B9F3
     push ds                                     ; B9F6
     push di                                     ; B9F7
-    call far HELPERS_052F                       ; B9F8
-    call far HELPERS_099B                       ; B9FD
+    call far DrawScreen                         ; B9F8
+    call far ReadKey                            ; B9FD
     jmp near MATCH_BA9F                         ; BA02
 MATCH_BA05:
     mov al, byte [LastKey]                      ; BA05
@@ -21120,7 +21120,7 @@ MATCH_BA9F:
     push ss                                     ; BAA2
     push di                                     ; BAA3
     push strict byte 0xB                        ; BAA4
-    call far HELPERS_0EC4                       ; BAA6
+    call far StepByteRound                      ; BAA6
     cmp byte [byte bp-0x3], 0x0                 ; BAAB
     jne short MATCH_BAB4                        ; BAAF
     jmp near MATCH_B873                         ; BAB1
@@ -21192,7 +21192,7 @@ MATCH_BB3C:
     push cs                                     ; BB63
     push di                                     ; BB64
     call far SYSTEM_0BD2                        ; BB65
-    call far HELPERS_0098                       ; BB6A
+    call far ReportIf                           ; BB6A
     mov byte [byte bp-0x1], al                  ; BB6F
     mov al, byte [byte bp-0x1]                  ; BB72
     leave                                       ; BB75
@@ -21255,14 +21255,14 @@ MATCH_BBE2:
     mov di, WorkPage                            ; BBEB
     push ds                                     ; BBEE
     push di                                     ; BBEF
-    call far HELPERS_052F                       ; BBF0
+    call far DrawScreen                         ; BBF0
     mov di, Screen_145E                         ; BBF5
     push ds                                     ; BBF8
     push di                                     ; BBF9
     mov di, WorkPage                            ; BBFA
     push ds                                     ; BBFD
     push di                                     ; BBFE
-    call far HELPERS_052F                       ; BBFF
+    call far DrawScreen                         ; BBFF
     mov di, word [byte bp+0x4]                  ; BC04
     cmp byte [ss:byte di-0xD], 0x5              ; BC07
     jne short MATCH_BC1D                        ; BC0C
@@ -21272,7 +21272,7 @@ MATCH_BBE2:
     mov di, WorkPage                            ; BC13
     push ds                                     ; BC16
     push di                                     ; BC17
-    call far HELPERS_052F                       ; BC18
+    call far DrawScreen                         ; BC18
 MATCH_BC1D:
     mov di, word [byte bp+0x4]                  ; BC1D
     mov ax, word [ss:byte di+0xA]               ; BC20
@@ -21299,7 +21299,7 @@ MATCH_BC1D:
     mov di, WorkPage                            ; BC5A
     push ds                                     ; BC5D
     push di                                     ; BC5E
-    call far HELPERS_041B                       ; BC5F
+    call far DrawTextIn                         ; BC5F
     lea di, [word bp+0xFF00]                    ; BC64
     push ss                                     ; BC68
     push di                                     ; BC69
@@ -21311,7 +21311,7 @@ MATCH_BC1D:
     mov di, WorkPage                            ; BC7A
     push ds                                     ; BC7D
     push di                                     ; BC7E
-    call far HELPERS_039D                       ; BC7F
+    call far DrawText                           ; BC7F
     mov di, word [byte bp+0x4]                  ; BC84
     push di                                     ; BC87
     call near MATCH_BB79                        ; BC88
@@ -21335,13 +21335,13 @@ MATCH_BC98:
     call far COMPET_479C                        ; BCB0
     push dx                                     ; BCB5
     push ax                                     ; BCB6
-    call far HELPERS_07C9                       ; BCB7
+    call far NumberString                       ; BCB7
     push strict byte 0xA                        ; BCBC
     push strict byte 0x3B                       ; BCBE
     mov di, WorkPage                            ; BCC0
     push ds                                     ; BCC3
     push di                                     ; BCC4
-    call far HELPERS_041B                       ; BCC5
+    call far DrawTextIn                         ; BCC5
     mov di, word [byte bp+0x4]                  ; BCCA
     push di                                     ; BCCD
     call near MATCH_BBA8                        ; BCCE
@@ -21361,13 +21361,13 @@ MATCH_BCDE:
     mov di, word [byte bp+0x4]                  ; BCEC
     push word [ss:byte di-0x6]                  ; BCEF
     push word [ss:byte di-0x8]                  ; BCF3
-    call far HELPERS_07C9                       ; BCF7
+    call far NumberString                       ; BCF7
     push strict byte 0x10                       ; BCFC
     push strict byte 0x3B                       ; BCFE
     mov di, WorkPage                            ; BD00
     push ds                                     ; BD03
     push di                                     ; BD04
-    call far HELPERS_041B                       ; BD05
+    call far DrawTextIn                         ; BD05
     mov di, word [byte bp+0x4]                  ; BD0A
     mov al, byte [ss:byte di-0xD]               ; BD0D
     xor ah, ah                                  ; BD11
@@ -21397,7 +21397,7 @@ MATCH_BCDE:
     mov di, WorkPage                            ; BD4D
     push ds                                     ; BD50
     push di                                     ; BD51
-    call far HELPERS_041B                       ; BD52
+    call far DrawTextIn                         ; BD52
     leave                                       ; BD57
     ret 0x2                                     ; BD58
 
@@ -21422,7 +21422,7 @@ MATCH_BD83:
     push ss                                     ; BD8A
     push di                                     ; BD8B
     push strict byte 0x4                        ; BD8C
-    call far HELPERS_0EC4                       ; BD8E
+    call far StepByteRound                      ; BD8E
     jmp near MATCH_BE49                         ; BD93
 MATCH_BD96:
     cmp al, 0x2                                 ; BD96
@@ -21441,7 +21441,7 @@ MATCH_BDB4:
     push ss                                     ; BDBB
     push di                                     ; BDBC
     push strict word 0xFF                       ; BDBD
-    call far HELPERS_0EC4                       ; BDC0
+    call far StepByteRound                      ; BDC0
     jmp near MATCH_BE49                         ; BDC5
 MATCH_BDC8:
     cmp al, 0x3                                 ; BDC8
@@ -21609,7 +21609,7 @@ MATCH_BFA3:
     mov di, MATCH_BE4D                          ; BFA4
     push cs                                     ; BFA7
     push di                                     ; BFA8
-    call far HELPERS_0098                       ; BFA9
+    call far ReportIf                           ; BFA9
     or al, al                                   ; BFAE
     jne short MATCH_C027                        ; BFB0
     les di, [byte bp-0xA]                       ; BFB2
@@ -21631,7 +21631,7 @@ MATCH_BFD6:
     mov di, MATCH_BE70                          ; BFD7
     push cs                                     ; BFDA
     push di                                     ; BFDB
-    call far HELPERS_0098                       ; BFDC
+    call far ReportIf                           ; BFDC
     or al, al                                   ; BFE1
     jne short MATCH_C027                        ; BFE3
     les di, [GameState]                         ; BFE5
@@ -21688,14 +21688,14 @@ MATCH_C056:
     mov di, WorkPage                            ; C05E
     push ds                                     ; C061
     push di                                     ; C062
-    call far HELPERS_052F                       ; C063
+    call far DrawScreen                         ; C063
     mov di, Screen_4EDA                         ; C068
     push ds                                     ; C06B
     push di                                     ; C06C
     mov di, WorkPage                            ; C06D
     push ds                                     ; C070
     push di                                     ; C071
-    call far HELPERS_052F                       ; C072
+    call far DrawScreen                         ; C072
     les di, [WorkPage]                          ; C077
     push es                                     ; C07B
     push di                                     ; C07C
@@ -21704,7 +21704,7 @@ MATCH_C056:
     push di                                     ; C082
     push strict word 0xFA0                      ; C083
     call far SYSTEM_0A12                        ; C086
-    call far HELPERS_099B                       ; C08B
+    call far ReadKey                            ; C08B
     leave                                       ; C090
     ret 0x6                                     ; C091
 MATCH_C094:
@@ -21738,7 +21738,7 @@ MATCH_C0D0:
     push cs                                     ; C0E2
     push di                                     ; C0E3
     call far SYSTEM_0BD2                        ; C0E4
-    call far HELPERS_0098                       ; C0E9
+    call far ReportIf                           ; C0E9
     or al, al                                   ; C0EE
     je short MATCH_C0F5                         ; C0F0
     jmp near MATCH_C335                         ; C0F2
@@ -21755,7 +21755,7 @@ MATCH_C0F5:
     jmp short MATCH_C11E                        ; C112
 MATCH_C114:
     push strict byte 0x4                        ; C114
-    call far HELPERS_076D                       ; C116
+    call far RandomNumber                       ; C116
     mov byte [byte bp-0xE], al                  ; C11B
 MATCH_C11E:
     imul ax, word [byte bp+0xA], strict byte 0xF; C11E
@@ -21854,7 +21854,7 @@ MATCH_C1F9:
 MATCH_C21C:
     mov byte [byte bp-0x10], 0x0                ; C21C
     push strict byte 0x3                        ; C220
-    call far HELPERS_076D                       ; C222
+    call far RandomNumber                       ; C222
     inc ax                                      ; C227
     inc ax                                      ; C228
     mov byte [byte bp-0x11], al                 ; C229
@@ -21872,7 +21872,7 @@ MATCH_C233:
     push di                                     ; C242
     push strict word 0xFA0                      ; C243
     call far SYSTEM_0A12                        ; C246
-    call far HELPERS_099B                       ; C24B
+    call far ReadKey                            ; C24B
     mov al, byte [LastKey]                      ; C250
     cmp al, 0xD                                 ; C253
     jne short MATCH_C26D                        ; C255
@@ -21896,7 +21896,7 @@ MATCH_C26D:
     push ss                                     ; C27F
     push di                                     ; C280
     push strict byte 0x5                        ; C281
-    call far HELPERS_0E60                       ; C283
+    call far StepByte                           ; C283
 MATCH_C288:
     jmp short MATCH_C2B0                        ; C288
 MATCH_C28A:
@@ -21914,7 +21914,7 @@ MATCH_C299:
     push ss                                     ; C2A1
     push di                                     ; C2A2
     push strict byte 0x5                        ; C2A3
-    call far HELPERS_0E60                       ; C2A5
+    call far StepByte                           ; C2A5
 MATCH_C2AA:
     jmp short MATCH_C2B0                        ; C2AA
 MATCH_C2AC:
@@ -22007,7 +22007,7 @@ MATCH_C358:
     mov di, MATCH_C33C                          ; C396
     push cs                                     ; C399
     push di                                     ; C39A
-    call far HELPERS_0098                       ; C39B
+    call far ReportIf                           ; C39B
     or al, al                                   ; C3A0
     je short MATCH_C3A6                         ; C3A2
 MATCH_C3A4:
@@ -22204,14 +22204,14 @@ MATCH_C57D:
     mov di, WorkPage                            ; C582
     push ds                                     ; C585
     push di                                     ; C586
-    call far HELPERS_052F                       ; C587
+    call far DrawScreen                         ; C587
     mov di, Screen_437A                         ; C58C
     push ds                                     ; C58F
     push di                                     ; C590
     mov di, WorkPage                            ; C591
     push ds                                     ; C594
     push di                                     ; C595
-    call far HELPERS_052F                       ; C596
+    call far DrawScreen                         ; C596
     push word [byte bp+0x6]                     ; C59B
     push cs                                     ; C59E
     call near MATCH_95B3                        ; C59F
@@ -22249,7 +22249,7 @@ MATCH_C57D:
     mov di, WorkPage                            ; C5F7
     push ds                                     ; C5FA
     push di                                     ; C5FB
-    call far HELPERS_041B                       ; C5FC
+    call far DrawTextIn                         ; C5FC
     mov al, byte [g_0CD4]                       ; C601
     xor ah, ah                                  ; C604
     RR mov, di, ax                              ; C606
@@ -22258,7 +22258,7 @@ MATCH_C57D:
     push ax                                     ; C60E
     push strict byte 0x3B                       ; C60F
     push strict byte 0x11                       ; C611
-    call far HELPERS_0203                       ; C613
+    call far Highlight                          ; C613
     mov word [byte bp-0xC], strict word 0x1     ; C618
     jmp short MATCH_C622                        ; C61D
 MATCH_C61F:
@@ -22282,14 +22282,14 @@ MATCH_C622:
     mov di, WorkPage                            ; C647
     push ds                                     ; C64A
     push di                                     ; C64B
-    call far HELPERS_041B                       ; C64C
+    call far DrawTextIn                         ; C64C
     cmp word [byte bp-0xC], strict byte 0x8     ; C651
     jne short MATCH_C61F                        ; C655
     mov di, g_0CD4                              ; C657
     push ds                                     ; C65A
     push di                                     ; C65B
     push strict byte 0x8                        ; C65C
-    call far HELPERS_0F8B                       ; C65E
+    call far ShowAndStep                        ; C65E
     cmp byte [LastKey], 0x72                    ; C663
     jne short MATCH_C672                        ; C668
     push strict byte 0x1                        ; C66A
@@ -22492,7 +22492,7 @@ MATCH_C888:
     mov di, MATCH_C7C5                          ; C889
     push cs                                     ; C88C
     push di                                     ; C88D
-    call far HELPERS_0098                       ; C88E
+    call far ReportIf                           ; C88E
     or al, al                                   ; C893
     jne short MATCH_C8E1                        ; C895
     mov di, word [byte bp+0x4]                  ; C897
@@ -22523,7 +22523,7 @@ MATCH_C8D2:
     mov di, MATCH_C7DD                          ; C8D3
     push cs                                     ; C8D6
     push di                                     ; C8D7
-    call far HELPERS_0098                       ; C8D8
+    call far ReportIf                           ; C8D8
     or al, al                                   ; C8DD
     je short MATCH_C8E4                         ; C8DF
 MATCH_C8E1:
@@ -22557,7 +22557,7 @@ MATCH_C91B:
     mov di, MATCH_C808                          ; C91C
     push cs                                     ; C91F
     push di                                     ; C920
-    call far HELPERS_0098                       ; C921
+    call far ReportIf                           ; C921
     or al, al                                   ; C926
     je short MATCH_C92D                         ; C928
     jmp near MATCH_CB63                         ; C92A
@@ -22645,7 +22645,7 @@ MATCH_C9F6:
     mov di, MATCH_C81D                          ; C9F7
     push cs                                     ; C9FA
     push di                                     ; C9FB
-    call far HELPERS_0098                       ; C9FC
+    call far ReportIf                           ; C9FC
     or al, al                                   ; CA01
     je short MATCH_CA08                         ; CA03
     jmp near MATCH_CB63                         ; CA05
@@ -22675,7 +22675,7 @@ MATCH_CA0E:
     push cs                                     ; CA46
     push di                                     ; CA47
     call far SYSTEM_0BD2                        ; CA48
-    call far HELPERS_0098                       ; CA4D
+    call far ReportIf                           ; CA4D
     or al, al                                   ; CA52
     jne short MATCH_CA8C                        ; CA54
     push strict byte 0x6                        ; CA56
@@ -22695,7 +22695,7 @@ MATCH_CA0E:
     mov di, MATCH_C857                          ; CA7E
     push cs                                     ; CA81
     push di                                     ; CA82
-    call far HELPERS_0098                       ; CA83
+    call far ReportIf                           ; CA83
     or al, al                                   ; CA88
     je short MATCH_CA8F                         ; CA8A
 MATCH_CA8C:
@@ -22896,7 +22896,7 @@ MATCH_CCD0:
     mov di, WorkPage                            ; CCE2
     push ds                                     ; CCE5
     push di                                     ; CCE6
-    call far HELPERS_041B                       ; CCE7
+    call far DrawTextIn                         ; CCE7
     jmp near MATCH_CD73                         ; CCEC
 MATCH_CCEF:
     mov al, byte [byte bp-0x10]                 ; CCEF
@@ -22913,7 +22913,7 @@ MATCH_CCEF:
     mov di, WorkPage                            ; CD07
     push ds                                     ; CD0A
     push di                                     ; CD0B
-    call far HELPERS_041B                       ; CD0C
+    call far DrawTextIn                         ; CD0C
     jmp short MATCH_CD73                        ; CD11
 MATCH_CD13:
     cmp byte [g_D0BA], 0x0                      ; CD13
@@ -22927,7 +22927,7 @@ MATCH_CD13:
     mov di, WorkPage                            ; CD25
     push ds                                     ; CD28
     push di                                     ; CD29
-    call far HELPERS_041B                       ; CD2A
+    call far DrawTextIn                         ; CD2A
     jmp short MATCH_CD73                        ; CD2F
 MATCH_CD31:
     cmp byte [g_D6E2], 0x0                      ; CD31
@@ -22941,7 +22941,7 @@ MATCH_CD31:
     mov di, WorkPage                            ; CD43
     push ds                                     ; CD46
     push di                                     ; CD47
-    call far HELPERS_041B                       ; CD48
+    call far DrawTextIn                         ; CD48
     jmp short MATCH_CD73                        ; CD4D
 MATCH_CD4F:
     push strict byte 0x3                        ; CD4F
@@ -22953,14 +22953,14 @@ MATCH_CD4F:
     mov di, WorkPage                            ; CD5A
     push ds                                     ; CD5D
     push di                                     ; CD5E
-    call far HELPERS_041B                       ; CD5F
+    call far DrawTextIn                         ; CD5F
     mov di, Screen_1CC0                         ; CD64
     push ds                                     ; CD67
     push di                                     ; CD68
     mov di, WorkPage                            ; CD69
     push ds                                     ; CD6C
     push di                                     ; CD6D
-    call far HELPERS_052F                       ; CD6E
+    call far DrawScreen                         ; CD6E
 MATCH_CD73:
     cmp byte [g_0D18], 0x0                      ; CD73
     jne short MATCH_CDA0                        ; CD78
@@ -22972,7 +22972,7 @@ MATCH_CD73:
     mov di, WorkPage                            ; CD85
     push ds                                     ; CD88
     push di                                     ; CD89
-    call far HELPERS_052F                       ; CD8A
+    call far DrawScreen                         ; CD8A
     jmp short MATCH_CDA0                        ; CD8F
 MATCH_CD91:
     mov di, Screen_1648                         ; CD91
@@ -22981,7 +22981,7 @@ MATCH_CD91:
     mov di, WorkPage                            ; CD96
     push ds                                     ; CD99
     push di                                     ; CD9A
-    call far HELPERS_052F                       ; CD9B
+    call far DrawScreen                         ; CD9B
 MATCH_CDA0:
     cmp byte [byte bp-0xA], 0x0                 ; CDA0
     je short MATCH_CE09                         ; CDA4
@@ -22991,7 +22991,7 @@ MATCH_CDA0:
     mov di, WorkPage                            ; CDAB
     push ds                                     ; CDAE
     push di                                     ; CDAF
-    call far HELPERS_052F                       ; CDB0
+    call far DrawScreen                         ; CDB0
     mov al, byte [byte bp-0x9]                  ; CDB5
     cmp al, byte [byte bp-0xB]                  ; CDB8
     je short MATCH_CDC4                         ; CDBB
@@ -23038,7 +23038,7 @@ MATCH_CE09:
     mov di, WorkPage                            ; CE14
     push ds                                     ; CE17
     push di                                     ; CE18
-    call far HELPERS_052F                       ; CE19
+    call far DrawScreen                         ; CE19
 MATCH_CE1E:
     les di, [WorkPage]                          ; CE1E
     push es                                     ; CE22
@@ -23048,7 +23048,7 @@ MATCH_CE1E:
     push di                                     ; CE29
     push strict word 0xFA0                      ; CE2A
     call far SYSTEM_0A12                        ; CE2D
-    call far HELPERS_099B                       ; CE32
+    call far ReadKey                            ; CE32
     cmp byte [LastKey], 0x1                     ; CE37
     jne short MATCH_CE44                        ; CE3C
     cmp byte [byte bp-0xA], 0x0                 ; CE3E
@@ -23147,7 +23147,7 @@ MATCH_CF13:
     push ss                                     ; CF1D
     push di                                     ; CF1E
     push strict byte 0x2                        ; CF1F
-    call far HELPERS_0EC4                       ; CF21
+    call far StepByteRound                      ; CF21
 MATCH_CF26:
     jmp near MATCH_D119                         ; CF26
 MATCH_CF29:
@@ -23236,7 +23236,7 @@ MATCH_CFE0:
     mov di, MATCH_CBBF                          ; CFE8
     push cs                                     ; CFEB
     push di                                     ; CFEC
-    call far HELPERS_0098                       ; CFED
+    call far ReportIf                           ; CFED
     or al, al                                   ; CFF2
     jne short MATCH_D022                        ; CFF4
     mov byte [byte bp-0x9], 0x2                 ; CFF6
@@ -23355,14 +23355,14 @@ MATCH_D0F4:
     push di                                     ; D0FF
     call far LastUsableSlot                     ; D100
     push ax                                     ; D105
-    call far HELPERS_0EC4                       ; D106
+    call far StepByteRound                      ; D106
     jmp short MATCH_D119                        ; D10B
 MATCH_D10D:
     mov di, g_037E                              ; D10D
     push ds                                     ; D110
     push di                                     ; D111
     push strict byte 0x14                       ; D112
-    call far HELPERS_0EC4                       ; D114
+    call far StepByteRound                      ; D114
 MATCH_D119:
     cmp byte [byte bp-0xF], 0x0                 ; D119
     jne short MATCH_D122                        ; D11D
@@ -23641,7 +23641,7 @@ MATCH_D3E1:
     push cs                                     ; D408
     push di                                     ; D409
     call far SYSTEM_0BD2                        ; D40A
-    call far HELPERS_0098                       ; D40F
+    call far ReportIf                           ; D40F
     or al, al                                   ; D414
     jne short MATCH_D45E                        ; D416
     mov al, byte [byte bp-0x13]                 ; D418
@@ -23670,7 +23670,7 @@ MATCH_D427:
     push cs                                     ; D44E
     push di                                     ; D44F
     call far SYSTEM_0BD2                        ; D450
-    call far HELPERS_0098                       ; D455
+    call far ReportIf                           ; D455
     or al, al                                   ; D45A
     je short MATCH_D45E                         ; D45C
 MATCH_D45E:
@@ -23707,7 +23707,7 @@ MATCH_D46A:
     push cs                                     ; D4A5
     push di                                     ; D4A6
     call far SYSTEM_0BD2                        ; D4A7
-    call far HELPERS_0098                       ; D4AC
+    call far ReportIf                           ; D4AC
     or al, al                                   ; D4B1
     jne short MATCH_D4FF                        ; D4B3
     cmp byte [byte bp-0x10], 0x0                ; D4B5
@@ -23737,7 +23737,7 @@ MATCH_D4BE:
     push ds                                     ; D4EF
     push di                                     ; D4F0
     call far SYSTEM_0BD2                        ; D4F1
-    call far HELPERS_0098                       ; D4F6
+    call far ReportIf                           ; D4F6
     or al, al                                   ; D4FB
     je short MATCH_D503                         ; D4FD
 MATCH_D4FF:
@@ -23794,7 +23794,7 @@ MATCH_D533:
     push cs                                     ; D573
     push di                                     ; D574
     call far SYSTEM_0BD2                        ; D575
-    call far HELPERS_0098                       ; D57A
+    call far ReportIf                           ; D57A
     or al, al                                   ; D57F
     mov al, 0x0                                 ; D581
     jne short MATCH_D586                        ; D583
@@ -23942,14 +23942,14 @@ MATCH_D6B5:
     mov di, WorkPage                            ; D6C6
     push ds                                     ; D6C9
     push di                                     ; D6CA
-    call far HELPERS_052F                       ; D6CB
+    call far DrawScreen                         ; D6CB
     mov di, Screen_25CC                         ; D6D0
     push ds                                     ; D6D3
     push di                                     ; D6D4
     mov di, WorkPage                            ; D6D5
     push ds                                     ; D6D8
     push di                                     ; D6D9
-    call far HELPERS_052F                       ; D6DA
+    call far DrawScreen                         ; D6DA
     mov byte [byte bp-0x3], 0x0                 ; D6DF
     jmp short MATCH_D6E8                        ; D6E3
 MATCH_D6E5:
@@ -24002,7 +24002,7 @@ MATCH_D6E8:
     mov di, WorkPage                            ; D75B
     push ds                                     ; D75E
     push di                                     ; D75F
-    call far HELPERS_041B                       ; D760
+    call far DrawTextIn                         ; D760
     lea di, [word bp+0xFEFA]                    ; D765
     push ss                                     ; D769
     push di                                     ; D76A
@@ -24012,13 +24012,13 @@ MATCH_D6E8:
     xor dx, dx                                  ; D774
     push dx                                     ; D776
     push ax                                     ; D777
-    call far HELPERS_07C9                       ; D778
+    call far NumberString                       ; D778
     push strict byte 0xA                        ; D77D
     push strict byte 0x12                       ; D77F
     mov di, WorkPage                            ; D781
     push ds                                     ; D784
     push di                                     ; D785
-    call far HELPERS_0283                       ; D786
+    call far DrawRight                          ; D786
     cmp byte [byte bp-0x2], 0x0                 ; D78B
     mov al, 0x0                                 ; D78F
     jne short MATCH_D794                        ; D791
@@ -24062,7 +24062,7 @@ MATCH_D7D7:
     mov di, WorkPage                            ; D7E9
     push ds                                     ; D7EC
     push di                                     ; D7ED
-    call far HELPERS_041B                       ; D7EE
+    call far DrawTextIn                         ; D7EE
 MATCH_D7F3:
     mov al, byte [byte bp-0x5]                  ; D7F3
     xor ah, ah                                  ; D7F6
@@ -24072,12 +24072,12 @@ MATCH_D7F3:
     push ax                                     ; D800
     push strict byte 0x2                        ; D801
     push strict byte 0x11                       ; D803
-    call far HELPERS_0203                       ; D805
+    call far Highlight                          ; D805
     lea di, [byte bp-0x5]                       ; D80A
     push ss                                     ; D80D
     push di                                     ; D80E
     push strict byte 0x4                        ; D80F
-    call far HELPERS_0F8B                       ; D811
+    call far ShowAndStep                        ; D811
     cmp byte [LastKey], 0x1                     ; D816
     jne short MATCH_D824                        ; D81B
     cmp byte [g_0D18], 0x0                      ; D81D
@@ -24256,12 +24256,12 @@ MATCH_D9A4:
     RR mov, di, ax                              ; D9AA
     shl di, 0x1                                 ; D9AC
     push word [word di+g_D674+8]                ; D9AE
-    call far HELPERS_076D                       ; D9B2
+    call far RandomNumber                       ; D9B2
     push ax                                     ; D9B7
     mov di, word [byte bp-0x2]                  ; D9B8
     shl di, 0x1                                 ; D9BB
     push word [word di+g_D674+8]                ; D9BD
-    call far HELPERS_076D                       ; D9C1
+    call far RandomNumber                       ; D9C1
     pop dx                                      ; D9C6
     RR cmp, ax, dx                              ; D9C7
     jle short MATCH_DA23                        ; D9C9
@@ -24270,12 +24270,12 @@ MATCH_D9A4:
     RR mov, di, ax                              ; D9D1
     shl di, 0x1                                 ; D9D3
     push word [word di+g_D674+4]                ; D9D5
-    call far HELPERS_076D                       ; D9D9
+    call far RandomNumber                       ; D9D9
     push ax                                     ; D9DE
     mov di, word [byte bp-0x2]                  ; D9DF
     shl di, 0x1                                 ; D9E2
     push word [word di+g_D674+12]               ; D9E4
-    call far HELPERS_076D                       ; D9E8
+    call far RandomNumber                       ; D9E8
     pop dx                                      ; D9ED
     RR cmp, ax, dx                              ; D9EE
     jle short MATCH_DA23                        ; D9F0
@@ -24284,12 +24284,12 @@ MATCH_D9A4:
     RR mov, di, ax                              ; D9F8
     shl di, 0x1                                 ; D9FA
     push word [word di+g_D674]                  ; D9FC
-    call far HELPERS_076D                       ; DA00
+    call far RandomNumber                       ; DA00
     push ax                                     ; DA05
     mov di, word [byte bp-0x2]                  ; DA06
     shl di, 0x1                                 ; DA09
     push word [word di+g_D674+12]               ; DA0B
-    call far HELPERS_076D                       ; DA0F
+    call far RandomNumber                       ; DA0F
     pop dx                                      ; DA14
     RR cmp, ax, dx                              ; DA15
     jle short MATCH_DA23                        ; DA17
@@ -24318,21 +24318,21 @@ MATCH_DA3B:
     mov di, WorkPage                            ; DA44
     push ds                                     ; DA47
     push di                                     ; DA48
-    call far HELPERS_052F                       ; DA49
+    call far DrawScreen                         ; DA49
     mov di, Screen_66B4                         ; DA4E
     push ds                                     ; DA51
     push di                                     ; DA52
     mov di, WorkPage                            ; DA53
     push ds                                     ; DA56
     push di                                     ; DA57
-    call far HELPERS_052F                       ; DA58
+    call far DrawScreen                         ; DA58
     mov di, Screen_19DE                         ; DA5D
     push ds                                     ; DA60
     push di                                     ; DA61
     mov di, WorkPage                            ; DA62
     push ds                                     ; DA65
     push di                                     ; DA66
-    call far HELPERS_052F                       ; DA67
+    call far DrawScreen                         ; DA67
     mov byte [byte bp-0x1], 0x0                 ; DA6C
     jmp short MATCH_DA75                        ; DA70
 MATCH_DA72:
@@ -24367,7 +24367,7 @@ MATCH_DA75:
     mov di, WorkPage                            ; DAB3
     push ds                                     ; DAB6
     push di                                     ; DAB7
-    call far HELPERS_041B                       ; DAB8
+    call far DrawTextIn                         ; DAB8
     cmp byte [byte bp-0x1], 0x1                 ; DABD
     jne short MATCH_DA72                        ; DAC1
     push strict byte 0x5                        ; DAC3
@@ -24400,7 +24400,7 @@ MATCH_DA75:
     mov di, WorkPage                            ; DB0C
     push ds                                     ; DB0F
     push di                                     ; DB10
-    call far HELPERS_041B                       ; DB11
+    call far DrawTextIn                         ; DB11
     mov di, WorkPage                            ; DB16
     push ds                                     ; DB19
     push di                                     ; DB1A
@@ -24411,13 +24411,13 @@ MATCH_DA75:
     push di                                     ; DB27
     push word [g_D6EA]                          ; DB28
     push word [g_D6E8]                          ; DB2C
-    call far HELPERS_07C9                       ; DB30
+    call far NumberString                       ; DB30
     push strict byte 0x3                        ; DB35
     push strict byte 0x1B                       ; DB37
     mov di, WorkPage                            ; DB39
     push ds                                     ; DB3C
     push di                                     ; DB3D
-    call far HELPERS_030C                       ; DB3E
+    call far DrawRightIn                        ; DB3E
     les di, [WorkPage]                          ; DB43
     push es                                     ; DB47
     push di                                     ; DB48
@@ -24456,7 +24456,7 @@ MATCH_DB7C:
     mov di, VisiblePage                         ; DB95
     push ds                                     ; DB98
     push di                                     ; DB99
-    call far HELPERS_041B                       ; DB9A
+    call far DrawTextIn                         ; DB9A
 MATCH_DB9F:
     mov byte [g_D1CC], 0x1                      ; DB9F
     jmp short MATCH_DBBE                        ; DBA4
@@ -24474,7 +24474,7 @@ MATCH_DBBE:
 MATCH_DBC0:
     enter 0xA, 0                                ; DBC0
     push strict byte 0xA                        ; DBC4
-    call far HELPERS_076D                       ; DBC6
+    call far RandomNumber                       ; DBC6
     inc ax                                      ; DBCB
     mov word [byte bp-0x4], ax                  ; DBCC
     mov di, word [byte bp-0x4]                  ; DBCF
@@ -24582,14 +24582,14 @@ MATCH_DC9F:
     call far COMPET_4D6C                        ; DCAC
     xor ah, ah                                  ; DCB1
     push ax                                     ; DCB3
-    call far HELPERS_076D                       ; DCB4
+    call far RandomNumber                       ; DCB4
     push ax                                     ; DCB9
     les di, [byte bp-0xA]                       ; DCBA
     push word [es:byte di+0xE]                  ; DCBD
     call far COMPET_4D6C                        ; DCC1
     xor ah, ah                                  ; DCC6
     push ax                                     ; DCC8
-    call far HELPERS_076D                       ; DCC9
+    call far RandomNumber                       ; DCC9
     pop dx                                      ; DCCE
     RR cmp, ax, dx                              ; DCCF
     jle short MATCH_DCF8                        ; DCD1
@@ -24704,7 +24704,7 @@ MATCH_DDCF:
     mov al, byte [word di+g_0D00]               ; DDD2
     xor ah, ah                                  ; DDD6
     push ax                                     ; DDD8
-    call far HELPERS_076D                       ; DDD9
+    call far RandomNumber                       ; DDD9
     RR mov, dl, al                              ; DDDE
     mov ax, word [byte bp-0x1E]                 ; DDE0
     imul di, word [byte bp-0x1C], strict byte 0xB; DDE3
@@ -24754,7 +24754,7 @@ MATCH_DE43:
     jmp near MATCH_DF12                         ; DE4C
 MATCH_DE4F:
     push strict byte 0x1E                       ; DE4F
-    call far HELPERS_076D                       ; DE51
+    call far RandomNumber                       ; DE51
     RR mov, di, ax                              ; DE56
     mov al, byte [word di+g_0CE0-1]             ; DE58
     xor ah, ah                                  ; DE5C
@@ -24863,7 +24863,7 @@ MATCH_DF2F:
     add di, strict word 0xFFC5                  ; DF59
     push es                                     ; DF5D
     push di                                     ; DF5E
-    call far HELPERS_01C5                       ; DF5F
+    call far PackNibbles                        ; DF5F
     push word [g_D0AE]                          ; DF64
     push strict byte 0x3                        ; DF68
     call near MATCH_00D6                        ; DF6A
@@ -24967,7 +24967,7 @@ MATCH_E036:
     call near MATCH_7D86                        ; E055
     call near MATCH_7D53                        ; E058
     call near MATCH_7DD3                        ; E05B
-    call far HELPERS_022E                       ; E05E
+    call far SpeakerOff                         ; E05E
     mov ax, word [MatchGoals]                   ; E063
     xchg al, ah                                 ; E066
     mov word [g_D086], ax                       ; E068
@@ -24981,7 +24981,7 @@ MATCH_E036:
     add di, strict word 0xFFC5                  ; E083
     push es                                     ; E087
     push di                                     ; E088
-    call far HELPERS_01C5                       ; E089
+    call far PackNibbles                        ; E089
     cmp byte [g_0D2A], 0x0                      ; E08E
     jne short MATCH_E098                        ; E093
     jmp near MATCH_E18A                         ; E095
@@ -25009,7 +25009,7 @@ MATCH_E0AD:
     add di, strict word 0xFFC5                  ; E0D3
     push es                                     ; E0D7
     push di                                     ; E0D8
-    call far HELPERS_01C5                       ; E0D9
+    call far PackNibbles                        ; E0D9
     mov byte [g_D0B6], 0x0                      ; E0DE
     mov di, word [byte bp+0x4]                  ; E0E3
     push word [ss:byte di+0x6]                  ; E0E6
@@ -25069,7 +25069,7 @@ MATCH_E136:
     add ax, strict word 0x80                    ; E17E
     mov byte [es:byte di+0x2], al               ; E181
 MATCH_E185:
-    call far HELPERS_022E                       ; E185
+    call far SpeakerOff                         ; E185
 MATCH_E18A:
     cmp byte [g_D074], 0x0                      ; E18A
     je short MATCH_E193                         ; E18F
@@ -25090,8 +25090,8 @@ MATCH_E1AA:
     mov di, VisiblePage                         ; E1AF
     push ds                                     ; E1B2
     push di                                     ; E1B3
-    call far HELPERS_052F                       ; E1B4
-    call far HELPERS_099B                       ; E1B9
+    call far DrawScreen                         ; E1B4
+    call far ReadKey                            ; E1B9
     mov al, byte [LastKey]                      ; E1BE
     push ax                                     ; E1C1
     call far SYSTEM_1986                        ; E1C2
@@ -25164,7 +25164,7 @@ MATCH_E243:
     push di                                     ; E25B
     push strict byte 0x28                       ; E25C
     push strict byte 0x37                       ; E25E
-    call far HELPERS_026C                       ; E260
+    call far FillCells                          ; E260
     mov di, g_D198                              ; E265
     push ds                                     ; E268
     push di                                     ; E269
@@ -25413,7 +25413,7 @@ MATCH_E4C4:
     add di, strict word 0x2                     ; E4D5
     push es                                     ; E4D9
     push di                                     ; E4DA
-    call far HELPERS_01C5                       ; E4DB
+    call far PackNibbles                        ; E4DB
     mov di, word [byte bp+0x4]                  ; E4E0
     mov di, word [ss:byte di+0x4]               ; E4E3
     mov ax, word [ss:byte di+0x6]               ; E4E7
@@ -25461,7 +25461,7 @@ MATCH_E53A:
     lea di, [byte bp-0x4]                       ; E55A
     push ss                                     ; E55D
     push di                                     ; E55E
-    call far HELPERS_01E3                       ; E55F
+    call far UnpackNibbles                      ; E55F
     mov al, byte [byte bp-0x3]                  ; E564
     xor ah, ah                                  ; E567
     RR mov, dx, ax                              ; E569
@@ -25492,7 +25492,7 @@ MATCH_E599:
     lea di, [byte bp-0x4]                       ; E5A8
     push ss                                     ; E5AB
     push di                                     ; E5AC
-    call far HELPERS_01E3                       ; E5AD
+    call far UnpackNibbles                      ; E5AD
     mov al, byte [byte bp-0x3]                  ; E5B2
     xor ah, ah                                  ; E5B5
     RR mov, dx, ax                              ; E5B7
@@ -25603,7 +25603,7 @@ MATCH_E673:
     add di, strict word 0xFFC5                  ; E6C6
     push es                                     ; E6CA
     push di                                     ; E6CB
-    call far HELPERS_01C5                       ; E6CC
+    call far PackNibbles                        ; E6CC
     les di, [byte bp-0x4]                       ; E6D1
     mov al, byte [es:byte di+0x2]               ; E6D4
     and al, 0xF0                                ; E6D8
@@ -25682,7 +25682,7 @@ MATCH_E73A:
     add di, strict word 0xFFC5                  ; E79C
     push es                                     ; E7A0
     push di                                     ; E7A1
-    call far HELPERS_01C5                       ; E7A2
+    call far PackNibbles                        ; E7A2
     les di, [byte bp-0x4]                       ; E7A7
     mov al, byte [es:byte di+0x1]               ; E7AA
     xor ah, ah                                  ; E7AE
@@ -25887,7 +25887,7 @@ MATCH_E9AA:
     add di, strict word 0xFFC5                  ; E9CA
     push es                                     ; E9CE
     push di                                     ; E9CF
-    call far HELPERS_01C5                       ; E9D0
+    call far PackNibbles                        ; E9D0
     les di, [byte bp-0x4]                       ; E9D5
     mov al, byte [es:byte di+0x2]               ; E9D8
     and al, 0xF0                                ; E9DC
@@ -25924,7 +25924,7 @@ MATCH_EA0A:
     add di, strict word 0xFFC5                  ; EA2F
     push es                                     ; EA33
     push di                                     ; EA34
-    call far HELPERS_01C5                       ; EA35
+    call far PackNibbles                        ; EA35
     mov di, word [byte bp+0x4]                  ; EA3A
     mov di, word [ss:byte di-0x2]               ; EA3D
     mov al, byte [word di+g_D4FC-1]             ; EA41
@@ -26155,7 +26155,7 @@ MATCH_EC45:
     mov di, WorkPage                            ; EC72
     push ds                                     ; EC75
     push di                                     ; EC76
-    call far HELPERS_052F                       ; EC77
+    call far DrawScreen                         ; EC77
     les di, [WorkPage]                          ; EC7C
     add di, strict word 0xF00                   ; EC80
     push es                                     ; EC84
@@ -26179,7 +26179,7 @@ MATCH_EC45:
     call far STUDIO_0C58                        ; ECB4
     or al, al                                   ; ECB9
     je short MATCH_ECC7                         ; ECBB
-    call far HELPERS_099B                       ; ECBD
+    call far ReadKey                            ; ECBD
     mov byte [g_D084], 0x0                      ; ECC2
 MATCH_ECC7:
     mov ax, word [byte bp-0x2]                  ; ECC7
@@ -26214,11 +26214,11 @@ MATCH_ECEC:
     cmp byte [es:byte di+0x1], 0x0              ; ED10
     jne short MATCH_ED55                        ; ED15
     push strict byte 0x4                        ; ED17
-    call far HELPERS_076D                       ; ED19
+    call far RandomNumber                       ; ED19
     dec ax                                      ; ED1E
     mov byte [g_D086], al                       ; ED1F
     push strict byte 0x4                        ; ED22
-    call far HELPERS_076D                       ; ED24
+    call far RandomNumber                       ; ED24
     dec ax                                      ; ED29
     mov byte [g_D087], al                       ; ED2A
     mov di, word [byte bp-0x2]                  ; ED2D
@@ -26249,8 +26249,8 @@ MATCH_ED5C:
     mov di, VisiblePage                         ; ED68
     push ds                                     ; ED6B
     push di                                     ; ED6C
-    call far HELPERS_052F                       ; ED6D
-    call far HELPERS_099B                       ; ED72
+    call far DrawScreen                         ; ED6D
+    call far ReadKey                            ; ED72
 MATCH_ED77:
     mov di, word [byte bp+0x6]                  ; ED77
     cmp byte [word di+g_A26A], 0x0              ; ED7A

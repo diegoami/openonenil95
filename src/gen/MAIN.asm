@@ -12,8 +12,8 @@ extern COMPET_0CBB
 extern COMPET_7B1F
 extern EMPTYU_0000
 extern SMALLU_0000
-extern HELPERS_0085
-extern HELPERS_12C0
+extern ShowHangOn
+extern InitHelpers
 extern Crt_Init
 extern Studio_Init
 extern System_Init
@@ -27,7 +27,7 @@ Program_Entry:
     call far System_Init                        ; 0000
     call far Studio_Init                        ; 0005
     call far Crt_Init                           ; 000A
-    call far HELPERS_12C0                       ; 000F
+    call far InitHelpers                        ; 000F
     call far SMALLU_0000                        ; 0014
     call far EMPTYU_0000                        ; 0019
     call far COMPET_7B1F                        ; 001E
@@ -37,7 +37,7 @@ Program_Entry:
     call far COMPET_0CBB                        ; 002B
     or al, al                                   ; 0030
     jne short MAIN_0043                         ; 0032
-    call far HELPERS_0085                       ; 0034
+    call far ShowHangOn                         ; 0034
     call far SEASON_3CDA                        ; 0039
     call far CAREER_0B57                        ; 003E
 MAIN_0043:

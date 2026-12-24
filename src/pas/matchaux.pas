@@ -15,10 +15,9 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars;
+  GameData, GameVars, StudioLib, Helpers;
 
 type
-  PScreenPage = ^TScreenPage;
   PWord = ^Word;
   PByte = ^Byte;
 
@@ -61,31 +60,7 @@ implementation
 const
   Unplayed = $FF;
 
-{ ---- The original's other units ---- }
-
-procedure GetIntVec(Number: Byte; var Vector: Pointer); external name 'DOSUNIT_007C';
-procedure SetIntVec(Number: Byte; Vector: Pointer); external name 'DOSUNIT_0094';
-
-function KeyPressed: Boolean; external name 'STUDIO_0C58';
-function BitSet(Bit, Value: Word): Boolean; external name 'STUDIO_0259';
-{ Count attribute bytes of consecutive cells. }
-procedure FillColour(Cells: Pointer; Colour: Byte; Count: Word); external name 'STUDIO_034B';
-function OneIn(N: Word): Boolean; external name 'Studio_OneIn';
-
-function Random(N: Word): Word; external name 'HELPERS_076D';
-procedure SetBit(Bit: Word; var Value: Byte); external name 'HELPERS_00D5';
-procedure ClearBit(Bit: Word; var Value: Byte); external name 'HELPERS_00F8';
-procedure SpeakerOff; external name 'HELPERS_022E';
-procedure SpeakerOn; external name 'HELPERS_0240';
-procedure DrawScreen(const Screen; var Page: PScreenPage); external name 'HELPERS_052F';
-{ Right: the text ends in Column. Without a colour TextColour is used, with one it is set. }
-procedure DrawRight(const S: string; Row, Column: Byte; var Page: PScreenPage); external name 'HELPERS_0283';
-procedure DrawRightIn(Colour: Byte; const S: string; Row, Column: Byte; var Page: PScreenPage);
-  external name 'HELPERS_030C';
-procedure Draw(const S: string; Row, Column: Byte; var Page: PScreenPage); external name 'HELPERS_039D';
-procedure DrawIn(Colour: Byte; const S: string; Row, Column: Byte; var Page: PScreenPage);
-  external name 'HELPERS_041B';
-procedure ReadKey; external name 'HELPERS_099B';
+{ ---- The original's other game units ---- }
 
 function IsManaged(Club: Word): Boolean; external name 'COMPET_0DDA';
 procedure DrawResult(Score, Row: Byte; Column: Word); external name 'COMPET_14A2';
@@ -100,7 +75,6 @@ procedure PickTeam(var Club: TClub; Number: Word); external name 'COMPET_76B8';
 
 { ---- src/asm/tp_glue.asm: string results and Real expressions of the original's run-time ---- }
 
-procedure NumberText(var S: string; Value: LongInt); external name 'NumberText';
 procedure Surname(var S: string; Player: Word); external name 'Surname';
 procedure PercentText(var S: string; Part, Whole: LongInt); external name 'PercentText';
 { Round(Exp(Ln(2) * ((15 - Octave) + (11 - Note) / 12))) in 6-byte Reals. }
@@ -283,7 +257,7 @@ begin
   NumberText(S, HalfTimeGoals[1]);
   DrawRightIn(7, S, 6, 14, WorkPage);
   NumberText(S, HalfTimeGoals[0]);
-  Draw(S, 6, 16, WorkPage);
+  DrawText(S, 6, 16, WorkPage);
 end;
 
 { 039A }
@@ -337,10 +311,10 @@ begin
     if ManOfTheMatch <> 0 then
     begin
       DrawScreen(Screen_1B30, WorkPage);
-      DrawIn(Byte(NameColour(ManOfTheMatch, Players^[ManOfTheMatch].Position)),
+      DrawTextIn(Byte(NameColour(ManOfTheMatch, Players^[ManOfTheMatch].Position)),
         Char(PlayerInitials^[ManOfTheMatch]), 22, 43, WorkPage);
       Surname(Name, ManOfTheMatch);
-      Draw(Name, 22, 45, WorkPage);
+      DrawText(Name, 22, 45, WorkPage);
     end;
     for Side := 0 to 1 do
       for Line := 0 to 8 do
@@ -353,7 +327,7 @@ begin
   end;
   for Side := 0 to 1 do
   begin
-    DrawIn(SideColours[Side], ClubNames^[MatchClubs[Side]], 7, g_0D60[Side], WorkPage);
+    DrawTextIn(SideColours[Side], ClubNames^[MatchClubs[Side]], 7, g_0D60[Side], WorkPage);
     for Row := 1 to 11 do
     begin
       Scorer := @MatchScorers[Side, Row];
@@ -361,16 +335,16 @@ begin
       begin
         Surname(Name, Scorer^.Player);
         S := Char(PlayerInitials^[Scorer^.Player]) + ' ' + Name;
-        DrawIn(PositionColours[Players^[Scorer^.Player].Position], S, Row + 11, g_0D62[Side], WorkPage);
+        DrawTextIn(PositionColours[Players^[Scorer^.Player].Position], S, Row + 11, g_0D62[Side], WorkPage);
         TextColour := 4;
         if Scorer^.Minute <= 128 then
           NumberText(S, Scorer^.Minute)
         else
         begin
           if SquadSlot(Scorer^.Player, Clubs^[MatchClubs[Side]]) <> 0 then
-            Draw('P', Row + 11, g_0D62[Side] + 14, WorkPage)
+            DrawText('P', Row + 11, g_0D62[Side] + 14, WorkPage)
           else
-            Draw('og', Row + 11, g_0D62[Side] + 13, WorkPage);
+            DrawText('og', Row + 11, g_0D62[Side] + 13, WorkPage);
           NumberText(S, Scorer^.Minute - 128);
         end;
         DrawRight(S, Row + 11, g_0D62[Side] + 18, WorkPage);
@@ -577,20 +551,20 @@ begin
   Pull := FormPull(Player);
   if Direction > 0 then
   begin
-    First := Random(2);
-    Second := Random(Word(Size + 2));
+    First := RandomNumber(2);
+    Second := RandomNumber(Word(Size + 2));
     R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Second - First + Pull));
   end
   else if Direction < 0 then
   begin
-    First := Random(2);
-    Second := Random(Word(Size + 2));
+    First := RandomNumber(2);
+    Second := RandomNumber(Word(Size + 2));
     R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 - Second + First + Pull));
   end
   else
   begin
-    First := Random(Word(Size + 2));
-    Second := Random(Word(Size + 2));
+    First := RandomNumber(Word(Size + 2));
+    Second := RandomNumber(Word(Size + 2));
     R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Second - First + Pull));
   end;
 end;
@@ -738,7 +712,7 @@ end;
 procedure Injure(Player: Word); [public, alias: 'Injure'];
 begin
   PlayerRecords^[Player].Unknown08 := 0;
-  PlayerRecords^[Player].Unknown0E := ShortInt(Random(Word(20 - InjuryRelief(Player))));
+  PlayerRecords^[Player].Unknown0E := ShortInt(RandomNumber(Word(20 - InjuryRelief(Player))));
 end;
 
 { 13F9 }
@@ -748,10 +722,10 @@ var
   R: ^TPlayerRecord;
 begin
   R := @PlayerRecords^[Player];
-  Gain := Random(2);
-  Loss := Random(8);
+  Gain := RandomNumber(2);
+  Loss := RandomNumber(8);
   R^.Unknown07 := LimitFitness(Player, ShortInt(R^.Unknown07 + Gain - Loss));
-  R^.Unknown0E := ShortInt(R^.Unknown0E - Random(PhysioStep(Player) + 1));
+  R^.Unknown0E := ShortInt(R^.Unknown0E - RandomNumber(PhysioStep(Player) + 1));
   if R^.Unknown0E < 0 then
     R^.Unknown0E := 0;
   Recover := R^.Unknown0E = 0;
@@ -767,14 +741,14 @@ begin
   if R^.Unknown08 > 0 then
     if Active then
     begin
-      Loss := Random(2);
-      Gain := Random(8);
+      Loss := RandomNumber(2);
+      Gain := RandomNumber(8);
       R^.Unknown07 := LimitFitness(Player, ShortInt(R^.Unknown07 + Gain - Loss));
     end
     else
     begin
-      Loss := Random(3);
-      Gain := Random(2);
+      Loss := RandomNumber(3);
+      Gain := RandomNumber(2);
       R^.Unknown07 := LimitFitness(Player, ShortInt(R^.Unknown07 + Gain - Loss));
       if R^.Unknown07 < 25 then
         Inc(R^.Unknown07);
@@ -856,8 +830,8 @@ begin
         R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 - 1))
       else
       begin
-        Loss := Random(g_0D74[Ord(Young)]);
-        Gain := Random(2);
+        Loss := RandomNumber(g_0D74[Ord(Young)]);
+        Gain := RandomNumber(2);
         R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Gain - Loss));
       end;
       if Young then
@@ -916,15 +890,15 @@ begin
         if Slot > 11 then
         begin
           ClearBit(3, R^.Unknown0B);
-          Loss := Random(2);
-          Gain := Random(2);
+          Loss := RandomNumber(2);
+          Gain := RandomNumber(2);
           R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Gain - Loss));
         end;
       end
       else
       begin
-        Loss := Random(4);
-        Gain := Random(2);
+        Loss := RandomNumber(4);
+        Gain := RandomNumber(2);
         R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Gain - Loss));
         StepFitness(Player, False);
         if Managed then
@@ -943,16 +917,16 @@ begin
   begin
     Inc(R^.CareerGoals, Conceded);
     Inc(R^.SeasonGoals, Byte(Conceded));
-    R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Integer(Random(Conceded))));
+    R^.Unknown06 := Clamp1To32(ShortInt(R^.Unknown06 + Integer(RandomNumber(Conceded))));
   end;
   while Scored > 0 do
   begin
-    Player := C^.Squad[Random(10) + 1];
+    Player := C^.Squad[RandomNumber(10) + 1];
     P := @Players^[Player];
     if P^.OwnPosition <> 0 then
     begin
-      Chance := Integer(Random(g_0D76[P^.Position]));
-      if Integer(Random(P^.Unknown04)) > Chance then
+      Chance := Integer(RandomNumber(g_0D76[P^.Position]));
+      if Integer(RandomNumber(P^.Unknown04)) > Chance then
       begin
         R := @PlayerRecords^[Player];
         Inc(R^.SeasonGoals);

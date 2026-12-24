@@ -5,8 +5,8 @@
   "macro": 4461,
   "code_segment_db_bytes": 3488,
   "data_untyped_bytes": 249,
-  "data_extent_inferred_bytes": 2069,
-  "data_typed_bytes": 10477,
+  "data_extent_inferred_bytes": 2037,
+  "data_typed_bytes": 10509,
   "data_padding_bytes": 107,
   "data_screen_bytes": 29386,
   "recovered_asm_bytes": 266

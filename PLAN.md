@@ -45,8 +45,9 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 
 - [x] First routines compiled from Pascal, linked at another address and equal to the original in register, memory and side-effect comparisons, with a failing control.
 - [x] The first whole unit, `MATCHAUX` (7,120 bytes, 51 routines), in Pascal, its generated source removed from the mixed build ([docs/r3-matchaux.md](docs/r3-matchaux.md)).
-- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration. *True of all 55 so far; the unit and its cases are still named in the tool. Every original instruction must run, and `make mutate` tests the cases.*
-- [ ] The next unit: `HELPERS` (4,864 bytes) or `CAREER` (7,824).
+- [x] The second, `HELPERS` (4,864 bytes, 49 routines), called by every other game unit ([docs/r3-helpers.md](docs/r3-helpers.md)).
+- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration. *True of all 104 so far; the units and their cases are still named in the tool. Every original instruction that can run must run, and `make mutate` tests the cases.*
+- [ ] The next unit: `CAREER` (7,824 bytes).
 - [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
 
 ## R4 Match, player and management routines

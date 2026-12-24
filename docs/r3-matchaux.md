@@ -9,13 +9,13 @@ player's week after a match: games, goals, recovery, fitness and form.
 
 ## How it is built
 
-- The original's variables are declared in the generated `src/gen/gamevars.pas`, its other units by label in `matchaux.pas`.
+- The original's variables are declared in the generated `src/gen/gamevars.pas`, its other units by label in `matchaux.pas` and `studiolib.pas`.
 - **Every procedure uses the `pascal` convention.** Under Free Pascal's default a caller expects SI and DI to survive, and Turbo
   Pascal's code does not keep them.
 - `src/asm/tp_glue.asm` wraps what Free Pascal cannot express: functions returning strings, which leave the result's address on
   the stack, and one expression in Borland's 6-byte Real. That expression is hand-written assembly, not Pascal.
 - Free Pascal's string constants belong to DGROUP. The linker puts them behind the original's variables, so DS stays right. 1,152 bytes
-  are free there, 20 are used. The file grows because the uninitialised data before them is now stored.
+  are free there, this unit uses 20. The file grows because the uninitialised data before them is now stored.
 - Free Pascal 3.2.2 fails with internal error 200309041 when a far array's index is read through another far pointer in some larger
   expressions. An index in a local variable avoids it.
 - The compiled unit has 8,777 bytes. None of its routines matches the original's bytes.

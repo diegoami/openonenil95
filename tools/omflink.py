@@ -31,6 +31,11 @@ class Segment:
         self.data, self.filled, self.fixups, self.base, self.frame = bytearray(size), 0, [], None, None
 
 
+def type_link(source, ref):
+    """A reference from one of Free Pascal's data segments to a type record, by name."""
+    return source.name in GROUPED and isinstance(ref, tuple) and ref[1].startswith(("RTTI_", "INIT_"))
+
+
 class Reader:
     def __init__(self, raw):
         self.raw, self.at = raw, 0
@@ -174,10 +179,15 @@ def link(paths, layout, replaced=()):
             symbols[name] = (seg, off)
     dropped = []
     # Free Pascal writes type information nothing refers to: keep a grouped segment only when code uses it.
+    # Jump tables share that segment, and type records name each other across units. Such a link alone does
+    # not keep the other unit's records: it is left empty. A reference from code still counts.
     idle = [s for s in segments if s.name in GROUPED]
     todo = [s for s in segments if s not in idle]
     while todo:
-        for f in todo.pop().fixups:
+        source = todo.pop()
+        for f in source.fixups:
+            if type_link(source, f[3]):
+                continue
             target = f[3] if isinstance(f[3], Segment) else symbols.get(f[3], (None,))[0]
             if target in idle:
                 idle.remove(target)
@@ -219,6 +229,7 @@ def link(paths, layout, replaced=()):
             raise LinkError(f"Unresolved symbol {ref[1]}")
         return symbols[ref]
 
+    empty = 0
     for s in segments:
         image[s.base:s.base + len(s.data)] = s.data
         if s.filled:
@@ -227,6 +238,9 @@ def link(paths, layout, replaced=()):
         for off, location, relative, ref, disp in s.fixups:
             if isinstance(disp, LinkError):
                 raise disp
+            if type_link(s, ref) and symbols.get(ref, (None,))[0] not in segments:
+                empty += 1
+                continue
             seg, value = find(ref)
             if seg.base is None:
                 raise LinkError(f"Fixup into discarded segment {seg.name}")
@@ -261,6 +275,8 @@ def link(paths, layout, replaced=()):
     listing = [f"{s.frame // 16:04X} {len(s.data):05X} {s.filled:05X} {s.name} {Path(s.module).name}" for s in segments]
     listing += [f"{seg.frame // 16:04X}:{off + seg.base - seg.frame:04X} {name}" for (scope, name), (seg, off) in
                 sorted(symbols.items(), key=lambda i: ((i[1][0].base or 0) + i[1][1], i[0][1])) if seg.base is not None and scope is None]
+    if empty:
+        dropped.append(f"{empty} links between type records left empty")
     return exe, listing + dropped
 
 

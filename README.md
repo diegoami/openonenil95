@@ -15,13 +15,13 @@ builds from this repository's source alone. No gameplay changes, no modernisatio
 | How | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
 | Source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen` |
 | Data | the whole data segment is declared and typed: screens and texts are readable, 249 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
-| High-level source | 55 routines in Pascal, 4.5 % of the code bytes, among them the first whole unit. Compiled into a mixed build that plays a match week and writes the same save as the original; none matches the original byte for byte |
+| High-level source | 104 routines in Pascal, 7.5 % of the code bytes, among them two whole units. Compiled into a mixed build that starts a new game, plays a match week and writes the same save as the original; none matches the original byte for byte |
 | Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
 Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
 Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain),
-[docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits), [docs/r2-data.md](docs/r2-data.md) (data and records)
-and [docs/r3-matchaux.md](docs/r3-matchaux.md) (the first unit in Pascal).
+[docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits), [docs/r2-data.md](docs/r2-data.md) (data and records),
+[docs/r3-matchaux.md](docs/r3-matchaux.md) and [docs/r3-helpers.md](docs/r3-helpers.md) (the units in Pascal).
 
 ## Build
 
@@ -51,8 +51,8 @@ sudo apt install fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-so
     dosbox xvfb xdotool imagemagick
 make bootstrap-pascal build-mixed
 make differential     # original machine code against compiled Pascal, under Unicorn
-make mutate           # would the comparison notice a mistake? about ten minutes
-make run-compare      # one match week in DOSBox: original, rebuilt, mixed
+make mutate           # would the comparison notice a mistake? about half an hour
+make run-compare      # a match week and a new game in DOSBox: original, rebuilt, mixed
 ```
 
 `make progress` measures the figures above again; `make check-private` refuses tracked game bytes.

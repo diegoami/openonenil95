@@ -415,13 +415,13 @@ global g_A262
 global g_A26A
 global g_A2A6
 global g_A2A7
-global g_A2CA
+global YesNoKeys
 global g_A2EA
 global SoundOff
 global Screen_A2EE
 global g_A32E
 global g_A330
-global g_A332
+global InsertMode
 global g_A334
 global g_A335
 global g_A336
@@ -640,9 +640,8 @@ global g_DE17
 global g_DE18
 global g_DE1A
 global g_DE1C
-global g_DE1E
-global g_DE22
-global g_DE24
+global DisplayPage
+global SparePage
 global BiosTicks
 global g_DE30
 global g_DE82
@@ -662,8 +661,8 @@ global g_DEFA
 global g_DEFC
 global g_DEFE
 global g_DF00
-global g_DF02
-global g_DF04
+global DiskError
+global FileHandle
 global g_DF08
 global g_DFDC
 global g_E080
@@ -3825,9 +3824,9 @@ raw_A2A8:  ; A2A8 raw[34]
     db 0x02,0x00,0xE0,0x1F,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00
-g_A2CA:  ; A2CA array[0..31] of byte
-    db 2, 0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 2, 0, 64, 0, 2
-    db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+YesNoKeys:  ; A2CA set
+    db 0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x40,0x00,0x02,0x00,0x40,0x00,0x02
+    db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 g_A2EA:  ; A2EA array[0..1] of byte
     db 120, 251
 SoundOff:  ; A2EC byte
@@ -3847,7 +3846,7 @@ g_A32E:  ; A32E array[0..1] of byte
     db 13, 10
 g_A330:  ; A330 array[0..1] of byte
     db 12, 0
-g_A332:  ; A332 byte
+InsertMode:  ; A332 byte
     db 1
 pad_A333:  ; A333 raw[1]
     db 0x00
@@ -4188,9 +4187,8 @@ g_DE18: resb 1  ; DE18 byte
 pad_DE19: resb 1  ; DE19 raw[1]
 g_DE1A: resb 2  ; DE1A word
 g_DE1C: resb 2  ; DE1C word
-g_DE1E: resb 4  ; DE1E pointer
-g_DE22: resb 2  ; DE22 word
-g_DE24: resb 2  ; DE24 word
+DisplayPage: resb 4  ; DE1E pointer
+SparePage: resb 4  ; DE22 pointer
 BiosTicks: resb 4  ; DE26 pointer
 raw_DE2A: resb 6  ; DE2A raw[6]
 g_DE30: resb 1  ; DE30 byte
@@ -4216,8 +4214,8 @@ g_DEFA: resb 2  ; DEFA word
 g_DEFC: resb 2  ; DEFC word
 g_DEFE: resb 2  ; DEFE word
 g_DF00: resb 2  ; DF00 word
-g_DF02: resb 2  ; DF02 word
-g_DF04: resb 2  ; DF04 word
+DiskError: resb 2  ; DF02 word
+FileHandle: resb 2  ; DF04 word
 raw_DF06: resb 2  ; DF06 raw[2]
 g_DF08: resb 212  ; DF08 array[0..211] of byte
 g_DFDC: resb 164  ; DFDC array[0..163] of byte

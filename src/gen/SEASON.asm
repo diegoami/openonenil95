@@ -74,21 +74,21 @@ extern COMPET_70A5
 extern COMPET_785F
 extern COMPET_78D2
 extern COMPET_7AA4
-extern HELPERS_0085
-extern HELPERS_0098
-extern HELPERS_0167
-extern HELPERS_0203
-extern HELPERS_0283
-extern HELPERS_039D
-extern HELPERS_041B
-extern HELPERS_052F
-extern HELPERS_06E5
-extern HELPERS_076D
-extern HELPERS_0795
-extern HELPERS_07C9
-extern HELPERS_099B
-extern HELPERS_0EC4
-extern HELPERS_0FD7
+extern ShowHangOn
+extern ReportIf
+extern ShowMoreMarks
+extern Highlight
+extern DrawRight
+extern DrawText
+extern DrawTextIn
+extern DrawScreen
+extern Confirm
+extern RandomNumber
+extern WaitForKey
+extern NumberString
+extern ReadKey
+extern StepByteRound
+extern ScrollList
 extern STUDIO_01C2
 extern STUDIO_0203
 extern STUDIO_0222
@@ -848,7 +848,7 @@ SEASON_0626:
     mov di, WorkPage                            ; 0634
     push ds                                     ; 0637
     push di                                     ; 0638
-    call far HELPERS_052F                       ; 0639
+    call far DrawScreen                         ; 0639
     push strict byte 0x7                        ; 063E
     imul di, word [byte bp+0x4], strict byte 0x9; 0640
     add di, strict word StaffScopeNames         ; 0644
@@ -859,7 +859,7 @@ SEASON_0626:
     mov di, WorkPage                            ; 064E
     push ds                                     ; 0651
     push di                                     ; 0652
-    call far HELPERS_041B                       ; 0653
+    call far DrawTextIn                         ; 0653
     cmp word [byte bp+0x6], strict byte 0x0     ; 0658
     jbe short SEASON_069E                       ; 065C
     mov ax, word [byte bp+0x6]                  ; 065E
@@ -1040,7 +1040,7 @@ SEASON_07CC:
     push es                                     ; 0830
     push di                                     ; 0831
     call far SYSTEM_0BD2                        ; 0832
-    call far HELPERS_06E5                       ; 0837
+    call far Confirm                            ; 0837
     mov byte [byte bp-0x2], al                  ; 083C
     jmp short SEASON_0868                       ; 083F
 SEASON_0841:
@@ -1070,7 +1070,7 @@ SEASON_0868:
     mov di, WorkPage                            ; 0873
     push ds                                     ; 0876
     push di                                     ; 0877
-    call far HELPERS_052F                       ; 0878
+    call far DrawScreen                         ; 0878
     jmp short SEASON_089E                       ; 087D
 SEASON_087F:
     mov di, word [byte bp+0x4]                  ; 087F
@@ -1370,7 +1370,7 @@ SEASON_0BB0:
     mov di, WorkPage                            ; 0BDD
     push ds                                     ; 0BE0
     push di                                     ; 0BE1
-    call far HELPERS_052F                       ; 0BE2
+    call far DrawScreen                         ; 0BE2
     mov byte [byte bp-0x9], 0x0                 ; 0BE7
 SEASON_0BEB:
     cmp byte [byte bp-0x9], 0x0                 ; 0BEB
@@ -1383,14 +1383,14 @@ SEASON_0BF4:
     mov di, WorkPage                            ; 0BF9
     push ds                                     ; 0BFC
     push di                                     ; 0BFD
-    call far HELPERS_052F                       ; 0BFE
+    call far DrawScreen                         ; 0BFE
     mov di, Screen_1746                         ; 0C03
     push ds                                     ; 0C06
     push di                                     ; 0C07
     mov di, WorkPage                            ; 0C08
     push ds                                     ; 0C0B
     push di                                     ; 0C0C
-    call far HELPERS_052F                       ; 0C0D
+    call far DrawScreen                         ; 0C0D
     mov word [TextColour], strict word 0x70     ; 0C12
     push word [byte bp-0x6]                     ; 0C18
     push word [byte bp-0x8]                     ; 0C1B
@@ -1405,7 +1405,7 @@ SEASON_0BF4:
     push di                                     ; 0C32
     push strict word 0xFA0                      ; 0C33
     call far SYSTEM_0A12                        ; 0C36
-    call far HELPERS_099B                       ; 0C3B
+    call far ReadKey                            ; 0C3B
     cmp byte [LastKey], 0x1                     ; 0C40
     jne short SEASON_0C4A                       ; 0C45
     jmp near SEASON_0CFE                        ; 0C47
@@ -1421,7 +1421,7 @@ SEASON_0C4A:
     mov di, WorkPage                            ; 0C5A
     push ds                                     ; 0C5D
     push di                                     ; 0C5E
-    call far HELPERS_052F                       ; 0C5F
+    call far DrawScreen                         ; 0C5F
     mov al, byte [LastKey]                      ; 0C64
     xor ah, ah                                  ; 0C67
     RR mov, di, ax                              ; 0C69
@@ -1509,7 +1509,7 @@ SEASON_0D49:
     mov di, SEASON_0D02                         ; 0D72
     push cs                                     ; 0D75
     push di                                     ; 0D76
-    call far HELPERS_0098                       ; 0D77
+    call far ReportIf                           ; 0D77
     or al, al                                   ; 0D7C
     jne short SEASON_0DAE                       ; 0D7E
     push word [byte bp+0x4]                     ; 0D80
@@ -1524,7 +1524,7 @@ SEASON_0D49:
     push cs                                     ; 0D98
     push di                                     ; 0D99
     call far SYSTEM_0BD2                        ; 0D9A
-    call far HELPERS_0098                       ; 0D9F
+    call far ReportIf                           ; 0D9F
     or al, al                                   ; 0DA4
     jne short SEASON_0DAE                       ; 0DA6
     push word [byte bp+0x4]                     ; 0DA8
@@ -1547,13 +1547,13 @@ SEASON_0DB2:
     push word [g_D686]                          ; 0DCE
     push strict byte 0x18                       ; 0DD2
     push strict byte 0x3C                       ; 0DD4
-    call far HELPERS_0167                       ; 0DD6
+    call far ShowMoreMarks                      ; 0DD6
     mov ax, word [byte bp+0xA]                  ; 0DDB
     add ax, strict word 0x3                     ; 0DDE
     push ax                                     ; 0DE1
     push strict byte 0x3B                       ; 0DE2
     push strict byte 0xE                        ; 0DE4
-    call far HELPERS_0203                       ; 0DE6
+    call far Highlight                          ; 0DE6
     cmp word [g_D686], strict byte 0x0          ; 0DEB
     jne short SEASON_0DFB                       ; 0DF0
     push strict byte 0x0                        ; 0DF2
@@ -1571,7 +1571,7 @@ SEASON_0E09:
     mov di, WorkPage                            ; 0E0E
     push ds                                     ; 0E11
     push di                                     ; 0E12
-    call far HELPERS_052F                       ; 0E13
+    call far DrawScreen                         ; 0E13
     cmp word [byte bp+0x8], strict byte 0x2     ; 0E18
     jne short SEASON_0E3C                       ; 0E1C
     mov di, Screen_2B5A                         ; 0E1E
@@ -1580,14 +1580,14 @@ SEASON_0E09:
     mov di, WorkPage                            ; 0E23
     push ds                                     ; 0E26
     push di                                     ; 0E27
-    call far HELPERS_052F                       ; 0E28
+    call far DrawScreen                         ; 0E28
     mov di, Screen_2B64                         ; 0E2D
     push ds                                     ; 0E30
     push di                                     ; 0E31
     mov di, WorkPage                            ; 0E32
     push ds                                     ; 0E35
     push di                                     ; 0E36
-    call far HELPERS_052F                       ; 0E37
+    call far DrawScreen                         ; 0E37
 SEASON_0E3C:
     les di, [WorkPage]                          ; 0E3C
     push es                                     ; 0E40
@@ -1597,7 +1597,7 @@ SEASON_0E3C:
     push di                                     ; 0E47
     push strict word 0xFA0                      ; 0E48
     call far SYSTEM_0A12                        ; 0E4B
-    call far HELPERS_099B                       ; 0E50
+    call far ReadKey                            ; 0E50
     cmp byte [LastKey], 0x1                     ; 0E55
     mov al, 0x0                                 ; 0E5A
     jne short SEASON_0E5F                       ; 0E5C
@@ -1623,7 +1623,7 @@ SEASON_0E7D:
     mov di, word [byte bp+0x4]                  ; 0E80
     mov word [ss:byte di-0x2], strict word 0x1  ; 0E83
     mov byte [ss:byte di-0x5], 0x1              ; 0E89
-    call far HELPERS_0085                       ; 0E8E
+    call far ShowHangOn                         ; 0E8E
     mov di, word [byte bp+0x4]                  ; 0E93
     mov al, byte [ss:byte di-0x6]               ; 0E96
     xor ah, ah                                  ; 0E9A
@@ -1732,7 +1732,7 @@ SEASON_0F78:
     push di                                     ; 0F81
     push strict byte 0x14                       ; 0F82
     push word [g_D686]                          ; 0F84
-    call far HELPERS_0FD7                       ; 0F88
+    call far ScrollList                         ; 0F88
 SEASON_0F8D:
     cmp byte [byte bp-0x7], 0x0                 ; 0F8D
     jne short SEASON_0F96                       ; 0F91
@@ -2324,7 +2324,7 @@ SEASON_15BA:
     mov di, SEASON_1524                         ; 15BB
     push cs                                     ; 15BE
     push di                                     ; 15BF
-    call far HELPERS_0098                       ; 15C0
+    call far ReportIf                           ; 15C0
     or al, al                                   ; 15C5
     je short SEASON_15CC                        ; 15C7
 SEASON_15C9:
@@ -2353,7 +2353,7 @@ SEASON_15EB:
     mov di, WorkPage                            ; 1604
     push ds                                     ; 1607
     push di                                     ; 1608
-    call far HELPERS_052F                       ; 1609
+    call far DrawScreen                         ; 1609
 SEASON_160E:
     mov di, Screen_3EBC                         ; 160E
     push ds                                     ; 1611
@@ -2361,7 +2361,7 @@ SEASON_160E:
     mov di, WorkPage                            ; 1613
     push ds                                     ; 1616
     push di                                     ; 1617
-    call far HELPERS_052F                       ; 1618
+    call far DrawScreen                         ; 1618
     xor ax, ax                                  ; 161D
     mov word [byte bp-0x2], ax                  ; 161F
     jmp short SEASON_1627                       ; 1622
@@ -2390,7 +2390,7 @@ SEASON_1627:
     mov di, WorkPage                            ; 1656
     push ds                                     ; 1659
     push di                                     ; 165A
-    call far HELPERS_041B                       ; 165B
+    call far DrawTextIn                         ; 165B
     cmp word [byte bp-0x2], strict byte 0xD     ; 1660
     jne short SEASON_1624                       ; 1664
     mov word [byte bp-0x2], strict word 0x1     ; 1666
@@ -2427,7 +2427,7 @@ SEASON_1670:
     mov di, WorkPage                            ; 16B2
     push ds                                     ; 16B5
     push di                                     ; 16B6
-    call far HELPERS_041B                       ; 16B7
+    call far DrawTextIn                         ; 16B7
     cmp word [byte bp-0x2], strict byte 0x8     ; 16BC
     jne short SEASON_166D                       ; 16C0
     xor ax, ax                                  ; 16C2
@@ -2465,7 +2465,7 @@ SEASON_16CC:
     mov di, WorkPage                            ; 170E
     push ds                                     ; 1711
     push di                                     ; 1712
-    call far HELPERS_041B                       ; 1713
+    call far DrawTextIn                         ; 1713
     cmp word [byte bp-0x2], strict byte 0xD     ; 1718
     jne short SEASON_16C9                       ; 171C
     mov word [byte bp-0x2], strict word 0x1     ; 171E
@@ -2500,7 +2500,7 @@ SEASON_1728:
     mov di, WorkPage                            ; 1765
     push ds                                     ; 1768
     push di                                     ; 1769
-    call far HELPERS_041B                       ; 176A
+    call far DrawTextIn                         ; 176A
     cmp word [byte bp-0x2], strict byte 0x8     ; 176F
     jne short SEASON_1725                       ; 1773
     mov word [byte bp-0x2], strict word 0x1     ; 1775
@@ -2537,7 +2537,7 @@ SEASON_177F:
     mov di, WorkPage                            ; 17C1
     push ds                                     ; 17C4
     push di                                     ; 17C5
-    call far HELPERS_041B                       ; 17C6
+    call far DrawTextIn                         ; 17C6
     cmp word [byte bp-0x2], strict byte 0x6     ; 17CB
     jne short SEASON_177C                       ; 17CF
     mov al, byte [g_01E3]                       ; 17D1
@@ -2558,7 +2558,7 @@ SEASON_177F:
     mov al, byte [word di+g_01BE-1]             ; 17F4
     xor ah, ah                                  ; 17F8
     push ax                                     ; 17FA
-    call far HELPERS_0203                       ; 17FB
+    call far Highlight                          ; 17FB
     les di, [WorkPage]                          ; 1800
     push es                                     ; 1804
     push di                                     ; 1805
@@ -2567,7 +2567,7 @@ SEASON_177F:
     push di                                     ; 180B
     push strict word 0xFA0                      ; 180C
     call far SYSTEM_0A12                        ; 180F
-    call far HELPERS_099B                       ; 1814
+    call far ReadKey                            ; 1814
     cmp byte [LastKey], 0x7                     ; 1819
     jne short SEASON_1830                       ; 181E
     mov al, byte [g_01E3]                       ; 1820
@@ -2597,7 +2597,7 @@ SEASON_1853:
     push ds                                     ; 1856
     push di                                     ; 1857
     push strict byte 0x25                       ; 1858
-    call far HELPERS_0EC4                       ; 185A
+    call far StepByteRound                      ; 185A
 SEASON_185F:
     cmp byte [LastKey], 0x2                     ; 185F
     jne short SEASON_18DD                       ; 1864
@@ -2672,7 +2672,7 @@ SEASON_18F8:
     mov di, SEASON_153B                         ; 18F9
     push cs                                     ; 18FC
     push di                                     ; 18FD
-    call far HELPERS_0098                       ; 18FE
+    call far ReportIf                           ; 18FE
     or al, al                                   ; 1903
     je short SEASON_190A                        ; 1905
     jmp near SEASON_1989                        ; 1907
@@ -2696,7 +2696,7 @@ SEASON_190A:
     push di                                     ; 192D
     push strict byte 0x14                       ; 192E
     push word [g_D686]                          ; 1930
-    call far HELPERS_0FD7                       ; 1934
+    call far ScrollList                         ; 1934
     jmp short SEASON_1983                       ; 1939
 SEASON_193B:
     cmp word [g_D686], strict byte 0x0          ; 193B
@@ -2951,7 +2951,7 @@ SEASON_1B68:
     xor dx, dx                                  ; 1B97
     push dx                                     ; 1B99
     push ax                                     ; 1B9A
-    call far HELPERS_07C9                       ; 1B9B
+    call far NumberString                       ; 1B9B
     mov ax, word [byte bp-0x2]                  ; 1BA0
     add ax, strict word 0x5                     ; 1BA3
     push ax                                     ; 1BA6
@@ -2959,7 +2959,7 @@ SEASON_1B68:
     mov di, WorkPage                            ; 1BA9
     push ds                                     ; 1BAC
     push di                                     ; 1BAD
-    call far HELPERS_0283                       ; 1BAE
+    call far DrawRight                          ; 1BAE
 SEASON_1BB3:
     cmp word [byte bp-0x2], strict byte 0x8     ; 1BB3
     jne short SEASON_1B65                       ; 1BB7
@@ -3014,7 +3014,7 @@ SEASON_1BD0:
     xor dx, dx                                  ; 1C32
     push dx                                     ; 1C34
     push ax                                     ; 1C35
-    call far HELPERS_07C9                       ; 1C36
+    call far NumberString                       ; 1C36
     mov ax, word [byte bp-0x2]                  ; 1C3B
     add ax, strict word 0x10                    ; 1C3E
     push ax                                     ; 1C41
@@ -3022,7 +3022,7 @@ SEASON_1BD0:
     mov di, WorkPage                            ; 1C44
     push ds                                     ; 1C47
     push di                                     ; 1C48
-    call far HELPERS_0283                       ; 1C49
+    call far DrawRight                          ; 1C49
 SEASON_1C4E:
     cmp word [byte bp-0x2], strict byte 0x4     ; 1C4E
     je short SEASON_1C57                        ; 1C52
@@ -3076,7 +3076,7 @@ SEASON_1C69:
     mov di, WorkPage                            ; 1CC6
     push ds                                     ; 1CC9
     push di                                     ; 1CCA
-    call far HELPERS_041B                       ; 1CCB
+    call far DrawTextIn                         ; 1CCB
     lea di, [word bp+0xFEFC]                    ; 1CD0
     push ss                                     ; 1CD4
     push di                                     ; 1CD5
@@ -3089,7 +3089,7 @@ SEASON_1C69:
     mov di, WorkPage                            ; 1CE7
     push ds                                     ; 1CEA
     push di                                     ; 1CEB
-    call far HELPERS_039D                       ; 1CEC
+    call far DrawText                           ; 1CEC
     lea di, [word bp+0xFEFC]                    ; 1CF1
     push ss                                     ; 1CF5
     push di                                     ; 1CF6
@@ -3101,7 +3101,7 @@ SEASON_1C69:
     xor dx, dx                                  ; 1D07
     push dx                                     ; 1D09
     push ax                                     ; 1D0A
-    call far HELPERS_07C9                       ; 1D0B
+    call far NumberString                       ; 1D0B
     mov ax, word [byte bp-0x2]                  ; 1D10
     add ax, strict word 0x3                     ; 1D13
     push ax                                     ; 1D16
@@ -3109,7 +3109,7 @@ SEASON_1C69:
     mov di, WorkPage                            ; 1D19
     push ds                                     ; 1D1C
     push di                                     ; 1D1D
-    call far HELPERS_0283                       ; 1D1E
+    call far DrawRight                          ; 1D1E
     mov ax, word [byte bp-0x4]                  ; 1D23
     shl ax, 0x3                                 ; 1D26
     les di, [Players]                           ; 1D29
@@ -3145,12 +3145,12 @@ SEASON_1D91:
     mov di, SEASON_1D50                         ; 1D92
     push cs                                     ; 1D95
     push di                                     ; 1D96
-    call far HELPERS_0098                       ; 1D97
+    call far ReportIf                           ; 1D97
     or al, al                                   ; 1D9C
     je short SEASON_1DA3                        ; 1D9E
     jmp near SEASON_1EA8                        ; 1DA0
 SEASON_1DA3:
-    call far HELPERS_0085                       ; 1DA3
+    call far ShowHangOn                         ; 1DA3
     mov word [byte bp-0x4], strict word 0x1     ; 1DA8
     mov byte [byte bp-0x1], 0x1                 ; 1DAD
     jmp short SEASON_1DB6                       ; 1DB1
@@ -3190,14 +3190,14 @@ SEASON_1E00:
     mov di, WorkPage                            ; 1E05
     push ds                                     ; 1E08
     push di                                     ; 1E09
-    call far HELPERS_052F                       ; 1E0A
+    call far DrawScreen                         ; 1E0A
     mov di, Screen_6322                         ; 1E0F
     push ds                                     ; 1E12
     push di                                     ; 1E13
     mov di, WorkPage                            ; 1E14
     push ds                                     ; 1E17
     push di                                     ; 1E18
-    call far HELPERS_052F                       ; 1E19
+    call far DrawScreen                         ; 1E19
     mov al, byte [byte bp-0x1]                  ; 1E1E
     xor ah, ah                                  ; 1E21
     dec ax                                      ; 1E23
@@ -3219,7 +3219,7 @@ SEASON_1E00:
     mov di, WorkPage                            ; 1E42
     push ds                                     ; 1E45
     push di                                     ; 1E46
-    call far HELPERS_041B                       ; 1E47
+    call far DrawTextIn                         ; 1E47
     mov al, byte [byte bp-0x1]                  ; 1E4C
     xor ah, ah                                  ; 1E4F
     dec ax                                      ; 1E51
@@ -3236,7 +3236,7 @@ SEASON_1E00:
     push di                                     ; 1E66
     push strict word 0xFA0                      ; 1E67
     call far SYSTEM_0A12                        ; 1E6A
-    call far HELPERS_099B                       ; 1E6F
+    call far ReadKey                            ; 1E6F
     cmp byte [LastKey], 0x2                     ; 1E74
     jne short SEASON_1E82                       ; 1E79
     mov byte [LastKey], 0x6                     ; 1E7B
@@ -3253,7 +3253,7 @@ SEASON_1E92:
     push ss                                     ; 1E95
     push di                                     ; 1E96
     push strict byte 0x5                        ; 1E97
-    call far HELPERS_0EC4                       ; 1E99
+    call far StepByteRound                      ; 1E99
     cmp byte [LastKey], 0x1                     ; 1E9E
     je short SEASON_1EA8                        ; 1EA3
     jmp near SEASON_1E00                        ; 1EA5
@@ -3399,14 +3399,14 @@ SEASON_1FF6:
     mov di, WorkPage                            ; 1FFB
     push ds                                     ; 1FFE
     push di                                     ; 1FFF
-    call far HELPERS_052F                       ; 2000
+    call far DrawScreen                         ; 2000
     mov di, Screen_5A76                         ; 2005
     push ds                                     ; 2008
     push di                                     ; 2009
     mov di, WorkPage                            ; 200A
     push ds                                     ; 200D
     push di                                     ; 200E
-    call far HELPERS_052F                       ; 200F
+    call far DrawScreen                         ; 200F
     mov byte [byte bp-0x1], 0x0                 ; 2014
     jmp short SEASON_201D                       ; 2018
 SEASON_201A:
@@ -3445,7 +3445,7 @@ SEASON_2026:
     mov di, WorkPage                            ; 205C
     push ds                                     ; 205F
     push di                                     ; 2060
-    call far HELPERS_041B                       ; 2061
+    call far DrawTextIn                         ; 2061
     mov word [byte bp-0x4], strict word 0x1     ; 2066
     jmp short SEASON_2070                       ; 206B
 SEASON_206D:
@@ -3957,10 +3957,10 @@ SEASON_2524:
     push strict byte 0x0                        ; 2561
     push strict byte 0x1                        ; 2563
     push strict byte 0x20                       ; 2565
-    call far HELPERS_076D                       ; 2567
+    call far RandomNumber                       ; 2567
     push ax                                     ; 256C
     push strict byte 0x20                       ; 256D
-    call far HELPERS_076D                       ; 256F
+    call far RandomNumber                       ; 256F
     RR mov, bx, ax                              ; 2574
     les di, [byte bp-0xC]                       ; 2576
     mov al, byte [es:byte di+TClub.Unknown33]   ; 2579
@@ -4040,7 +4040,7 @@ SEASON_260B:
     xor ah, ah                                  ; 2625
     push ax                                     ; 2627
     push strict byte 0xF                        ; 2628
-    call far HELPERS_076D                       ; 262A
+    call far RandomNumber                       ; 262A
     RR mov, di, ax                              ; 262F
     mov al, byte [word di+g_0222-1]             ; 2631
     xor ah, ah                                  ; 2635
@@ -4059,7 +4059,7 @@ SEASON_264A:
     xor ah, ah                                  ; 2651
     push ax                                     ; 2653
     push strict byte 0xF                        ; 2654
-    call far HELPERS_076D                       ; 2656
+    call far RandomNumber                       ; 2656
     RR mov, di, ax                              ; 265B
     mov al, byte [word di+g_0222-1]             ; 265D
     xor ah, ah                                  ; 2661
@@ -4156,7 +4156,7 @@ SEASON_272F:
     xor ah, ah                                  ; 2736
     push ax                                     ; 2738
     push strict byte 0xF                        ; 2739
-    call far HELPERS_076D                       ; 273B
+    call far RandomNumber                       ; 273B
     RR mov, di, ax                              ; 2740
     mov al, byte [word di+g_0222-1]             ; 2742
     xor ah, ah                                  ; 2746
@@ -4187,7 +4187,7 @@ SEASON_277A:
     xor ah, ah                                  ; 2781
     push ax                                     ; 2783
     push strict byte 0xF                        ; 2784
-    call far HELPERS_076D                       ; 2786
+    call far RandomNumber                       ; 2786
     RR mov, di, ax                              ; 278B
     mov al, byte [word di+g_0222-1]             ; 278D
     xor ah, ah                                  ; 2791
@@ -4352,14 +4352,14 @@ SEASON_291E:
     mov di, WorkPage                            ; 2931
     push ds                                     ; 2934
     push di                                     ; 2935
-    call far HELPERS_052F                       ; 2936
+    call far DrawScreen                         ; 2936
     mov di, Screen_4EDA                         ; 293B
     push ds                                     ; 293E
     push di                                     ; 293F
     mov di, WorkPage                            ; 2940
     push ds                                     ; 2943
     push di                                     ; 2944
-    call far HELPERS_052F                       ; 2945
+    call far DrawScreen                         ; 2945
     les di, [WorkPage]                          ; 294A
     push es                                     ; 294E
     push di                                     ; 294F
@@ -4368,7 +4368,7 @@ SEASON_291E:
     push di                                     ; 2955
     push strict word 0xFA0                      ; 2956
     call far SYSTEM_0A12                        ; 2959
-    call far HELPERS_099B                       ; 295E
+    call far ReadKey                            ; 295E
     mov di, word [byte bp+0x4]                  ; 2963
     mov al, byte [word di+ManagerClubs-1]       ; 2966
     xor ah, ah                                  ; 296A
@@ -4394,7 +4394,7 @@ SEASON_291E:
     mov di, WorkPage                            ; 299C
     push ds                                     ; 299F
     push di                                     ; 29A0
-    call far HELPERS_041B                       ; 29A1
+    call far DrawTextIn                         ; 29A1
     imul ax, word [byte bp-0x2], strict byte 0x3E; 29A6
     les di, [Clubs]                             ; 29AA
     RR add, di, ax                              ; 29AE
@@ -4640,7 +4640,7 @@ SEASON_2C2D:
     mov al, byte [word bp+di+0xF51B]            ; 2C3F
     xor ah, ah                                  ; 2C43
     push ax                                     ; 2C45
-    call far HELPERS_076D                       ; 2C46
+    call far RandomNumber                       ; 2C46
     RR mov, di, ax                              ; 2C4B
     mov dl, byte [word bp+di+0xF59B]            ; 2C4D
     mov ax, word [word bp+0xF518]               ; 2C51
@@ -4671,7 +4671,7 @@ SEASON_2C74:
     mov al, byte [word bp+di+0xF51B]            ; 2C97
     xor ah, ah                                  ; 2C9B
     push ax                                     ; 2C9D
-    call far HELPERS_076D                       ; 2C9E
+    call far RandomNumber                       ; 2C9E
     RR mov, di, ax                              ; 2CA3
     shl di, 0x7                                 ; 2CA5
     pop ax                                      ; 2CA8
@@ -4847,7 +4847,7 @@ SEASON_2E68:
     mov word [byte bp-0x8], di                  ; 2E70
     mov word [byte bp-0x6], es                  ; 2E73
     push strict word 0xC7                       ; 2E76
-    call far HELPERS_076D                       ; 2E79
+    call far RandomNumber                       ; 2E79
     cwd                                         ; 2E7E
     RR mov, cx, ax                              ; 2E7F
     RR mov, bx, dx                              ; 2E81
@@ -4903,7 +4903,7 @@ SEASON_2EED:
 
 SEASON_2EFA:
     enter 0x6, 0                                ; 2EFA
-    call far HELPERS_0085                       ; 2EFE
+    call far ShowHangOn                         ; 2EFE
     xor ax, ax                                  ; 2F03
     mov word [g_D686], ax                       ; 2F05
     mov di, g_D4FC                              ; 2F08
@@ -5027,7 +5027,7 @@ SEASON_2FF3:
     mov di, WorkPage                            ; 303B
     push ds                                     ; 303E
     push di                                     ; 303F
-    call far HELPERS_0283                       ; 3040
+    call far DrawRight                          ; 3040
     push word [byte bp+0x6]                     ; 3045
     push strict byte 0x9                        ; 3048
     push strict byte 0x4B                       ; 304A
@@ -5043,7 +5043,7 @@ SEASON_2FF3:
     mov di, WorkPage                            ; 3063
     push ds                                     ; 3066
     push di                                     ; 3067
-    call far HELPERS_0283                       ; 3068
+    call far DrawRight                          ; 3068
     jmp short SEASON_3081                       ; 306D
 SEASON_306F:
     les di, [byte bp-0x4]                       ; 306F
@@ -5065,7 +5065,7 @@ SEASON_3081:
     mov di, WorkPage                            ; 3094
     push ds                                     ; 3097
     push di                                     ; 3098
-    call far HELPERS_0283                       ; 3099
+    call far DrawRight                          ; 3099
     jmp short SEASON_30B3                       ; 309E
 SEASON_30A0:
     les di, [byte bp-0x4]                       ; 30A0
@@ -5160,7 +5160,7 @@ SEASON_3197:
     push cs                                     ; 31B2
     push di                                     ; 31B3
     call far SYSTEM_0BD2                        ; 31B4
-    call far HELPERS_0098                       ; 31B9
+    call far ReportIf                           ; 31B9
     or al, al                                   ; 31BE
     jne short SEASON_31EC                       ; 31C0
     lea di, [word bp+0xFDFA]                    ; 31C2
@@ -5176,7 +5176,7 @@ SEASON_3197:
     push cs                                     ; 31DC
     push di                                     ; 31DD
     call far SYSTEM_0BD2                        ; 31DE
-    call far HELPERS_06E5                       ; 31E3
+    call far Confirm                            ; 31E3
     or al, al                                   ; 31E8
     jne short SEASON_31EF                       ; 31EA
 SEASON_31EC:
@@ -5288,7 +5288,7 @@ SEASON_32DE:
     push es                                     ; 3306
     push di                                     ; 3307
     call far SYSTEM_0BD2                        ; 3308
-    call far HELPERS_06E5                       ; 330D
+    call far Confirm                            ; 330D
     or al, al                                   ; 3312
     je short SEASON_332E                        ; 3314
     push word [byte bp+0x6]                     ; 3316
@@ -5344,7 +5344,7 @@ SEASON_3377:
     mov di, WorkPage                            ; 3380
     push ds                                     ; 3383
     push di                                     ; 3384
-    call far HELPERS_052F                       ; 3385
+    call far DrawScreen                         ; 3385
     mov word [byte bp-0x4], strict word 0x4     ; 338A
     mov ax, word [g_027C]                       ; 338F
     add ax, strict word 0x13                    ; 3392
@@ -5379,7 +5379,7 @@ SEASON_33A8:
     mov di, WorkPage                            ; 33D9
     push ds                                     ; 33DC
     push di                                     ; 33DD
-    call far HELPERS_041B                       ; 33DE
+    call far DrawTextIn                         ; 33DE
     mov di, word [byte bp-0x2]                  ; 33E3
     shl di, 0x1                                 ; 33E6
     imul ax, word [word di+g_D1DC-2], strict byte 0xB; 33E8
@@ -5393,7 +5393,7 @@ SEASON_33A8:
     mov di, WorkPage                            ; 33FB
     push ds                                     ; 33FE
     push di                                     ; 33FF
-    call far HELPERS_039D                       ; 3400
+    call far DrawText                           ; 3400
     inc word [byte bp-0x4]                      ; 3405
     mov ax, word [byte bp-0x2]                  ; 3408
     cmp ax, word [byte bp-0x6]                  ; 340B
@@ -5405,7 +5405,7 @@ SEASON_3410:
     push ax                                     ; 3418
     push strict byte 0xA                        ; 3419
     push strict byte 0xE                        ; 341B
-    call far HELPERS_0203                       ; 341D
+    call far Highlight                          ; 341D
     mov al, byte [g_027E]                       ; 3422
     xor ah, ah                                  ; 3425
     add ax, word [g_027C]                       ; 3427
@@ -5436,7 +5436,7 @@ SEASON_3410:
     mov di, WorkPage                            ; 346B
     push ds                                     ; 346E
     push di                                     ; 346F
-    call far HELPERS_041B                       ; 3470
+    call far DrawTextIn                         ; 3470
 SEASON_3475:
     mov di, word [byte bp+0x4]                  ; 3475
     mov di, word [ss:byte di-0x2]               ; 3478
@@ -5457,7 +5457,7 @@ SEASON_3475:
     mov di, WorkPage                            ; 34A0
     push ds                                     ; 34A3
     push di                                     ; 34A4
-    call far HELPERS_041B                       ; 34A5
+    call far DrawTextIn                         ; 34A5
     push strict byte 0x7                        ; 34AA
     mov di, word [byte bp+0x4]                  ; 34AC
     push di                                     ; 34AF
@@ -5472,7 +5472,7 @@ SEASON_3475:
     mov di, WorkPage                            ; 34C1
     push ds                                     ; 34C4
     push di                                     ; 34C5
-    call far HELPERS_041B                       ; 34C6
+    call far DrawTextIn                         ; 34C6
     mov di, word [byte bp+0x4]                  ; 34CB
     push di                                     ; 34CE
     call near SEASON_3352                       ; 34CF
@@ -5486,7 +5486,7 @@ SEASON_3475:
     mov di, WorkPage                            ; 34E0
     push ds                                     ; 34E3
     push di                                     ; 34E4
-    call far HELPERS_039D                       ; 34E5
+    call far DrawText                           ; 34E5
     push strict byte 0x70                       ; 34EA
     mov al, byte [g_027F]                       ; 34EC
     cbw                                         ; 34EF
@@ -5499,7 +5499,7 @@ SEASON_3475:
     mov di, WorkPage                            ; 34FD
     push ds                                     ; 3500
     push di                                     ; 3501
-    call far HELPERS_041B                       ; 3502
+    call far DrawTextIn                         ; 3502
     mov al, byte [g_027E]                       ; 3507
     xor ah, ah                                  ; 350A
     add ax, word [g_027C]                       ; 350C
@@ -5509,7 +5509,7 @@ SEASON_3475:
     push strict word 0xC8                       ; 3514
     push strict byte 0x18                       ; 3517
     push strict byte 0xB                        ; 3519
-    call far HELPERS_0167                       ; 351B
+    call far ShowMoreMarks                      ; 351B
     leave                                       ; 3520
     ret 0x2                                     ; 3521
 
@@ -5531,7 +5531,7 @@ SEASON_352C:
     mov di, WorkPage                            ; 3542
     push ds                                     ; 3545
     push di                                     ; 3546
-    call far HELPERS_052F                       ; 3547
+    call far DrawScreen                         ; 3547
     les di, [WorkPage]                          ; 354C
     push es                                     ; 3550
     push di                                     ; 3551
@@ -5540,7 +5540,7 @@ SEASON_352C:
     push di                                     ; 3557
     push strict word 0xFA0                      ; 3558
     call far SYSTEM_0A12                        ; 355B
-    call far HELPERS_099B                       ; 3560
+    call far ReadKey                            ; 3560
     cmp byte [LastKey], 0x1                     ; 3565
     mov al, 0x0                                 ; 356A
     jne short SEASON_356F                       ; 356C
@@ -5558,7 +5558,7 @@ SEASON_357D:
     push ds                                     ; 3585
     push di                                     ; 3586
     push strict byte 0x3                        ; 3587
-    call far HELPERS_0EC4                       ; 3589
+    call far StepByteRound                      ; 3589
     push bp                                     ; 358E
     call near SEASON_2EFA                       ; 358F
     jmp near SEASON_3617                        ; 3592
@@ -5575,7 +5575,7 @@ SEASON_35A1:
     push ds                                     ; 35A9
     push di                                     ; 35AA
     push strict byte 0x3                        ; 35AB
-    call far HELPERS_0EC4                       ; 35AD
+    call far StepByteRound                      ; 35AD
     push bp                                     ; 35B2
     call near SEASON_2EFA                       ; 35B3
     jmp short SEASON_3617                       ; 35B6
@@ -5619,7 +5619,7 @@ SEASON_3603:
     push di                                     ; 360C
     push strict byte 0x14                       ; 360D
     push strict word 0xC8                       ; 360F
-    call far HELPERS_0FD7                       ; 3612
+    call far ScrollList                         ; 3612
 SEASON_3617:
     cmp byte [byte bp-0x3], 0x0                 ; 3617
     jne short SEASON_3620                       ; 361B
@@ -5633,7 +5633,7 @@ SEASON_3622:
     xor ax, ax                                  ; 3626
     mov word [byte bp-0x2], ax                  ; 3628
     push strict byte 0x50                       ; 362B
-    call far HELPERS_076D                       ; 362D
+    call far RandomNumber                       ; 362D
     mov word [byte bp-0x4], ax                  ; 3632
     mov ax, word [byte bp-0x4]                  ; 3635
     mov word [byte bp-0x6], ax                  ; 3638
@@ -5781,7 +5781,7 @@ SEASON_37B9:
     inc byte [byte bp-0xA]                      ; 37B9
 SEASON_37BC:
     push strict byte 0x8                        ; 37BC
-    call far HELPERS_076D                       ; 37BE
+    call far RandomNumber                       ; 37BE
     add ax, strict word 0x8                     ; 37C3
     RR mov, dx, ax                              ; 37C6
     mov al, byte [byte bp-0x9]                  ; 37C8
@@ -5795,7 +5795,7 @@ SEASON_37BC:
     xor ah, ah                                  ; 37DC
     mov word [byte bp-0x2], ax                  ; 37DE
     push strict byte 0x8                        ; 37E1
-    call far HELPERS_076D                       ; 37E3
+    call far RandomNumber                       ; 37E3
     add ax, strict word 0x10                    ; 37E8
     RR mov, dx, ax                              ; 37EB
     mov al, byte [byte bp-0x9]                  ; 37ED
@@ -5934,7 +5934,7 @@ SEASON_3930:
     mov di, WorkPage                            ; 3943
     push ds                                     ; 3946
     push di                                     ; 3947
-    call far HELPERS_052F                       ; 3948
+    call far DrawScreen                         ; 3948
     mov word [TextColour], strict word 0xF      ; 394D
     mov ax, word [byte bp+0xC]                  ; 3953
     shl ax, 0x1                                 ; 3956
@@ -6015,7 +6015,7 @@ SEASON_39F7:
     push di                                     ; 3A10
     push strict byte 0x2                        ; 3A11
     call far SYSTEM_0D94                        ; 3A13
-    call far HELPERS_0795                       ; 3A18
+    call far WaitForKey                         ; 3A18
     leave                                       ; 3A1D
     ret 0x4                                     ; 3A1E
 
@@ -6030,7 +6030,7 @@ SEASON_3A21:
     push di                                     ; 3A32
     call near SEASON_3930                       ; 3A33
 SEASON_3A36:
-    call far HELPERS_099B                       ; 3A36
+    call far ReadKey                            ; 3A36
     mov al, byte [LastKey]                      ; 3A3B
     push ax                                     ; 3A3E
     call far SYSTEM_1986                        ; 3A3F
@@ -6205,7 +6205,7 @@ SEASON_3BD9:
     cmp byte [es:di], 0x0                       ; 3BDC
     jne short SEASON_3BF3                       ; 3BE0
     push strict byte 0x2C                       ; 3BE2
-    call far HELPERS_076D                       ; 3BE4
+    call far RandomNumber                       ; 3BE4
     les di, [byte bp-0xA]                       ; 3BE9
     mov byte [es:byte di+TStaff.Unknown02], al  ; 3BEC
     jmp near SEASON_3C9F                        ; 3BF0
@@ -6216,10 +6216,10 @@ SEASON_3BF3:
     push strict byte 0x0                        ; 3BFD
     push strict byte 0x1                        ; 3BFF
     push strict byte 0x20                       ; 3C01
-    call far HELPERS_076D                       ; 3C03
+    call far RandomNumber                       ; 3C03
     push ax                                     ; 3C08
     push strict byte 0x20                       ; 3C09
-    call far HELPERS_076D                       ; 3C0B
+    call far RandomNumber                       ; 3C0B
     RR mov, cx, ax                              ; 3C10
     les di, [byte bp-0xA]                       ; 3C12
     mov al, byte [es:di]                        ; 3C15
@@ -6247,10 +6247,10 @@ SEASON_3C49:
     push strict byte 0x0                        ; 3C49
     push strict byte 0x1                        ; 3C4B
     push strict byte 0x20                       ; 3C4D
-    call far HELPERS_076D                       ; 3C4F
+    call far RandomNumber                       ; 3C4F
     push ax                                     ; 3C54
     push strict byte 0x20                       ; 3C55
-    call far HELPERS_076D                       ; 3C57
+    call far RandomNumber                       ; 3C57
     RR mov, cx, ax                              ; 3C5C
     les di, [byte bp-0xA]                       ; 3C5E
     mov al, byte [es:di]                        ; 3C61
@@ -6397,7 +6397,7 @@ SEASON_3DD9:
     mov di, WorkPage                            ; 3DE2
     push ds                                     ; 3DE5
     push di                                     ; 3DE6
-    call far HELPERS_052F                       ; 3DE7
+    call far DrawScreen                         ; 3DE7
     push strict byte 0xE                        ; 3DEC
     mov di, word [byte bp+0x6]                  ; 3DEE
     shl di, 0x3                                 ; 3DF1
@@ -6409,7 +6409,7 @@ SEASON_3DD9:
     mov di, WorkPage                            ; 3DFE
     push ds                                     ; 3E01
     push di                                     ; 3E02
-    call far HELPERS_041B                       ; 3E03
+    call far DrawTextIn                         ; 3E03
     mov di, word [byte bp+0x4]                  ; 3E08
     mov al, byte [word di+g_D4FC-1]             ; 3E0B
     xor ah, ah                                  ; 3E0F
@@ -6437,7 +6437,7 @@ SEASON_3DD9:
     mov di, WorkPage                            ; 3E47
     push ds                                     ; 3E4A
     push di                                     ; 3E4B
-    call far HELPERS_041B                       ; 3E4C
+    call far DrawTextIn                         ; 3E4C
     mov word [byte bp-0x4], strict word 0x4     ; 3E51
     mov ax, word [byte bp+0x4]                  ; 3E56
     add ax, strict word 0x7                     ; 3E59
@@ -6500,7 +6500,7 @@ SEASON_3EF4:
     mov di, SEASON_3ECA                         ; 3EF5
     push cs                                     ; 3EF8
     push di                                     ; 3EF9
-    call far HELPERS_0098                       ; 3EFA
+    call far ReportIf                           ; 3EFA
     or al, al                                   ; 3EFF
     je short SEASON_3F06                        ; 3F01
     jmp near SEASON_3FBF                        ; 3F03
@@ -6538,7 +6538,7 @@ SEASON_3F4C:
     mov di, WorkPage                            ; 3F57
     push ds                                     ; 3F5A
     push di                                     ; 3F5B
-    call far HELPERS_052F                       ; 3F5C
+    call far DrawScreen                         ; 3F5C
     jmp short SEASON_3F72                       ; 3F61
 SEASON_3F63:
     mov di, Screen_6C12                         ; 3F63
@@ -6547,7 +6547,7 @@ SEASON_3F63:
     mov di, WorkPage                            ; 3F68
     push ds                                     ; 3F6B
     push di                                     ; 3F6C
-    call far HELPERS_052F                       ; 3F6D
+    call far DrawScreen                         ; 3F6D
 SEASON_3F72:
     push word [byte bp+0x8]                     ; 3F72
     mov al, byte [byte bp-0x1]                  ; 3F75
@@ -6570,7 +6570,7 @@ SEASON_3F72:
     push ss                                     ; 3FA2
     push di                                     ; 3FA3
     push strict byte 0x5                        ; 3FA4
-    call far HELPERS_0EC4                       ; 3FA6
+    call far StepByteRound                      ; 3FA6
     cmp byte [LastKey], 0x1                     ; 3FAB
     je short SEASON_3FBF                        ; 3FB0
     cmp byte [byte bp+0x6], 0x0                 ; 3FB2
@@ -7108,14 +7108,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 44F9
     push dx                                     ; 44FB
     push ax                                     ; 44FC
-    call far HELPERS_07C9                       ; 44FD
+    call far NumberString                       ; 44FD
     mov al, byte [byte bp+0x4]                  ; 4502
     push ax                                     ; 4505
     push strict byte 0x1A                       ; 4506
     mov di, WorkPage                            ; 4508
     push ds                                     ; 450B
     push di                                     ; 450C
-    call far HELPERS_0283                       ; 450D
+    call far DrawRight                          ; 450D
     lea di, [word bp+0xFEFC]                    ; 4512
     push ss                                     ; 4516
     push di                                     ; 4517
@@ -7125,14 +7125,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 4521
     push dx                                     ; 4523
     push ax                                     ; 4524
-    call far HELPERS_07C9                       ; 4525
+    call far NumberString                       ; 4525
     mov al, byte [byte bp+0x4]                  ; 452A
     push ax                                     ; 452D
     push strict byte 0x1F                       ; 452E
     mov di, WorkPage                            ; 4530
     push ds                                     ; 4533
     push di                                     ; 4534
-    call far HELPERS_0283                       ; 4535
+    call far DrawRight                          ; 4535
     lea di, [word bp+0xFEFC]                    ; 453A
     push ss                                     ; 453E
     push di                                     ; 453F
@@ -7142,14 +7142,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 4549
     push dx                                     ; 454B
     push ax                                     ; 454C
-    call far HELPERS_07C9                       ; 454D
+    call far NumberString                       ; 454D
     mov al, byte [byte bp+0x4]                  ; 4552
     push ax                                     ; 4555
     push strict byte 0x24                       ; 4556
     mov di, WorkPage                            ; 4558
     push ds                                     ; 455B
     push di                                     ; 455C
-    call far HELPERS_0283                       ; 455D
+    call far DrawRight                          ; 455D
     lea di, [word bp+0xFEFC]                    ; 4562
     push ss                                     ; 4566
     push di                                     ; 4567
@@ -7159,14 +7159,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 4571
     push dx                                     ; 4573
     push ax                                     ; 4574
-    call far HELPERS_07C9                       ; 4575
+    call far NumberString                       ; 4575
     mov al, byte [byte bp+0x4]                  ; 457A
     push ax                                     ; 457D
     push strict byte 0x29                       ; 457E
     mov di, WorkPage                            ; 4580
     push ds                                     ; 4583
     push di                                     ; 4584
-    call far HELPERS_0283                       ; 4585
+    call far DrawRight                          ; 4585
     lea di, [word bp+0xFEFC]                    ; 458A
     push ss                                     ; 458E
     push di                                     ; 458F
@@ -7176,14 +7176,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 4599
     push dx                                     ; 459B
     push ax                                     ; 459C
-    call far HELPERS_07C9                       ; 459D
+    call far NumberString                       ; 459D
     mov al, byte [byte bp+0x4]                  ; 45A2
     push ax                                     ; 45A5
     push strict byte 0x2E                       ; 45A6
     mov di, WorkPage                            ; 45A8
     push ds                                     ; 45AB
     push di                                     ; 45AC
-    call far HELPERS_0283                       ; 45AD
+    call far DrawRight                          ; 45AD
     lea di, [word bp+0xFEFC]                    ; 45B2
     push ss                                     ; 45B6
     push di                                     ; 45B7
@@ -7193,14 +7193,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 45C1
     push dx                                     ; 45C3
     push ax                                     ; 45C4
-    call far HELPERS_07C9                       ; 45C5
+    call far NumberString                       ; 45C5
     mov al, byte [byte bp+0x4]                  ; 45CA
     push ax                                     ; 45CD
     push strict byte 0x33                       ; 45CE
     mov di, WorkPage                            ; 45D0
     push ds                                     ; 45D3
     push di                                     ; 45D4
-    call far HELPERS_0283                       ; 45D5
+    call far DrawRight                          ; 45D5
     lea di, [word bp+0xFEFC]                    ; 45DA
     push ss                                     ; 45DE
     push di                                     ; 45DF
@@ -7210,14 +7210,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 45E9
     push dx                                     ; 45EB
     push ax                                     ; 45EC
-    call far HELPERS_07C9                       ; 45ED
+    call far NumberString                       ; 45ED
     mov al, byte [byte bp+0x4]                  ; 45F2
     push ax                                     ; 45F5
     push strict byte 0x38                       ; 45F6
     mov di, WorkPage                            ; 45F8
     push ds                                     ; 45FB
     push di                                     ; 45FC
-    call far HELPERS_0283                       ; 45FD
+    call far DrawRight                          ; 45FD
     lea di, [word bp+0xFEFC]                    ; 4602
     push ss                                     ; 4606
     push di                                     ; 4607
@@ -7226,14 +7226,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 460F
     push dx                                     ; 4611
     push ax                                     ; 4612
-    call far HELPERS_07C9                       ; 4613
+    call far NumberString                       ; 4613
     mov al, byte [byte bp+0x4]                  ; 4618
     push ax                                     ; 461B
     push strict byte 0x3E                       ; 461C
     mov di, WorkPage                            ; 461E
     push ds                                     ; 4621
     push di                                     ; 4622
-    call far HELPERS_0283                       ; 4623
+    call far DrawRight                          ; 4623
     lea di, [word bp+0xFEFC]                    ; 4628
     push ss                                     ; 462C
     push di                                     ; 462D
@@ -7242,14 +7242,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 4635
     push dx                                     ; 4637
     push ax                                     ; 4638
-    call far HELPERS_07C9                       ; 4639
+    call far NumberString                       ; 4639
     mov al, byte [byte bp+0x4]                  ; 463E
     push ax                                     ; 4641
     push strict byte 0x44                       ; 4642
     mov di, WorkPage                            ; 4644
     push ds                                     ; 4647
     push di                                     ; 4648
-    call far HELPERS_0283                       ; 4649
+    call far DrawRight                          ; 4649
     lea di, [word bp+0xFEFC]                    ; 464E
     push ss                                     ; 4652
     push di                                     ; 4653
@@ -7259,14 +7259,14 @@ SEASON_44D1:
     xor dx, dx                                  ; 465D
     push dx                                     ; 465F
     push ax                                     ; 4660
-    call far HELPERS_07C9                       ; 4661
+    call far NumberString                       ; 4661
     mov al, byte [byte bp+0x4]                  ; 4666
     push ax                                     ; 4669
     push strict byte 0x4A                       ; 466A
     mov di, WorkPage                            ; 466C
     push ds                                     ; 466F
     push di                                     ; 4670
-    call far HELPERS_0283                       ; 4671
+    call far DrawRight                          ; 4671
     leave                                       ; 4676
     ret 0x8                                     ; 4677
 
@@ -7278,7 +7278,7 @@ SEASON_467A:
     mov di, WorkPage                            ; 4683
     push ds                                     ; 4686
     push di                                     ; 4687
-    call far HELPERS_052F                       ; 4688
+    call far DrawScreen                         ; 4688
     mov word [byte bp-0x2], strict word 0x4     ; 468D
     mov di, word [byte bp+0x4]                  ; 4692
     mov al, byte [word di+ClubOrder-1]          ; 4695
@@ -7310,7 +7310,7 @@ SEASON_467A:
     mov di, WorkPage                            ; 46D5
     push ds                                     ; 46D8
     push di                                     ; 46D9
-    call far HELPERS_041B                       ; 46DA
+    call far DrawTextIn                         ; 46DA
     mov ax, word [byte bp+0x4]                  ; 46DF
     add ax, strict word 0xF                     ; 46E2
     mov word [byte bp-0x6], ax                  ; 46E5
@@ -7388,7 +7388,7 @@ SEASON_478A:
     mov di, WorkPage                            ; 4795
     push ds                                     ; 4798
     push di                                     ; 4799
-    call far HELPERS_052F                       ; 479A
+    call far DrawScreen                         ; 479A
     jmp short SEASON_47B0                       ; 479F
 SEASON_47A1:
     mov di, Screen_4EDA                         ; 47A1
@@ -7397,7 +7397,7 @@ SEASON_47A1:
     mov di, WorkPage                            ; 47A6
     push ds                                     ; 47A9
     push di                                     ; 47AA
-    call far HELPERS_052F                       ; 47AB
+    call far DrawScreen                         ; 47AB
 SEASON_47B0:
     mov al, byte [byte bp-0x1]                  ; 47B0
     xor ah, ah                                  ; 47B3
@@ -7418,7 +7418,7 @@ SEASON_47D7:
     push ss                                     ; 47DA
     push di                                     ; 47DB
     push strict byte 0x5                        ; 47DC
-    call far HELPERS_0EC4                       ; 47DE
+    call far StepByteRound                      ; 47DE
 SEASON_47E3:
     cmp byte [LastKey], 0x1                     ; 47E3
     jne short SEASON_47B0                       ; 47E8
@@ -7493,7 +7493,7 @@ SEASON_487F:
     mov di, WorkPage                            ; 4884
     push ds                                     ; 4887
     push di                                     ; 4888
-    call far HELPERS_052F                       ; 4889
+    call far DrawScreen                         ; 4889
     push strict byte 0x1                        ; 488E
     push bp                                     ; 4890
     call near SEASON_47EE                       ; 4891
@@ -7508,7 +7508,7 @@ SEASON_487F:
     mov di, WorkPage                            ; 48A5
     push ds                                     ; 48A8
     push di                                     ; 48A9
-    call far HELPERS_052F                       ; 48AA
+    call far DrawScreen                         ; 48AA
 SEASON_48AF:
     les di, [WorkPage]                          ; 48AF
     push es                                     ; 48B3
@@ -7541,7 +7541,7 @@ SEASON_48DB:
     mov di, WorkPage                            ; 48F2
     push ds                                     ; 48F5
     push di                                     ; 48F6
-    call far HELPERS_052F                       ; 48F7
+    call far DrawScreen                         ; 48F7
 SEASON_48FC:
     cmp byte [byte bp-0x1], 0xB                 ; 48FC
     jne short SEASON_4909                       ; 4900
@@ -7622,7 +7622,7 @@ SEASON_49A4:
     push ss                                     ; 49A7
     push di                                     ; 49A8
     push strict byte 0xB                        ; 49A9
-    call far HELPERS_0EC4                       ; 49AB
+    call far StepByteRound                      ; 49AB
 SEASON_49B0:
     mov al, byte [byte bp-0x1]                  ; 49B0
     xor ah, ah                                  ; 49B3
@@ -7644,7 +7644,7 @@ SEASON_49D4:
     push ss                                     ; 49D7
     push di                                     ; 49D8
     push strict byte 0xB                        ; 49D9
-    call far HELPERS_0EC4                       ; 49DB
+    call far StepByteRound                      ; 49DB
 SEASON_49E0:
     jmp short SEASON_49B0                       ; 49E0
 SEASON_49E2:
@@ -7663,7 +7663,7 @@ SEASON_49EE:
     mov di, WorkPage                            ; 49F7
     push ds                                     ; 49FA
     push di                                     ; 49FB
-    call far HELPERS_052F                       ; 49FC
+    call far DrawScreen                         ; 49FC
     mov word [byte bp-0x4], strict word 0x5     ; 4A01
     mov di, word [byte bp+0x6]                  ; 4A06
     mov al, byte [word di+ClubOrder-1]          ; 4A09
@@ -7695,7 +7695,7 @@ SEASON_49EE:
     mov di, WorkPage                            ; 4A49
     push ds                                     ; 4A4C
     push di                                     ; 4A4D
-    call far HELPERS_041B                       ; 4A4E
+    call far DrawTextIn                         ; 4A4E
     mov ax, word [byte bp+0x6]                  ; 4A53
     add ax, strict word 0xF                     ; 4A56
     mov word [byte bp-0x6], ax                  ; 4A59
@@ -7942,7 +7942,7 @@ SEASON_4CD8:
     les di, [GameState]                         ; 4CDC
     mov word [byte bp-0x8], di                  ; 4CE0
     mov word [byte bp-0x6], es                  ; 4CE3
-    call far HELPERS_0085                       ; 4CE6
+    call far ShowHangOn                         ; 4CE6
     les di, [byte bp-0x8]                       ; 4CEB
     mov byte [es:byte di+TGameState.ActiveManager], 0x1; 4CEE
     inc byte [es:di]                            ; 4CF3
@@ -8088,7 +8088,7 @@ SEASON_4E45:
     mov di, SEASON_4C86                         ; 4E4E
     push cs                                     ; 4E51
     push di                                     ; 4E52
-    call far HELPERS_06E5                       ; 4E53
+    call far Confirm                            ; 4E53
     or al, al                                   ; 4E58
     je short SEASON_4E61                        ; 4E5A
     call far COMPET_78D2                        ; 4E5C

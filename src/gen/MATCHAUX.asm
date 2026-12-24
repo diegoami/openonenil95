@@ -17,18 +17,18 @@ extern COMPET_5594
 extern COMPET_5BAF
 extern COMPET_718B
 extern COMPET_76B8
-extern HELPERS_00D5
-extern HELPERS_00F8
-extern HELPERS_022E
-extern HELPERS_0240
-extern HELPERS_0283
-extern HELPERS_030C
-extern HELPERS_039D
-extern HELPERS_041B
-extern HELPERS_052F
-extern HELPERS_076D
-extern HELPERS_07C9
-extern HELPERS_099B
+extern SetBit
+extern ClearBit
+extern SpeakerOff
+extern SpeakerOn
+extern DrawRight
+extern DrawRightIn
+extern DrawText
+extern DrawTextIn
+extern DrawScreen
+extern RandomNumber
+extern NumberString
+extern ReadKey
 extern STUDIO_0259
 extern STUDIO_034B
 extern STUDIO_0C58
@@ -311,7 +311,7 @@ PlayTone:
     mov bp, sp                                  ; 0101
     cmp byte [SoundOff], 0x0                    ; 0103
     jne short MATCHAUX_0130                     ; 0108
-    call far HELPERS_0240                       ; 010A
+    call far SpeakerOn                          ; 010A
     mov ax, word [byte bp+0x4]                  ; 010F
     xor dx, dx                                  ; 0112
     RR mov, cx, ax                              ; 0114
@@ -341,7 +341,7 @@ MATCHAUX_0144:
     push word [byte bp+0x6]                     ; 014A
     push cs                                     ; 014D
     call near WaitTicks                         ; 014E
-    call far HELPERS_022E                       ; 0151
+    call far SpeakerOff                         ; 0151
 MATCHAUX_0156:
     leave                                       ; 0156
     retf 0x4                                    ; 0157
@@ -408,7 +408,7 @@ PlayWhistle:
     jne short MATCHAUX_01F1                     ; 01ED
     jmp short MATCHAUX_0227                     ; 01EF
 MATCHAUX_01F1:
-    call far HELPERS_0240                       ; 01F1
+    call far SpeakerOn                          ; 01F1
     mov ax, word [byte bp+0x6]                  ; 01F6
     mul word [NoteTicks]                        ; 01F9
     mov word [MatchDelay], ax                   ; 01FD
@@ -427,7 +427,7 @@ MATCHAUX_0200:
     cmp word [MatchDelay], strict byte 0x0      ; 021B
     jne short MATCHAUX_0200                     ; 0220
 MATCHAUX_0222:
-    call far HELPERS_022E                       ; 0222
+    call far SpeakerOff                         ; 0222
 MATCHAUX_0227:
     leave                                       ; 0227
     retf 0x2                                    ; 0228
@@ -527,13 +527,13 @@ ShowScore:
     xor dx, dx                                  ; 02F9
     push dx                                     ; 02FB
     push ax                                     ; 02FC
-    call far HELPERS_07C9                       ; 02FD
+    call far NumberString                       ; 02FD
     push strict byte 0x2                        ; 0302
     push strict byte 0x13                       ; 0304
     les di, [byte bp-0x4]                       ; 0306
     push es                                     ; 0309
     push di                                     ; 030A
-    call far HELPERS_030C                       ; 030B
+    call far DrawRightIn                        ; 030B
     push strict byte 0x70                       ; 0310
     lea di, [word bp+0xFEFC]                    ; 0312
     push ss                                     ; 0316
@@ -543,13 +543,13 @@ ShowScore:
     xor dx, dx                                  ; 031D
     push dx                                     ; 031F
     push ax                                     ; 0320
-    call far HELPERS_07C9                       ; 0321
+    call far NumberString                       ; 0321
     push strict byte 0x4                        ; 0326
     push strict byte 0x13                       ; 0328
     les di, [byte bp-0x4]                       ; 032A
     push es                                     ; 032D
     push di                                     ; 032E
-    call far HELPERS_030C                       ; 032F
+    call far DrawRightIn                        ; 032F
     leave                                       ; 0334
     retf 0x4                                    ; 0335
 
@@ -563,7 +563,7 @@ ShowHalfTime:
     mov di, WorkPage                            ; 0348
     push ds                                     ; 034B
     push di                                     ; 034C
-    call far HELPERS_052F                       ; 034D
+    call far DrawScreen                         ; 034D
     push strict byte 0x7                        ; 0352
     lea di, [word bp+0xFF00]                    ; 0354
     push ss                                     ; 0358
@@ -573,13 +573,13 @@ ShowHalfTime:
     xor dx, dx                                  ; 035F
     push dx                                     ; 0361
     push ax                                     ; 0362
-    call far HELPERS_07C9                       ; 0363
+    call far NumberString                       ; 0363
     push strict byte 0x6                        ; 0368
     push strict byte 0xE                        ; 036A
     mov di, WorkPage                            ; 036C
     push ds                                     ; 036F
     push di                                     ; 0370
-    call far HELPERS_030C                       ; 0371
+    call far DrawRightIn                        ; 0371
     lea di, [word bp+0xFF00]                    ; 0376
     push ss                                     ; 037A
     push di                                     ; 037B
@@ -588,13 +588,13 @@ ShowHalfTime:
     xor dx, dx                                  ; 0381
     push dx                                     ; 0383
     push ax                                     ; 0384
-    call far HELPERS_07C9                       ; 0385
+    call far NumberString                       ; 0385
     push strict byte 0x6                        ; 038A
     push strict byte 0x10                       ; 038C
     mov di, WorkPage                            ; 038E
     push ds                                     ; 0391
     push di                                     ; 0392
-    call far HELPERS_039D                       ; 0393
+    call far DrawText                           ; 0393
 MATCHAUX_0398:
     leave                                       ; 0398
     ret                                         ; 0399
@@ -608,7 +608,7 @@ ShowFirstLeg:
     mov di, WorkPage                            ; 03A2
     push ds                                     ; 03A5
     push di                                     ; 03A6
-    call far HELPERS_052F                       ; 03A7
+    call far DrawScreen                         ; 03A7
     les di, [GameState]                         ; 03AC
     mov al, byte [es:di]                        ; 03B0
     xor ah, ah                                  ; 03B3
@@ -714,7 +714,7 @@ MATCHAUX_0491:
     mov di, WorkPage                            ; 049C
     push ds                                     ; 049F
     push di                                     ; 04A0
-    call far HELPERS_052F                       ; 04A1
+    call far DrawScreen                         ; 04A1
     jmp short MATCHAUX_04B7                     ; 04A6
 MATCHAUX_04A8:
     mov di, Screen_4EDA                         ; 04A8
@@ -723,7 +723,7 @@ MATCHAUX_04A8:
     mov di, WorkPage                            ; 04AD
     push ds                                     ; 04B0
     push di                                     ; 04B1
-    call far HELPERS_052F                       ; 04B2
+    call far DrawScreen                         ; 04B2
 MATCHAUX_04B7:
     mov di, Screen_35AC                         ; 04B7
     push ds                                     ; 04BA
@@ -731,7 +731,7 @@ MATCHAUX_04B7:
     mov di, WorkPage                            ; 04BC
     push ds                                     ; 04BF
     push di                                     ; 04C0
-    call far HELPERS_052F                       ; 04C1
+    call far DrawScreen                         ; 04C1
     mov di, WorkPage                            ; 04C6
     push ds                                     ; 04C9
     push di                                     ; 04CA
@@ -745,7 +745,7 @@ MATCHAUX_04B7:
     mov di, WorkPage                            ; 04DB
     push ds                                     ; 04DE
     push di                                     ; 04DF
-    call far HELPERS_052F                       ; 04E0
+    call far DrawScreen                         ; 04E0
     jmp near MATCHAUX_05FB                      ; 04E5
 MATCHAUX_04E8:
     call near ShowHalfTime                      ; 04E8
@@ -768,7 +768,7 @@ MATCHAUX_0504:
     mov di, WorkPage                            ; 0510
     push ds                                     ; 0513
     push di                                     ; 0514
-    call far HELPERS_052F                       ; 0515
+    call far DrawScreen                         ; 0515
     push word [ManOfTheMatch]                   ; 051A
     mov ax, word [ManOfTheMatch]                ; 051E
     shl ax, 0x3                                 ; 0521
@@ -793,7 +793,7 @@ MATCHAUX_0504:
     mov di, WorkPage                            ; 0553
     push ds                                     ; 0556
     push di                                     ; 0557
-    call far HELPERS_041B                       ; 0558
+    call far DrawTextIn                         ; 0558
     lea di, [word bp+0xFEFC]                    ; 055D
     push ss                                     ; 0561
     push di                                     ; 0562
@@ -804,7 +804,7 @@ MATCHAUX_0504:
     mov di, WorkPage                            ; 0570
     push ds                                     ; 0573
     push di                                     ; 0574
-    call far HELPERS_039D                       ; 0575
+    call far DrawText                           ; 0575
 MATCHAUX_057A:
     mov byte [byte bp-0x4], 0x0                 ; 057A
     jmp short MATCHAUX_0583                     ; 057E
@@ -836,7 +836,7 @@ MATCHAUX_058C:
     xor dx, dx                                  ; 05B2
     push dx                                     ; 05B4
     push ax                                     ; 05B5
-    call far HELPERS_07C9                       ; 05B6
+    call far NumberString                       ; 05B6
     mov al, byte [byte bp-0x3]                  ; 05BB
     xor ah, ah                                  ; 05BE
     add ax, strict word 0x9                     ; 05C0
@@ -849,7 +849,7 @@ MATCHAUX_058C:
     mov di, WorkPage                            ; 05CF
     push ds                                     ; 05D2
     push di                                     ; 05D3
-    call far HELPERS_030C                       ; 05D4
+    call far DrawRightIn                        ; 05D4
     cmp byte [byte bp-0x3], 0x8                 ; 05D9
     jne short MATCHAUX_0589                     ; 05DD
     cmp byte [byte bp-0x4], 0x1                 ; 05DF
@@ -897,7 +897,7 @@ MATCHAUX_0604:
     mov di, WorkPage                            ; 0637
     push ds                                     ; 063A
     push di                                     ; 063B
-    call far HELPERS_041B                       ; 063C
+    call far DrawTextIn                         ; 063C
     mov word [byte bp-0x2], strict word 0x1     ; 0641
     jmp short MATCHAUX_064B                     ; 0646
 MATCHAUX_0648:
@@ -962,7 +962,7 @@ MATCHAUX_0674:
     mov di, WorkPage                            ; 06DA
     push ds                                     ; 06DD
     push di                                     ; 06DE
-    call far HELPERS_041B                       ; 06DF
+    call far DrawTextIn                         ; 06DF
     mov word [TextColour], strict word 0x4      ; 06E4
     les di, [byte bp-0x8]                       ; 06EA
     cmp byte [es:byte di+0x2], 0x80             ; 06ED
@@ -976,7 +976,7 @@ MATCHAUX_0674:
     xor dx, dx                                  ; 0703
     push dx                                     ; 0705
     push ax                                     ; 0706
-    call far HELPERS_07C9                       ; 0707
+    call far NumberString                       ; 0707
     mov ax, word [byte bp-0x2]                  ; 070C
     add ax, strict word 0xB                     ; 070F
     push ax                                     ; 0712
@@ -990,7 +990,7 @@ MATCHAUX_0674:
     mov di, WorkPage                            ; 0723
     push ds                                     ; 0726
     push di                                     ; 0727
-    call far HELPERS_0283                       ; 0728
+    call far DrawRight                          ; 0728
     jmp near MATCHAUX_07E1                      ; 072D
 MATCHAUX_0730:
     les di, [byte bp-0x8]                       ; 0730
@@ -1024,7 +1024,7 @@ MATCHAUX_0730:
     mov di, WorkPage                            ; 0774
     push ds                                     ; 0777
     push di                                     ; 0778
-    call far HELPERS_039D                       ; 0779
+    call far DrawText                           ; 0779
     jmp short MATCHAUX_07A6                     ; 077E
 MATCHAUX_0780:
     mov di, MATCHAUX_0459                       ; 0780
@@ -1043,7 +1043,7 @@ MATCHAUX_0780:
     mov di, WorkPage                            ; 079C
     push ds                                     ; 079F
     push di                                     ; 07A0
-    call far HELPERS_039D                       ; 07A1
+    call far DrawText                           ; 07A1
 MATCHAUX_07A6:
     lea di, [word bp+0xFEF8]                    ; 07A6
     push ss                                     ; 07AA
@@ -1055,7 +1055,7 @@ MATCHAUX_07A6:
     cwd                                         ; 07B8
     push dx                                     ; 07B9
     push ax                                     ; 07BA
-    call far HELPERS_07C9                       ; 07BB
+    call far NumberString                       ; 07BB
     mov ax, word [byte bp-0x2]                  ; 07C0
     add ax, strict word 0xB                     ; 07C3
     push ax                                     ; 07C6
@@ -1069,7 +1069,7 @@ MATCHAUX_07A6:
     mov di, WorkPage                            ; 07D7
     push ds                                     ; 07DA
     push di                                     ; 07DB
-    call far HELPERS_0283                       ; 07DC
+    call far DrawRight                          ; 07DC
 MATCHAUX_07E1:
     cmp word [byte bp-0x2], strict byte 0xB     ; 07E1
     je short MATCHAUX_07EA                      ; 07E5
@@ -1089,7 +1089,7 @@ MATCHAUX_07F3:
     call far SYSTEM_0A12                        ; 0802
     cmp byte [byte bp+0x8], 0x0                 ; 0807
     je short MATCHAUX_0812                      ; 080B
-    call far HELPERS_099B                       ; 080D
+    call far ReadKey                            ; 080D
 MATCHAUX_0812:
     mov byte [LastKey], 0x0                     ; 0812
     leave                                       ; 0817
@@ -1458,7 +1458,7 @@ ShowPercentage:
     mov di, WorkPage                            ; 0BE8
     push ds                                     ; 0BEB
     push di                                     ; 0BEC
-    call far HELPERS_0283                       ; 0BED
+    call far DrawRight                          ; 0BED
     jmp short MATCHAUX_0C1F                     ; 0BF2
 MATCHAUX_0BF4:
     lea di, [word bp+0xFF00]                    ; 0BF4
@@ -1480,7 +1480,7 @@ MATCHAUX_0BF4:
     mov di, WorkPage                            ; 0C15
     push ds                                     ; 0C18
     push di                                     ; 0C19
-    call far HELPERS_0283                       ; 0C1A
+    call far DrawRight                          ; 0C1A
 MATCHAUX_0C1F:
     leave                                       ; 0C1F
     retf 0xA                                    ; 0C20
@@ -1690,13 +1690,13 @@ AdjustForm:
     call near FormPull                          ; 0E46
     push ax                                     ; 0E49
     push strict byte 0x2                        ; 0E4A
-    call far HELPERS_076D                       ; 0E4C
+    call far RandomNumber                       ; 0E4C
     push ax                                     ; 0E51
     mov ax, word [byte bp+0x6]                  ; 0E52
     inc ax                                      ; 0E55
     inc ax                                      ; 0E56
     push ax                                     ; 0E57
-    call far HELPERS_076D                       ; 0E58
+    call far RandomNumber                       ; 0E58
     RR mov, dx, ax                              ; 0E5D
     les di, [byte bp-0x4]                       ; 0E5F
     mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 0E62
@@ -1721,13 +1721,13 @@ MATCHAUX_0E7E:
     call near FormPull                          ; 0E8B
     push ax                                     ; 0E8E
     push strict byte 0x2                        ; 0E8F
-    call far HELPERS_076D                       ; 0E91
+    call far RandomNumber                       ; 0E91
     push ax                                     ; 0E96
     mov ax, word [byte bp+0x6]                  ; 0E97
     inc ax                                      ; 0E9A
     inc ax                                      ; 0E9B
     push ax                                     ; 0E9C
-    call far HELPERS_076D                       ; 0E9D
+    call far RandomNumber                       ; 0E9D
     RR mov, dx, ax                              ; 0EA2
     les di, [byte bp-0x4]                       ; 0EA4
     mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 0EA7
@@ -1753,13 +1753,13 @@ MATCHAUX_0EC2:
     inc ax                                      ; 0ED0
     inc ax                                      ; 0ED1
     push ax                                     ; 0ED2
-    call far HELPERS_076D                       ; 0ED3
+    call far RandomNumber                       ; 0ED3
     push ax                                     ; 0ED8
     mov ax, word [byte bp+0x6]                  ; 0ED9
     inc ax                                      ; 0EDC
     inc ax                                      ; 0EDD
     push ax                                     ; 0EDE
-    call far HELPERS_076D                       ; 0EDF
+    call far RandomNumber                       ; 0EDF
     RR mov, dx, ax                              ; 0EE4
     les di, [byte bp-0x4]                       ; 0EE6
     mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 0EE9
@@ -2177,13 +2177,13 @@ StepPlayerFlags:
     add di, strict word 0xB                     ; 12D4
     push es                                     ; 12D8
     push di                                     ; 12D9
-    call far HELPERS_00F8                       ; 12DA
+    call far ClearBit                           ; 12DA
     push strict byte 0x8                        ; 12DF
     les di, [byte bp-0x4]                       ; 12E1
     add di, strict word 0xB                     ; 12E4
     push es                                     ; 12E8
     push di                                     ; 12E9
-    call far HELPERS_00F8                       ; 12EA
+    call far ClearBit                           ; 12EA
     push strict byte 0x6                        ; 12EF
     les di, [byte bp-0x4]                       ; 12F1
     mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 12F4
@@ -2197,14 +2197,14 @@ StepPlayerFlags:
     add di, strict word 0xB                     ; 1309
     push es                                     ; 130D
     push di                                     ; 130E
-    call far HELPERS_00D5                       ; 130F
+    call far SetBit                             ; 130F
 MATCHAUX_1314:
     push strict byte 0x6                        ; 1314
     les di, [byte bp-0x4]                       ; 1316
     add di, strict word 0xB                     ; 1319
     push es                                     ; 131D
     push di                                     ; 131E
-    call far HELPERS_00F8                       ; 131F
+    call far ClearBit                           ; 131F
     push strict byte 0x5                        ; 1324
     les di, [byte bp-0x4]                       ; 1326
     mov al, byte [es:byte di+TPlayerRecord.Unknown0B]; 1329
@@ -2226,7 +2226,7 @@ MATCHAUX_1314:
     add di, strict word 0xB                     ; 1353
     push es                                     ; 1357
     push di                                     ; 1358
-    call far HELPERS_00D5                       ; 1359
+    call far SetBit                             ; 1359
     jmp short MATCHAUX_1380                     ; 135E
 MATCHAUX_1360:
     push strict byte 0x8                        ; 1360
@@ -2234,20 +2234,20 @@ MATCHAUX_1360:
     add di, strict word 0xB                     ; 1365
     push es                                     ; 1369
     push di                                     ; 136A
-    call far HELPERS_00D5                       ; 136B
+    call far SetBit                             ; 136B
     push strict byte 0x4                        ; 1370
     les di, [byte bp-0x4]                       ; 1372
     add di, strict word 0xB                     ; 1375
     push es                                     ; 1379
     push di                                     ; 137A
-    call far HELPERS_00F8                       ; 137B
+    call far ClearBit                           ; 137B
 MATCHAUX_1380:
     push strict byte 0x5                        ; 1380
     les di, [byte bp-0x4]                       ; 1382
     add di, strict word 0xB                     ; 1385
     push es                                     ; 1389
     push di                                     ; 138A
-    call far HELPERS_00F8                       ; 138B
+    call far ClearBit                           ; 138B
     leave                                       ; 1390
     retf 0x2                                    ; 1391
 
@@ -2280,7 +2280,7 @@ Injure:
     mov ax, 0x14                                ; 13E3
     RR sub, ax, dx                              ; 13E6
     push ax                                     ; 13E8
-    call far HELPERS_076D                       ; 13E9
+    call far RandomNumber                       ; 13E9
     les di, [byte bp-0x8]                       ; 13EE
     mov byte [es:byte di+TPlayerRecord.Unknown0E], al; 13F1
     leave                                       ; 13F5
@@ -2301,10 +2301,10 @@ Recover:
     mov word [byte bp-0x8], es                  ; 141C
     push word [byte bp+0x4]                     ; 141F
     push strict byte 0x2                        ; 1422
-    call far HELPERS_076D                       ; 1424
+    call far RandomNumber                       ; 1424
     push ax                                     ; 1429
     push strict byte 0x8                        ; 142A
-    call far HELPERS_076D                       ; 142C
+    call far RandomNumber                       ; 142C
     neg ax                                      ; 1431
     pop dx                                      ; 1433
     RR add, ax, dx                              ; 1434
@@ -2332,7 +2332,7 @@ Recover:
     shr ax, 0x5                                 ; 1471
     inc ax                                      ; 1474
     push ax                                     ; 1475
-    call far HELPERS_076D                       ; 1476
+    call far RandomNumber                       ; 1476
     les di, [byte bp-0xA]                       ; 147B
     sub byte [es:byte di+TPlayerRecord.Unknown0E], al; 147E
     cmp byte [es:byte di+TPlayerRecord.Unknown0E], 0x0; 1482
@@ -2363,10 +2363,10 @@ StepFitness:
     je short MATCHAUX_14F4                      ; 14C4
     push word [byte bp+0x6]                     ; 14C6
     push strict byte 0x2                        ; 14C9
-    call far HELPERS_076D                       ; 14CB
+    call far RandomNumber                       ; 14CB
     push ax                                     ; 14D0
     push strict byte 0x8                        ; 14D1
-    call far HELPERS_076D                       ; 14D3
+    call far RandomNumber                       ; 14D3
     RR mov, dx, ax                              ; 14D8
     les di, [byte bp-0x4]                       ; 14DA
     mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 14DD
@@ -2382,10 +2382,10 @@ StepFitness:
 MATCHAUX_14F4:
     push word [byte bp+0x6]                     ; 14F4
     push strict byte 0x3                        ; 14F7
-    call far HELPERS_076D                       ; 14F9
+    call far RandomNumber                       ; 14F9
     push ax                                     ; 14FE
     push strict byte 0x2                        ; 14FF
-    call far HELPERS_076D                       ; 1501
+    call far RandomNumber                       ; 1501
     RR mov, dx, ax                              ; 1506
     les di, [byte bp-0x4]                       ; 1508
     mov al, byte [es:byte di+TPlayerRecord.Unknown07]; 150B
@@ -2646,10 +2646,10 @@ MATCHAUX_179A:
     mov al, byte [word di+g_0D74]               ; 179D
     xor ah, ah                                  ; 17A1
     push ax                                     ; 17A3
-    call far HELPERS_076D                       ; 17A4
+    call far RandomNumber                       ; 17A4
     push ax                                     ; 17A9
     push strict byte 0x2                        ; 17AA
-    call far HELPERS_076D                       ; 17AC
+    call far RandomNumber                       ; 17AC
     RR mov, dx, ax                              ; 17B1
     les di, [byte bp-0xC]                       ; 17B3
     mov al, byte [es:byte di+TPlayerRecord.Unknown06]; 17B6
@@ -2841,12 +2841,12 @@ MATCHAUX_197C:
     add di, strict word 0xB                     ; 1987
     push es                                     ; 198B
     push di                                     ; 198C
-    call far HELPERS_00F8                       ; 198D
+    call far ClearBit                           ; 198D
     push strict byte 0x2                        ; 1992
-    call far HELPERS_076D                       ; 1994
+    call far RandomNumber                       ; 1994
     push ax                                     ; 1999
     push strict byte 0x2                        ; 199A
-    call far HELPERS_076D                       ; 199C
+    call far RandomNumber                       ; 199C
     RR mov, dx, ax                              ; 19A1
     les di, [byte bp-0xE]                       ; 19A3
     mov al, byte [es:byte di+0x6]               ; 19A6
@@ -2863,10 +2863,10 @@ MATCHAUX_19BC:
     jmp short MATCHAUX_1A32                     ; 19BC
 MATCHAUX_19BE:
     push strict byte 0x4                        ; 19BE
-    call far HELPERS_076D                       ; 19C0
+    call far RandomNumber                       ; 19C0
     push ax                                     ; 19C5
     push strict byte 0x2                        ; 19C6
-    call far HELPERS_076D                       ; 19C8
+    call far RandomNumber                       ; 19C8
     RR mov, dx, ax                              ; 19CD
     les di, [byte bp-0xE]                       ; 19CF
     mov al, byte [es:byte di+0x6]               ; 19D2
@@ -2962,7 +2962,7 @@ MATCHAUX_1A8C:
     mov al, byte [byte bp+0x6]                  ; 1AC8
     add byte [es:byte di+0x5], al               ; 1ACB
     push word [byte bp+0x6]                     ; 1ACF
-    call far HELPERS_076D                       ; 1AD2
+    call far RandomNumber                       ; 1AD2
     RR mov, dx, ax                              ; 1AD7
     les di, [byte bp-0x12]                      ; 1AD9
     mov al, byte [es:byte di+0x6]               ; 1ADC
@@ -2979,7 +2979,7 @@ MATCHAUX_1AEF:
     jmp near MATCHAUX_1B95                      ; 1AF5
 MATCHAUX_1AF8:
     push strict byte 0xA                        ; 1AF8
-    call far HELPERS_076D                       ; 1AFA
+    call far RandomNumber                       ; 1AFA
     inc ax                                      ; 1AFF
     shl ax, 0x1                                 ; 1B00
     les di, [byte bp-0xA]                       ; 1B02
@@ -2999,13 +2999,13 @@ MATCHAUX_1AF8:
     RR mov, di, ax                              ; 1B2D
     shl di, 0x1                                 ; 1B2F
     push word [word di+g_0D76-2]                ; 1B31
-    call far HELPERS_076D                       ; 1B35
+    call far RandomNumber                       ; 1B35
     push ax                                     ; 1B3A
     les di, [byte bp-0xE]                       ; 1B3B
     mov al, byte [es:byte di+0x4]               ; 1B3E
     xor ah, ah                                  ; 1B42
     push ax                                     ; 1B44
-    call far HELPERS_076D                       ; 1B45
+    call far RandomNumber                       ; 1B45
     pop dx                                      ; 1B4A
     RR cmp, ax, dx                              ; 1B4B
     jle short MATCHAUX_1B92                     ; 1B4D

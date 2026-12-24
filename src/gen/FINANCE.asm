@@ -41,16 +41,16 @@ extern COMPET_66CB
 extern COMPET_66FE
 extern COMPET_718B
 extern COMPET_73F0
-extern HELPERS_0098
-extern HELPERS_0283
-extern HELPERS_039D
-extern HELPERS_041B
-extern HELPERS_0507
-extern HELPERS_052F
-extern HELPERS_076D
-extern HELPERS_07C9
-extern HELPERS_099B
-extern HELPERS_0EC4
+extern ReportIf
+extern DrawRight
+extern DrawText
+extern DrawTextIn
+extern ClearBoxIn
+extern DrawScreen
+extern RandomNumber
+extern NumberString
+extern ReadKey
+extern StepByteRound
 extern STUDIO_01C2
 extern STUDIO_0203
 extern STUDIO_0222
@@ -112,7 +112,7 @@ extern g_A23C
 extern g_A25C
 extern g_A262
 extern g_A26A
-extern g_A2CA
+extern YesNoKeys
 extern g_D076
 extern g_D1DC
 extern g_D4FC
@@ -174,7 +174,7 @@ global FINANCE_3B6B
 FINANCE_0000:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
-    call far HELPERS_099B                       ; 0003
+    call far ReadKey                            ; 0003
     mov al, byte [LastKey]                      ; 0008
     cmp al, 0x2                                 ; 000B
     je short FINANCE_0013                       ; 000D
@@ -1009,7 +1009,7 @@ FINANCE_08C6:
     inc word [byte bp-0x4]                      ; 08C6
 FINANCE_08C9:
     push word [byte bp+0xA]                     ; 08C9
-    call far HELPERS_076D                       ; 08CC
+    call far RandomNumber                       ; 08CC
     RR mov, di, ax                              ; 08D1
     add di, strict word g_D4FC-1                ; 08D3
     push ds                                     ; 08D7
@@ -1466,7 +1466,7 @@ FINANCE_0CD9:
     jmp near FINANCE_0DC8                       ; 0CE7
 FINANCE_0CEA:
     push word [byte bp-0x2]                     ; 0CEA
-    call far HELPERS_076D                       ; 0CED
+    call far RandomNumber                       ; 0CED
     add ax, strict word 0x50                    ; 0CF2
     mov di, word [byte bp+0x4]                  ; 0CF5
     mov di, word [ss:byte di+0x4]               ; 0CF8
@@ -2043,7 +2043,7 @@ FINANCE_1290:
     cmp word [byte bp-0x2], strict byte 0x1     ; 1290
     jbe short FINANCE_12BB                      ; 1294
     push word [byte bp-0x2]                     ; 1296
-    call far HELPERS_076D                       ; 1299
+    call far RandomNumber                       ; 1299
     RR mov, di, ax                              ; 129E
     add di, strict word g_DCA6-1                ; 12A0
     push ds                                     ; 12A4
@@ -2305,7 +2305,7 @@ FINANCE_14E6:
     mov di, WorkPage                            ; 14F4
     push ds                                     ; 14F7
     push di                                     ; 14F8
-    call far HELPERS_0507                       ; 14F9
+    call far ClearBoxIn                         ; 14F9
     push strict byte 0x7                        ; 14FE
     lea di, [word bp+0xFEFA]                    ; 1500
     push ss                                     ; 1504
@@ -2320,7 +2320,7 @@ FINANCE_14E6:
     mov di, WorkPage                            ; 1517
     push ds                                     ; 151A
     push di                                     ; 151B
-    call far HELPERS_041B                       ; 151C
+    call far DrawTextIn                         ; 151C
     mov word [byte bp-0x4], strict word 0x5     ; 1521
     mov word [byte bp-0x6], strict word 0x13    ; 1526
     mov word [byte bp-0x2], strict word 0x1     ; 152B
@@ -2404,7 +2404,7 @@ FINANCE_15E2:
     mov di, WorkPage                            ; 15F0
     push ds                                     ; 15F3
     push di                                     ; 15F4
-    call far HELPERS_052F                       ; 15F5
+    call far DrawScreen                         ; 15F5
 FINANCE_15FA:
     push word [byte bp+0xA]                     ; 15FA
     push strict byte 0x0                        ; 15FD
@@ -2413,7 +2413,7 @@ FINANCE_15FA:
     call near FINANCE_14E6                      ; 1603
     cmp byte [byte bp+0x6], 0x0                 ; 1606
     je short FINANCE_1611                       ; 160A
-    call far HELPERS_099B                       ; 160C
+    call far ReadKey                            ; 160C
 FINANCE_1611:
     leave                                       ; 1611
     retf 0x6                                    ; 1612
@@ -2428,7 +2428,7 @@ FINANCE_1615:
     mov di, WorkPage                            ; 1624
     push ds                                     ; 1627
     push di                                     ; 1628
-    call far HELPERS_052F                       ; 1629
+    call far DrawScreen                         ; 1629
 FINANCE_162E:
     push strict byte 0xA                        ; 162E
     push strict byte 0xC                        ; 1630
@@ -2670,7 +2670,7 @@ FINANCE_185F:
     mov di, WorkPage                            ; 1880
     push ds                                     ; 1883
     push di                                     ; 1884
-    call far HELPERS_041B                       ; 1885
+    call far DrawTextIn                         ; 1885
 FINANCE_188A:
     leave                                       ; 188A
     ret 0xA                                     ; 188B
@@ -2688,7 +2688,7 @@ FINANCE_188E:
     mov di, WorkPage                            ; 18A6
     push ds                                     ; 18A9
     push di                                     ; 18AA
-    call far HELPERS_0507                       ; 18AB
+    call far ClearBoxIn                         ; 18AB
     mov di, word [byte bp+0x4]                  ; 18B0
     cmp byte [ss:byte di+0x8], 0x3              ; 18B3
     jne short FINANCE_18C7                      ; 18B8
@@ -2756,7 +2756,7 @@ FINANCE_192D:
     mov di, WorkPage                            ; 1945
     push ds                                     ; 1948
     push di                                     ; 1949
-    call far HELPERS_0507                       ; 194A
+    call far ClearBoxIn                         ; 194A
     les di, [byte bp-0x4]                       ; 194F
     cmp byte [es:di], 0xC                       ; 1952
     jb short FINANCE_196F                       ; 1956
@@ -2924,7 +2924,7 @@ FINANCE_1AAA:
     mov di, WorkPage                            ; 1AB7
     push ds                                     ; 1ABA
     push di                                     ; 1ABB
-    call far HELPERS_0507                       ; 1ABC
+    call far ClearBoxIn                         ; 1ABC
     mov di, word [byte bp+0x4]                  ; 1AC1
     cmp byte [ss:byte di+0x6], 0x0              ; 1AC4
     jne short FINANCE_1AED                      ; 1AC9
@@ -2941,7 +2941,7 @@ FINANCE_1AAA:
     mov di, WorkPage                            ; 1AE3
     push ds                                     ; 1AE6
     push di                                     ; 1AE7
-    call far HELPERS_052F                       ; 1AE8
+    call far DrawScreen                         ; 1AE8
 FINANCE_1AED:
     push strict byte 0x14                       ; 1AED
     push strict byte 0x16                       ; 1AEF
@@ -3006,7 +3006,7 @@ FINANCE_1B5C:
     mov di, WorkPage                            ; 1B68
     push ds                                     ; 1B6B
     push di                                     ; 1B6C
-    call far HELPERS_052F                       ; 1B6D
+    call far DrawScreen                         ; 1B6D
     jmp short FINANCE_1B89                      ; 1B72
 FINANCE_1B74:
     cmp byte [byte bp+0x6], 0x0                 ; 1B74
@@ -3017,7 +3017,7 @@ FINANCE_1B74:
     mov di, WorkPage                            ; 1B7F
     push ds                                     ; 1B82
     push di                                     ; 1B83
-    call far HELPERS_052F                       ; 1B84
+    call far DrawScreen                         ; 1B84
 FINANCE_1B89:
     les di, [WorkPage]                          ; 1B89
     push es                                     ; 1B8D
@@ -3274,7 +3274,7 @@ FINANCE_1DA9:
     mov di, WorkPage                            ; 1DE1
     push ds                                     ; 1DE4
     push di                                     ; 1DE5
-    call far HELPERS_041B                       ; 1DE6
+    call far DrawTextIn                         ; 1DE6
     les di, [byte bp-0x4]                       ; 1DEB
     mov al, byte [es:byte di+0x2]               ; 1DEE
     xor ah, ah                                  ; 1DF2
@@ -3327,7 +3327,7 @@ FINANCE_1E1B:
     mov di, WorkPage                            ; 1E64
     push ds                                     ; 1E67
     push di                                     ; 1E68
-    call far HELPERS_041B                       ; 1E69
+    call far DrawTextIn                         ; 1E69
     lea di, [word bp+0xFEFC]                    ; 1E6E
     push ss                                     ; 1E72
     push di                                     ; 1E73
@@ -3336,14 +3336,14 @@ FINANCE_1E1B:
     xor dx, dx                                  ; 1E7B
     push dx                                     ; 1E7D
     push ax                                     ; 1E7E
-    call far HELPERS_07C9                       ; 1E7F
+    call far NumberString                       ; 1E7F
     mov al, byte [byte bp+0x6]                  ; 1E84
     push ax                                     ; 1E87
     push strict byte 0x42                       ; 1E88
     mov di, WorkPage                            ; 1E8A
     push ds                                     ; 1E8D
     push di                                     ; 1E8E
-    call far HELPERS_0283                       ; 1E8F
+    call far DrawRight                          ; 1E8F
 FINANCE_1E94:
     leave                                       ; 1E94
     ret 0x8                                     ; 1E95
@@ -3362,14 +3362,14 @@ FINANCE_1E98:
     mov di, WorkPage                            ; 1EB5
     push ds                                     ; 1EB8
     push di                                     ; 1EB9
-    call far HELPERS_052F                       ; 1EBA
+    call far DrawScreen                         ; 1EBA
     mov di, Screen_6322                         ; 1EBF
     push ds                                     ; 1EC2
     push di                                     ; 1EC3
     mov di, WorkPage                            ; 1EC4
     push ds                                     ; 1EC7
     push di                                     ; 1EC8
-    call far HELPERS_052F                       ; 1EC9
+    call far DrawScreen                         ; 1EC9
     mov byte [byte bp-0x1], 0x0                 ; 1ECE
     jmp short FINANCE_1ED7                      ; 1ED2
 FINANCE_1ED4:
@@ -3395,7 +3395,7 @@ FINANCE_1ED7:
     mov di, WorkPage                            ; 1EFC
     push ds                                     ; 1EFF
     push di                                     ; 1F00
-    call far HELPERS_041B                       ; 1F01
+    call far DrawTextIn                         ; 1F01
     lea di, [word bp+0xFEE6]                    ; 1F06
     push ss                                     ; 1F0A
     push di                                     ; 1F0B
@@ -3408,7 +3408,7 @@ FINANCE_1ED7:
     xor dx, dx                                  ; 1F1A
     push dx                                     ; 1F1C
     push ax                                     ; 1F1D
-    call far HELPERS_07C9                       ; 1F1E
+    call far NumberString                       ; 1F1E
     mov al, byte [byte bp-0x1]                  ; 1F23
     xor ah, ah                                  ; 1F26
     add ax, strict word 0x4                     ; 1F28
@@ -3417,7 +3417,7 @@ FINANCE_1ED7:
     mov di, WorkPage                            ; 1F2E
     push ds                                     ; 1F31
     push di                                     ; 1F32
-    call far HELPERS_0283                       ; 1F33
+    call far DrawRight                          ; 1F33
     cmp byte [byte bp-0x1], 0x4                 ; 1F38
     jne short FINANCE_1ED4                      ; 1F3C
     push word [byte bp+0x6]                     ; 1F3E
@@ -3441,7 +3441,7 @@ FINANCE_1F53:
     xor dx, dx                                  ; 1F68
     push dx                                     ; 1F6A
     push ax                                     ; 1F6B
-    call far HELPERS_07C9                       ; 1F6C
+    call far NumberString                       ; 1F6C
     push strict byte 0x3                        ; 1F71
     mov al, byte [byte bp-0x2]                  ; 1F73
     cbw                                         ; 1F76
@@ -3451,7 +3451,7 @@ FINANCE_1F53:
     mov di, WorkPage                            ; 1F7E
     push ds                                     ; 1F81
     push di                                     ; 1F82
-    call far HELPERS_0283                       ; 1F83
+    call far DrawRight                          ; 1F83
     lea di, [word bp+0xFEE6]                    ; 1F88
     push ss                                     ; 1F8C
     push di                                     ; 1F8D
@@ -3464,7 +3464,7 @@ FINANCE_1F53:
     xor dx, dx                                  ; 1F9D
     push dx                                     ; 1F9F
     push ax                                     ; 1FA0
-    call far HELPERS_07C9                       ; 1FA1
+    call far NumberString                       ; 1FA1
     push strict byte 0x4                        ; 1FA6
     mov al, byte [byte bp-0x2]                  ; 1FA8
     cbw                                         ; 1FAB
@@ -3474,7 +3474,7 @@ FINANCE_1F53:
     mov di, WorkPage                            ; 1FB3
     push ds                                     ; 1FB6
     push di                                     ; 1FB7
-    call far HELPERS_0283                       ; 1FB8
+    call far DrawRight                          ; 1FB8
     cmp byte [byte bp-0x2], 0x1                 ; 1FBD
     jne short FINANCE_1F50                      ; 1FC1
     lea di, [word bp+0xFEE6]                    ; 1FC3
@@ -3486,13 +3486,13 @@ FINANCE_1F53:
     xor dx, dx                                  ; 1FD2
     push dx                                     ; 1FD4
     push ax                                     ; 1FD5
-    call far HELPERS_07C9                       ; 1FD6
+    call far NumberString                       ; 1FD6
     push strict byte 0xB                        ; 1FDB
     push strict byte 0x33                       ; 1FDD
     mov di, WorkPage                            ; 1FDF
     push ds                                     ; 1FE2
     push di                                     ; 1FE3
-    call far HELPERS_0283                       ; 1FE4
+    call far DrawRight                          ; 1FE4
     lea di, [word bp+0xFEE6]                    ; 1FE9
     push ss                                     ; 1FED
     push di                                     ; 1FEE
@@ -3501,13 +3501,13 @@ FINANCE_1F53:
     xor dx, dx                                  ; 1FF6
     push dx                                     ; 1FF8
     push ax                                     ; 1FF9
-    call far HELPERS_07C9                       ; 1FFA
+    call far NumberString                       ; 1FFA
     push strict byte 0xC                        ; 1FFF
     push strict byte 0x33                       ; 2001
     mov di, WorkPage                            ; 2003
     push ds                                     ; 2006
     push di                                     ; 2007
-    call far HELPERS_0283                       ; 2008
+    call far DrawRight                          ; 2008
     mov byte [byte bp-0x2], 0x0                 ; 200D
     jmp short FINANCE_2016                      ; 2011
 FINANCE_2013:
@@ -3525,7 +3525,7 @@ FINANCE_2016:
     xor dx, dx                                  ; 202B
     push dx                                     ; 202D
     push ax                                     ; 202E
-    call far HELPERS_07C9                       ; 202F
+    call far NumberString                       ; 202F
     push strict byte 0xD                        ; 2034
     mov al, byte [byte bp-0x2]                  ; 2036
     cbw                                         ; 2039
@@ -3535,7 +3535,7 @@ FINANCE_2016:
     mov di, WorkPage                            ; 2041
     push ds                                     ; 2044
     push di                                     ; 2045
-    call far HELPERS_0283                       ; 2046
+    call far DrawRight                          ; 2046
     lea di, [word bp+0xFEE6]                    ; 204B
     push ss                                     ; 204F
     push di                                     ; 2050
@@ -3548,7 +3548,7 @@ FINANCE_2016:
     xor dx, dx                                  ; 2060
     push dx                                     ; 2062
     push ax                                     ; 2063
-    call far HELPERS_07C9                       ; 2064
+    call far NumberString                       ; 2064
     push strict byte 0xE                        ; 2069
     mov al, byte [byte bp-0x2]                  ; 206B
     cbw                                         ; 206E
@@ -3558,7 +3558,7 @@ FINANCE_2016:
     mov di, WorkPage                            ; 2076
     push ds                                     ; 2079
     push di                                     ; 207A
-    call far HELPERS_0283                       ; 207B
+    call far DrawRight                          ; 207B
     lea di, [word bp+0xFEE6]                    ; 2080
     push ss                                     ; 2084
     push di                                     ; 2085
@@ -3571,7 +3571,7 @@ FINANCE_2016:
     xor dx, dx                                  ; 2095
     push dx                                     ; 2097
     push ax                                     ; 2098
-    call far HELPERS_07C9                       ; 2099
+    call far NumberString                       ; 2099
     push strict byte 0xF                        ; 209E
     mov al, byte [byte bp-0x2]                  ; 20A0
     cbw                                         ; 20A3
@@ -3581,7 +3581,7 @@ FINANCE_2016:
     mov di, WorkPage                            ; 20AB
     push ds                                     ; 20AE
     push di                                     ; 20AF
-    call far HELPERS_0283                       ; 20B0
+    call far DrawRight                          ; 20B0
     lea di, [word bp+0xFEE6]                    ; 20B5
     push ss                                     ; 20B9
     push di                                     ; 20BA
@@ -3594,7 +3594,7 @@ FINANCE_2016:
     xor dx, dx                                  ; 20CA
     push dx                                     ; 20CC
     push ax                                     ; 20CD
-    call far HELPERS_07C9                       ; 20CE
+    call far NumberString                       ; 20CE
     push strict byte 0x10                       ; 20D3
     mov al, byte [byte bp-0x2]                  ; 20D5
     cbw                                         ; 20D8
@@ -3604,7 +3604,7 @@ FINANCE_2016:
     mov di, WorkPage                            ; 20E0
     push ds                                     ; 20E3
     push di                                     ; 20E4
-    call far HELPERS_0283                       ; 20E5
+    call far DrawRight                          ; 20E5
     cmp byte [byte bp-0x2], 0x1                 ; 20EA
     je short FINANCE_20F3                       ; 20EE
     jmp near FINANCE_2013                       ; 20F0
@@ -4734,7 +4734,7 @@ FINANCE_2BA1:
     xor ax, ax                                  ; 2BB7
     mov word [byte bp-0x2], ax                  ; 2BB9
     push strict word 0xB0                       ; 2BBC
-    call far HELPERS_076D                       ; 2BBF
+    call far RandomNumber                       ; 2BBF
     mov word [byte bp-0x4], ax                  ; 2BC4
     les di, [byte bp-0xC]                       ; 2BC7
     mov al, byte [es:di]                        ; 2BCA
@@ -5141,14 +5141,14 @@ FINANCE_2FCC:
     mov di, WorkPage                            ; 2FD9
     push ds                                     ; 2FDC
     push di                                     ; 2FDD
-    call far HELPERS_052F                       ; 2FDE
+    call far DrawScreen                         ; 2FDE
     les di, [byte bp+0xA]                       ; 2FE3
     push es                                     ; 2FE6
     push di                                     ; 2FE7
     mov di, WorkPage                            ; 2FE8
     push ds                                     ; 2FEB
     push di                                     ; 2FEC
-    call far HELPERS_052F                       ; 2FED
+    call far DrawScreen                         ; 2FED
     push word [byte bp+0x4]                     ; 2FF2
     les di, [byte bp-0x4]                       ; 2FF5
     mov al, byte [es:byte di+TPlayer.Position]  ; 2FF8
@@ -5170,7 +5170,7 @@ FINANCE_2FCC:
     mov di, WorkPage                            ; 3021
     push ds                                     ; 3024
     push di                                     ; 3025
-    call far HELPERS_041B                       ; 3026
+    call far DrawTextIn                         ; 3026
     lea di, [word bp+0xFEFC]                    ; 302B
     push ss                                     ; 302F
     push di                                     ; 3030
@@ -5181,7 +5181,7 @@ FINANCE_2FCC:
     mov di, WorkPage                            ; 303D
     push ds                                     ; 3040
     push di                                     ; 3041
-    call far HELPERS_039D                       ; 3042
+    call far DrawText                           ; 3042
     les di, [WorkPage]                          ; 3047
     push es                                     ; 304B
     push di                                     ; 304C
@@ -5190,7 +5190,7 @@ FINANCE_2FCC:
     push di                                     ; 3052
     push strict word 0xFA0                      ; 3053
     call far SYSTEM_0A12                        ; 3056
-    call far HELPERS_099B                       ; 305B
+    call far ReadKey                            ; 305B
     cmp byte [LastKey], 0xD                     ; 3060
     jne short FINANCE_3074                      ; 3065
     cmp byte [g_9A2A], 0x0                      ; 3067
@@ -5227,7 +5227,7 @@ FINANCE_3086:
     mov dx, 0x20                                ; 30A7
     call far SYSTEM_0E1F                        ; 30AA
     RR mov, di, dx                              ; 30AF
-    test byte [word di+g_A2CA], al              ; 30B1
+    test byte [word di+YesNoKeys], al           ; 30B1
     je short FINANCE_3086                       ; 30B5
     cmp byte [LastKey], 0x59                    ; 30B7
     mov al, 0x0                                 ; 30BC
@@ -5324,7 +5324,7 @@ FINANCE_3145:
     push word [es:byte di-0x2]                  ; 319B
     call far COMPET_5406                        ; 319F
     push strict byte 0x20                       ; 31A4
-    call far HELPERS_076D                       ; 31A6
+    call far RandomNumber                       ; 31A6
     les di, [byte bp-0x8]                       ; 31AB
     mov byte [es:byte di+TPlayerRecord.Unknown06], al; 31AE
     les di, [byte bp-0xC]                       ; 31B2
@@ -5620,14 +5620,14 @@ FINANCE_346F:
     mov di, WorkPage                            ; 3486
     push ds                                     ; 3489
     push di                                     ; 348A
-    call far HELPERS_052F                       ; 348B
+    call far DrawScreen                         ; 348B
     mov di, Screen_4EDA                         ; 3490
     push ds                                     ; 3493
     push di                                     ; 3494
     mov di, WorkPage                            ; 3495
     push ds                                     ; 3498
     push di                                     ; 3499
-    call far HELPERS_052F                       ; 349A
+    call far DrawScreen                         ; 349A
     mov word [byte bp-0x2], strict word 0x3     ; 349F
     jmp short FINANCE_34A9                      ; 34A4
 FINANCE_34A6:
@@ -5679,7 +5679,7 @@ FINANCE_34DD:
     mov di, WorkPage                            ; 3522
     push ds                                     ; 3525
     push di                                     ; 3526
-    call far HELPERS_041B                       ; 3527
+    call far DrawTextIn                         ; 3527
     lea di, [word bp+0xFEFE]                    ; 352C
     push ss                                     ; 3530
     push di                                     ; 3531
@@ -5692,7 +5692,7 @@ FINANCE_34DD:
     mov di, WorkPage                            ; 3544
     push ds                                     ; 3547
     push di                                     ; 3548
-    call far HELPERS_039D                       ; 3549
+    call far DrawText                           ; 3549
     mov di, word [byte bp+0x4]                  ; 354E
     push word [ss:byte di-0x8]                  ; 3551
     push word [ss:byte di-0x2]                  ; 3555
@@ -5773,7 +5773,7 @@ FINANCE_35FB:
     mov di, WorkPage                            ; 361A
     push ds                                     ; 361D
     push di                                     ; 361E
-    call far HELPERS_052F                       ; 361F
+    call far DrawScreen                         ; 361F
     mov di, word [byte bp+0x4]                  ; 3624
     push word [ss:byte di+0x6]                  ; 3627
     call far COMPET_47BD                        ; 362B
@@ -5783,7 +5783,7 @@ FINANCE_35FB:
     cmp byte [ss:byte di-0x2], 0x0              ; 363B
     jne short FINANCE_367A                      ; 3640
     push strict byte 0x3                        ; 3642
-    call far HELPERS_076D                       ; 3644
+    call far RandomNumber                       ; 3644
     RR mov, di, ax                              ; 3649
     mov al, byte [word di+g_037A-1]             ; 364B
     xor ah, ah                                  ; 364F
@@ -5828,7 +5828,7 @@ FINANCE_368B:
     mov di, WorkPage                            ; 36BA
     push ds                                     ; 36BD
     push di                                     ; 36BE
-    call far HELPERS_041B                       ; 36BF
+    call far DrawTextIn                         ; 36BF
     leave                                       ; 36C4
     ret 0x8                                     ; 36C5
 FINANCE_36C8:
@@ -5917,7 +5917,7 @@ FINANCE_3798:
     mov di, WorkPage                            ; 37A5
     push ds                                     ; 37A8
     push di                                     ; 37A9
-    call far HELPERS_052F                       ; 37AA
+    call far DrawScreen                         ; 37AA
     mov di, word [byte bp+0x4]                  ; 37AF
     push word [ss:byte di-0x6]                  ; 37B2
     push strict byte 0x4                        ; 37B6
@@ -5931,7 +5931,7 @@ FINANCE_3798:
     mov di, WorkPage                            ; 37CA
     push ds                                     ; 37CD
     push di                                     ; 37CE
-    call far HELPERS_052F                       ; 37CF
+    call far DrawScreen                         ; 37CF
     push strict byte 0xB                        ; 37D4
     mov di, FINANCE_36C8                        ; 37D6
     push cs                                     ; 37D9
@@ -5941,7 +5941,7 @@ FINANCE_3798:
     mov di, WorkPage                            ; 37DF
     push ds                                     ; 37E2
     push di                                     ; 37E3
-    call far HELPERS_041B                       ; 37E4
+    call far DrawTextIn                         ; 37E4
 FINANCE_37E9:
     push word [byte bp+0x6]                     ; 37E9
     les di, [byte bp-0x10]                      ; 37EC
@@ -5964,7 +5964,7 @@ FINANCE_37E9:
     mov di, WorkPage                            ; 3818
     push ds                                     ; 381B
     push di                                     ; 381C
-    call far HELPERS_041B                       ; 381D
+    call far DrawTextIn                         ; 381D
     lea di, [word bp+0xFEEC]                    ; 3822
     push ss                                     ; 3826
     push di                                     ; 3827
@@ -5975,7 +5975,7 @@ FINANCE_37E9:
     mov di, WorkPage                            ; 3834
     push ds                                     ; 3837
     push di                                     ; 3838
-    call far HELPERS_039D                       ; 3839
+    call far DrawText                           ; 3839
     mov word [TextColour], strict word 0x70     ; 383E
     push word [byte bp-0x6]                     ; 3844
     push word [byte bp-0x8]                     ; 3847
@@ -5990,7 +5990,7 @@ FINANCE_37E9:
     push di                                     ; 385E
     push strict word 0xFA0                      ; 385F
     call far SYSTEM_0A12                        ; 3862
-    call far HELPERS_099B                       ; 3867
+    call far ReadKey                            ; 3867
     mov al, byte [LastKey]                      ; 386C
     push ax                                     ; 386F
     call far SYSTEM_1986                        ; 3870
@@ -6004,7 +6004,7 @@ FINANCE_37E9:
     mov dx, 0x20                                ; 388A
     call far SYSTEM_0E1F                        ; 388D
     RR mov, di, dx                              ; 3892
-    test byte [word di+g_A2CA], al              ; 3894
+    test byte [word di+YesNoKeys], al           ; 3894
     jne short FINANCE_389E                      ; 3898
 FINANCE_389A:
     mov al, 0x0                                 ; 389A
@@ -6045,7 +6045,7 @@ FINANCE_38D1:
     mov di, FINANCE_36CE                        ; 38E0
     push cs                                     ; 38E3
     push di                                     ; 38E4
-    call far HELPERS_0098                       ; 38E5
+    call far ReportIf                           ; 38E5
     mov byte [byte bp-0x3], al                  ; 38EA
 FINANCE_38ED:
     cmp byte [byte bp-0x1], 0x0                 ; 38ED
@@ -6281,7 +6281,7 @@ FINANCE_3B45:
     push di                                     ; 3B50
     push strict word 0xFA0                      ; 3B51
     call far SYSTEM_0A12                        ; 3B54
-    call far HELPERS_099B                       ; 3B59
+    call far ReadKey                            ; 3B59
 FINANCE_3B5E:
     leave                                       ; 3B5E
     retf                                        ; 3B5F
@@ -6321,7 +6321,7 @@ FINANCE_3B6B:
     mov di, WorkPage                            ; 3BCA
     push ds                                     ; 3BCD
     push di                                     ; 3BCE
-    call far HELPERS_052F                       ; 3BCF
+    call far DrawScreen                         ; 3BCF
 FINANCE_3BD4:
     push word [byte bp+0x6]                     ; 3BD4
     call far MATCH_95B3                         ; 3BD7
@@ -6331,7 +6331,7 @@ FINANCE_3BD4:
     mov di, WorkPage                            ; 3BE1
     push ds                                     ; 3BE4
     push di                                     ; 3BE5
-    call far HELPERS_052F                       ; 3BE6
+    call far DrawScreen                         ; 3BE6
     push word [byte bp+0x6]                     ; 3BEB
     mov ax, word [byte bp+0x6]                  ; 3BEE
     shl ax, 0x3                                 ; 3BF1
@@ -6352,7 +6352,7 @@ FINANCE_3BD4:
     mov di, WorkPage                            ; 3C19
     push ds                                     ; 3C1C
     push di                                     ; 3C1D
-    call far HELPERS_041B                       ; 3C1E
+    call far DrawTextIn                         ; 3C1E
     push strict byte 0xE                        ; 3C23
     lea di, [word bp+0xFEF4]                    ; 3C25
     push ss                                     ; 3C29
@@ -6363,13 +6363,13 @@ FINANCE_3BD4:
     call far COMPET_479C                        ; 3C31
     push dx                                     ; 3C36
     push ax                                     ; 3C37
-    call far HELPERS_07C9                       ; 3C38
+    call far NumberString                       ; 3C38
     push strict byte 0x9                        ; 3C3D
     push strict byte 0x3B                       ; 3C3F
     mov di, WorkPage                            ; 3C41
     push ds                                     ; 3C44
     push di                                     ; 3C45
-    call far HELPERS_041B                       ; 3C46
+    call far DrawTextIn                         ; 3C46
     les di, [WorkPage]                          ; 3C4B
     push es                                     ; 3C4F
     push di                                     ; 3C50
@@ -6378,7 +6378,7 @@ FINANCE_3BD4:
     push di                                     ; 3C56
     push strict word 0xFA0                      ; 3C57
     call far SYSTEM_0A12                        ; 3C5A
-    call far HELPERS_099B                       ; 3C5F
+    call far ReadKey                            ; 3C5F
     cmp byte [LastKey], 0x1                     ; 3C64
     jne short FINANCE_3C6E                      ; 3C69
     jmp near FINANCE_3D03                       ; 3C6B
@@ -6406,7 +6406,7 @@ FINANCE_3C9E:
     push ss                                     ; 3CA1
     push di                                     ; 3CA2
     push strict word 0xFF                       ; 3CA3
-    call far HELPERS_0EC4                       ; 3CA6
+    call far StepByteRound                      ; 3CA6
     cmp byte [LastKey], 0x2                     ; 3CAB
     je short FINANCE_3CB5                       ; 3CB0
     jmp near FINANCE_3BD4                       ; 3CB2
@@ -6421,7 +6421,7 @@ FINANCE_3CC0:
     mov di, FINANCE_3B60                        ; 3CC1
     push cs                                     ; 3CC4
     push di                                     ; 3CC5
-    call far HELPERS_0098                       ; 3CC6
+    call far ReportIf                           ; 3CC6
     or al, al                                   ; 3CCB
     je short FINANCE_3CD2                       ; 3CCD
     jmp near FINANCE_3BD4                       ; 3CCF
@@ -6432,15 +6432,15 @@ FINANCE_3CD2:
     mov di, VisiblePage                         ; 3CD7
     push ds                                     ; 3CDA
     push di                                     ; 3CDB
-    call far HELPERS_052F                       ; 3CDC
+    call far DrawScreen                         ; 3CDC
     mov di, Screen_4EDA                         ; 3CE1
     push ds                                     ; 3CE4
     push di                                     ; 3CE5
     mov di, VisiblePage                         ; 3CE6
     push ds                                     ; 3CE9
     push di                                     ; 3CEA
-    call far HELPERS_052F                       ; 3CEB
-    call far HELPERS_099B                       ; 3CF0
+    call far DrawScreen                         ; 3CEB
+    call far ReadKey                            ; 3CF0
     mov al, byte [byte bp-0x2]                  ; 3CF5
     les di, [byte bp-0xC]                       ; 3CF8
     mov byte [es:byte di+TPlayerRecord.Unknown09], al; 3CFB

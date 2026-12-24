@@ -68,3 +68,52 @@
 1994:186C	CountGame	95-direct	read at 1994:186C: adds a game when Competitive
 1994:1897	StepSquad	95-direct	read at 1994:1897: a week of a club's squad after its match, goals included
 1994:1B99	EitherManaged	95-direct	read at 1994:1B99: club byte 3Ah of either club
+231A:0008	LoadFont	95-direct	read at 231A:0008: loads 1-0.tfn as the font of the text mode
+231A:005E	LoadPalette	95-direct	read at 231A:005E: loads 1-0.pal
+231A:0085	ShowHangOn	95-direct	read at 231A:0085: screen A2EE, HANG ON A TICK, on the display
+231A:0098	ReportIf	95-direct	read at 231A:0098: shows a message when a condition holds and returns it
+231A:00D5	SetBit	95-direct	read at 231A:00D5: bit N (from 1) of a byte := 1
+231A:00F8	ClearBit	95-direct	read at 231A:00F8: bit N of a byte := 0
+231A:011D	AssignBit	95-direct	read at 231A:011D: SetBit or ClearBit
+231A:0144	ToggleBit	95-direct	read at 231A:0144: bit N of a byte inverted
+231A:0167	ShowMoreMarks	95-direct	read at 231A:0167: colours the marks of a list that goes on
+231A:01C5	PackNibbles	95-direct	read at 231A:01C5: two values into one byte
+231A:01E3	UnpackNibbles	95-direct	read at 231A:01E3: one byte into two values
+231A:0203	Highlight	95-direct	read at 231A:0203: colour 70h for some cells of WorkPage
+231A:022E	SpeakerOff	95-direct	read at 231A:022E: port 61h bits 0-1 cleared
+231A:0240	SpeakerOn	95-direct	read at 231A:0240: timer channel 2 square wave, port 61h bits 0-1 set
+231A:0256	ToggleSound	95-direct	read at 231A:0256: inverts SoundOff
+231A:026C	FillCells	95-direct	read at 231A:026C: fills cells with one word
+231A:0283	DrawRight	95-direct	read at 231A:0283: text ending in a column
+231A:030C	DrawRightIn	95-direct	read at 231A:030C: the same with a colour
+231A:039D	DrawText	95-direct	read at 231A:039D: text from a column
+231A:041B	DrawTextIn	95-direct	read at 231A:041B: the same with a colour
+231A:04A1	ClearBox	95-direct	read at 231A:04A1: blanks in TextColour
+231A:0507	ClearBoxIn	95-direct	read at 231A:0507: the same with a colour
+231A:052F	DrawScreen	95-direct	read at 231A:052F: unpacks a stored screen on a page
+231A:0555	DrawPrompt	95-direct	read at 231A:0555: a centred line of 80
+231A:06E5	Confirm	95-direct	read at 231A:06E5: asks a question with ? (Y/N)
+231A:076D	RandomNumber	95-direct	read at 231A:076D: Studio_Random
+231A:0783	PutKey	95-direct	read at 231A:0783: queues a key code
+231A:0795	WaitForKey	95-direct	read at 231A:0795: waits for a key of a set
+231A:07C9	NumberString	95-direct	read at 231A:07C9: a number as a string, a string function
+231A:07F6	StopWithMessage	95-direct	read at 231A:07F6: ends the program with a message
+231A:0869	PrintScreen	95-direct	read at 231A:0869: asks, then prints WorkPage
+231A:099B	ReadKey	95-direct	read at 231A:099B: waits for a key; the print key prints
+231A:09BF	BlinkCursor	95-direct	read at 231A:09BF: blinks a cell until a key is pressed
+231A:0A60	ShowField	95-direct	read at 231A:0A60: draws the text being edited
+231A:0BBA	PutCharacter	95-direct	read at 231A:0BBA: inserts or overwrites a character
+231A:0C5C	EditLine	95-direct	read at 231A:0C5C: line editor
+231A:0E60	StepByte	95-direct	read at 231A:0E60: moves a value by the arrow keys
+231A:0EC4	StepByteRound	95-direct	read at 231A:0EC4: the same, wrapping round
+231A:0F16	StepInteger	95-direct	read at 231A:0F16: the same for a word
+231A:0F8B	ShowAndStep	95-direct	read at 231A:0F8B: shows WorkPage, reads a key, steps a value
+231A:0FB6	SetListPlace	95-direct	read at 231A:0FB6: stores line and top of a list
+231A:0FD7	ScrollList	95-direct	read at 231A:0FD7: moves a cursor through a list
+231A:1194	RetryAfterError	95-direct	read at 231A:1194: asks try again after a disk error
+231A:11E3	WriteBlock	95-direct	read at 231A:11E3: writes bytes, true without an error
+231A:1208	ReadBlock	95-direct	read at 231A:1208: reads bytes
+231A:121C	CreateNamedFile	95-direct	read at 231A:121C: creates a file
+231A:1250	OpenNamedFile	95-direct	read at 231A:1250: opens a file
+231A:1284	LoadFile	95-direct	read at 231A:1284: reads a whole file
+231A:12C0	InitHelpers	95-direct	read at 231A:12C0: pages, font and palette at the start

@@ -63,10 +63,13 @@ differential: $(ORIGINAL)
 
 mutate:
 	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/matchaux.pas
+	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/helpers.pas
 
 run-compare: $(ORIGINAL)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
 	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/week --keys $$(cat config/week.keys)
+	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
+	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/newgame --keys $$(cat config/newgame.keys)
 
 edition-delta: $(ORIGINAL)
 	$(PYTHON) tools/edition_delta.py $(ORIGINAL) $(ORIGINAL96) inventory/edition-delta.tsv

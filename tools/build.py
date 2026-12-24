@@ -25,6 +25,18 @@ def run(command):
         raise SystemExit(f"{command[0]} failed:\n{done.stdout}{done.stderr}")
 
 
+def replaced_units():
+    """Names of the units whose Pascal version stands in for the whole generated file."""
+    units = {int(r[0], 16): r[1] for r in datatypes.table("config/units.tsv")}
+    segments = json.loads((ROOT / "src/gen/generate.json").read_text())["segments"]
+    sizes = {s: int(segments[f"{s:04X}"]) for s, name in units.items() if name not in ("DATA", "STACK")}
+    return [units[s] for s in datatypes.whole_units(datatypes.table("config/recovered.tsv"), sizes)]
+
+
+def replaced_options():
+    return [x for name in replaced_units() for x in ("--replaced", name)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mixed", action="store_true", help="link the Pascal versions of recovered routines")
@@ -35,10 +47,7 @@ def main():
         raise SystemExit("src/gen is empty: restore it from git, or run `make analyze`.")
     replaced = []
     if mixed:
-        units = {int(r[0], 16): r[1] for r in datatypes.table("config/units.tsv")}
-        sizes = {s: int(json.loads((ROOT / "src/gen/generate.json").read_text())["segments"][f"{s:04X}"])
-                 for s, name in units.items() if name not in ("DATA", "STACK")}
-        replaced = [units[s] for s in datatypes.whole_units(datatypes.table("config/recovered.tsv"), sizes)]
+        replaced = replaced_units()
         sources = [s for s in sources if s.stem not in replaced]
         sources += [ROOT / "src/asm/fpc_support.asm", ROOT / "src/asm/tp_glue.asm"]
     sources.append(ROOT / "src/asm/stack.asm")
@@ -60,7 +69,7 @@ def main():
                  "-Fusrc/pas", "-Fusrc/gen", f"-FE{objects}", unit])
             targets.append(objects / (unit.stem + ".o"))
     run([sys.executable, "tools/omflink.py", "config/link.json", exe, *targets, "--map",
-         BUILD / f"1-095{tag}.map", *(x for name in replaced for x in ("--replaced", name))])
+         BUILD / f"1-095{tag}.map", *(replaced_options() if mixed else [])])
     print(f"{exe.relative_to(ROOT)}: {exe.stat().st_size} bytes")
 
 

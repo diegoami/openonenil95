@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mz  # noqa: E402
-from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_INTR, UC_HOOK_MEM_WRITE, UC_MODE_16, Uc  # noqa: E402
+from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_INTR, UC_HOOK_MEM_WRITE, UC_MODE_16, Uc, UcError  # noqa: E402
 from unicorn import x86_const as X  # noqa: E402
 
 LOAD_SEGMENT = 0x1000
@@ -31,14 +31,21 @@ class Machine:
         self.writes = []
         self.interrupts = []
         self.ports = []
+        self.service = None             # service(number, AH) -> handled, for further interrupts
+        self.stopped = False
         if log_writes:
             self.uc.hook_add(UC_HOOK_MEM_WRITE, lambda u, t, a, n, v, d: self.writes.append((a, n, v & ((1 << 8 * n) - 1))))
         self.uc.hook_add(UC_HOOK_INTR, self._interrupt)
         self.uc.hook_add(UC_HOOK_INSN, lambda u, p, n, v, d: self.ports.append((p, n, v)), None, 1, 0, X.UC_X86_INS_OUT)
-        self.uc.hook_add(UC_HOOK_INSN, lambda u, p, n, d: self.ports.append((p, n)) or 0x0C, None, 1, 0, X.UC_X86_INS_IN)
+        self.uc.hook_add(UC_HOOK_INSN, self._read_port, None, 1, 0, X.UC_X86_INS_IN)
+
+    def _read_port(self, uc, port, size, _):
+        """Low bits set, then clear, in turn: masks and sets both show."""
+        self.ports.append((port, size))
+        return 0x0F if len(self.ports) % 2 else 0xF0
 
     def _interrupt(self, uc, number, _):
-        """INT 21h/25h and 35h (set and get a vector) are served; anything else stops the run."""
+        """INT 21h/25h and 35h (set and get a vector) are served, others by self.service; the rest stops the run."""
         ah = uc.reg_read(X.UC_X86_REG_AX) >> 8
         at = 4 * (uc.reg_read(X.UC_X86_REG_AX) & 0xFF)
         if number == 0x21 and ah == 0x25:
@@ -47,7 +54,7 @@ class Machine:
             offset, segment = struct.unpack("<2H", uc.mem_read(at, 4))
             uc.reg_write(X.UC_X86_REG_BX, offset)
             uc.reg_write(X.UC_X86_REG_ES, segment)
-        else:
+        elif not (self.service and self.service(number, ah)):
             self.interrupts.append((number, ah))
             uc.emu_stop()
 
@@ -55,6 +62,11 @@ class Machine:
         """Call action(machine) whenever the instruction at seg:off is about to run."""
         a = 16 * (LOAD_SEGMENT + seg) + off
         self.uc.hook_add(UC_HOOK_CODE, lambda u, at, n, d: action(self), None, a, a)
+
+    def stop(self):
+        """End the run here on purpose."""
+        self.stopped = True
+        self.uc.emu_stop()
 
     def return_far(self, pop=0):
         """End the far routine just entered."""
@@ -71,27 +83,27 @@ class Machine:
     def peek(self, off):
         return struct.unpack("<H", self.uc.mem_read(16 * self.ds + off, 2))[0]
 
-    def call(self, seg, off, *args, limit=LIMIT, interrupt=False):
+    def call(self, seg, off, *args, limit=LIMIT, interrupt=False, flags=0x202):
         """args are words in push order. Returns registers and the writes outside the stack frame.
-        An interrupt handler is entered with the flags on the stack and leaves by IRET."""
+        stopped says whether the program ended itself. An interrupt handler is entered with the flags on the stack and leaves by IRET."""
         uc = self.uc
         args = (*args, 0x202) if interrupt else args
         frame = struct.pack(f"<{len(args) + 2}H", RETURN[1], RETURN[0], *reversed(args))
         sp = STACK_TOP - len(frame)
         uc.mem_write(16 * self.ss + sp, frame)
         for reg, value in ((X.UC_X86_REG_DS, self.ds), (X.UC_X86_REG_SS, self.ss), *PRESERVED,
-                           (X.UC_X86_REG_SP, sp), (X.UC_X86_REG_BP, 0x5A5A), (X.UC_X86_REG_EFLAGS, 0x202),
+                           (X.UC_X86_REG_SP, sp), (X.UC_X86_REG_BP, 0x5A5A), (X.UC_X86_REG_EFLAGS, flags),
                            (X.UC_X86_REG_CS, LOAD_SEGMENT + seg)):
             uc.reg_write(reg, value)
-        self.writes, self.interrupts, self.ports = [], [], []
+        self.writes, self.interrupts, self.ports, self.stopped = [], [], [], False
         uc.emu_start(16 * (LOAD_SEGMENT + seg) + off, 16 * RETURN[0] + RETURN[1], count=limit)
         at = (uc.reg_read(X.UC_X86_REG_CS), uc.reg_read(X.UC_X86_REG_IP))
-        if self.interrupts or 16 * at[0] + at[1] != 16 * RETURN[0] + RETURN[1]:
+        if self.interrupts or not self.stopped and 16 * at[0] + at[1] != 16 * RETURN[0] + RETURN[1]:
             raise RuntimeError(f"No return: stopped at {at[0]:04X}:{at[1]:04X}, interrupts {self.interrupts}")
         low = 16 * self.ss
         outside = [(a - 16 * self.ds, n, v) for a, n, v in self.writes if not low <= a < low + STACK_TOP]
         kept = all(uc.reg_read(r) == v for r, v in PRESERVED)
-        return dict(ax=uc.reg_read(X.UC_X86_REG_AX), dx=uc.reg_read(X.UC_X86_REG_DX), kept=kept, sp=uc.reg_read(X.UC_X86_REG_SP),
+        return dict(ax=uc.reg_read(X.UC_X86_REG_AX), dx=uc.reg_read(X.UC_X86_REG_DX), kept=kept, stopped=self.stopped, sp=uc.reg_read(X.UC_X86_REG_SP),
                     bp=uc.reg_read(X.UC_X86_REG_BP), ds=uc.reg_read(X.UC_X86_REG_DS) - self.ds,
                     ss=uc.reg_read(X.UC_X86_REG_SS) - self.ss,
                     df=uc.reg_read(X.UC_X86_REG_EFLAGS) >> 10 & 1, writes=outside)

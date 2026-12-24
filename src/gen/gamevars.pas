@@ -413,13 +413,13 @@ var
   g_A26A: array[0..59] of byte; external name 'g_A26A';
   g_A2A6: byte; external name 'g_A2A6';
   g_A2A7: byte; external name 'g_A2A7';
-  g_A2CA: array[0..31] of byte; external name 'g_A2CA';
+  YesNoKeys: array[0..31] of Byte; external name 'YesNoKeys';
   g_A2EA: array[0..1] of byte; external name 'g_A2EA';
   SoundOff: byte; external name 'SoundOff';
   Screen_A2EE: Byte; external name 'Screen_A2EE';
   g_A32E: array[0..1] of byte; external name 'g_A32E';
   g_A330: array[0..1] of byte; external name 'g_A330';
-  g_A332: byte; external name 'g_A332';
+  InsertMode: byte; external name 'InsertMode';
   g_A334: byte; external name 'g_A334';
   g_A335: byte; external name 'g_A335';
   g_A336: byte; external name 'g_A336';
@@ -637,9 +637,8 @@ var
   g_DE18: byte; external name 'g_DE18';
   g_DE1A: word; external name 'g_DE1A';
   g_DE1C: word; external name 'g_DE1C';
-  g_DE1E: pointer; external name 'g_DE1E';
-  g_DE22: word; external name 'g_DE22';
-  g_DE24: word; external name 'g_DE24';
+  DisplayPage: pointer; external name 'DisplayPage';
+  SparePage: pointer; external name 'SparePage';
   BiosTicks: pointer; external name 'BiosTicks';
   g_DE30: byte; external name 'g_DE30';
   g_DE82: word; external name 'g_DE82';
@@ -659,8 +658,8 @@ var
   g_DEFC: word; external name 'g_DEFC';
   g_DEFE: word; external name 'g_DEFE';
   g_DF00: word; external name 'g_DF00';
-  g_DF02: word; external name 'g_DF02';
-  g_DF04: word; external name 'g_DF04';
+  DiskError: word; external name 'DiskError';
+  FileHandle: word; external name 'FileHandle';
   g_DF08: array[0..211] of byte; external name 'g_DF08';
   g_DFDC: array[0..163] of byte; external name 'g_DFDC';
   g_E080: string[68]; external name 'g_E080';

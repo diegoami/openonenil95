@@ -1,9 +1,9 @@
 """Does the differential notice mistakes? Change the Pascal in one place, rebuild, compare; repeat.
 
-    python3 tools/mutate.py ORIGINAL.EXE src/pas/matchaux.pas [--sample N] [--rounds N] [--jobs N]
+    python3 tools/mutate.py ORIGINAL.EXE src/pas/UNIT.pas [--sample N] [--rounds N] [--jobs N]
 
 A mutant changes one number, comparison, sign or Boolean operator below `implementation`. Survivors are
-printed: each is a gap in tools/match_cases.py or a change without effect. Works in a temporary directory;
+printed: each is a gap in the unit's cases or a change without effect. Works in a temporary directory;
 the source and the build are not touched. Needs `make build-mixed` first.
 """
 import argparse
@@ -17,6 +17,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build  # noqa: E402
+
+UNITS = {"matchaux.pas": "1994", "helpers.pas": "231A"}
 SWAP = {"<": "<=", "<=": "<", ">": ">=", ">=": ">", "<>": "=", "+": "-", "-": "+", "and": "or", "or": "and",
         "True": "False", "False": "True", "Inc": "Dec", "Dec": "Inc", "Gain": "Loss", "Loss": "Gain"}
 TOKEN = re.compile(r"\$[0-9A-Fa-f]+|\b\d+\b|<=|>=|<>|(?<!:)[<>]|(?<![(,=] )[+-](?= )|\b(?:and|or|True|False|Inc|Dec|Gain|Loss)\b")
@@ -62,12 +66,12 @@ def trial(args, name, mutant):
         objects = [folder / o.name if o.stem == Path(name).stem else o for o in sorted((ROOT / "build/obj-mixed").iterdir())
                    if o.suffix in (".obj", ".o")]
         link = subprocess.run([sys.executable, ROOT / "tools/omflink.py", ROOT / "config/link.json", folder / "m.exe", *objects,
-                               "--map", folder / "m.map", "--replaced", "MATCHAUX"], capture_output=True, text=True)
+                               "--map", folder / "m.map", *build.replaced_options()], capture_output=True, text=True)
         if link.returncode:
             return "does not link", number, what
         try:
             run = subprocess.run([sys.executable, ROOT / "tools/differential.py", args.original, "--built", folder / "m.exe",
-                                  "--rounds", str(args.rounds)], capture_output=True, text=True, timeout=90)
+                                  "--rounds", str(args.rounds), "--unit", UNITS[name]], capture_output=True, text=True, timeout=90)
         except subprocess.TimeoutExpired:
             return "noticed", number, what       # it never returned
         return ("SURVIVED" if run.returncode == 0 else "noticed"), number, what

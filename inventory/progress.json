@@ -12,11 +12,11 @@
     "code_segment_padding_bytes": 86,
     "data_segment": {
       "stored_screens_bytes": 29386,
-      "typed_bytes": 10477,
-      "typed_with_inferred_extent_bytes": 2069,
+      "typed_bytes": 10509,
+      "typed_with_inferred_extent_bytes": 2037,
       "alignment_bytes": 107,
-      "items_declared": 841,
-      "items_named": 97,
+      "items_declared": 840,
+      "items_named": 103,
       "uninitialised_bytes": 22096,
       "uninitialised_not_understood_bytes": 6111
     },
@@ -32,7 +32,7 @@
     "runtime": 116,
     "studio": 85
   },
-  "routines_named": 64,
+  "routines_named": 113,
   "reassembly": {
     "instructions": 62335,
     "reassembled_as_plain_nasm_text": 57757,
@@ -47,13 +47,16 @@
     "routines_from_high_level_source": 0
   },
   "high_level": {
-    "routines_recovered": 55,
-    "routines_compiled_into_mixed_build": 55,
-    "routines_differentially_verified": 55,
-    "differential_calls": 8241,
-    "original_instructions_of_unit_1994_reached": "2660 of 2660",
-    "original_code_bytes_replaced_in_mixed_build": 7251,
-    "original_code_bytes_replaced_percent_of_code": 4.48
+    "routines_recovered": 104,
+    "routines_compiled_into_mixed_build": 104,
+    "routines_differentially_verified": 104,
+    "differential_calls": 15528,
+    "original_instructions_reached_by_unit": {
+      "MATCHAUX": "2660 of 2660",
+      "HELPERS": "1947 of 1952"
+    },
+    "original_code_bytes_replaced_in_mixed_build": 12115,
+    "original_code_bytes_replaced_percent_of_code": 7.49
   },
   "source": {
     "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",

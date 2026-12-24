@@ -694,55 +694,55 @@
 1B51:7B1F	48	COMPET	game	far	generated			operands
 2306:0000	5	EMPTYU	game	far	generated			identical
 2307:0000	290	SMALLU	game	far	generated			identical
-231A:0008	78	HELPERS	game	near	generated			identical
-231A:005E	39	HELPERS	game	near	generated			identical
-231A:0085	19	HELPERS	game	far	generated			identical
-231A:0098	61	HELPERS	game	far	generated			identical
-231A:00D5	35	HELPERS	game	far+near	generated			identical
-231A:00F8	37	HELPERS	game	far+near	generated			identical
-231A:011D	39	HELPERS	game	far	generated			identical
-231A:0144	35	HELPERS	game	far	generated			identical
-231A:0167	94	HELPERS	game	far	generated			identical
-231A:01C5	30	HELPERS	game	far	generated			identical
-231A:01E3	32	HELPERS	game	far	generated			identical
-231A:0203	43	HELPERS	game	far	generated			identical
-231A:022E	18	HELPERS	game	far+near	generated			identical
-231A:0240	22	HELPERS	game	far	generated			identical
-231A:0256	22	HELPERS	game	far	generated			identical
-231A:026C	23	HELPERS	game	far+near	generated			identical
-231A:0283	137	HELPERS	game	far	generated			identical
-231A:030C	145	HELPERS	game	far	generated			identical
-231A:039D	126	HELPERS	game	far+near	generated			identical
-231A:041B	134	HELPERS	game	far+near	generated			identical
-231A:04A1	102	HELPERS	game	near	generated			identical
-231A:0507	40	HELPERS	game	far	generated			identical
-231A:052F	25	HELPERS	game	far+near	generated			identical
-231A:0555	392	HELPERS	game	far+near	generated			identical
-231A:06E5	136	HELPERS	game	far+near	generated			identical
-231A:076D	22	HELPERS	game	far	generated			identical
-231A:0783	18	HELPERS	game	far	generated			identical
-231A:0795	52	HELPERS	game	far+near	generated			identical
-231A:07C9	45	HELPERS	game	far	generated			identical
-231A:07F6	46	HELPERS	game	far	generated			identical
-231A:0869	306	HELPERS	game	near	generated			identical
-231A:099B	36	HELPERS	game	far+near	generated			identical
-231A:09BF	159	HELPERS	game	near	generated			identical
-231A:0A60	346	HELPERS	game	near	generated			identical
-231A:0BBA	162	HELPERS	game	near	generated			identical
-231A:0C5C	516	HELPERS	game	far	generated			identical
-231A:0E60	100	HELPERS	game	far+near	generated			identical
-231A:0EC4	82	HELPERS	game	far+near	generated			identical
-231A:0F16	117	HELPERS	game	far	generated			identical
-231A:0F8B	43	HELPERS	game	far	generated			identical
-231A:0FB6	33	HELPERS	game	near	generated			identical
-231A:0FD7	435	HELPERS	game	far	generated			identical
-231A:1194	79	HELPERS	game	far	generated			identical
-231A:11E3	37	HELPERS	game	far+near	generated			identical
-231A:1208	20	HELPERS	game	far	generated			identical
-231A:121C	52	HELPERS	game	far	generated			identical
-231A:1250	52	HELPERS	game	far	generated			identical
-231A:1284	60	HELPERS	game	near	generated			identical
-231A:12C0	52	HELPERS	game	far	generated			identical
+231A:0008	78	HELPERS	game	near	pascal	LoadFont	95-direct	identical
+231A:005E	39	HELPERS	game	near	pascal	LoadPalette	95-direct	identical
+231A:0085	19	HELPERS	game	far	pascal	ShowHangOn	95-direct	identical
+231A:0098	61	HELPERS	game	far	pascal	ReportIf	95-direct	identical
+231A:00D5	35	HELPERS	game	far+near	pascal	SetBit	95-direct	identical
+231A:00F8	37	HELPERS	game	far+near	pascal	ClearBit	95-direct	identical
+231A:011D	39	HELPERS	game	far	pascal	AssignBit	95-direct	identical
+231A:0144	35	HELPERS	game	far	pascal	ToggleBit	95-direct	identical
+231A:0167	94	HELPERS	game	far	pascal	ShowMoreMarks	95-direct	identical
+231A:01C5	30	HELPERS	game	far	pascal	PackNibbles	95-direct	identical
+231A:01E3	32	HELPERS	game	far	pascal	UnpackNibbles	95-direct	identical
+231A:0203	43	HELPERS	game	far	pascal	Highlight	95-direct	identical
+231A:022E	18	HELPERS	game	far+near	pascal	SpeakerOff	95-direct	identical
+231A:0240	22	HELPERS	game	far	pascal	SpeakerOn	95-direct	identical
+231A:0256	22	HELPERS	game	far	pascal	ToggleSound	95-direct	identical
+231A:026C	23	HELPERS	game	far+near	pascal	FillCells	95-direct	identical
+231A:0283	137	HELPERS	game	far	pascal	DrawRight	95-direct	identical
+231A:030C	145	HELPERS	game	far	pascal	DrawRightIn	95-direct	identical
+231A:039D	126	HELPERS	game	far+near	pascal	DrawText	95-direct	identical
+231A:041B	134	HELPERS	game	far+near	pascal	DrawTextIn	95-direct	identical
+231A:04A1	102	HELPERS	game	near	pascal	ClearBox	95-direct	identical
+231A:0507	40	HELPERS	game	far	pascal	ClearBoxIn	95-direct	identical
+231A:052F	25	HELPERS	game	far+near	pascal	DrawScreen	95-direct	identical
+231A:0555	392	HELPERS	game	far+near	pascal	DrawPrompt	95-direct	identical
+231A:06E5	136	HELPERS	game	far+near	pascal	Confirm	95-direct	identical
+231A:076D	22	HELPERS	game	far	pascal	RandomNumber	95-direct	identical
+231A:0783	18	HELPERS	game	far	pascal	PutKey	95-direct	identical
+231A:0795	52	HELPERS	game	far+near	pascal	WaitForKey	95-direct	identical
+231A:07C9	45	HELPERS	game	far	pascal	NumberString	95-direct	identical
+231A:07F6	46	HELPERS	game	far	pascal	StopWithMessage	95-direct	identical
+231A:0869	306	HELPERS	game	near	pascal	PrintScreen	95-direct	identical
+231A:099B	36	HELPERS	game	far+near	pascal	ReadKey	95-direct	identical
+231A:09BF	159	HELPERS	game	near	pascal	BlinkCursor	95-direct	identical
+231A:0A60	346	HELPERS	game	near	pascal	ShowField	95-direct	identical
+231A:0BBA	162	HELPERS	game	near	pascal	PutCharacter	95-direct	identical
+231A:0C5C	516	HELPERS	game	far	pascal	EditLine	95-direct	identical
+231A:0E60	100	HELPERS	game	far+near	pascal	StepByte	95-direct	identical
+231A:0EC4	82	HELPERS	game	far+near	pascal	StepByteRound	95-direct	identical
+231A:0F16	117	HELPERS	game	far	pascal	StepInteger	95-direct	identical
+231A:0F8B	43	HELPERS	game	far	pascal	ShowAndStep	95-direct	identical
+231A:0FB6	33	HELPERS	game	near	pascal	SetListPlace	95-direct	identical
+231A:0FD7	435	HELPERS	game	far	pascal	ScrollList	95-direct	identical
+231A:1194	79	HELPERS	game	far	pascal	RetryAfterError	95-direct	identical
+231A:11E3	37	HELPERS	game	far+near	pascal	WriteBlock	95-direct	identical
+231A:1208	20	HELPERS	game	far	pascal	ReadBlock	95-direct	identical
+231A:121C	52	HELPERS	game	far	pascal	CreateNamedFile	95-direct	identical
+231A:1250	52	HELPERS	game	far	pascal	OpenNamedFile	95-direct	identical
+231A:1284	60	HELPERS	game	near	pascal	LoadFile	95-direct	identical
+231A:12C0	52	HELPERS	game	far	pascal	InitHelpers	95-direct	identical
 244A:000D	46	CRT	runtime	far	generated	Crt_Init	95-direct	identical
 244A:003B	104	CRT	runtime	near	generated			identical
 244A:00A3	77	CRT	runtime	near	generated			identical

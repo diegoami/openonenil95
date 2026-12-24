@@ -68,7 +68,7 @@ def main():
     generated = json.loads((ROOT / "src/gen/generate.json").read_text())["counts"]
     built = mz.parse((ROOT / "build/1-095.EXE").read_bytes())
     wrong, _ = verify.compare(built, json.loads((ROOT / "target.json").read_text()))
-    compiled, differential_ok, calls, reached = None, None, 0, None
+    compiled, differential_ok, calls, reached = None, None, 0, {}
     mixed = ROOT / "build/1-095-mixed.EXE"
     if mixed.exists():
         at, home = differential.built_symbols(mixed.with_suffix(".map")), differential.original_symbols()
@@ -77,12 +77,14 @@ def main():
         compiled = [n for n, file in pascal.items() if f" {Path(file).stem}.o\n" in table]
         calls, bad = studio_cases.compare(emu.Machine(p.mz, p.ds), emu.Machine(module, at["DATA_BASE"][0]), home, at)
         old, new = differential.stage(p.mz, home), differential.stage(module, at)
-        seen = differential.watch(old)
-        by_routine, worse = differential.compare_match(old, new, worlds.World(p.ds), 25)
-        calls += sum(by_routine.values())
-        total_ins, rest = differential.missed(p.mz, seen)
-        reached = f"{total_ins - len(rest)} of {total_ins}"
-        differential_ok = 0 if bad or worse else len(compiled)
+        seen = {unit: differential.watch(old, unit) for unit in differential.UNITS}
+        for unit in differential.UNITS:
+            by_routine, worse = differential.compare_unit(unit, old, new, worlds.World(p.ds), 25)
+            calls += sum(by_routine.values())
+            bad = bad or worse
+            total_ins, rest = differential.missed(p.mz, unit, seen[unit])
+            reached[units[unit][0]] = f"{total_ins - len(rest)} of {total_ins}"
+        differential_ok = 0 if bad else len(compiled)
 
     lines, routines, code_bytes, gaps = [], Counter(), Counter(), Counter()
     for (s, o), ins in p.ins.items():
@@ -154,7 +156,7 @@ def main():
             "routines_compiled_into_mixed_build": None if compiled is None else len(compiled),
             "routines_differentially_verified": differential_ok,
             "differential_calls": calls,
-            "original_instructions_of_unit_1994_reached": reached,
+            "original_instructions_reached_by_unit": reached,
             "original_code_bytes_replaced_in_mixed_build": replaced,
             "original_code_bytes_replaced_percent_of_code": round(100 * replaced / sum(code_bytes.values()), 2),
         },

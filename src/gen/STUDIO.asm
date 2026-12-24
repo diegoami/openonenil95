@@ -52,8 +52,8 @@ extern g_A524
 extern g_A528
 extern g_DE1A
 extern g_DE1C
-extern g_DE1E
-extern g_DE22
+extern DisplayPage
+extern SparePage
 extern BiosTicks
 extern g_DE30
 extern g_DE82
@@ -73,8 +73,8 @@ extern g_DEFA
 extern g_DEFC
 extern g_DEFE
 extern g_DF00
-extern g_DF02
-extern g_DF04
+extern DiskError
+extern FileHandle
 extern g_DF08
 extern g_DFDC
 extern g_E080
@@ -576,7 +576,7 @@ STUDIO_02B2:
 STUDIO_030C:
     mov ax, word [byte bp+0x6]                  ; 030C
     shl ax, 0x1                                 ; 030F
-    les di, [g_DE1E]                            ; 0311
+    les di, [DisplayPage]                       ; 0311
     RR add, di, ax                              ; 0315
     add di, strict word 0xFFFE                  ; 0317
     push es                                     ; 031B
@@ -593,7 +593,7 @@ STUDIO_030C:
     push di                                     ; 0331
     mov ax, word [byte bp+0x6]                  ; 0332
     shl ax, 0x1                                 ; 0335
-    les di, [g_DE1E]                            ; 0337
+    les di, [DisplayPage]                       ; 0337
     RR add, di, ax                              ; 033B
     add di, strict word 0xFFFE                  ; 033D
     push es                                     ; 0341
@@ -637,7 +637,7 @@ STUDIO_036D:
     call near STUDIO_1B30                       ; 0380
     jmp short STUDIO_0395                       ; 0383
 STUDIO_0385:
-    les di, [g_DE1E]                            ; 0385
+    les di, [DisplayPage]                       ; 0385
     push es                                     ; 0389
     push di                                     ; 038A
     push strict word 0x7D0                      ; 038B
@@ -876,7 +876,7 @@ STUDIO_0568:
     jne short STUDIO_0596                       ; 0577
     mov ax, word [g_DE82]                       ; 0579
     shl ax, 0x1                                 ; 057C
-    les di, [g_DE1E]                            ; 057E
+    les di, [DisplayPage]                       ; 057E
     RR add, di, ax                              ; 0582
     add di, strict word 0xFFFE                  ; 0584
     push es                                     ; 0588
@@ -903,7 +903,7 @@ STUDIO_0598:
     push di                                     ; 05AD
     mov ax, word [g_DE82]                       ; 05AE
     shl ax, 0x1                                 ; 05B1
-    les di, [g_DE1E]                            ; 05B3
+    les di, [DisplayPage]                       ; 05B3
     RR add, di, ax                              ; 05B7
     add di, strict word 0xFFFE                  ; 05B9
     push es                                     ; 05BD
@@ -2027,27 +2027,27 @@ STUDIO_101C:
     cmp ax, strict word 0x1                     ; 1030
     jne short STUDIO_1042                       ; 1033
     xor ax, ax                                  ; 1035
-    mov word [g_DF04], ax                       ; 1037
+    mov word [FileHandle], ax                   ; 1037
     mov ax, word [es:di]                        ; 103A
-    mov word [g_DF02], ax                       ; 103D
+    mov word [DiskError], ax                    ; 103D
     jmp short STUDIO_1050                       ; 1040
 STUDIO_1042:
     xor ax, ax                                  ; 1042
-    mov word [g_DF02], ax                       ; 1044
+    mov word [DiskError], ax                    ; 1044
     les di, [byte bp-0x4]                       ; 1047
     mov ax, word [es:di]                        ; 104A
-    mov word [g_DF04], ax                       ; 104D
+    mov word [FileHandle], ax                   ; 104D
 STUDIO_1050:
     leave                                       ; 1050
     ret 0x4                                     ; 1051
 
 STUDIO_1054:
     enter 0x14, 0                               ; 1054
-    cmp word [g_DF04], strict byte 0x0          ; 1058
+    cmp word [FileHandle], strict byte 0x0      ; 1058
     jne short STUDIO_1061                       ; 105D
     jmp short STUDIO_1075                       ; 105F
 STUDIO_1061:
-    mov ax, word [g_DF04]                       ; 1061
+    mov ax, word [FileHandle]                   ; 1061
     mov word [byte bp-0x12], ax                 ; 1064
     mov byte [byte bp-0x13], 0x3E               ; 1067
     lea di, [byte bp-0x14]                      ; 106B
@@ -2132,16 +2132,16 @@ STUDIO_1108:
     jne short STUDIO_113A                       ; 1136
     jmp short STUDIO_1164                       ; 1138
 STUDIO_113A:
-    cmp word [g_DF02], strict word 0x98         ; 113A
+    cmp word [DiskError], strict word 0x98      ; 113A
     je short STUDIO_114F                        ; 1140
     mov di, g_DF08                              ; 1142
     push ds                                     ; 1145
     push di                                     ; 1146
-    push word [g_DF02]                          ; 1147
+    push word [DiskError]                       ; 1147
     push cs                                     ; 114B
     call near STUDIO_0E82                       ; 114C
 STUDIO_114F:
-    cmp word [g_DF02], strict word 0x98         ; 114F
+    cmp word [DiskError], strict word 0x98      ; 114F
     jne short STUDIO_1164                       ; 1155
     mov di, STUDIO_1080                         ; 1157
     push cs                                     ; 115A
@@ -2160,7 +2160,7 @@ STUDIO_116A:
     enter 0x14, 0                               ; 116A
     cmp word [byte bp+0x6], strict byte 0x0     ; 116E
     je short STUDIO_117B                        ; 1172
-    cmp word [g_DF04], strict byte 0x0          ; 1174
+    cmp word [FileHandle], strict byte 0x0      ; 1174
     jne short STUDIO_117D                       ; 1179
 STUDIO_117B:
     jmp short STUDIO_11DD                       ; 117B
@@ -2171,7 +2171,7 @@ STUDIO_117D:
     mov ax, di                                  ; 1185
     mov word [byte bp-0xE], ax                  ; 1187
     mov byte [byte bp-0x13], 0x40               ; 118A
-    mov ax, word [g_DF04]                       ; 118E
+    mov ax, word [FileHandle]                   ; 118E
     mov word [byte bp-0x12], ax                 ; 1191
     mov ax, word [byte bp+0x6]                  ; 1194
     mov word [byte bp-0x10], ax                 ; 1197
@@ -2184,15 +2184,15 @@ STUDIO_117D:
     cmp ax, strict word 0x1                     ; 11AA
     jne short STUDIO_11B7                       ; 11AD
     mov ax, word [byte bp-0x14]                 ; 11AF
-    mov word [g_DF02], ax                       ; 11B2
+    mov word [DiskError], ax                    ; 11B2
     jmp short STUDIO_11CC                       ; 11B5
 STUDIO_11B7:
     mov ax, word [byte bp-0x14]                 ; 11B7
     cmp ax, word [byte bp-0x10]                 ; 11BA
     je short STUDIO_11CC                        ; 11BD
-    cmp word [g_DF04], strict byte 0x4          ; 11BF
+    cmp word [FileHandle], strict byte 0x4      ; 11BF
     je short STUDIO_11CC                        ; 11C4
-    mov word [g_DF02], strict word 0x25         ; 11C6
+    mov word [DiskError], strict word 0x25      ; 11C6
 STUDIO_11CC:
     mov di, STUDIO_1168                         ; 11CC
     push cs                                     ; 11CF
@@ -2210,7 +2210,7 @@ STUDIO_11E1:
     enter 0x14, 0                               ; 11E1
     cmp word [byte bp+0x6], strict byte 0x0     ; 11E5
     je short STUDIO_11F2                        ; 11E9
-    cmp word [g_DF04], strict byte 0x0          ; 11EB
+    cmp word [FileHandle], strict byte 0x0      ; 11EB
     jne short STUDIO_11F4                       ; 11F0
 STUDIO_11F2:
     jmp short STUDIO_1246                       ; 11F2
@@ -2221,7 +2221,7 @@ STUDIO_11F4:
     mov ax, di                                  ; 11FC
     mov word [byte bp-0xE], ax                  ; 11FE
     mov byte [byte bp-0x13], 0x3F               ; 1201
-    mov ax, word [g_DF04]                       ; 1205
+    mov ax, word [FileHandle]                   ; 1205
     mov word [byte bp-0x12], ax                 ; 1208
     mov ax, word [byte bp+0x6]                  ; 120B
     mov word [byte bp-0x10], ax                 ; 120E
@@ -2236,7 +2236,7 @@ STUDIO_11F4:
     cmp ax, strict word 0x1                     ; 1227
     jne short STUDIO_1232                       ; 122A
     mov ax, word [byte bp-0x14]                 ; 122C
-    mov word [g_DF02], ax                       ; 122F
+    mov word [DiskError], ax                    ; 122F
 STUDIO_1232:
     cmp word [byte bp-0x14], strict byte 0x0    ; 1232
     je short STUDIO_1246                        ; 1236
@@ -2325,7 +2325,7 @@ STUDIO_12ED:
     push di                                     ; 12F1
     push strict word 0x3C00                     ; 12F2
     call near STUDIO_10A4                       ; 12F5
-    cmp word [g_DF02], strict word 0x98         ; 12F8
+    cmp word [DiskError], strict word 0x98      ; 12F8
     je short STUDIO_12ED                        ; 12FE
     leave                                       ; 1300
     retf 0x4                                    ; 1301
@@ -2353,7 +2353,7 @@ STUDIO_131C:
     push di                                     ; 1328
     push cs                                     ; 1329
     call near STUDIO_12CD                       ; 132A
-    cmp word [g_DF02], strict byte 0x0          ; 132D
+    cmp word [DiskError], strict byte 0x0       ; 132D
     mov al, 0x0                                 ; 1332
     jne short STUDIO_1337                       ; 1334
     inc ax                                      ; 1336
@@ -2386,7 +2386,7 @@ STUDIO_1359:
     push di                                     ; 1365
     push strict word 0x3D02                     ; 1366
     call near STUDIO_10A4                       ; 1369
-    cmp word [g_DF02], strict byte 0x0          ; 136C
+    cmp word [DiskError], strict byte 0x0       ; 136C
     mov al, 0x0                                 ; 1371
     jne short STUDIO_1376                       ; 1373
     inc ax                                      ; 1375
@@ -3175,8 +3175,8 @@ STUDIO_19ED:
     mov word [g_DE1C], dx                       ; 1A0B
     mov ax, word [g_DE1A]                       ; 1A0F
     mov dx, word [g_DE1C]                       ; 1A12
-    mov word [g_DE1E], ax                       ; 1A16
-    mov word [g_DE1E+2], dx                     ; 1A19
+    mov word [DisplayPage], ax                  ; 1A16
+    mov word [DisplayPage+2], dx                ; 1A19
     push strict byte 0x1A                       ; 1A1D
     push strict byte 0x1                        ; 1A1F
     push cs                                     ; 1A21
@@ -3753,7 +3753,7 @@ STUDIO_1ED9:
 
 Studio_Init:
     enter 0x100, 0                              ; 1EEE
-    mov di, g_DE22                              ; 1EF2
+    mov di, SparePage                           ; 1EF2
     push ds                                     ; 1EF5
     push di                                     ; 1EF6
     push strict word 0xFA0                      ; 1EF7

@@ -523,15 +523,15 @@ A26A	g_A26A	array[0..59] of byte	95-direct	0	indexed at 0005:0445; extent to the
 A2A6	g_A2A6	byte	95-direct	0	byte access at 231A:0633
 A2A7	g_A2A7	byte	95-direct	0	byte access at 231A:06A0
 A2A8	raw_A2A8	raw[34]	95-direct	0	no reference found
-A2CA	g_A2CA	array[0..31] of byte	95-direct	0	indexed at 06E4:30B1; extent to the next item
+A2CA	YesNoKeys	set	95-direct	0	keys Escape, N, n, Y and y accepted at 231A:0740
 A2EA	g_A2EA	array[0..1] of byte	95-direct	0	indexed at 0005:10A1; extent to the next item
 A2EC	SoundOff	byte	95-direct	0	nonzero skips every speaker write, 231A:0231, 0243, 1994:0103, 015E
 A2ED	pad_A2ED	raw[1]	95-direct	0	alignment
-A2EE	Screen_A2EE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+A2EE	Screen_A2EE	screen	95-direct	0	decoded by 24AC:0000; HANG ON A TICK
 A32D	pad_A32D	raw[1]	95-direct	0	alignment
 A32E	g_A32E	array[0..1] of byte	95-direct	0	indexed at 231A:08A4; extent to the next item
 A330	g_A330	array[0..1] of byte	95-direct	0	indexed at 231A:0967; extent to the next item
-A332	g_A332	byte	95-direct	0	byte access at 231A:0BCD
+A332	InsertMode	byte	95-direct	0	toggled by Insert in the line editor, 231A:0D83
 A333	pad_A333	raw[1]	95-direct	0	alignment
 A334	g_A334	byte	95-direct	0	byte access at 24AC:0657
 A335	g_A335	byte	95-direct	0	byte access at 24AC:07A8
@@ -780,9 +780,8 @@ DE18	g_DE18	byte	95-direct	0	byte access at 244A:006A
 DE19	pad_DE19	raw[1]	95-direct	0	alignment
 DE1A	g_DE1A	word	95-direct	0	word access at 24AC:1A08
 DE1C	g_DE1C	word	95-direct	0	word access at 24AC:1A0B
-DE1E	g_DE1E	pointer	95-direct	0	LES at 231A:12C3
-DE22	g_DE22	word	95-direct	0	word access at 231A:12D1
-DE24	g_DE24	word	95-direct	0	word access at 231A:12D4
+DE1E	DisplayPage	pointer	95-direct	0	B800:0000 or its like; VisiblePage is set to it at 231A:12C3
+DE22	SparePage	pointer	95-direct	0	reserved at 24AC:1EFB; WorkPage is set to it at 231A:12D1
 DE26	BiosTicks	pointer	95-direct	0	set to Seg0040:006C at 24AC:1F0B; the BIOS clock
 DE2A	raw_DE2A	raw[6]	95-direct	0	no reference found
 DE30	g_DE30	byte	95-direct	0	byte access at 24AC:1E66
@@ -808,8 +807,8 @@ DEFA	g_DEFA	word	95-direct	0	word access at 24AC:0CC1
 DEFC	g_DEFC	word	95-direct	0	word access at 24AC:1E9B
 DEFE	g_DEFE	word	95-direct	0	word access at 24AC:0B00
 DF00	g_DF00	word	95-direct	0	word access at 24AC:121E
-DF02	g_DF02	word	95-direct	0	word access at 0AB5:05A8
-DF04	g_DF04	word	95-direct	0	word access at 0AB5:05AB
+DF02	DiskError	word	95-direct	0	DOS error code; 0 is success, 231A:11F4
+DF04	FileHandle	word	95-direct	0	handle of the open file, 24AC:117D; 4 while printing, 231A:089E
 DF06	raw_DF06	raw[2]	95-direct	0	no reference found
 DF08	g_DF08	array[0..211] of byte	95-direct	0	indexed at 24AC:10FC; extent to the next item
 DFDC	g_DFDC	array[0..163] of byte	95-direct	0	indexed at 24AC:1F5C; extent to the next item
