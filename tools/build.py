@@ -67,7 +67,8 @@ def main():
         for unit in sorted((ROOT / "src/pas").glob("*.pas")):
             run([FPC / "ppcross8086", "-n", "-Tmsdos", "-Cp80286", "-WmLarge", "-O2", f"-Fu{FPC / 'units'}",
                  "-Fusrc/pas", "-Fusrc/gen", f"-FE{objects}", unit])
-            targets.append(objects / (unit.stem + ".o"))
+            if (objects / (unit.stem + ".o")).exists():       # a unit of declarations has none
+                targets.append(objects / (unit.stem + ".o"))
     run([sys.executable, "tools/omflink.py", "config/link.json", exe, *targets, "--map",
          BUILD / f"1-095{tag}.map", *(replaced_options() if mixed else [])])
     print(f"{exe.relative_to(ROOT)}: {exe.stat().st_size} bytes")

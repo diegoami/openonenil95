@@ -105,7 +105,7 @@ def main():
     a.out.mkdir(parents=True, exist_ok=True)
     builds = [b.split("=", 1) for b in a.builds]
     with ThreadPoolExecutor() as pool:
-        results = list(pool.map(lambda i: play(builds[i][0], builds[i][1], 70 + i, a), range(len(builds))))
+        results = list(pool.map(lambda i: play(builds[i][0], builds[i][1], 100 + os.getpid() % 5000 * 4 + i, a), range(len(builds))))
     reference = results[0]
     ok = True
     report = {}

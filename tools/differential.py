@@ -16,6 +16,7 @@ passed, and the display at each poll for a key; after a Halt the registers are n
 import argparse
 import random
 import struct
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -23,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import analyze  # noqa: E402
+import career_cases  # noqa: E402
 import datatypes  # noqa: E402
 import devices  # noqa: E402
 import emu  # noqa: E402
@@ -30,13 +32,21 @@ import helper_cases  # noqa: E402
 import match_cases  # noqa: E402
 import mz  # noqa: E402
 import savefile  # noqa: E402
+import stubs  # noqa: E402
 import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
+UNITS = {0x0005: (0x1E90, career_cases), 0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
-UNREACHABLE = {0x231A: {
+UNREACHABLE = {0x0005: {
+    0x0018: "a new name longer than 12; the one caller passes an empty one",
+    **dict.fromkeys((0x0067, 0x006A, 0x006B, 0x006C, 0x006F, 0x0070, 0x0071, 0x0073, 0x0078), "row 0; the one caller passes 23"),
+    **dict.fromkeys((0x00FF, 0x0102, 0x0105, 0x0109, 0x010B), "a nation given; the one caller passes 0"),
+    0x0355: "the first week behind the last one of its page", 0x087C: "behind a constant False", 0x0881: "behind a constant False",
+    0x08FD: "a flag that is never set", 0x0902: "a flag that is never set", 0x0904: "a flag that is never set",
+    0x0C66: "the first line behind the last one of its page", 0x0C88: "a line number above 65535",
+    0x14F8: "a file name longer than 12; its parts have 8, 1 and 2 characters"}, 0x231A: {
     0x0820: "follows StopProgram, which ends the program", 0x0821: "follows StopProgram",
     0x08C7: "an empty range of rows; the one caller of PrintScreen passes 1..24",
     0x11D6: "follows Halt",
@@ -64,6 +74,8 @@ def built_symbols(path):
 def stage(module, symbols):
     s = worlds.Stage(module, symbols)
     devices.attach(s, symbols, PAGE, LAST_KEY)
+    table = {n: sig for _, m in UNITS.values() for n, sig in getattr(m, "STUBS", {}).items()}
+    stubs.attach(s, symbols, table, worlds.HEAP)
 
     def tick(machine):
         if s.devices is not None:
@@ -95,10 +107,11 @@ def run(s, world, case):
     words = [w for a in args for w in (far(*a) if isinstance(a, tuple) else (a,))]
     script = options.get("devices")
     s.devices = None if script is None else devices.Devices(**script)
+    s.stubbed, s.answers = options.get("stubs", frozenset()), random.Random(options.get("answers"))
     interrupt = options.get("interrupt", False)
     s.uc.mem_write(16 * s.machine.ss, NOISE)            # no routine may lean on what an earlier call left there
     try:
-        r = s.machine.call(*s.at[name], *words, limit=60_000_000, interrupt=interrupt,
+        r = s.machine.call(*s.at[name], *words, interrupt=interrupt,
                            flags=0x602 if options.get("df") else 0x202)
     except (RuntimeError, emu.UcError) as error:
         return dict(crashed=str(error))
@@ -143,7 +156,10 @@ def difference(world, a, b):
 def compare_unit(unit, old, new, world, rounds, seed=95):
     """(calls by routine, first mismatch or None)"""
     calls = Counter()
+    table = frozenset(getattr(UNITS[unit][1], "STUBS", ()))
     for case in UNITS[unit][1].cases(world, random.Random(seed), rounds):
+        if case[3].get("stubs") is True:
+            case[3]["stubs"] = table
         results = [run(s, world, case) for s in (old, new)]
         calls[case[0]] += 1
         if "crashed" in results[0]:
@@ -158,9 +174,9 @@ def compare_unit(unit, old, new, world, rounds, seed=95):
 
 
 def watch(s, unit):
-    """The set that collects the offsets of an original unit's instructions as they run."""
+    """The set that collects the basic blocks of an original unit as they run, as (offset, length)."""
     seen, base = set(), 16 * (emu.LOAD_SEGMENT + unit)
-    s.uc.hook_add(emu.UC_HOOK_CODE, lambda u, a, n, d: seen.add(a - base), None, base, base + UNITS[unit][0] - 1)
+    s.uc.hook_add(emu.UC_HOOK_BLOCK, lambda u, a, n, d: seen.add((a - base, n)), None, base, base + UNITS[unit][0] - 1)
     return seen
 
 
@@ -169,6 +185,7 @@ def missed(module, unit, seen):
     from x86text import render
     p = analyze.Program(module).run([(analyze.address(r[0]), r[1]) for r in datatypes.table("config/roots.tsv")])
     all_ = {o: i for (s, o), i in p.ins.items() if s == unit}
+    seen = {o for start, n in seen for o in range(start, start + n)}
     return len(all_), [(o, render(i)) for o, i in sorted(all_.items()) if o not in seen]
 
 
@@ -182,18 +199,33 @@ def main():
     ap.add_argument("original", type=Path)
     ap.add_argument("--built", type=Path, default=ROOT / "build/1-095-mixed.EXE")
     ap.add_argument("--unit", type=lambda x: int(x, 16), choices=sorted(UNITS), help="only this unit")
+    ap.add_argument("--quick", action="store_true", help="only this unit's calls in the random world, no coverage")
     ap.add_argument("--rounds", type=int, default=25)
     ap.add_argument("--save", type=Path)
     ap.add_argument("--league", type=Path)
     a = ap.parse_args()
+    if not a.unit:                      # each unit in a process of its own
+        jobs = [subprocess.Popen([sys.executable, __file__, *sys.argv[1:], "--unit", f"{unit:X}"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                for unit in sorted(UNITS)]
+        shown, failed = set(), False
+        for job in jobs:
+            for line in job.communicate()[0].splitlines():
+                if line not in shown:
+                    print(line)
+                shown.add(line)
+            failed |= job.returncode != 0
+        raise SystemExit(failed)
     module, built, at = load(a.original), mz.parse(a.built.read_bytes()), built_symbols(a.built.with_suffix(".map"))
     home = original_symbols()
     calls, bad = studio_cases.compare(emu.Machine(module, 0x2854), emu.Machine(built, at["DATA_BASE"][0]), home, at)
     if bad:
         raise SystemExit(f"FIRST MISMATCH {bad}")
+    if a.quick:
+        calls, bad = compare_unit(a.unit, stage(module, home), stage(built, at), worlds.World(0x2854), a.rounds)
+        raise SystemExit(f"FIRST MISMATCH {bad}" if bad else 0)
     print(f"EQUAL: {calls} calls of the studio library's random numbers")
     old, new = stage(module, home), stage(built, at)
-    units = [a.unit] if a.unit else sorted(UNITS)
+    units = [a.unit]
     seen = {unit: watch(old, unit) for unit in units}
     world = worlds.World(0x2854)
     sources = [("random world", world, a.rounds)]

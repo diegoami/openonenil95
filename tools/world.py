@@ -25,7 +25,7 @@ class World:
         self.map = datatypes.DataMap(segment)
         self.types = self.map.types
         self.by_name = {i.name: i for i in self.map.items.values()}
-        self.blocks, at = {}, HEAP
+        self.blocks, self.known, at = {}, {}, HEAP
         for item in self.map.items.values():
             if item.kind[0] == "pointer" and len(item.kind) == 2:
                 size = self.types.size(("name", item.kind[1]))
@@ -62,6 +62,12 @@ class World:
 
     def where(self, name, *steps):
         """('heap' or 'data', offset, type) of a variable or a part of it; pointers are followed."""
+        known = self.known.get((name, steps))
+        if known is None:
+            known = self.known[name, steps] = self._where(name, *steps)
+        return known
+
+    def _where(self, name, *steps):
         item = self.by_name[name]
         if name in self.blocks and name != "PlayerNamePool":
             at, kind = self.path(("name", item.kind[1]), steps)
@@ -120,7 +126,7 @@ class World:
                 s(200 * i + rng.randrange(1, 201), "Clubs", c, "Staff", i)
             s(rng.randrange(17), "Clubs", c, "Place")
             s(rng.randrange(7), "Clubs", c, "Division")
-            s(rng.choice((0, 0, 1)), "Clubs", c, "Unknown3A")
+            s(rng.choice((0, 0, 1)), "Clubs", c, "Marked")
             name = f"Club {c}".encode()
             s(bytes([len(name)]) + name.ljust(15, b"\0"), "ClubNames", c)
             s(rng.randrange(1, 27), "ClubFormations", c)

@@ -4,8 +4,8 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern CAREER_0B57
-extern CAREER_1B52
+extern StartManagers
+extern MainMenu
 extern SEASON_3CDA
 extern MATCH_ED89
 extern COMPET_0CBB
@@ -39,9 +39,9 @@ Program_Entry:
     jne short MAIN_0043                         ; 0032
     call far ShowHangOn                         ; 0034
     call far SEASON_3CDA                        ; 0039
-    call far CAREER_0B57                        ; 003E
+    call far StartManagers                      ; 003E
 MAIN_0043:
-    call far CAREER_1B52                        ; 0043
+    call far MainMenu                           ; 0043
     leave                                       ; 0048
     xor ax, ax                                  ; 0049
     call far System_Halt                        ; 004B

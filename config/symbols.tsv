@@ -117,3 +117,76 @@
 231A:1250	OpenNamedFile	95-direct	read at 231A:1250: opens a file
 231A:1284	LoadFile	95-direct	read at 231A:1284: reads a whole file
 231A:12C0	InitHelpers	95-direct	read at 231A:12C0: pages, font and palette at the start
+0005:0002	EditStaffName	95-direct	read at 0005:0002: edits a name, stores initial, surname and nation
+0005:0112	SwitchDisplay	95-direct	read at 0005:0112: g_DCE0 between 2 and 3
+0005:0149	ChooseClub	95-direct	read at 0005:0149: takes a club for the active manager
+0005:01D0	AcceptJob	95-direct	read at 0005:01D0: asks, clears the offer and takes the job
+0005:02CA	DrawFixtureList	95-direct	read at 0005:02CA: sixteen weeks of a club
+0005:0540	SortClubs	95-direct	read at 0005:0540: quicksort of ClubOrder by nation
+0005:060F	SortForeignClubs	95-direct	read at 0005:060F: sorts ClubOrder from the first club of another nation
+0005:0645	DrawManagerNumber	95-direct	read at 0005:0645: 1 or 2 in the corner
+0005:0685	FindStartClub	95-direct	read at 0005:0685: page and line of the first club shown
+0005:075D	FindFixturePage	95-direct	read at 0005:075D: page of the current week
+0005:07A1	BrowseClubs	95-direct	read at 0005:07A1: the club browser in six modes
+0005:0AA0	EnterManager	95-direct	read at 0005:0AA0: name and nation of a manager
+0005:0B57	StartManagers	95-direct	read at 0005:0B57: club and name of each manager
+0005:0C1E	DrawTransfers	95-direct	read at 0005:0C1E: seven lines of the transfer history
+0005:0F7B	ShowTransfers	95-direct	read at 0005:0F7B: PLAYER TRANSFER HISTORY
+0005:108F	DrawSwitch	95-direct	read at 0005:108F: mark of one configuration switch
+0005:10BF	Configure	95-direct	read at 0005:10BF: the Game configuration menu
+0005:1197	DrawManagerPanel	95-direct	read at 0005:1197: club, cash, place, next game
+0005:144B	DrawUnemployed	95-direct	read at 0005:144B: the panel without a club
+0005:14E2	BrowseSeason	95-direct	read at 0005:14E2: opens a stored season read-only
+0005:16B7	CupStageText	95-direct	read at 0005:16B7: round reached in a cup
+0005:175A	DrawHonour	95-direct	read at 0005:175A: a club name in the season history
+0005:17DC	DrawSeason	95-direct	read at 0005:17DC: one season's honours
+0005:1A67	ShowSeasons	95-direct	read at 0005:1A67: SEASONAL LEAGUE AND CUP HISTORY
+0005:1B52	MainMenu	95-direct	read at 0005:1B52: the main menu, never returns
+1B51:00C1	ShortYear	95-direct	read at 1B51:00C1: two digits of a year, a string function
+1B51:0D48	SaveGame	95-direct	read at 1B51:0D48: saves until it works or is given up
+1B51:0DA0	QuitGame	95-direct	read at 1B51:0DA0: Are you sure you want to quit
+1B51:0DDA	IsManaged	95-direct	read at 1B51:0DDA: club of a human manager
+1B51:0E43	DrawClubName	95-direct	read at 1B51:0E43: a club's name in its colour
+1B51:0EF5	MoneyText	95-direct	read at 1B51:0EF5: a number with commas, a string function
+1B51:138B	CompetitionText	95-direct	read at 1B51:138B: competition and round, a string function
+1B51:14A2	DrawResult	95-direct	read at 1B51:14A2: two goals from their nibbles
+1B51:1AEE	InLeagueNation	95-direct	read at 1B51:1AEE: club of the league's nation
+1B51:1BF9	ChooseNation	95-direct	read at 1B51:1BF9: list of nations
+1B51:25BB	Strength	95-direct	read at 1B51:25BB: used by unit 1994, not read further
+1B51:3068	NextClubView	95-direct	read at 1B51:3068: the club panel's next view
+1B51:33BA	DrawClubView	95-direct	read at 1B51:33BA: one of three views of a club
+1B51:384F	ShowCashflow	95-direct	read at 1B51:384F: menu line Cashflow
+1B51:3A62	DrawWeekDate	95-direct	read at 1B51:3A62: month and day of a week
+1B51:403F	IsFreeWeek	95-direct	read at 1B51:403F: no opponent in a week
+1B51:4079	ToggleMarked	95-direct	read at 1B51:4079: marks a game or removes the mark
+1B51:4237	ShowWeekFixtures	95-direct	read at 1B51:4237: menu line Weekly fixtures
+1B51:443C	PlayerName	95-direct	read at 1B51:443C: surname, a string function
+1B51:49EF	ChangeStaffRatings	95-direct	read at 1B51:49EF: used by unit 1994
+1B51:4D6C	InjuryRelief	95-direct	read at 1B51:4D6C: used by unit 1994
+1B51:51E4	MoveSkill	95-direct	read at 1B51:51E4: used by unit 1994
+1B51:535B	SetPlayerInstructions	95-direct	read at 1B51:535B: used by unit 1994
+1B51:5594	PercentString	95-direct	read at 1B51:5594: a percentage, a string function
+1B51:5BAF	SquadSlot	95-direct	read at 1B51:5BAF: place of a player in a squad
+1B51:6BAC	WouldEmploy	95-direct	read at 1B51:6BAC: club would take the manager
+1B51:718B	NameColour	95-direct	read at 1B51:718B: colour of a player's name
+1B51:76B8	PickTeam	95-direct	read at 1B51:76B8: used by unit 1994
+1B51:789B	BaseName	95-direct	read at 1B51:789B: file name before the dot, a string function
+1B51:799E	LoadSeason	95-direct	read at 1B51:799E: loads another file of the same folder
+01EE:0EA4	ShowTransferMarket	95-direct	read at 01EE:0EA4: menu line Transfer market
+01EE:0F98	ShowSquad	95-direct	read at 01EE:0F98: squad of a club, buying from it
+01EE:1569	UseScout	95-direct	read at 01EE:1569: menu line Use scout
+01EE:1D7A	ShowStatistics	95-direct	read at 01EE:1D7A: menu line Statistics
+01EE:27E1	StartAtClub	95-direct	read at 01EE:27E1: a manager's first week at a club
+01EE:3524	ShowNewStaff	95-direct	read at 01EE:3524: menu line New staff
+01EE:38C0	TakeJob	95-direct	read at 01EE:38C0: moves a manager to a club
+01EE:3EE3	ShowLeagueResults	95-direct	read at 01EE:3EE3: menu line League results
+01EE:4743	ShowLeagueTables	95-direct	read at 01EE:4743: menu line League tables
+01EE:48DB	ShowCupResults	95-direct	read at 01EE:48DB: menu line Cup results
+01EE:49EE	DrawClubList	95-direct	read at 01EE:49EE: sixteen clubs of ClubOrder
+01EE:4CD8	PlayWeek	95-direct	read at 01EE:4CD8: menu line 1, Continue
+06E4:1E98	ShowTeamHistory	95-direct	read at 06E4:1E98: a club in the history browser
+0AB5:966F	EditTactics	95-direct	read at 0AB5:966F: key T of the main menu
+0AB5:9702	DrawTeamSheet	95-direct	read at 0AB5:9702: team and club view
+0AB5:AD43	ShowSkills	95-direct	read at 0AB5:AD43: players' skills
+0AB5:CBEA	ManageSquad	95-direct	read at 0AB5:CBEA: menu line Players
+24AC:1054	CloseFile	95-direct	read at 24AC:1054: INT 21h/3Eh when a file is open

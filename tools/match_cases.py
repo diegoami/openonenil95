@@ -152,7 +152,7 @@ def cases(world, rng, rounds):
                 poke(rng.choice((0, 3)), "Clubs", a, "Place"), poke(rng.choice((0, 3)), "Clubs", b, "Place"),
                 *([poke(rng.choice((1, a)), "Clubs", a, "Squad", 1)] if rng.random() < 0.3 else []), poke(rng.randbytes(1), "Players", 1, "Unknown05"),
                                          *goals, poke(rng.choice((0, 1)), "Competitive"), poke(rng.choice((0, 0, 0, 1)), "g_D075"),
-                                         poke(rng.choice((0, 1)), "Clubs", a, "Unknown3A"), poke(0, "Clubs", b, "Unknown3A"),
+                                         poke(rng.choice((0, 1)), "Clubs", a, "Marked"), poke(0, "Clubs", b, "Marked"),
                                          *(poke(a if i % 2 else b, "Players", 1 + ((a if i % 2 else b) * 20 + 1 + i % 11) % 3920, "Club")
                                            for i in range(22))], {}
         n = rng.randrange(1, 3921)

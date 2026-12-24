@@ -8,23 +8,23 @@ uses
   GameData;
 
 var
-  g_0002: array[0..1] of byte; external name 'g_0002';
+  LastClubPage: array[0..1] of byte; external name 'LastClubPage';
   SaleWords: array[0..1] of string[6]; external name 'SaleWords';
-  g_0012: array[0..1] of byte; external name 'g_0012';
+  SaleColours: array[0..1] of byte; external name 'SaleColours';
   FromToWords: array[0..1] of string[4]; external name 'FromToWords';
-  g_001E: array[0..1] of byte; external name 'g_001E';
-  g_0020: byte; external name 'g_0020';
-  g_0022: array[1..6] of byte; external name 'g_0022';
-  g_0028: byte; external name 'g_0028';
-  g_002A: array[1..7] of byte; external name 'g_002A';
+  PercentColumns: array[0..1] of byte; external name 'PercentColumns';
+  SwitchLine: byte; external name 'SwitchLine';
+  SwitchRows: array[1..6] of byte; external name 'SwitchRows';
+  ArchiveLine: byte; external name 'ArchiveLine';
+  ArchiveRows: array[1..7] of byte; external name 'ArchiveRows';
   CupStageNames: array[1..10] of string[13]; external name 'CupStageNames';
-  g_00BE: array[1..10] of byte; external name 'g_00BE';
-  g_00C8: array[1..10] of byte; external name 'g_00C8';
-  g_00D2: array[1..8] of byte; external name 'g_00D2';
-  g_00DA: array[0..1] of byte; external name 'g_00DA';
-  g_00DC: array[1..4] of byte; external name 'g_00DC';
-  g_00E0: byte; external name 'g_00E0';
-  g_00E2: byte; external name 'g_00E2';
+  CupStages: array[1..10] of byte; external name 'CupStages';
+  CupStages6: array[1..10] of byte; external name 'CupStages6';
+  CupRows: array[1..8] of byte; external name 'CupRows';
+  FinalistColumns: array[0..1] of byte; external name 'FinalistColumns';
+  TopThreeColumns: array[1..4] of byte; external name 'TopThreeColumns';
+  MenuLine: byte; external name 'MenuLine';
+  FixtureStart: byte; external name 'FixtureStart';
   StaffScopeNames: array[0..2] of string[8]; external name 'StaffScopeNames';
   g_0100: array[5..12] of longint; external name 'g_0100';
   g_0120: array[1..2] of byte; external name 'g_0120';
@@ -191,7 +191,7 @@ var
   g_0D72: array[0..1] of byte; external name 'g_0D72';
   g_0D74: array[0..1] of byte; external name 'g_0D74';
   g_0D76: array[1..13] of word; external name 'g_0D76';
-  g_0D90: byte; external name 'g_0D90';
+  ClubView: byte; external name 'ClubView';
   g_0D91: byte; external name 'g_0D91';
   g_0D92: array[14..20] of byte; external name 'g_0D92';
   g_0D9A: array[0..7] of byte; external name 'g_0D9A';
@@ -384,7 +384,7 @@ var
   Screen_7CC4: Byte; external name 'Screen_7CC4';
   Screen_8238: Byte; external name 'Screen_8238';
   Screen_8324: Byte; external name 'Screen_8324';
-  g_8606: byte; external name 'g_8606';
+  ArchiveOpen: byte; external name 'ArchiveOpen';
   TacticsWords: array[1..8, 0..1] of string[15]; external name 'TacticsWords';
   PositionColours: array[0..13] of byte; external name 'PositionColours';
   g_8716: array[0..13] of byte; external name 'g_8716';
@@ -406,7 +406,7 @@ var
   g_9828: array[0..256] of word; external name 'g_9828';
   g_9A2A: byte; external name 'g_9A2A';
   NationNames: array[0..128] of string[15]; external name 'NationNames';
-  g_A23C: array[0..7] of byte; external name 'g_A23C';
+  DivisionColours: array[0..7] of byte; external name 'DivisionColours';
   VenueNames: array[0..2] of string[7]; external name 'VenueNames';
   g_A25C: array[1..6] of byte; external name 'g_A25C';
   g_A262: array[0..7] of byte; external name 'g_A262';
@@ -414,7 +414,7 @@ var
   g_A2A6: byte; external name 'g_A2A6';
   g_A2A7: byte; external name 'g_A2A7';
   YesNoKeys: array[0..31] of Byte; external name 'YesNoKeys';
-  g_A2EA: array[0..1] of byte; external name 'g_A2EA';
+  SwitchMarks: array[0..1] of byte; external name 'SwitchMarks';
   SoundOff: byte; external name 'SoundOff';
   Screen_A2EE: Byte; external name 'Screen_A2EE';
   g_A32E: array[0..1] of byte; external name 'g_A32E';

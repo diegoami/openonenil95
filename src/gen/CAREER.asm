@@ -4,45 +4,45 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern SEASON_0EA4
-extern SEASON_0F98
-extern SEASON_1569
-extern SEASON_1D7A
-extern SEASON_27E1
-extern SEASON_3524
-extern SEASON_38C0
-extern SEASON_3EE3
-extern SEASON_4743
-extern SEASON_48DB
-extern SEASON_49EE
-extern SEASON_4CD8
-extern FINANCE_1E98
-extern MATCH_966F
-extern MATCH_9702
-extern MATCH_AD43
-extern MATCH_CBEA
+extern ShowTransferMarket
+extern ShowSquad
+extern UseScout
+extern ShowStatistics
+extern StartAtClub
+extern ShowNewStaff
+extern TakeJob
+extern ShowLeagueResults
+extern ShowLeagueTables
+extern ShowCupResults
+extern DrawClubList
+extern PlayWeek
+extern ShowTeamHistory
+extern EditTactics
+extern DrawTeamSheet
+extern ShowSkills
+extern ManageSquad
 extern ShowPercentage
-extern COMPET_00C1
-extern COMPET_0D48
-extern COMPET_0DA0
-extern COMPET_0DDA
-extern COMPET_0E43
-extern COMPET_0EF5
-extern COMPET_138B
-extern COMPET_14A2
-extern COMPET_1AEE
-extern COMPET_1BF9
-extern COMPET_3068
-extern COMPET_33BA
-extern COMPET_384F
-extern COMPET_3A62
-extern COMPET_403F
-extern COMPET_4079
-extern COMPET_4237
-extern COMPET_443C
-extern COMPET_6BAC
-extern COMPET_789B
-extern COMPET_799E
+extern ShortYear
+extern SaveGame
+extern QuitGame
+extern IsManaged
+extern DrawClubName
+extern MoneyText
+extern CompetitionText
+extern DrawResult
+extern InLeagueNation
+extern ChooseNation
+extern NextClubView
+extern DrawClubView
+extern ShowCashflow
+extern DrawWeekDate
+extern IsFreeWeek
+extern ToggleMarked
+extern ShowWeekFixtures
+extern PlayerName
+extern WouldEmploy
+extern BaseName
+extern LoadSeason
 extern ReportIf
 extern Highlight
 extern DrawRight
@@ -65,7 +65,7 @@ extern STUDIO_01C2
 extern STUDIO_034B
 extern STUDIO_04C0
 extern STUDIO_04FA
-extern STUDIO_1054
+extern CloseFile
 extern System_Halt
 extern SYSTEM_0A12
 extern SYSTEM_0A2A
@@ -75,24 +75,24 @@ extern SYSTEM_0BD2
 extern SYSTEM_0C6F
 extern SYSTEM_0CFB
 extern SYSTEM_1986
-extern g_0002
+extern LastClubPage
 extern SaleWords
-extern g_0012
+extern SaleColours
 extern FromToWords
-extern g_001E
-extern g_0020
-extern g_0022
-extern g_0028
-extern g_002A
+extern PercentColumns
+extern SwitchLine
+extern SwitchRows
+extern ArchiveLine
+extern ArchiveRows
 extern CupStageNames
-extern g_00BE
-extern g_00C8
-extern g_00D2
-extern g_00DA
-extern g_00DC
-extern g_00E0
-extern g_00E2
-extern g_0D90
+extern CupStages
+extern CupStages6
+extern CupRows
+extern FinalistColumns
+extern TopThreeColumns
+extern MenuLine
+extern FixtureStart
+extern ClubView
 extern g_0DA2
 extern Screen_132E
 extern Screen_145E
@@ -119,13 +119,13 @@ extern Screen_6AEE
 extern Screen_7148
 extern Screen_7C7E
 extern Screen_8324
-extern g_8606
+extern ArchiveOpen
 extern PositionColours
 extern PositionNames
-extern g_A23C
+extern DivisionColours
 extern VenueNames
 extern g_A26A
-extern g_A2EA
+extern SwitchMarks
 extern GamePath
 extern ClubNames
 extern ClubNations
@@ -154,12 +154,35 @@ extern g_DE8A
 segment CAREER align=16 class=GAME use16
 global CAREER_BASE
 CAREER_BASE:
-global CAREER_0B57
-global CAREER_1B52
+global EditStaffName
+global SwitchDisplay
+global ChooseClub
+global AcceptJob
+global DrawFixtureList
+global SortClubs
+global SortForeignClubs
+global DrawManagerNumber
+global FindStartClub
+global FindFixturePage
+global BrowseClubs
+global EnterManager
+global StartManagers
+global DrawTransfers
+global ShowTransfers
+global DrawSwitch
+global Configure
+global DrawManagerPanel
+global DrawUnemployed
+global BrowseSeason
+global CupStageText
+global DrawHonour
+global DrawSeason
+global ShowSeasons
+global MainMenu
 CAREER_0000:
     db 0x01,' '  ; 0000
 
-CAREER_0002:
+EditStaffName:
     enter 0x11C, 0                              ; 0002
     mov bx, ss                                  ; 0006
     mov es, bx                                  ; 0008
@@ -276,7 +299,7 @@ CAREER_010E:
     leave                                       ; 010E
     ret 0xC                                     ; 010F
 
-CAREER_0112:
+SwitchDisplay:
     push bp                                     ; 0112
     mov bp, sp                                  ; 0113
     cmp byte [g_DCE0], 0x3                      ; 0115
@@ -291,7 +314,7 @@ CAREER_0128:
 CAREER_012A:
     db 0x1E,'You can',0x27,'t choose the same team'  ; 012A
 
-CAREER_0149:
+ChooseClub:
     enter 0x4, 0                                ; 0149
     les di, [GameState]                         ; 014D
     mov word [byte bp-0x4], di                  ; 0151
@@ -336,7 +359,7 @@ CAREER_01A2:
 CAREER_01B6:
     db 0x19,' agree to employ you - ok'  ; 01B6
 
-CAREER_01D0:
+AcceptJob:
     enter 0x208, 0                              ; 01D0
     les di, [GameState]                         ; 01D4
     mov word [byte bp-0x8], di                  ; 01D8
@@ -356,7 +379,7 @@ CAREER_01D0:
     RR add, di, ax                              ; 0200
     push word [es:byte di+0x3]                  ; 0202
     push word [byte bp+0x4]                     ; 0206
-    call far COMPET_6BAC                        ; 0209
+    call far WouldEmploy                        ; 0209
     or al, al                                   ; 020E
     je short CAREER_0216                        ; 0210
 CAREER_0212:
@@ -429,7 +452,7 @@ CAREER_02A5:
     xor ah, ah                                  ; 02B2
     push ax                                     ; 02B4
     push word [byte bp+0x4]                     ; 02B5
-    call far SEASON_38C0                        ; 02B8
+    call far TakeJob                            ; 02B8
     mov byte [byte bp-0x1], 0x1                 ; 02BD
 CAREER_02C1:
     mov al, byte [byte bp-0x1]                  ; 02C1
@@ -438,7 +461,7 @@ CAREER_02C1:
 CAREER_02C8:
     db 0x01,0xFB  ; 02C8
 
-CAREER_02CA:
+DrawFixtureList:
     enter 0x116, 0                              ; 02CA
     mov di, Screen_4F5E                         ; 02CE
     push ds                                     ; 02D1
@@ -461,7 +484,7 @@ CAREER_02CA:
     push ds                                     ; 02F4
     push di                                     ; 02F5
     call far DrawScreen                         ; 02F6
-    cmp byte [g_00E2], 0x2F                     ; 02FB
+    cmp byte [FixtureStart], 0x2F               ; 02FB
     jae short CAREER_0315                       ; 0300
     les di, [WorkPage]                          ; 0302
     add di, strict word 0xCB0                   ; 0306
@@ -471,7 +494,7 @@ CAREER_02CA:
     push strict byte 0x4                        ; 030E
     call far STUDIO_034B                        ; 0310
 CAREER_0315:
-    cmp byte [g_00E2], 0x1                      ; 0315
+    cmp byte [FixtureStart], 0x1                ; 0315
     jbe short CAREER_032F                       ; 031A
     les di, [WorkPage]                          ; 031C
     add di, strict word 0xCBA                   ; 0320
@@ -482,7 +505,7 @@ CAREER_0315:
     call far STUDIO_034B                        ; 032A
 CAREER_032F:
     mov word [byte bp-0x4], strict word 0x4     ; 032F
-    mov al, byte [g_00E2]                       ; 0334
+    mov al, byte [FixtureStart]                 ; 0334
     xor ah, ah                                  ; 0337
     add ax, strict word 0xF                     ; 0339
     cwd                                         ; 033C
@@ -492,7 +515,7 @@ CAREER_032F:
     push strict byte 0x3A                       ; 0341
     call far STUDIO_04FA                        ; 0343
     mov word [byte bp-0xE], ax                  ; 0348
-    mov al, byte [g_00E2]                       ; 034B
+    mov al, byte [FixtureStart]                 ; 034B
     xor ah, ah                                  ; 034E
     cmp ax, word [byte bp-0xE]                  ; 0350
     jbe short CAREER_0358                       ; 0353
@@ -524,7 +547,7 @@ CAREER_0360:
     imul ax, word [byte bp+0x4], strict byte 0x3E; 0391
     les di, [Clubs]                             ; 0395
     RR add, di, ax                              ; 0399
-    cmp byte [es:byte di+TClub.Unknown3A-TClub_size], 0x0; 039B
+    cmp byte [es:byte di+TClub.Marked-TClub_size], 0x0; 039B
     je short CAREER_03B9                        ; 03A0
     push strict byte 0xF                        ; 03A2
     mov di, CAREER_02C8                         ; 03A4
@@ -602,7 +625,7 @@ CAREER_044F:
     push di                                     ; 045C
     push word [byte bp-0xA]                     ; 045D
     push word [byte bp-0xC]                     ; 0460
-    call far COMPET_0EF5                        ; 0463
+    call far MoneyText                          ; 0463
     mov al, byte [byte bp-0x4]                  ; 0468
     push ax                                     ; 046B
     push strict byte 0x1E                       ; 046C
@@ -620,7 +643,7 @@ CAREER_0481:
     push word [byte bp-0x2]                     ; 0487
     push word [byte bp-0x4]                     ; 048A
     push strict byte 0x1D                       ; 048D
-    call far COMPET_3A62                        ; 048F
+    call far DrawWeekDate                       ; 048F
 CAREER_0494:
     lea di, [word bp+0xFEEE]                    ; 0494
     push ss                                     ; 0498
@@ -630,7 +653,7 @@ CAREER_0494:
     push ax                                     ; 04A0
     mov al, byte [byte bp-0x2]                  ; 04A1
     push ax                                     ; 04A4
-    call far COMPET_138B                        ; 04A5
+    call far CompetitionText                    ; 04A5
     mov al, byte [byte bp-0x4]                  ; 04AA
     push ax                                     ; 04AD
     push strict byte 0x38                       ; 04AE
@@ -646,7 +669,7 @@ CAREER_0494:
     push ax                                     ; 04CA
     push word [byte bp-0x4]                     ; 04CB
     push strict byte 0x20                       ; 04CE
-    call far COMPET_0E43                        ; 04D0
+    call far DrawClubName                       ; 04D0
     les di, [byte bp-0x12]                      ; 04D5
     mov al, byte [es:byte di+0x2]               ; 04D8
     and al, 0xF                                 ; 04DC
@@ -681,7 +704,7 @@ CAREER_04FB:
     push ax                                     ; 0523
     push word [byte bp-0x4]                     ; 0524
     push strict byte 0x4C                       ; 0527
-    call far COMPET_14A2                        ; 0529
+    call far DrawResult                         ; 0529
 CAREER_052E:
     inc word [byte bp-0x4]                      ; 052E
     mov ax, word [byte bp-0x2]                  ; 0531
@@ -692,7 +715,7 @@ CAREER_053C:
     leave                                       ; 053C
     ret 0x2                                     ; 053D
 
-CAREER_0540:
+SortClubs:
     enter 0x8, 0                                ; 0540
     mov ax, word [byte bp+0x8]                  ; 0544
     mov word [byte bp-0x2], ax                  ; 0547
@@ -758,7 +781,7 @@ CAREER_05D9:
     push word [byte bp-0x4]                     ; 05EC
     mov di, word [byte bp+0x4]                  ; 05EF
     push di                                     ; 05F2
-    call near CAREER_0540                       ; 05F3
+    call near SortClubs                         ; 05F3
 CAREER_05F6:
     mov ax, word [byte bp-0x2]                  ; 05F6
     cmp ax, word [byte bp+0x6]                  ; 05F9
@@ -767,12 +790,12 @@ CAREER_05F6:
     push word [byte bp+0x6]                     ; 0601
     mov di, word [byte bp+0x4]                  ; 0604
     push di                                     ; 0607
-    call near CAREER_0540                       ; 0608
+    call near SortClubs                         ; 0608
 CAREER_060B:
     leave                                       ; 060B
     ret 0x6                                     ; 060C
 
-CAREER_060F:
+SortForeignClubs:
     enter 0x2, 0                                ; 060F
     mov word [byte bp-0x2], strict word 0x50    ; 0613
     jmp short CAREER_061D                       ; 0618
@@ -783,13 +806,13 @@ CAREER_061D:
     mov al, byte [word di+ClubOrder-1]          ; 0620
     xor ah, ah                                  ; 0624
     push ax                                     ; 0626
-    call far COMPET_1AEE                        ; 0627
+    call far InLeagueNation                     ; 0627
     or al, al                                   ; 062C
     jne short CAREER_063C                       ; 062E
     push word [byte bp-0x2]                     ; 0630
     push strict word 0xB0                       ; 0633
     push bp                                     ; 0636
-    call near CAREER_0540                       ; 0637
+    call near SortClubs                         ; 0637
     jmp short CAREER_0643                       ; 063A
 CAREER_063C:
     cmp word [byte bp-0x2], strict word 0xB0    ; 063C
@@ -798,7 +821,7 @@ CAREER_0643:
     leave                                       ; 0643
     ret                                         ; 0644
 
-CAREER_0645:
+DrawManagerNumber:
     enter 0x100, 0                              ; 0645
     mov di, Screen_7148                         ; 0649
     push ds                                     ; 064C
@@ -827,7 +850,7 @@ CAREER_0645:
     leave                                       ; 0681
     ret 0x2                                     ; 0682
 
-CAREER_0685:
+FindStartClub:
     enter 0xA, 0                                ; 0685
     les di, [GameState]                         ; 0689
     mov word [byte bp-0xA], di                  ; 068D
@@ -913,34 +936,34 @@ CAREER_0759:
     leave                                       ; 0759
     ret 0x2                                     ; 075A
 
-CAREER_075D:
+FindFixturePage:
     enter 0x4, 0                                ; 075D
     les di, [GameState]                         ; 0761
     mov word [byte bp-0x4], di                  ; 0765
     mov word [byte bp-0x2], es                  ; 0768
     cmp byte [es:di], 0x10                      ; 076B
     jae short CAREER_0778                       ; 076F
-    mov byte [g_00E2], 0x1                      ; 0771
+    mov byte [FixtureStart], 0x1                ; 0771
     jmp short CAREER_079D                       ; 0776
 CAREER_0778:
     les di, [byte bp-0x4]                       ; 0778
     cmp byte [es:di], 0x20                      ; 077B
     jae short CAREER_0788                       ; 077F
-    mov byte [g_00E2], 0x11                     ; 0781
+    mov byte [FixtureStart], 0x11               ; 0781
     jmp short CAREER_079D                       ; 0786
 CAREER_0788:
     les di, [byte bp-0x4]                       ; 0788
     cmp byte [es:di], 0x30                      ; 078B
     jae short CAREER_0798                       ; 078F
-    mov byte [g_00E2], 0x21                     ; 0791
+    mov byte [FixtureStart], 0x21               ; 0791
     jmp short CAREER_079D                       ; 0796
 CAREER_0798:
-    mov byte [g_00E2], 0x31                     ; 0798
+    mov byte [FixtureStart], 0x31               ; 0798
 CAREER_079D:
     leave                                       ; 079D
     ret 0x2                                     ; 079E
 
-CAREER_07A1:
+BrowseClubs:
     enter 0x1BE, 0                              ; 07A1
     mov di, ClubOrder                           ; 07A5
     push ds                                     ; 07A8
@@ -950,14 +973,14 @@ CAREER_07A1:
     push di                                     ; 07AF
     push strict word 0xB0                       ; 07B0
     call far STUDIO_01C2                        ; 07B3
-    call near CAREER_060F                       ; 07B8
+    call near SortForeignClubs                  ; 07B8
     mov byte [byte bp-0x3], 0x0                 ; 07BB
     push bp                                     ; 07BF
-    call near CAREER_0685                       ; 07C0
+    call near FindStartClub                     ; 07C0
     cmp byte [byte bp+0x6], 0x2                 ; 07C3
     jne short CAREER_07CD                       ; 07C7
     push bp                                     ; 07C9
-    call near CAREER_075D                       ; 07CA
+    call near FindFixturePage                   ; 07CA
 CAREER_07CD:
     mov al, byte [byte bp+0x6]                  ; 07CD
     cmp al, 0x1                                 ; 07D0
@@ -992,7 +1015,7 @@ CAREER_0800:
     mov byte [byte bp-0x4], al                  ; 0800
 CAREER_0803:
     push word [byte bp-0x8]                     ; 0803
-    call far SEASON_49EE                        ; 0806
+    call far DrawClubList                       ; 0806
     mov al, byte [byte bp-0xD]                  ; 080B
     xor ah, ah                                  ; 080E
     add ax, word [byte bp-0x8]                  ; 0810
@@ -1001,7 +1024,7 @@ CAREER_0803:
     mov al, byte [word di+ClubOrder-1]          ; 0816
     xor ah, ah                                  ; 081A
     mov word [byte bp-0xA], ax                  ; 081C
-    cmp byte [g_8606], 0x0                      ; 081F
+    cmp byte [ArchiveOpen], 0x0                 ; 081F
     jne short CAREER_0846                       ; 0824
     cmp byte [byte bp+0x6], 0x5                 ; 0826
     jne short CAREER_0846                       ; 082A
@@ -1012,7 +1035,7 @@ CAREER_0803:
     cmp ax, strict word 0x51                    ; 0835
     jae short CAREER_0846                       ; 0838
     push word [byte bp-0xA]                     ; 083A
-    call far COMPET_0DDA                        ; 083D
+    call far IsManaged                          ; 083D
     or al, al                                   ; 0842
     je short CAREER_084A                        ; 0844
 CAREER_0846:
@@ -1025,13 +1048,13 @@ CAREER_084C:
     cmp byte [byte bp+0x6], 0x2                 ; 084F
     jne short CAREER_085D                       ; 0853
     push word [byte bp-0xA]                     ; 0855
-    call near CAREER_02CA                       ; 0858
+    call near DrawFixtureList                   ; 0858
     jmp short CAREER_0895                       ; 085B
 CAREER_085D:
     cmp byte [byte bp+0x6], 0x3                 ; 085D
     jne short CAREER_086D                       ; 0861
     push word [byte bp-0xA]                     ; 0863
-    call far FINANCE_1E98                       ; 0866
+    call far ShowTeamHistory                    ; 0866
     jmp short CAREER_0895                       ; 086B
 CAREER_086D:
     cmp byte [byte bp-0x2], 0x0                 ; 086D
@@ -1040,7 +1063,7 @@ CAREER_086D:
     mov al, 0x0                                 ; 0876
     or al, al                                   ; 0878
     je short CAREER_0883                        ; 087A
-    cmp byte [g_0D90], 0x3                      ; 087C
+    cmp byte [ClubView], 0x3                    ; 087C
     jne short CAREER_088D                       ; 0881
 CAREER_0883:
     cmp byte [byte bp+0x6], 0x0                 ; 0883
@@ -1051,12 +1074,12 @@ CAREER_088D:
     mov al, 0x1                                 ; 088D
 CAREER_088F:
     push ax                                     ; 088F
-    call far MATCH_9702                         ; 0890
+    call far DrawTeamSheet                      ; 0890
 CAREER_0895:
     cmp byte [byte bp+0x6], 0x0                 ; 0895
     jne short CAREER_08A1                       ; 0899
     push bp                                     ; 089B
-    call near CAREER_0645                       ; 089C
+    call near DrawManagerNumber                 ; 089C
     jmp short CAREER_08B6                       ; 089F
 CAREER_08A1:
     cmp byte [byte bp-0x5], 0x0                 ; 08A1
@@ -1113,9 +1136,9 @@ CAREER_0908:
     mov byte [byte bp-0xD], 0x1                 ; 091B
     jmp short CAREER_092D                       ; 091F
 CAREER_0921:
-    cmp byte [g_00E2], 0x1                      ; 0921
+    cmp byte [FixtureStart], 0x1                ; 0921
     je short CAREER_092D                        ; 0926
-    sub byte [g_00E2], 0x10                     ; 0928
+    sub byte [FixtureStart], 0x10               ; 0928
 CAREER_092D:
     jmp near CAREER_0A7F                        ; 092D
 CAREER_0930:
@@ -1126,9 +1149,9 @@ CAREER_0930:
     mov byte [byte bp-0xD], 0x10                ; 093A
     jmp short CAREER_094C                       ; 093E
 CAREER_0940:
-    cmp byte [g_00E2], 0x31                     ; 0940
+    cmp byte [FixtureStart], 0x31               ; 0940
     je short CAREER_094C                        ; 0945
-    add byte [g_00E2], 0x10                     ; 0947
+    add byte [FixtureStart], 0x10               ; 0947
 CAREER_094C:
     jmp near CAREER_0A7F                        ; 094C
 CAREER_094F:
@@ -1154,7 +1177,7 @@ CAREER_0976:
     mov al, byte [byte bp-0x4]                  ; 0976
     cbw                                         ; 0979
     RR mov, di, ax                              ; 097A
-    mov al, byte [word di+g_0002]               ; 097C
+    mov al, byte [word di+LastClubPage]         ; 097C
     xor ah, ah                                  ; 0980
     mov word [byte bp-0x8], ax                  ; 0982
 CAREER_0985:
@@ -1165,7 +1188,7 @@ CAREER_0988:
     mov al, byte [byte bp-0x4]                  ; 098C
     cbw                                         ; 098F
     RR mov, di, ax                              ; 0990
-    mov al, byte [word di+g_0002]               ; 0992
+    mov al, byte [word di+LastClubPage]         ; 0992
     xor ah, ah                                  ; 0996
     cmp ax, word [byte bp-0x8]                  ; 0998
     je short CAREER_09A3                        ; 099B
@@ -1186,7 +1209,7 @@ CAREER_09B7:
     mov al, byte [byte bp-0x4]                  ; 09BB
     cbw                                         ; 09BE
     RR mov, di, ax                              ; 09BF
-    mov al, byte [word di+g_0002]               ; 09C1
+    mov al, byte [word di+LastClubPage]         ; 09C1
     xor ah, ah                                  ; 09C5
     mov word [byte bp-0x8], ax                  ; 09C7
     jmp near CAREER_0A7F                        ; 09CA
@@ -1199,7 +1222,7 @@ CAREER_09CD:
     lea di, [byte bp-0x1]                       ; 09DA
     push ss                                     ; 09DD
     push di                                     ; 09DE
-    call near CAREER_0149                       ; 09DF
+    call near ChooseClub                        ; 09DF
     jmp short CAREER_0A14                       ; 09E2
 CAREER_09E4:
     cmp byte [byte bp+0x6], 0x3                 ; 09E4
@@ -1210,13 +1233,13 @@ CAREER_09F0:
     cmp byte [byte bp+0x6], 0x2                 ; 09F0
     jne short CAREER_0A00                       ; 09F4
     push word [byte bp-0xA]                     ; 09F6
-    call far COMPET_4079                        ; 09F9
+    call far ToggleMarked                       ; 09F9
     jmp short CAREER_0A14                       ; 09FE
 CAREER_0A00:
     cmp byte [byte bp-0x5], 0x0                 ; 0A00
     je short CAREER_0A14                        ; 0A04
     push word [byte bp-0xA]                     ; 0A06
-    call near CAREER_01D0                       ; 0A09
+    call near AcceptJob                         ; 0A09
     or al, al                                   ; 0A0C
     je short CAREER_0A14                        ; 0A0E
     mov byte [byte bp-0x1], 0x1                 ; 0A10
@@ -1227,13 +1250,13 @@ CAREER_0A16:
     jne short CAREER_0A27                       ; 0A18
     cmp byte [byte bp-0x2], 0x0                 ; 0A1A
     je short CAREER_0A25                        ; 0A1E
-    call far COMPET_3068                        ; 0A20
+    call far NextClubView                       ; 0A20
 CAREER_0A25:
     jmp short CAREER_0A7F                       ; 0A25
 CAREER_0A27:
     cmp al, 0x4                                 ; 0A27
     jne short CAREER_0A30                       ; 0A29
-    call near CAREER_0112                       ; 0A2B
+    call near SwitchDisplay                     ; 0A2B
     jmp short CAREER_0A7F                       ; 0A2E
 CAREER_0A30:
     cmp al, 0x20                                ; 0A30
@@ -1247,11 +1270,11 @@ CAREER_0A30:
     push es                                     ; 0A48
     push di                                     ; 0A49
     push strict byte 0x0                        ; 0A4A
-    call far MATCH_AD43                         ; 0A4C
+    call far ShowSkills                         ; 0A4C
     jmp short CAREER_0A5B                       ; 0A51
 CAREER_0A53:
     push word [byte bp-0xA]                     ; 0A53
-    call far SEASON_0F98                        ; 0A56
+    call far ShowSquad                          ; 0A56
 CAREER_0A5B:
     jmp short CAREER_0A7F                       ; 0A5B
 CAREER_0A5D:
@@ -1295,7 +1318,7 @@ CAREER_0A88:
 CAREER_0A9F:
     db 0x00  ; 0A9F
 
-CAREER_0AA0:
+EnterManager:
     enter 0x6, 0                                ; 0AA0
     mov di, Screen_226C                         ; 0AA4
     push ds                                     ; 0AA7
@@ -1326,7 +1349,7 @@ CAREER_0AA0:
     push cs                                     ; 0AE0
     push di                                     ; 0AE1
     push strict byte 0x0                        ; 0AE2
-    call near CAREER_0002                       ; 0AE4
+    call near EditStaffName                     ; 0AE4
     mov di, Screen_3138                         ; 0AE7
     push ds                                     ; 0AEA
     push di                                     ; 0AEB
@@ -1362,7 +1385,7 @@ CAREER_0AA0:
     les di, [byte bp-0x4]                       ; 0B35
     mov al, byte [es:di]                        ; 0B38
     push ax                                     ; 0B3B
-    call far COMPET_1BF9                        ; 0B3C
+    call far ChooseNation                       ; 0B3C
     mov byte [byte bp-0x5], al                  ; 0B41
     cmp byte [byte bp-0x5], 0x0                 ; 0B44
     je short CAREER_0B53                        ; 0B48
@@ -1373,7 +1396,7 @@ CAREER_0B53:
     leave                                       ; 0B53
     ret 0x2                                     ; 0B54
 
-CAREER_0B57:
+StartManagers:
     enter 0x4, 0                                ; 0B57
     les di, [GameState]                         ; 0B5B
     mov word [byte bp-0x4], di                  ; 0B5F
@@ -1384,7 +1407,7 @@ CAREER_0B6A:
     inc byte [es:byte di+TGameState.ActiveManager]; 0B6D
     push strict byte 0x0                        ; 0B71
     push cs                                     ; 0B73
-    call near CAREER_07A1                       ; 0B74
+    call near BrowseClubs                       ; 0B74
     les di, [byte bp-0x4]                       ; 0B77
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0B7A
     xor ah, ah                                  ; 0B7E
@@ -1416,7 +1439,7 @@ CAREER_0B90:
     shl ax, 0x1                                 ; 0BC8
     RR add, di, ax                              ; 0BCA
     push word [es:byte di+0x3]                  ; 0BCC
-    call near CAREER_0AA0                       ; 0BD0
+    call near EnterManager                      ; 0BD0
     les di, [byte bp-0x4]                       ; 0BD3
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0BD6
     xor ah, ah                                  ; 0BDA
@@ -1426,15 +1449,15 @@ CAREER_0B90:
     imul ax, ax, strict byte 0x3E               ; 0BE4
     les di, [Clubs]                             ; 0BE7
     RR add, di, ax                              ; 0BEB
-    mov byte [es:byte di+TClub.Unknown3A-TClub_size], 0x1; 0BED
+    mov byte [es:byte di+TClub.Marked-TClub_size], 0x1; 0BED
     les di, [byte bp-0x4]                       ; 0BF2
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0BF5
     xor ah, ah                                  ; 0BF9
     push ax                                     ; 0BFB
-    call far SEASON_27E1                        ; 0BFC
+    call far StartAtClub                        ; 0BFC
     les di, [byte bp-0x4]                       ; 0C01
     mov al, byte [es:byte di+TGameState.ActiveManager]; 0C04
-    cmp al, byte [es:byte di+TGameState.Unknown03]; 0C08
+    cmp al, byte [es:byte di+TGameState.ManagerCount]; 0C08
     je short CAREER_0C11                        ; 0C0C
     jmp near CAREER_0B6A                        ; 0C0E
 CAREER_0C11:
@@ -1448,7 +1471,7 @@ CAREER_0C1A:
 CAREER_0C1C:
     db 0x01,')'  ; 0C1C
 
-CAREER_0C1E:
+DrawTransfers:
     enter 0x20E, 0                              ; 0C1E
     mov di, Screen_4B7A                         ; 0C22
     push ds                                     ; 0C25
@@ -1526,7 +1549,7 @@ CAREER_0CC2:
     mov al, byte [es:byte di+0x3]               ; 0CD4
     cbw                                         ; 0CD8
     RR mov, di, ax                              ; 0CD9
-    mov al, byte [word di+g_0012]               ; 0CDB
+    mov al, byte [word di+SaleColours]          ; 0CDB
     push ax                                     ; 0CDF
     lea di, [word bp+0xFEF2]                    ; 0CE0
     push ss                                     ; 0CE4
@@ -1552,7 +1575,7 @@ CAREER_0CC2:
     add ax, word [es:byte di+0xF]               ; 0D11
     dec ax                                      ; 0D15
     push ax                                     ; 0D16
-    call far COMPET_00C1                        ; 0D17
+    call far ShortYear                          ; 0D17
     call far SYSTEM_0BD2                        ; 0D1C
     mov al, byte [byte bp-0x4]                  ; 0D21
     push ax                                     ; 0D24
@@ -1611,7 +1634,7 @@ CAREER_0CC2:
     push di                                     ; 0DA1
     les di, [byte bp-0xE]                       ; 0DA2
     push word [es:byte di+0x1]                  ; 0DA5
-    call far COMPET_443C                        ; 0DA9
+    call far PlayerName                         ; 0DA9
     mov al, byte [byte bp-0x4]                  ; 0DAE
     push ax                                     ; 0DB1
     push strict byte 0x1C                       ; 0DB2
@@ -1659,7 +1682,7 @@ CAREER_0CC2:
     les di, [byte bp-0xE]                       ; 0E14
     push word [es:byte di+0x9]                  ; 0E17
     push word [es:byte di+0x7]                  ; 0E1B
-    call far COMPET_0EF5                        ; 0E1F
+    call far MoneyText                          ; 0E1F
     mov al, byte [byte bp-0x4]                  ; 0E24
     push ax                                     ; 0E27
     push strict byte 0x40                       ; 0E28
@@ -1770,7 +1793,7 @@ CAREER_0EFD:
 CAREER_0F1E:
     cbw                                         ; 0F1E
     RR mov, di, ax                              ; 0F1F
-    mov al, byte [word di+g_001E]               ; 0F21
+    mov al, byte [word di+PercentColumns]       ; 0F21
     xor ah, ah                                  ; 0F25
     push ax                                     ; 0F27
     call far ShowPercentage                     ; 0F28
@@ -1807,7 +1830,7 @@ CAREER_0F77:
     leave                                       ; 0F77
     ret 0x2                                     ; 0F78
 
-CAREER_0F7B:
+ShowTransfers:
     enter 0x6, 0                                ; 0F7B
     xor ax, ax                                  ; 0F7F
     mov word [byte bp-0x2], ax                  ; 0F81
@@ -1835,7 +1858,7 @@ CAREER_0FB8:
     mov word [byte bp-0x4], strict word 0x1     ; 0FBF
 CAREER_0FC4:
     push bp                                     ; 0FC4
-    call near CAREER_0C1E                       ; 0FC5
+    call near DrawTransfers                     ; 0FC5
     les di, [WorkPage]                          ; 0FC8
     push es                                     ; 0FCC
     push di                                     ; 0FCD
@@ -1903,7 +1926,7 @@ CAREER_1055:
     jne short CAREER_1061                       ; 1057
     push strict byte 0x3                        ; 1059
     push cs                                     ; 105B
-    call near CAREER_07A1                       ; 105C
+    call near BrowseClubs                       ; 105C
     jmp short CAREER_107E                       ; 105F
 CAREER_1061:
     lea di, [byte bp-0x4]                       ; 1061
@@ -1928,7 +1951,7 @@ CAREER_1088:
     leave                                       ; 108D
     ret                                         ; 108E
 
-CAREER_108F:
+DrawSwitch:
     enter 0x100, 0                              ; 108F
     push strict byte 0xE                        ; 1093
     lea di, [word bp+0xFF00]                    ; 1095
@@ -1937,7 +1960,7 @@ CAREER_108F:
     mov al, byte [byte bp+0x8]                  ; 109B
     cbw                                         ; 109E
     RR mov, di, ax                              ; 109F
-    mov al, byte [word di+g_A2EA]               ; 10A1
+    mov al, byte [word di+SwitchMarks]          ; 10A1
     push ax                                     ; 10A5
     call far SYSTEM_0C6F                        ; 10A6
     mov al, byte [byte bp+0x6]                  ; 10AB
@@ -1950,7 +1973,7 @@ CAREER_108F:
     leave                                       ; 10BB
     ret 0x6                                     ; 10BC
 
-CAREER_10BF:
+Configure:
     enter 0xA, 0                                ; 10BF
     les di, [GameState]                         ; 10C3
     les di, [GameState]                         ; 10C7
@@ -1973,10 +1996,10 @@ CAREER_10E7:
     push ds                                     ; 10EF
     push di                                     ; 10F0
     call far DrawScreen                         ; 10F1
-    mov al, byte [g_0020]                       ; 10F6
+    mov al, byte [SwitchLine]                   ; 10F6
     xor ah, ah                                  ; 10F9
     RR mov, di, ax                              ; 10FB
-    mov al, byte [word di+g_0022-1]             ; 10FD
+    mov al, byte [word di+SwitchRows-1]         ; 10FD
     xor ah, ah                                  ; 1101
     push ax                                     ; 1103
     push strict byte 0x3A                       ; 1104
@@ -1993,32 +2016,32 @@ CAREER_1117:
     mov al, byte [es:byte di-0x1]               ; 111F
     push ax                                     ; 1123
     mov di, word [byte bp-0x6]                  ; 1124
-    mov al, byte [word di+g_0022-1]             ; 1127
+    mov al, byte [word di+SwitchRows-1]         ; 1127
     xor ah, ah                                  ; 112B
     push ax                                     ; 112D
     push bp                                     ; 112E
-    call near CAREER_108F                       ; 112F
+    call near DrawSwitch                        ; 112F
     cmp word [byte bp-0x6], strict byte 0x5     ; 1132
     jne short CAREER_1114                       ; 1136
     push strict byte 0x1                        ; 1138
-    mov al, byte [g_0022+5]                     ; 113A
+    mov al, byte [SwitchRows+5]                 ; 113A
     xor ah, ah                                  ; 113D
     push ax                                     ; 113F
     push bp                                     ; 1140
-    call near CAREER_108F                       ; 1141
-    mov di, g_0020                              ; 1144
+    call near DrawSwitch                        ; 1141
+    mov di, SwitchLine                          ; 1144
     push ds                                     ; 1147
     push di                                     ; 1148
     push strict byte 0x6                        ; 1149
     call far ShowAndStep                        ; 114B
     cmp byte [LastKey], 0x2                     ; 1150
     jne short CAREER_1189                       ; 1155
-    cmp byte [g_0020], 0x6                      ; 1157
+    cmp byte [SwitchLine], 0x6                  ; 1157
     jne short CAREER_1165                       ; 115C
     mov byte [LastKey], 0x1                     ; 115E
     jmp short CAREER_1189                       ; 1163
 CAREER_1165:
-    mov al, byte [g_0020]                       ; 1165
+    mov al, byte [SwitchLine]                   ; 1165
     xor ah, ah                                  ; 1168
     les di, [byte bp-0x4]                       ; 116A
     RR add, di, ax                              ; 116D
@@ -2028,7 +2051,7 @@ CAREER_1165:
     inc ax                                      ; 1178
 CAREER_1179:
     RR mov, dl, al                              ; 1179
-    mov al, byte [g_0020]                       ; 117B
+    mov al, byte [SwitchLine]                   ; 117B
     xor ah, ah                                  ; 117E
     les di, [byte bp-0x4]                       ; 1180
     RR add, di, ax                              ; 1183
@@ -2043,7 +2066,7 @@ CAREER_1193:
 CAREER_1195:
     db 0x01,'/'  ; 1195
 
-CAREER_1197:
+DrawManagerPanel:
     enter 0x206, 0                              ; 1197
     les di, [GameState]                         ; 119B
     mov word [byte bp-0x6], di                  ; 119F
@@ -2098,7 +2121,7 @@ CAREER_1207:
     RR add, di, ax                              ; 121D
     push word [es:byte di+TManager.Money+82-TManager_size]; 121F
     push word [es:byte di+TManager.Money+80-TManager_size]; 1223
-    call far COMPET_0EF5                        ; 1227
+    call far MoneyText                          ; 1227
     push strict byte 0x7                        ; 122C
     push strict byte 0x3                        ; 122E
     mov di, WorkPage                            ; 1230
@@ -2108,7 +2131,7 @@ CAREER_1207:
     push word [byte bp-0x2]                     ; 123A
     push strict byte 0x3                        ; 123D
     push strict byte 0x3                        ; 123F
-    call far COMPET_0E43                        ; 1241
+    call far DrawClubName                       ; 1241
     lea di, [word bp+0xFEFA]                    ; 1246
     push ss                                     ; 124A
     push di                                     ; 124B
@@ -2132,7 +2155,7 @@ CAREER_1207:
     push ss                                     ; 1279
     push di                                     ; 127A
     les di, [byte bp-0x6]                       ; 127B
-    mov al, byte [es:byte di+TGameState.Unknown01]; 127E
+    mov al, byte [es:byte di+TGameState.Season] ; 127E
     xor ah, ah                                  ; 1282
     add ax, word [LeagueYear]                   ; 1284
     dec ax                                      ; 1288
@@ -2149,12 +2172,12 @@ CAREER_1207:
     push ss                                     ; 12A1
     push di                                     ; 12A2
     les di, [byte bp-0x6]                       ; 12A3
-    mov al, byte [es:byte di+TGameState.Unknown01]; 12A6
+    mov al, byte [es:byte di+TGameState.Season] ; 12A6
     xor ah, ah                                  ; 12AA
     add ax, word [LeagueYear]                   ; 12AC
     dec ax                                      ; 12B0
     push ax                                     ; 12B1
-    call far COMPET_00C1                        ; 12B2
+    call far ShortYear                          ; 12B2
     call far SYSTEM_0BD2                        ; 12B7
     push strict byte 0x9                        ; 12BC
     push strict byte 0x11                       ; 12BE
@@ -2185,7 +2208,7 @@ CAREER_1207:
     xor ah, ah                                  ; 12FC
     inc ax                                      ; 12FE
     push ax                                     ; 12FF
-    call far COMPET_138B                        ; 1300
+    call far CompetitionText                    ; 1300
     push strict byte 0x15                       ; 1305
     push strict byte 0x2                        ; 1307
     mov di, WorkPage                            ; 1309
@@ -2198,7 +2221,7 @@ CAREER_1207:
     xor ah, ah                                  ; 131C
     inc ax                                      ; 131E
     push ax                                     ; 131F
-    call far COMPET_403F                        ; 1320
+    call far IsFreeWeek                         ; 1320
     or al, al                                   ; 1325
     je short CAREER_132C                        ; 1327
     jmp near CAREER_1449                        ; 1329
@@ -2221,11 +2244,11 @@ CAREER_132C:
     imul ax, word [byte bp-0x2], strict byte 0x3E; 1354
     les di, [Clubs]                             ; 1358
     RR add, di, ax                              ; 135C
-    mov byte [es:byte di+TClub.Unknown3A-TClub_size], 0x1; 135E
+    mov byte [es:byte di+TClub.Marked-TClub_size], 0x1; 135E
     push word [byte bp-0x2]                     ; 1363
     push strict byte 0xD                        ; 1366
     push strict byte 0x3                        ; 1368
-    call far COMPET_0E43                        ; 136A
+    call far DrawClubName                       ; 136A
     imul ax, word [byte bp-0x2], strict byte 0x3E; 136F
     les di, [Clubs]                             ; 1373
     RR add, di, ax                              ; 1377
@@ -2316,7 +2339,7 @@ CAREER_1449:
     leave                                       ; 1449
     ret                                         ; 144A
 
-CAREER_144B:
+DrawUnemployed:
     enter 0x4, 0                                ; 144B
     les di, [GameState]                         ; 144F
     mov word [byte bp-0x4], di                  ; 1453
@@ -2359,14 +2382,14 @@ CAREER_148B:
     push ax                                     ; 14AB
     push strict byte 0xE                        ; 14AC
     push strict byte 0x1D                       ; 14AE
-    call far COMPET_0E43                        ; 14B0
+    call far DrawClubName                       ; 14B0
 CAREER_14B5:
     leave                                       ; 14B5
     ret                                         ; 14B6
 CAREER_14B7:
     db '*Cannot find seasonal info for this year...'  ; 14B7
 
-CAREER_14E2:
+BrowseSeason:
     enter 0x110, 0                              ; 14E2
     mov bx, ss                                  ; 14E6
     mov es, bx                                  ; 14E8
@@ -2403,18 +2426,18 @@ CAREER_1513:
     jmp near CAREER_16B3                        ; 1522
 CAREER_1525:
     mov byte [byte bp-0x10], 0x0                ; 1525
-    call far COMPET_0D48                        ; 1529
+    call far SaveGame                           ; 1529
     les di, [GameState]                         ; 152E
     mov al, byte [es:byte di+TGameState.ActiveManager]; 1532
     mov byte [byte bp-0xF], al                  ; 1536
     lea di, [byte bp-0xE]                       ; 1539
     push ss                                     ; 153C
     push di                                     ; 153D
-    call far COMPET_799E                        ; 153E
+    call far LoadSeason                         ; 153E
     mov al, byte [byte bp-0xF]                  ; 1543
     les di, [GameState]                         ; 1546
     mov byte [es:byte di+TGameState.ActiveManager], al; 154A
-    mov byte [g_8606], 0x1                      ; 154E
+    mov byte [ArchiveOpen], 0x1                 ; 154E
 CAREER_1553:
     mov di, Screen_4C6E                         ; 1553
     push ds                                     ; 1556
@@ -2434,23 +2457,23 @@ CAREER_1553:
     lea di, [word bp+0xFEF0]                    ; 1573
     push ss                                     ; 1577
     push di                                     ; 1578
-    call far COMPET_789B                        ; 1579
+    call far BaseName                           ; 1579
     push strict byte 0x2                        ; 157E
     push strict byte 0x47                       ; 1580
     mov di, WorkPage                            ; 1582
     push ds                                     ; 1585
     push di                                     ; 1586
     call far DrawTextIn                         ; 1587
-    mov al, byte [g_0028]                       ; 158C
+    mov al, byte [ArchiveLine]                  ; 158C
     xor ah, ah                                  ; 158F
     RR mov, di, ax                              ; 1591
-    mov al, byte [word di+g_002A-1]             ; 1593
+    mov al, byte [word di+ArchiveRows-1]        ; 1593
     xor ah, ah                                  ; 1597
     push ax                                     ; 1599
     push strict byte 0x3B                       ; 159A
     push strict byte 0x14                       ; 159C
     call far Highlight                          ; 159E
-    call near CAREER_1197                       ; 15A3
+    call near DrawManagerPanel                  ; 15A3
     push strict byte 0x0                        ; 15A6
     push strict byte 0x1                        ; 15A8
     push strict byte 0x13                       ; 15AA
@@ -2466,7 +2489,7 @@ CAREER_1553:
     RR mov, di, ax                              ; 15C4
     cmp byte [word di+ManagerClubs-1], 0x0      ; 15C6
     jne short CAREER_15D2                       ; 15CB
-    call near CAREER_144B                       ; 15CD
+    call near DrawUnemployed                    ; 15CD
     jmp short CAREER_15EC                       ; 15D0
 CAREER_15D2:
     les di, [GameState]                         ; 15D2
@@ -2477,7 +2500,7 @@ CAREER_15D2:
     xor ah, ah                                  ; 15E2
     push ax                                     ; 15E4
     push strict byte 0x1                        ; 15E5
-    call far COMPET_33BA                        ; 15E7
+    call far DrawClubView                       ; 15E7
 CAREER_15EC:
     mov di, Screen_6322                         ; 15EC
     push ds                                     ; 15EF
@@ -2493,7 +2516,7 @@ CAREER_15EC:
     push ds                                     ; 1603
     push di                                     ; 1604
     call far DrawScreen                         ; 1605
-    mov di, g_0028                              ; 160A
+    mov di, ArchiveLine                         ; 160A
     push ds                                     ; 160D
     push di                                     ; 160E
     push strict byte 0x7                        ; 160F
@@ -2505,45 +2528,45 @@ CAREER_15EC:
 CAREER_1623:
     cmp byte [LastKey], 0xD                     ; 1623
     jne short CAREER_1631                       ; 1628
-    call far COMPET_3068                        ; 162A
+    call far NextClubView                       ; 162A
     jmp short CAREER_1687                       ; 162F
 CAREER_1631:
     cmp byte [LastKey], 0x2                     ; 1631
     jne short CAREER_1687                       ; 1636
-    mov al, byte [g_0028]                       ; 1638
+    mov al, byte [ArchiveLine]                  ; 1638
     cmp al, 0x1                                 ; 163B
     jne short CAREER_1648                       ; 163D
     push strict byte 0x1                        ; 163F
-    call far SEASON_4743                        ; 1641
+    call far ShowLeagueTables                   ; 1641
     jmp short CAREER_1687                       ; 1646
 CAREER_1648:
     cmp al, 0x2                                 ; 1648
     jne short CAREER_1653                       ; 164A
-    call far SEASON_48DB                        ; 164C
+    call far ShowCupResults                     ; 164C
     jmp short CAREER_1687                       ; 1651
 CAREER_1653:
     cmp al, 0x3                                 ; 1653
     jne short CAREER_165F                       ; 1655
     push strict byte 0x2                        ; 1657
     push cs                                     ; 1659
-    call near CAREER_07A1                       ; 165A
+    call near BrowseClubs                       ; 165A
     jmp short CAREER_1687                       ; 165D
 CAREER_165F:
     cmp al, 0x4                                 ; 165F
     jne short CAREER_166A                       ; 1661
-    call far SEASON_1D7A                        ; 1663
+    call far ShowStatistics                     ; 1663
     jmp short CAREER_1687                       ; 1668
 CAREER_166A:
     cmp al, 0x5                                 ; 166A
     jne short CAREER_1673                       ; 166C
-    call near CAREER_0F7B                       ; 166E
+    call near ShowTransfers                     ; 166E
     jmp short CAREER_1687                       ; 1671
 CAREER_1673:
     cmp al, 0x6                                 ; 1673
     jne short CAREER_167F                       ; 1675
     push strict byte 0x5                        ; 1677
     push cs                                     ; 1679
-    call near CAREER_07A1                       ; 167A
+    call near BrowseClubs                       ; 167A
     jmp short CAREER_1687                       ; 167D
 CAREER_167F:
     cmp al, 0x7                                 ; 167F
@@ -2556,18 +2579,18 @@ CAREER_1687:
 CAREER_1690:
     mov byte [LastKey], 0x0                     ; 1690
     mov byte [g_DE8A], 0x0                      ; 1695
-    call far STUDIO_1054                        ; 169A
+    call far CloseFile                          ; 169A
     mov di, GamePath+69                         ; 169F
     push ds                                     ; 16A2
     push di                                     ; 16A3
-    call far COMPET_799E                        ; 16A4
-    call far STUDIO_1054                        ; 16A9
-    mov byte [g_8606], 0x0                      ; 16AE
+    call far LoadSeason                         ; 16A4
+    call far CloseFile                          ; 16A9
+    mov byte [ArchiveOpen], 0x0                 ; 16AE
 CAREER_16B3:
     leave                                       ; 16B3
     ret 0x4                                     ; 16B4
 
-CAREER_16B7:
+CupStageText:
     enter 0x6, 0                                ; 16B7
     mov di, word [byte bp+0x4]                  ; 16BB
     mov al, byte [ss:byte di-0x1]               ; 16BE
@@ -2592,13 +2615,13 @@ CAREER_16EC:
     cmp byte [byte bp+0x6], 0x6                 ; 16EC
     je short CAREER_1700                        ; 16F0
     mov di, word [byte bp+0x8]                  ; 16F2
-    mov al, byte [word di+g_00BE-1]             ; 16F5
+    mov al, byte [word di+CupStages-1]          ; 16F5
     xor ah, ah                                  ; 16F9
     mov word [byte bp-0x2], ax                  ; 16FB
     jmp short CAREER_170C                       ; 16FE
 CAREER_1700:
     mov di, word [byte bp+0x8]                  ; 1700
-    mov al, byte [word di+g_00C8-1]             ; 1703
+    mov al, byte [word di+CupStages6-1]         ; 1703
     xor ah, ah                                  ; 1707
     mov word [byte bp-0x2], ax                  ; 1709
 CAREER_170C:
@@ -2610,7 +2633,7 @@ CAREER_170C:
     imul ax, ax, strict byte 0x9                ; 171C
     les di, [byte bp-0x6]                       ; 171F
     RR add, di, ax                              ; 1722
-    mov dl, byte [es:byte di+0x22]              ; 1724
+    mov dl, byte [es:byte di+TSeasonRecord.TopThree+10]; 1724
     mov al, byte [byte bp+0x6]                  ; 1728
     cbw                                         ; 172B
     shl ax, 0x1                                 ; 172C
@@ -2633,7 +2656,7 @@ CAREER_1740:
     leave                                       ; 1756
     ret 0x6                                     ; 1757
 
-CAREER_175A:
+DrawHonour:
     enter 0x4, 0                                ; 175A
     mov di, word [byte bp+0x4]                  ; 175E
     mov al, byte [ss:byte di-0x1]               ; 1761
@@ -2647,14 +2670,14 @@ CAREER_175A:
     push strict byte 0x0                        ; 177A
     push word [byte bp+0x8]                     ; 177C
     push word [byte bp+0x6]                     ; 177F
-    call far COMPET_0E43                        ; 1782
+    call far DrawClubName                       ; 1782
     les di, [GameState]                         ; 1787
     mov al, byte [es:byte di+TGameState.ActiveManager]; 178B
     xor ah, ah                                  ; 178F
     imul ax, ax, strict byte 0x9                ; 1791
     les di, [byte bp-0x4]                       ; 1794
     RR add, di, ax                              ; 1797
-    mov al, byte [es:byte di+0x22]              ; 1799
+    mov al, byte [es:byte di+TSeasonRecord.TopThree+10]; 1799
     xor ah, ah                                  ; 179D
     cmp ax, word [byte bp+0xC]                  ; 179F
     jne short CAREER_17AC                       ; 17A2
@@ -2684,7 +2707,7 @@ CAREER_17B2:
 CAREER_17DA:
     db 0x01,'/'  ; 17DA
 
-CAREER_17DC:
+DrawSeason:
     enter 0x20A, 0                              ; 17DC
     mov di, word [byte bp+0x4]                  ; 17E0
     mov al, byte [ss:byte di-0x1]               ; 17E3
@@ -2700,7 +2723,7 @@ CAREER_17DC:
     push ss                                     ; 1802
     push di                                     ; 1803
     les di, [byte bp-0xA]                       ; 1804
-    mov ax, word [es:byte di+0x27]              ; 1807
+    mov ax, word [es:byte di+TSeasonRecord.Year]; 1807
     sub ax, strict word 0x3                     ; 180B
     xor dx, dx                                  ; 180E
     push dx                                     ; 1810
@@ -2714,11 +2737,11 @@ CAREER_17DC:
     push ss                                     ; 1825
     push di                                     ; 1826
     les di, [byte bp-0xA]                       ; 1827
-    mov ax, word [es:byte di+0x27]              ; 182A
+    mov ax, word [es:byte di+TSeasonRecord.Year]; 182A
     dec ax                                      ; 182E
     dec ax                                      ; 182F
     push ax                                     ; 1830
-    call far COMPET_00C1                        ; 1831
+    call far ShortYear                          ; 1831
     call far SYSTEM_0BD2                        ; 1836
     push strict byte 0x1                        ; 183B
     push strict byte 0x4A                       ; 183D
@@ -2759,24 +2782,24 @@ CAREER_1861:
     les di, [byte bp-0xA]                       ; 1887
     RR add, di, ax                              ; 188A
     RR add, di, dx                              ; 188C
-    mov al, byte [es:byte di+0x6]               ; 188E
+    mov al, byte [es:byte di+TSeasonRecord.Finalists+6]; 188E
     xor ah, ah                                  ; 1892
     push ax                                     ; 1894
     mov al, byte [byte bp-0x2]                  ; 1895
     cbw                                         ; 1898
     RR mov, di, ax                              ; 1899
-    mov al, byte [word di+g_00D2-1]             ; 189B
+    mov al, byte [word di+CupRows-1]            ; 189B
     xor ah, ah                                  ; 189F
     push ax                                     ; 18A1
     mov al, byte [byte bp-0x1]                  ; 18A2
     cbw                                         ; 18A5
     RR mov, di, ax                              ; 18A6
-    mov al, byte [word di+g_00DA]               ; 18A8
+    mov al, byte [word di+FinalistColumns]      ; 18A8
     xor ah, ah                                  ; 18AC
     push ax                                     ; 18AE
     mov di, word [byte bp+0x4]                  ; 18AF
     push di                                     ; 18B2
-    call near CAREER_175A                       ; 18B3
+    call near DrawHonour                        ; 18B3
     cmp byte [byte bp-0x1], 0x1                 ; 18B6
     jne short CAREER_185E                       ; 18BA
 CAREER_18BC:
@@ -2790,7 +2813,7 @@ CAREER_18CB:
     mov al, byte [byte bp-0x3]                  ; 18CB
     cbw                                         ; 18CE
     RR mov, di, ax                              ; 18CF
-    mov al, byte [word di+g_A23C]               ; 18D1
+    mov al, byte [word di+DivisionColours]      ; 18D1
     push ax                                     ; 18D5
     mov al, byte [byte bp-0x3]                  ; 18D6
     cbw                                         ; 18D9
@@ -2822,13 +2845,13 @@ CAREER_1904:
     les di, [byte bp-0xA]                       ; 1911
     RR add, di, ax                              ; 1914
     RR add, di, dx                              ; 1916
-    mov al, byte [es:byte di+0x17]              ; 1918
+    mov al, byte [es:byte di+TSeasonRecord.FinalColours+11]; 1918
     xor ah, ah                                  ; 191C
     push ax                                     ; 191E
     mov al, byte [byte bp-0x3]                  ; 191F
     cbw                                         ; 1922
     RR mov, di, ax                              ; 1923
-    mov al, byte [word di+g_A23C]               ; 1925
+    mov al, byte [word di+DivisionColours]      ; 1925
     xor ah, ah                                  ; 1929
     push ax                                     ; 192B
     mov al, byte [byte bp-0x3]                  ; 192C
@@ -2836,12 +2859,12 @@ CAREER_1904:
     add ax, strict word 0x11                    ; 1931
     push ax                                     ; 1934
     mov di, word [byte bp-0x6]                  ; 1935
-    mov al, byte [word di+g_00DC-1]             ; 1938
+    mov al, byte [word di+TopThreeColumns-1]    ; 1938
     xor ah, ah                                  ; 193C
     push ax                                     ; 193E
     mov di, word [byte bp+0x4]                  ; 193F
     push di                                     ; 1942
-    call near CAREER_175A                       ; 1943
+    call near DrawHonour                        ; 1943
     cmp word [byte bp-0x6], strict byte 0x3     ; 1946
     jne short CAREER_1901                       ; 194A
     cmp byte [byte bp-0x3], 0x4                 ; 194C
@@ -2857,12 +2880,12 @@ CAREER_1955:
     add di, strict word 0x20                    ; 1967
     mov word [byte bp-0xE], di                  ; 196B
     mov word [byte bp-0xC], es                  ; 196E
-    cmp byte [es:byte di+0x2], 0x0              ; 1971
+    cmp byte [es:byte di+TSeasonRecord.TopThree+10-32], 0x0; 1971
     jne short CAREER_197B                       ; 1976
     jmp near CAREER_1A2B                        ; 1978
 CAREER_197B:
     les di, [byte bp-0xE]                       ; 197B
-    mov al, byte [es:byte di+0x2]               ; 197E
+    mov al, byte [es:byte di+TSeasonRecord.TopThree+10-32]; 197E
     xor ah, ah                                  ; 1982
     push ax                                     ; 1984
     push strict byte 0xF                        ; 1985
@@ -2870,18 +2893,18 @@ CAREER_197B:
     push strict byte 0x3B                       ; 1989
     mov di, word [byte bp+0x4]                  ; 198B
     push di                                     ; 198E
-    call near CAREER_175A                       ; 198F
+    call near DrawHonour                        ; 198F
     les di, [byte bp-0xE]                       ; 1992
     mov al, byte [es:di]                        ; 1995
     cbw                                         ; 1998
     RR mov, di, ax                              ; 1999
-    mov al, byte [word di+g_A23C]               ; 199B
+    mov al, byte [word di+DivisionColours]      ; 199B
     push ax                                     ; 199F
     lea di, [word bp+0xFEF2]                    ; 19A0
     push ss                                     ; 19A4
     push di                                     ; 19A5
     les di, [byte bp-0xE]                       ; 19A6
-    mov al, byte [es:byte di+0x1]               ; 19A9
+    mov al, byte [es:byte di+TSeasonRecord.TopThree+9-32]; 19A9
     xor ah, ah                                  ; 19AD
     xor dx, dx                                  ; 19AF
     push dx                                     ; 19B1
@@ -2924,11 +2947,11 @@ CAREER_19D9:
     push ax                                     ; 1A06
     mov di, word [byte bp+0x4]                  ; 1A07
     push di                                     ; 1A0A
-    call near CAREER_16B7                       ; 1A0B
+    call near CupStageText                      ; 1A0B
     mov al, byte [byte bp-0x2]                  ; 1A0E
     cbw                                         ; 1A11
     RR mov, di, ax                              ; 1A12
-    mov al, byte [word di+g_00D2-1]             ; 1A14
+    mov al, byte [word di+CupRows-1]            ; 1A14
     push ax                                     ; 1A18
     push strict byte 0x3B                       ; 1A19
     mov di, WorkPage                            ; 1A1B
@@ -2946,7 +2969,7 @@ CAREER_1A2F:
 CAREER_1A65:
     db 0x01,'.'  ; 1A65
 
-CAREER_1A67:
+ShowSeasons:
     enter 0x204, 0                              ; 1A67
     mov byte [byte bp-0x2], 0x0                 ; 1A6B
     mov word [byte bp-0x4], strict word 0x1     ; 1A6F
@@ -2957,7 +2980,7 @@ CAREER_1A79:
     imul ax, word [byte bp-0x4], strict byte 0x3B; 1A79
     les di, [SeasonRecords]                     ; 1A7D
     RR add, di, ax                              ; 1A81
-    cmp byte [es:byte di-0x23], 0x0             ; 1A83
+    cmp byte [es:byte di+TSeasonRecord.TopThree-TSeasonRecord_size], 0x0; 1A83
     je short CAREER_1A8D                        ; 1A88
     inc byte [byte bp-0x2]                      ; 1A8A
 CAREER_1A8D:
@@ -2987,7 +3010,7 @@ CAREER_1AB2:
     push di                                     ; 1ABB
     call far DrawScreen                         ; 1ABC
     push bp                                     ; 1AC1
-    call near CAREER_17DC                       ; 1AC2
+    call near DrawSeason                        ; 1AC2
     les di, [WorkPage]                          ; 1AC5
     push es                                     ; 1AC9
     push di                                     ; 1ACA
@@ -3002,7 +3025,7 @@ CAREER_1AB2:
     lea di, [word bp+0xFEFC]                    ; 1AE5
     push ss                                     ; 1AE9
     push di                                     ; 1AEA
-    call far COMPET_789B                        ; 1AEB
+    call far BaseName                           ; 1AEB
     mov di, CAREER_1A65                         ; 1AF0
     push cs                                     ; 1AF3
     push di                                     ; 1AF4
@@ -3015,13 +3038,13 @@ CAREER_1AB2:
     imul ax, ax, strict byte 0x3B               ; 1B05
     les di, [SeasonRecords]                     ; 1B08
     RR add, di, ax                              ; 1B0C
-    mov ax, word [es:byte di-0x14]              ; 1B0E
+    mov ax, word [es:byte di+TSeasonRecord.Year-TSeasonRecord_size]; 1B0E
     dec ax                                      ; 1B12
     dec ax                                      ; 1B13
     push ax                                     ; 1B14
-    call far COMPET_00C1                        ; 1B15
+    call far ShortYear                          ; 1B15
     call far SYSTEM_0BD2                        ; 1B1A
-    call near CAREER_14E2                       ; 1B1F
+    call near BrowseSeason                      ; 1B1F
     jmp short CAREER_1B34                       ; 1B22
 CAREER_1B24:
     lea di, [byte bp-0x1]                       ; 1B24
@@ -3041,7 +3064,7 @@ CAREER_1B3E:
 CAREER_1B40:
     db 0x11,'No game this week'  ; 1B40
 
-CAREER_1B52:
+MainMenu:
     enter 0x106, 0                              ; 1B52
     les di, [GameState]                         ; 1B56
     mov word [byte bp-0x6], di                  ; 1B5A
@@ -3062,7 +3085,7 @@ CAREER_1B60:
     push di                                     ; 1B78
     call far DrawScreen                         ; 1B79
     les di, [byte bp-0x6]                       ; 1B7E
-    cmp byte [es:byte di+TGameState.Unknown03], 0x1; 1B81
+    cmp byte [es:byte di+TGameState.ManagerCount], 0x1; 1B81
     jne short CAREER_1B99                       ; 1B86
     mov di, Screen_5A28                         ; 1B88
     push ds                                     ; 1B8B
@@ -3097,28 +3120,28 @@ CAREER_1BC3:
     lea di, [word bp+0xFEFA]                    ; 1BC5
     push ss                                     ; 1BC9
     push di                                     ; 1BCA
-    call far COMPET_789B                        ; 1BCB
+    call far BaseName                           ; 1BCB
     push strict byte 0x2                        ; 1BD0
     push strict byte 0x47                       ; 1BD2
     mov di, WorkPage                            ; 1BD4
     push ds                                     ; 1BD7
     push di                                     ; 1BD8
     call far DrawTextIn                         ; 1BD9
-    mov al, byte [g_00E0]                       ; 1BDE
+    mov al, byte [MenuLine]                     ; 1BDE
     xor ah, ah                                  ; 1BE1
     add ax, strict word 0x4                     ; 1BE3
     push ax                                     ; 1BE6
     push strict byte 0x3B                       ; 1BE7
     push strict byte 0x14                       ; 1BE9
     call far Highlight                          ; 1BEB
-    call near CAREER_1197                       ; 1BF0
+    call near DrawManagerPanel                  ; 1BF0
     les di, [byte bp-0x6]                       ; 1BF3
     mov al, byte [es:byte di+TGameState.ActiveManager]; 1BF6
     xor ah, ah                                  ; 1BFA
     RR mov, di, ax                              ; 1BFC
     cmp byte [word di+ManagerClubs-1], 0x0      ; 1BFE
     jne short CAREER_1C0A                       ; 1C03
-    call near CAREER_144B                       ; 1C05
+    call near DrawUnemployed                    ; 1C05
     jmp short CAREER_1C23                       ; 1C08
 CAREER_1C0A:
     les di, [byte bp-0x6]                       ; 1C0A
@@ -3129,7 +3152,7 @@ CAREER_1C0A:
     xor ah, ah                                  ; 1C19
     push ax                                     ; 1C1B
     push strict byte 0x1                        ; 1C1C
-    call far COMPET_33BA                        ; 1C1E
+    call far DrawClubView                       ; 1C1E
 CAREER_1C23:
     les di, [byte bp-0x6]                       ; 1C23
     mov al, byte [es:byte di+TGameState.ActiveManager]; 1C26
@@ -3154,17 +3177,17 @@ CAREER_1C46:
     push di                                     ; 1C4F
     call far DrawScreen                         ; 1C50
 CAREER_1C55:
-    mov di, g_00E0                              ; 1C55
+    mov di, MenuLine                            ; 1C55
     push ds                                     ; 1C58
     push di                                     ; 1C59
     push strict byte 0x12                       ; 1C5A
     call far ShowAndStep                        ; 1C5C
     cmp byte [LastKey], 0x20                    ; 1C61
     jne short CAREER_1C72                       ; 1C66
-    mov byte [g_00E0], 0x3                      ; 1C68
+    mov byte [MenuLine], 0x3                    ; 1C68
     mov byte [LastKey], 0x2                     ; 1C6D
 CAREER_1C72:
-    cmp byte [g_00E0], 0x2                      ; 1C72
+    cmp byte [MenuLine], 0x2                    ; 1C72
     jne short CAREER_1C8F                       ; 1C77
     les di, [byte bp-0x6]                       ; 1C79
     cmp byte [es:byte di+TGameState.ActiveManager], 0x2; 1C7C
@@ -3176,17 +3199,17 @@ CAREER_1C72:
 CAREER_1C8F:
     cmp byte [LastKey], 0xD2                    ; 1C8F
     jne short CAREER_1C9E                       ; 1C94
-    call far COMPET_0DA0                        ; 1C96
+    call far QuitGame                           ; 1C96
     jmp near CAREER_1E7D                        ; 1C9B
 CAREER_1C9E:
     cmp byte [LastKey], 0xCF                    ; 1C9E
     jne short CAREER_1CAD                       ; 1CA3
-    call far COMPET_0D48                        ; 1CA5
+    call far SaveGame                           ; 1CA5
     jmp near CAREER_1E7D                        ; 1CAA
 CAREER_1CAD:
     cmp byte [LastKey], 0xD                     ; 1CAD
     jne short CAREER_1CBC                       ; 1CB2
-    call far COMPET_3068                        ; 1CB4
+    call far NextClubView                       ; 1CB4
     jmp near CAREER_1E7D                        ; 1CB9
 CAREER_1CBC:
     mov al, byte [LastKey]                      ; 1CBC
@@ -3207,23 +3230,23 @@ CAREER_1CBC:
     mov al, byte [word di+ManagerClubs-1]       ; 1CE6
     xor ah, ah                                  ; 1CEA
     push ax                                     ; 1CEC
-    call far MATCH_966F                         ; 1CED
+    call far EditTactics                        ; 1CED
     jmp near CAREER_1E7D                        ; 1CF2
 CAREER_1CF5:
     cmp byte [LastKey], 0x2                     ; 1CF5
     je short CAREER_1CFF                        ; 1CFA
     jmp near CAREER_1E7D                        ; 1CFC
 CAREER_1CFF:
-    mov al, byte [g_00E0]                       ; 1CFF
+    mov al, byte [MenuLine]                     ; 1CFF
     cmp al, 0x1                                 ; 1D02
     jne short CAREER_1D3B                       ; 1D04
     les di, [byte bp-0x6]                       ; 1D06
-    cmp byte [es:byte di+TGameState.Unknown03], 0x1; 1D09
+    cmp byte [es:byte di+TGameState.ManagerCount], 0x1; 1D09
     je short CAREER_1D17                        ; 1D0E
     cmp byte [es:byte di+TGameState.ActiveManager], 0x2; 1D10
     jne short CAREER_1D31                       ; 1D15
 CAREER_1D17:
-    call far SEASON_4CD8                        ; 1D17
+    call far PlayWeek                           ; 1D17
     les di, [GameState]                         ; 1D1C
     cmp byte [es:word di+TGameState.Options+1], 0x0; 1D20
     je short CAREER_1D2F                        ; 1D26
@@ -3241,7 +3264,7 @@ CAREER_1D3B:
     jne short CAREER_1D4E                       ; 1D3D
     les di, [byte bp-0x6]                       ; 1D3F
     dec byte [es:byte di+TGameState.ActiveManager]; 1D42
-    mov byte [g_00E0], 0x1                      ; 1D46
+    mov byte [MenuLine], 0x1                    ; 1D46
     jmp near CAREER_1E7D                        ; 1D4B
 CAREER_1D4E:
     cmp al, 0x3                                 ; 1D4E
@@ -3253,7 +3276,7 @@ CAREER_1D4E:
     cmp byte [word di+ManagerClubs-1], 0x0      ; 1D5D
     je short CAREER_1D6B                        ; 1D62
     push strict byte 0x1                        ; 1D64
-    call far MATCH_CBEA                         ; 1D66
+    call far ManageSquad                        ; 1D66
 CAREER_1D6B:
     jmp near CAREER_1E7D                        ; 1D6B
 CAREER_1D6E:
@@ -3277,7 +3300,7 @@ CAREER_1D6E:
     xor ah, ah                                  ; 1D9C
     inc ax                                      ; 1D9E
     push ax                                     ; 1D9F
-    call far COMPET_403F                        ; 1DA0
+    call far IsFreeWeek                         ; 1DA0
     push ax                                     ; 1DA5
     mov di, CAREER_1B40                         ; 1DA6
     push cs                                     ; 1DA9
@@ -3287,18 +3310,18 @@ CAREER_1D6E:
     jne short CAREER_1DBA                       ; 1DB2
     push strict byte 0x4                        ; 1DB4
     push cs                                     ; 1DB6
-    call near CAREER_07A1                       ; 1DB7
+    call near BrowseClubs                       ; 1DB7
 CAREER_1DBA:
     jmp near CAREER_1E7D                        ; 1DBA
 CAREER_1DBD:
     cmp al, 0x5                                 ; 1DBD
     jne short CAREER_1DC9                       ; 1DBF
-    call far SEASON_0EA4                        ; 1DC1
+    call far ShowTransferMarket                 ; 1DC1
     jmp near CAREER_1E7D                        ; 1DC6
 CAREER_1DC9:
     cmp al, 0x6                                 ; 1DC9
     jne short CAREER_1DD5                       ; 1DCB
-    call far SEASON_1569                        ; 1DCD
+    call far UseScout                           ; 1DCD
     jmp near CAREER_1E7D                        ; 1DD2
 CAREER_1DD5:
     cmp al, 0x7                                 ; 1DD5
@@ -3309,14 +3332,14 @@ CAREER_1DD5:
     RR mov, di, ax                              ; 1DE2
     cmp byte [word di+ManagerClubs-1], 0x0      ; 1DE4
     je short CAREER_1DF0                        ; 1DE9
-    call far SEASON_3524                        ; 1DEB
+    call far ShowNewStaff                       ; 1DEB
 CAREER_1DF0:
     jmp near CAREER_1E7D                        ; 1DF0
 CAREER_1DF3:
     cmp al, 0x8                                 ; 1DF3
     jne short CAREER_1E00                       ; 1DF5
     push strict byte 0x1                        ; 1DF7
-    call far SEASON_4743                        ; 1DF9
+    call far ShowLeagueTables                   ; 1DF9
     jmp short CAREER_1E7D                       ; 1DFE
 CAREER_1E00:
     cmp al, 0x9                                 ; 1E00
@@ -3326,12 +3349,12 @@ CAREER_1E00:
     xor ah, ah                                  ; 1E0A
     push ax                                     ; 1E0C
     push strict byte 0x0                        ; 1E0D
-    call far SEASON_3EE3                        ; 1E0F
+    call far ShowLeagueResults                  ; 1E0F
     jmp short CAREER_1E7D                       ; 1E14
 CAREER_1E16:
     cmp al, 0xA                                 ; 1E16
     jne short CAREER_1E21                       ; 1E18
-    call far SEASON_48DB                        ; 1E1A
+    call far ShowCupResults                     ; 1E1A
     jmp short CAREER_1E7D                       ; 1E1F
 CAREER_1E21:
     cmp al, 0xB                                 ; 1E21
@@ -3341,46 +3364,46 @@ CAREER_1E21:
     xor ah, ah                                  ; 1E2B
     inc ax                                      ; 1E2D
     push ax                                     ; 1E2E
-    call far COMPET_4237                        ; 1E2F
+    call far ShowWeekFixtures                   ; 1E2F
     jmp short CAREER_1E7D                       ; 1E34
 CAREER_1E36:
     cmp al, 0xC                                 ; 1E36
     jne short CAREER_1E42                       ; 1E38
     push strict byte 0x2                        ; 1E3A
     push cs                                     ; 1E3C
-    call near CAREER_07A1                       ; 1E3D
+    call near BrowseClubs                       ; 1E3D
     jmp short CAREER_1E7D                       ; 1E40
 CAREER_1E42:
     cmp al, 0xD                                 ; 1E42
     jne short CAREER_1E4D                       ; 1E44
-    call far SEASON_1D7A                        ; 1E46
+    call far ShowStatistics                     ; 1E46
     jmp short CAREER_1E7D                       ; 1E4B
 CAREER_1E4D:
     cmp al, 0xE                                 ; 1E4D
     jne short CAREER_1E56                       ; 1E4F
-    call near CAREER_0F7B                       ; 1E51
+    call near ShowTransfers                     ; 1E51
     jmp short CAREER_1E7D                       ; 1E54
 CAREER_1E56:
     cmp al, 0xF                                 ; 1E56
     jne short CAREER_1E5F                       ; 1E58
-    call near CAREER_1A67                       ; 1E5A
+    call near ShowSeasons                       ; 1E5A
     jmp short CAREER_1E7D                       ; 1E5D
 CAREER_1E5F:
     cmp al, 0x10                                ; 1E5F
     jne short CAREER_1E6B                       ; 1E61
     push strict byte 0x5                        ; 1E63
     push cs                                     ; 1E65
-    call near CAREER_07A1                       ; 1E66
+    call near BrowseClubs                       ; 1E66
     jmp short CAREER_1E7D                       ; 1E69
 CAREER_1E6B:
     cmp al, 0x11                                ; 1E6B
     jne short CAREER_1E74                       ; 1E6D
-    call near CAREER_10BF                       ; 1E6F
+    call near Configure                         ; 1E6F
     jmp short CAREER_1E7D                       ; 1E72
 CAREER_1E74:
     cmp al, 0x12                                ; 1E74
     jne short CAREER_1E7D                       ; 1E76
-    call far COMPET_384F                        ; 1E78
+    call far ShowCashflow                       ; 1E78
 CAREER_1E7D:
     jmp near CAREER_1B60                        ; 1E7D
     db 0xC9,0xCB,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00  ; 1E80

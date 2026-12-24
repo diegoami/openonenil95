@@ -17,6 +17,28 @@ uses
 type
   PScreenPage = ^TScreenPage;
   TNibbles = array[0..1] of Byte;
+  TBytes = array[1..80] of Byte;
+
+const
+  { Codes in LastKey. The arrows, Home, End, PgUp and PgDn are followed by variants of the same keys. }
+  KeyEscape = 1;
+  KeyEnter = 2;
+  KeyUp = 5;
+  KeyDown = 6;
+  KeyLeft = 7;
+  KeyRight = 8;
+  KeyHome = 9;
+  KeyEnd = 10;
+  KeyPageUp = 11;
+  KeyPageDown = 12;
+  KeyInsert = 13;
+  KeyDelete = 14;
+  KeyBackspace = 15;
+  KeyPrint = $CD;
+
+{ Not routines of the original: the key code is tested as a byte in some places and as a word in others. }
+function KeyCode: Byte;
+procedure SetKeyCode(Code: Byte);
 
 procedure ShowHangOn;
 function ReportIf(Report: Boolean; S: string80): Boolean;
@@ -63,25 +85,8 @@ procedure InitHelpers;
 implementation
 
 const
-  { Codes in LastKey. The arrows, Home, End, PgUp and PgDn are followed by variants of the same keys. }
-  KeyEscape = 1;
-  KeyEnter = 2;
-  KeyUp = 5;
-  KeyDown = 6;
-  KeyLeft = 7;
-  KeyRight = 8;
-  KeyHome = 9;
-  KeyEnd = 10;
-  KeyPageUp = 11;
-  KeyPageDown = 12;
-  KeyInsert = 13;
-  KeyDelete = 14;
-  KeyBackspace = 15;
-  KeyPrint = $CD;
-
   PrinterHandle = 4;
 
-{ The key code is tested as a byte in some places and as a word in others. }
 function KeyCode: Byte;
 begin
   KeyCode := Lo(LastKey);

@@ -52,6 +52,7 @@ procedure WriteBytes(const Source; Count: Word); external name 'STUDIO_116A';
 procedure ReadBytes(var Dest; Count: Word); external name 'STUDIO_11E1';
 function PrinterReady: Boolean; external name 'STUDIO_126D';
 function CreateFile(const Name: string): Boolean; external name 'STUDIO_1304';
+procedure CloseFile; external name 'CloseFile';
 function OpenFile(const Name: string): Boolean; external name 'STUDIO_1341';
 function ReadWholeFile(const Name: string; var Dest; Count: Word): Boolean; external name 'STUDIO_1389';
 { GetMem and zeros; ends the program when memory is short. }

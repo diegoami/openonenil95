@@ -7,3 +7,4 @@
 1994:0DAE	0DD5	src/asm/match_clamp.asm	asm	Clamp1To32
 1994:0000	1BD0	src/pas/matchaux.pas	pascal	*
 231A:0000	1300	src/pas/helpers.pas	pascal	*
+0005:0000	1E90	src/pas/career.pas	pascal	*

@@ -23,4 +23,5 @@ rebuilds One-Nil 95, `1-095.EXE`; research serves that goal.
 6. **Tests.** Public tests need no private file. Say which private checks ran. Show that a new
    comparison can fail.
 7. Do not modify onenil, onenil-archaeology or opengoal2, and do not depend on them at build time.
-8. One milestone task per branch and PR, with exact reproduction commands. Do not merge or tag.
+8. One milestone task per branch and PR, with exact reproduction commands. Merge a pull request to `main` once its
+   checks pass (owner decision, 2026-12-24). Do not tag.

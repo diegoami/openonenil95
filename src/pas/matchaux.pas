@@ -4,7 +4,7 @@
   random draws and order of writes that others can see. The bytes differ. Names describe what the code
   does; the original names are unknown. Addresses in the comments are the original's.
 
-  Other units are still the original's code. They are declared here by their label. Every procedure uses
+  Other units are still the original's code. They are declared in gameunits.pas by their label. Every procedure uses
   the pascal convention: it is the only one under which Free Pascal does not expect SI and DI to survive.
   Free Pascal 3.2.2 stops with an internal error when the index of a far array is itself read through a
   far pointer in some larger expressions; such an index is a local variable here. }
@@ -15,7 +15,7 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers;
+  GameData, GameVars, StudioLib, Helpers, GameUnits;
 
 type
   PWord = ^Word;
@@ -60,23 +60,8 @@ implementation
 const
   Unplayed = $FF;
 
-{ ---- The original's other game units ---- }
+{ ---- src/asm/tp_glue.asm: Real expressions of the original's run-time ---- }
 
-function IsManaged(Club: Word): Boolean; external name 'COMPET_0DDA';
-procedure DrawResult(Score, Row: Byte; Column: Word); external name 'COMPET_14A2';
-function Strength(Club: Word): Integer; external name 'COMPET_25BB';
-procedure ChangeStaffRatings(Club: Word; Change: Integer); external name 'COMPET_49EF';
-function InjuryRelief(Player: Word): Byte; external name 'COMPET_4D6C';
-procedure MoveSkill(Player: Word); external name 'COMPET_51E4';
-procedure SetPlayerInstructions(Player: Word); external name 'COMPET_535B';
-function SquadSlot(Player: Word; var Club: TClub): Word; external name 'COMPET_5BAF';
-function NameColour(Player, Position: Word): Word; external name 'COMPET_718B';
-procedure PickTeam(var Club: TClub; Number: Word); external name 'COMPET_76B8';
-
-{ ---- src/asm/tp_glue.asm: string results and Real expressions of the original's run-time ---- }
-
-procedure Surname(var S: string; Player: Word); external name 'Surname';
-procedure PercentText(var S: string; Part, Whole: LongInt); external name 'PercentText';
 { Round(Exp(Ln(2) * ((15 - Octave) + (11 - Note) / 12))) in 6-byte Reals. }
 function NoteDivisor(Octave, Note: Word): Word; external name 'NoteDivisor';
 
@@ -941,7 +926,7 @@ end;
 { 1B99 }
 function EitherManaged(ClubA, ClubB: Word): Boolean; [public, alias: 'EitherManaged'];
 begin
-  EitherManaged := (Clubs^[ClubA].Unknown3A <> 0) or (Clubs^[ClubB].Unknown3A <> 0);
+  EitherManaged := (Clubs^[ClubA].Marked <> 0) or (Clubs^[ClubB].Marked <> 0);
 end;
 
 end.

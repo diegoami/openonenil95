@@ -8,23 +8,23 @@ cpu 386
 segment DATA align=16 class=DATA use16
 global DATA_BASE
 DATA_BASE:
-global g_0002
+global LastClubPage
 global SaleWords
-global g_0012
+global SaleColours
 global FromToWords
-global g_001E
-global g_0020
-global g_0022
-global g_0028
-global g_002A
+global PercentColumns
+global SwitchLine
+global SwitchRows
+global ArchiveLine
+global ArchiveRows
 global CupStageNames
-global g_00BE
-global g_00C8
-global g_00D2
-global g_00DA
-global g_00DC
-global g_00E0
-global g_00E2
+global CupStages
+global CupStages6
+global CupRows
+global FinalistColumns
+global TopThreeColumns
+global MenuLine
+global FixtureStart
 global StaffScopeNames
 global g_0100
 global g_0120
@@ -193,7 +193,7 @@ global g_0D70
 global g_0D72
 global g_0D74
 global g_0D76
-global g_0D90
+global ClubView
 global g_0D91
 global g_0D92
 global g_0D9A
@@ -386,7 +386,7 @@ global Screen_7C7E
 global Screen_7CC4
 global Screen_8238
 global Screen_8324
-global g_8606
+global ArchiveOpen
 global TacticsWords
 global PositionColours
 global g_8716
@@ -408,7 +408,7 @@ global g_96B2
 global g_9828
 global g_9A2A
 global NationNames
-global g_A23C
+global DivisionColours
 global VenueNames
 global g_A25C
 global g_A262
@@ -416,7 +416,7 @@ global g_A26A
 global g_A2A6
 global g_A2A7
 global YesNoKeys
-global g_A2EA
+global SwitchMarks
 global SoundOff
 global Screen_A2EE
 global g_A32E
@@ -692,29 +692,29 @@ global SavedVectors
 global g_FB72
 raw_0000:  ; 0000 raw[2]
     db 0x00,0x00
-g_0002:  ; 0002 array[0..1] of byte
+LastClubPage:  ; 0002 array[0..1] of byte
     db 65, 161
 SaleWords:  ; 0004 array[0..1] of string[6]
     PSTR 6, 'bought'
     PSTR 6, 'sold'
-g_0012:  ; 0012 array[0..1] of byte
+SaleColours:  ; 0012 array[0..1] of byte
     db 2, 4
 FromToWords:  ; 0014 array[0..1] of string[4]
     PSTR 4, 'from'
     PSTR 4, 'to'
-g_001E:  ; 001E array[0..1] of byte
+PercentColumns:  ; 001E array[0..1] of byte
     db 47, 49
-g_0020:  ; 0020 byte
+SwitchLine:  ; 0020 byte
     db 1
 pad_0021:  ; 0021 raw[1]
     db 0x00
-g_0022:  ; 0022 array[1..6] of byte
+SwitchRows:  ; 0022 array[1..6] of byte
     db 8, 10, 12, 14, 16, 18
-g_0028:  ; 0028 byte
+ArchiveLine:  ; 0028 byte
     db 1
 pad_0029:  ; 0029 raw[1]
     db 0x00
-g_002A:  ; 002A array[1..7] of byte
+ArchiveRows:  ; 002A array[1..7] of byte
     db 7, 9, 11, 13, 15, 17, 19
 pad_0031:  ; 0031 raw[1]
     db 0x00
@@ -729,21 +729,21 @@ CupStageNames:  ; 0032 array[1..10] of string[13]
     PSTR 13, 'Runners-up'
     PSTR 13, 'Group Stage'
     PSTR 13, 'WINNERS'
-g_00BE:  ; 00BE array[1..10] of byte
+CupStages:  ; 00BE array[1..10] of byte
     db 1, 1, 2, 2, 6, 6, 7, 7, 8, 8
-g_00C8:  ; 00C8 array[1..10] of byte
+CupStages6:  ; 00C8 array[1..10] of byte
     db 1, 1, 2, 2, 9, 9, 9, 9, 9, 9
-g_00D2:  ; 00D2 array[1..8] of byte
+CupRows:  ; 00D2 array[1..8] of byte
     db 8, 0, 13, 12, 0, 6, 7, 8
-g_00DA:  ; 00DA array[0..1] of byte
+FinalistColumns:  ; 00DA array[0..1] of byte
     db 41, 23
-g_00DC:  ; 00DC array[1..4] of byte
+TopThreeColumns:  ; 00DC array[1..4] of byte
     db 23, 41, 59, 0
-g_00E0:  ; 00E0 byte
+MenuLine:  ; 00E0 byte
     db 1
 pad_00E1:  ; 00E1 raw[1]
     db 0x00
-g_00E2:  ; 00E2 byte
+FixtureStart:  ; 00E2 byte
     db 1
 pad_00E3:  ; 00E3 raw[1]
     db 0x00
@@ -1245,7 +1245,7 @@ g_0D74:  ; 0D74 array[0..1] of byte
     db 4, 2
 g_0D76:  ; 0D76 array[1..13] of word
     dw 800, 500, 600, 600, 450, 550, 550, 550, 250, 320, 320, 50, 50
-g_0D90:  ; 0D90 byte
+ClubView:  ; 0D90 byte
     db 3
 g_0D91:  ; 0D91 byte
     db 0
@@ -3283,7 +3283,7 @@ Screen_8324:  ; 8324 screen
     db ' ',ATTR 0x0E,'  ',0x18,ATTR 0x07,'-',ATTR 0x05,'next year  ',ATTR 0x0E,'  ',ATTR 0x07,' ',ATTR 0x0E,0x19,ATTR 0x07,'-',ATTR 0x05,'previous year',ATTR 0x0E,' ',REP 2,ATTR 0x05,' ',REP 4,ATTR 0x0E,' ',0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'full seasonal info ',REP 7,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit'  ; |   .-next year     .-previous year         .┘-full seasonal info        Esc-exit|
 pad_8605:  ; 8605 raw[1]
     db 0x00
-g_8606:  ; 8606 byte
+ArchiveOpen:  ; 8606 byte
     db 0
 pad_8607:  ; 8607 raw[1]
     db 0x00
@@ -3801,7 +3801,7 @@ NationNames:  ; 9A2C array[0..128] of string[15]
     PSTR 15, 'THAILAND'
     PSTR 15, 'U.A.E'
     PSTR 15, 'YEMEN AR'
-g_A23C:  ; A23C array[0..7] of byte
+DivisionColours:  ; A23C array[0..7] of byte
     db 14, 3, 2, 12, 6, 5, 4, 0
 VenueNames:  ; A244 array[0..2] of string[7]
     PSTR 7, 'away'
@@ -3827,7 +3827,7 @@ raw_A2A8:  ; A2A8 raw[34]
 YesNoKeys:  ; A2CA set
     db 0x02,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x40,0x00,0x02,0x00,0x40,0x00,0x02
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-g_A2EA:  ; A2EA array[0..1] of byte
+SwitchMarks:  ; A2EA array[0..1] of byte
     db 120, 251
 SoundOff:  ; A2EC byte
     db 1
