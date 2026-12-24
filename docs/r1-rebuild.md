@@ -56,3 +56,13 @@ bytes: is either club managed), which adds one far pointer and one record field.
   cannot yet be inserted *inside* a unit. Between units it can.
 - Which plain immediates are addresses is decided by the compiler's push pattern. A wrong guess cannot
   change the bytes, only a label.
+
+## What could be shared with opengoal2
+
+Recorded only: there is no dependency in either direction, and opengoal2 was not read for this.
+
+- Free of One-Nil details: `tools/mz.py`, `tools/x86text.py` with `src/include/encoding.inc`, `tools/omflink.py`, `tools/bootstrap_fpc.sh`,
+  `src/asm/fpc_support.asm`, the `Machine` in `tools/emu.py`, and the scanner in `tools/check_private.py`.
+- Generic once the names in `config/` are replaced: `tools/analyze.py` (it assumes Turbo Pascal's start-up and has the data size as a
+  constant), `tools/generate.py`, `tools/verify.py`, `tools/run_dosbox.py`.
+- Findings worth trying there: LZEXE's addition to minalloc, and the reviewed run-time addresses if its System unit is the same version.
