@@ -62,9 +62,8 @@ differential: $(ORIGINAL)
 	$(PYTHON) tools/differential.py $(ORIGINAL) --save $(GAMEDIR)SAVE1.1-0 --league $(GAMEDIR)ENGL-94.DAT
 
 mutate:
-	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/matchaux.pas
-	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/helpers.pas
-	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/career.pas
+	for unit in helpers matchaux start; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas || exit 1; done
+	for unit in career finance season; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 150 || exit 1; done
 
 run-compare: $(ORIGINAL)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
@@ -73,6 +72,8 @@ run-compare: $(ORIGINAL)
 	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/newgame --keys $$(cat config/newgame.keys)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
 	    mixed=build/1-095-mixed.EXE --step 0.3 --out build/dosbox/desk --keys $$(cat config/desk.keys)
+	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
+	    mixed=build/1-095-mixed.EXE --step 0.3 --out build/dosbox/screens --keys $$(cat config/screens.keys)
 
 edition-delta: $(ORIGINAL)
 	$(PYTHON) tools/edition_delta.py $(ORIGINAL) $(ORIGINAL96) inventory/edition-delta.tsv

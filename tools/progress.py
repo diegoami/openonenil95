@@ -8,6 +8,8 @@ committed files are out of date. Both files hold addresses, sizes and counts, no
 """
 import argparse
 import json
+import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -16,14 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import analyze  # noqa: E402
 import datatypes  # noqa: E402
-import differential  # noqa: E402
-import emu  # noqa: E402
 import mz  # noqa: E402
 import records  # noqa: E402
-import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import verify  # noqa: E402
-import world as worlds  # noqa: E402
 
 
 def classify_gap(raw):
@@ -71,20 +69,13 @@ def main():
     compiled, differential_ok, calls, reached = None, None, 0, {}
     mixed = ROOT / "build/1-095-mixed.EXE"
     if mixed.exists():
-        at, home = differential.built_symbols(mixed.with_suffix(".map")), differential.original_symbols()
-        module = mz.parse(mixed.read_bytes())
         table = mixed.with_suffix(".map").read_text()
         compiled = [n for n, file in pascal.items() if f" {Path(file).stem}.o\n" in table]
-        calls, bad = studio_cases.compare(emu.Machine(p.mz, p.ds), emu.Machine(module, at["DATA_BASE"][0]), home, at)
-        old, new = differential.stage(p.mz, home), differential.stage(module, at)
-        seen = {unit: differential.watch(old, unit) for unit in differential.UNITS}
-        for unit in differential.UNITS:
-            by_routine, worse = differential.compare_unit(unit, old, new, worlds.World(p.ds), 25)
-            calls += sum(by_routine.values())
-            bad = bad or worse
-            total_ins, rest = differential.missed(p.mz, unit, seen[unit])
-            reached[units[unit][0]] = f"{total_ins - len(rest)} of {total_ins}"
-        differential_ok = 0 if bad else len(compiled)
+        run = subprocess.run([sys.executable, ROOT / "tools/differential.py", a.exe], capture_output=True, text=True)
+        calls = sum(int(n) for n in re.findall(r"^EQUAL: (\d+) calls", run.stdout, re.M))
+        reached = {units[int(m[3], 16)][0]: f"{m[1]} of {m[2]}" for m in
+                   re.finditer(r"^COVERAGE: (\d+) of (\d+) instructions of the original unit (\w+) ran", run.stdout, re.M)}
+        differential_ok = len(compiled) if run.returncode == 0 else 0
 
     lines, routines, code_bytes, gaps = [], Counter(), Counter(), Counter()
     for (s, o), ins in p.ins.items():

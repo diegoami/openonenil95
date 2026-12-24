@@ -77,7 +77,7 @@ def cases(world, rng, rounds):
         yield case("CloseWeek", (), s)
 
     # ---- cup draws and screens ----
-    for turn in range(2):
+    for turn in range(5):
         for cup, weeks in ((3, (8, 14, 18, 25, 31, 37)), (4, (23, 29, 35, 41, 46, 51))):
             for week in weeks:
                 s = state()
@@ -94,7 +94,7 @@ def cases(world, rng, rounds):
                         s += fixture(c, w, rng.choice((cup, cup, cup, 1)) if cup != 6 or w != 20 or c % 22 == 5 else 1, rng.choice((0, c % 176 + 1, c % 176 + 1)))
                 s += [poke(rng.randrange(0, 13), "GroupTables", i, "Points") for i in range(1, 9)]
                 yield case("DrawEuropeanCup", (week, cup), s, ENTER)
-        for season in (1, 2):
+        for season in (1, 2) * 12:
             s = state() + [poke(season, "GameState", "Season")]
             s += [poke(rng.choice((0, 0, 0, 0, 0, 6, 7, 8)), "Clubs", c, "EuropeanCup") for c in range(1, 177)]
             yield case("StartFixtures", (), s)

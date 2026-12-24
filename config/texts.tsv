@@ -2,3 +2,4 @@
 # allows runs of 48 original bytes only in src/gen/*.asm. tools/generate.py writes them to src/gen/TEXTS.asm,
 # which is empty in the matching build. address of the length byte, tab, name.
 0005:1A2F	NoHistoryText
+01EE:4C86	SaveSeasonText

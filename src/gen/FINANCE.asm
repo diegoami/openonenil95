@@ -305,7 +305,7 @@ FINANCE_00B3:
     imul ax, ax, strict byte 0x28               ; 00C3
     RR add, di, ax                              ; 00C6
     RR add, di, dx                              ; 00C8
-    cmp word [es:byte di+TGameState.Unknown1B+19], strict byte 0x0; 00CA
+    cmp word [es:byte di+TGameState.Unknown21+13], strict byte 0x0; 00CA
     je short FINANCE_0105                       ; 00CF
     mov ax, word [byte bp-0x8]                  ; 00D1
     shl ax, 0x1                                 ; 00D4
@@ -316,7 +316,7 @@ FINANCE_00B3:
     imul ax, ax, strict byte 0x28               ; 00E1
     RR add, di, ax                              ; 00E4
     RR add, di, dx                              ; 00E6
-    imul ax, word [es:byte di+TGameState.Unknown1B+19], strict byte 0xF; 00E8
+    imul ax, word [es:byte di+TGameState.Unknown21+13], strict byte 0xF; 00E8
     les di, [PlayerRecords]                     ; 00ED
     RR add, di, ax                              ; 00F1
     mov al, byte [es:byte di+TPlayerRecord.Wage]; 00F3
@@ -5379,7 +5379,7 @@ FINANCE_3145:
     push strict byte 0x20                       ; 31A4
     call far RandomNumber                       ; 31A6
     les di, [byte bp-0x8]                       ; 31AB
-    mov byte [es:byte di+TPlayerRecord.Unknown06], al; 31AE
+    mov byte [es:byte di+TPlayerRecord.Confidence], al; 31AE
     les di, [byte bp-0xC]                       ; 31B2
     mov al, byte [es:byte di+TPlayer.PeakAge]   ; 31B5
     xor ah, ah                                  ; 31B9
@@ -6180,7 +6180,7 @@ FINANCE_399B:
     RR add, di, ax                              ; 39BF
     RR add, di, dx                              ; 39C1
     xor ax, ax                                  ; 39C3
-    mov word [es:byte di+TGameState.Unknown1B+19], ax; 39C5
+    mov word [es:byte di+TGameState.Unknown21+13], ax; 39C5
 FINANCE_39C9:
     mov di, word [byte bp+0x4]                  ; 39C9
     imul ax, word [ss:byte di-0x8], strict byte 0x3E; 39CC

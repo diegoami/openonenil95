@@ -110,7 +110,7 @@ def cases(world, rng, rounds):
         club = order[16 * first + line - 1]
         s += [poke(rng.choice((club, 0)), "GameState", "JobOffers", m) for m in (1, 2)]
         yield case("BrowseClubs", (5,), s + [poke(0, "ArchiveOpen")], *([HOME] + [RIGHT] * first + [PAGE_UP] + [DOWN] * (line - 1)), ENTER, rng.choice("yn"), "x", ESC)
-        yield case("BrowseClubs", (5,), s + [poke(0, "ArchiveOpen"), poke(club, "GameState", "Unknown1B", 0)], ENTER, "y", "x", ESC)
+        yield case("BrowseClubs", (5,), s + [poke(0, "ArchiveOpen"), poke(club, "GameState", "Targets", 1, "Value")], ENTER, "y", "x", ESC)
     s = state(1, (99, 33), 5)
     for place in (1, 2, 16, 17, 176):
         yield case("BrowseClubs", (0,), s + [("data", data["ClubOrder"], bytes([1] * (place - 1) + [99] + [1] * (176 - place))),

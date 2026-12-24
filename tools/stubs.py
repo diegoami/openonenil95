@@ -4,7 +4,7 @@ Both programs call them at their own addresses. A stand-in logs its name, its ar
 data segment and the heap, so that the order of everything done before the call is compared too, returns
 a scripted result and pops its parameters. Signature, in push order: w word, b byte, p far pointer, s string
 (by contents: its address may be on the stack or in the code). After a colon, the result: b Boolean, or
-a list of numbers; `!` ends the program.
+a list of numbers, `!` ends the program, `k` leaves the next scripted key in LastKey as a screen does.
 """
 import struct
 import zlib
@@ -46,7 +46,15 @@ class Stub:
         if self.result == "!":
             m.stop()
             return
-        if self.result:
+        if self.result == "k":
+            devices = stage.devices
+            if not devices.keys:
+                devices.log.append(("end",))
+                m.stop()
+                return
+            m.poke(self.last_key, devices.keys.pop(0)[1])
+            devices.wait = devices.keys[0][0] if devices.keys else 0
+        elif self.result:
             choices = (0, 1) if self.result == "b" else [int(x) for x in self.result.split(",")]
             value = stage.answers.choice(choices)
             uc.reg_write(X.UC_X86_REG_AX, value & 0xFFFF)
@@ -54,9 +62,14 @@ class Stub:
         m.return_far(2 * self.words)
 
 
-def attach(stage, symbols, table, heap):
-    """table: {name: signature}. A stub acts only while stage.stubbed holds its name."""
-    stage.stubbed = frozenset()
-    for name, signature in table.items():
-        stub = Stub(name, signature)
-        stage.machine.on_entry(*symbols[name], lambda _, stub=stub: stub.name in stage.stubbed and stub(stage, heap))
+def make(table):
+    """{name: stub} from {name: signature}."""
+    return {name: Stub(name, signature) for name, signature in table.items()}
+
+
+def attach(stage, symbols, names, heap, last_key):
+    """A routine of `names` is replaced while stage.stubbed, a result of make(), holds it."""
+    Stub.last_key = last_key
+    stage.stubbed = {}
+    for name in names:
+        stage.machine.on_entry(*symbols[name], lambda _, name=name: name in stage.stubbed and stage.stubbed[name](stage, heap))

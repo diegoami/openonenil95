@@ -11,32 +11,18 @@ interface
 uses
   GameData;
 
-{ ---- 01EE, SEASON ---- }
-
-procedure SetUpNewGame; external name 'SetUpNewGame';
-procedure ShowTransferMarket; external name 'ShowTransferMarket';
-procedure ShowSquad(Club: Word); external name 'ShowSquad';
-procedure UseScout; external name 'UseScout';
-procedure ShowStatistics; external name 'ShowStatistics';
-procedure StartAtClub(Manager: Word); external name 'StartAtClub';
-procedure ShowNewStaff; external name 'ShowNewStaff';
-procedure TakeJob(Manager, Club: Word); external name 'TakeJob';
-procedure ShowLeagueResults(Week: Word; Once: Byte); external name 'ShowLeagueResults';
-procedure ShowLeagueTables(Browse: Byte); external name 'ShowLeagueTables';
-procedure ShowCupResults; external name 'ShowCupResults';
-procedure DrawClubList(First: Word); external name 'DrawClubList';
-procedure PlayWeek; external name 'PlayWeek';
-
 { ---- 0AB5, MATCH ---- }
 
 procedure InitMatchPages; external name 'InitMatchPages';
+procedure PlayGames(Week: Word); external name 'PlayGames';
 procedure EditTactics(Club: Word); external name 'EditTactics';
 procedure DrawTeamSheet(Club: Word; Own: Boolean); external name 'DrawTeamSheet';
 procedure ShowSkills(var Club: TClub; Mode: Byte); external name 'ShowSkills';
 procedure ManageSquad(Mode: Byte); external name 'ManageSquad';
 procedure DrawPlayerPanel(Player: Word); external name 'DrawPlayerPanel';
 function FindReserve(Player: Word; var Club: TClub): Word; external name 'FindReserve';
-function MakeContract(Player, Unknown1, Unknown2: Word): Boolean; external name 'MakeContract';
+{ Price: 0, or what was paid for him. }
+function MakeContract(Player: Word; Price: LongInt): Boolean; external name 'MakeContract';
 
 { ---- 1B51, COMPET ---- }
 
@@ -79,6 +65,34 @@ procedure SetContract(Player: Word); external name 'SetContract';
 procedure ErasePlayer(Player: Word); external name 'ErasePlayer';
 procedure DropPlayer(var Squad: TSquad; Slot: Word); external name 'DropPlayer';
 procedure MarkEuropeanClubs; external name 'MarkEuropeanClubs';
+function NationRating(Nation: Byte): Word; external name 'NationRating';
+function ClubColour(Club: Word): Byte; external name 'ClubColour';
+procedure DrawClubRight(Club: Word; Row, Column: Byte); external name 'DrawClubRight';
+procedure DrawStaffRating(Staff: Word; Row, Column: Byte); external name 'DrawStaffRating';
+procedure DrawStaffRight(Staff: Word; Row: Byte; Column: Word); external name 'DrawStaffRight';
+procedure DrawStaffName(Staff: Word; Row: Byte; Column: Word); external name 'DrawStaffName';
+procedure DrawListedPlayer(Player, Row, Column: Word); external name 'DrawListedPlayer';
+function ClubTarget(Club: Word): Word; external name 'ClubTarget';
+procedure GrowGrounds; external name 'GrowGrounds';
+function StartingFunds(Club: Word): LongInt; external name 'StartingFunds';
+procedure SettleDebt(Manager: Word); external name 'SettleDebt';
+function IsMoneyRefused(Manager: Word; Price: LongInt): Boolean; external name 'IsMoneyRefused';
+procedure SetUpLeague; external name 'SetUpLeague';
+procedure AddToList(Number: Word); external name 'AddToList';
+{ First: the first club of a division in ClubOrder; moves on to the next division. }
+procedure FindTopScorers(var First: Word); external name 'FindTopScorers';
+function FreeSlot(var Squad: TSquad): Word; external name 'FreeSlot';
+function IsSquadFull(Manager: Word): Boolean; external name 'IsSquadFull';
+function HasEnoughPlayers(Manager: Word): Boolean; external name 'HasEnoughPlayers';
+procedure SetUpPlayers; external name 'SetUpPlayers';
+procedure AddTransfer(Player, Club, Manager: Word; Other: Byte); external name 'AddTransfer';
+procedure LeaveSquad(Manager: Word); external name 'LeaveSquad';
+procedure EverySixthWeek; external name 'EverySixthWeek';
+procedure ShowHonours(Manager: Word; Cup: Byte); external name 'ShowHonours';
+procedure EveryNinthWeek; external name 'EveryNinthWeek';
+procedure PrepareResults(Week: Word); external name 'PrepareResults';
+procedure SaveSeason; external name 'SaveSeason';
+function IsTooGood(Player, Club: Word): Boolean; external name 'IsTooGood';
 function InLeagueNation(Club: Word): Boolean; external name 'InLeagueNation';
 function ChooseNation(Nation: Byte): Byte; external name 'ChooseNation';
 function Strength(Club: Word): Integer; external name 'Strength';
@@ -91,7 +105,7 @@ procedure ToggleMarked(Club: Word); external name 'ToggleMarked';
 procedure ShowWeekFixtures(Week: Word); external name 'ShowWeekFixtures';
 procedure Surname(var S: string; Player: Word); external name 'Surname';
 procedure ChangeStaffRatings(Club: Word; Change: Integer); external name 'ChangeStaffRatings';
-function InjuryRelief(Player: Word): Byte; external name 'InjuryRelief';
+function Hardness(Player: Word): Byte; external name 'Hardness';
 procedure MoveSkill(Player: Word); external name 'MoveSkill';
 procedure SetPlayerInstructions(Player: Word); external name 'SetPlayerInstructions';
 procedure PercentText(var S: string; Part, Whole: LongInt); external name 'PercentText';

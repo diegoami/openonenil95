@@ -16,7 +16,7 @@ procedure MainMenu;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Season, GameUnits;
 
 type
   string12 = string[12];
@@ -612,7 +612,7 @@ begin
       NextClubView
     else if KeyCode = KeyEnter then
       case ArchiveLine of
-        1: ShowLeagueTables(1);
+        1: ShowLeagueTables(True);
         2: ShowCupResults;
         3: BrowseClubs(FixtureLists);
         4: ShowStatistics;
@@ -816,8 +816,8 @@ begin
         7:
           if Club <> 0 then
             ShowNewStaff;
-        8: ShowLeagueTables(1);
-        9: ShowLeagueResults(GameState^.Week, 0);
+        8: ShowLeagueTables(True);
+        9: ShowLeagueResults(GameState^.Week, False);
         10: ShowCupResults;
         11: ShowWeekFixtures(GameState^.Week + 1);
         12: BrowseClubs(FixtureLists);

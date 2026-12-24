@@ -14,8 +14,8 @@ TPlayerRecord.CareerGames equ 0
 TPlayerRecord.CareerGoals equ 2
 TPlayerRecord.SeasonGames equ 4
 TPlayerRecord.SeasonGoals equ 5
-TPlayerRecord.Unknown06 equ 6
-TPlayerRecord.Unknown07 equ 7
+TPlayerRecord.Confidence equ 6
+TPlayerRecord.Fitness equ 7
 TPlayerRecord.Unknown08 equ 8
 TPlayerRecord.Wage equ 9
 TPlayerRecord.Unknown0A equ 10
@@ -29,27 +29,37 @@ TClub.Squad equ 0
 TClub.Staff equ 40
 TClub.SquadCount equ 50
 TClub.Rank equ 51
-TClub.Unknown34 equ 52
+TClub.Rating equ 52
 TClub.Unknown35 equ 53
 TClub.Place equ 54
 TClub.Division equ 55
 TClub.EuropeanCup equ 56
 TClub.Unknown39 equ 57
 TClub.Marked equ 58
-TClub.Unknown3B equ 59
+TClub.Feeders equ 59
 TClub_size equ 62
 
-TTableRow.Unknown00 equ 0
+TTableRow.Played equ 0
 TTableRow.Points equ 1
-TTableRow.Unknown02 equ 2
+TTableRow.HomeWins equ 2
+TTableRow.AwayWins equ 3
+TTableRow.HomeDraws equ 4
+TTableRow.AwayDraws equ 5
+TTableRow.HomeLosses equ 6
+TTableRow.AwayLosses equ 7
 TTableRow.GoalsFor equ 8
-TTableRow.Unknown0A equ 10
+TTableRow.GoalsAgainst equ 10
 TTableRow_size equ 12
 
 TFixture.Kind equ 0
 TFixture.Opponent equ 1
 TFixture.Venue equ 2
 TFixture_size equ 3
+
+TManagerTarget.Value equ 0
+TManagerTarget.Weeks equ 1
+TManagerTarget.Week equ 2
+TManagerTarget_size equ 3
 
 TGameState.Week equ 0
 TGameState.Season equ 1
@@ -61,7 +71,10 @@ TGameState.EuroFinalists equ 9
 TGameState.CupFinalists equ 15
 TGameState.ExtraPlaces equ 19
 TGameState.JobOffers equ 25
-TGameState.Unknown1B equ 27
+TGameState.Targets equ 27
+TGameState.Unknown21 equ 33
+TGameState.FormClubs equ 48
+TGameState.FormGames equ 68
 TGameState.SecondSquad equ 88
 TGameState.ScoutSearch equ 168
 TGameState.WatchMatch equ 242
@@ -95,7 +108,7 @@ TManager.TotalOut equ 90
 TManager_size equ 94
 
 TStaff.Club equ 0
-TStaff.Unknown01 equ 1
+TStaff.LastClub equ 1
 TStaff.Ability equ 2
 TStaff.Kind equ 3
 TStaff_size equ 4

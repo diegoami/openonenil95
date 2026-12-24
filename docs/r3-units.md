@@ -18,7 +18,8 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 | Unit | Bytes | Routines | Calls equal, random world and save | Instructions run | Mutants noticed | In DOSBox |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0005 `career.pas` | 7,824 | 25 | 924 each | 2,877 of 2,901 | see below | desk 57 of 57, new game 40 of 40 screens |
-| 06E4 `finance.pas` | 15,632 | 77 | 1,357 each | 5,679 of 5,684 | see below | match week 28 of 28 screens and the save |
+| 06E4 `finance.pas` | 15,632 | 77 | 1,542 each | 5,679 of 5,684 | see below | match week 28 of 28 screens and the save |
+| 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | see below | match week, and 48 of 48 screens of its own |
 | 0000, 2306, 2307 `start.pas` | 400 | 3 | 14 each | 138 of 138 | | every run above starts here |
 
 ## CAREER, unit 0005
@@ -44,6 +45,22 @@ Quirks kept as they are, each marked in the source:
 - After a season the second squad of the *active* manager is checked for records once for each manager (06E4:2782).
 - Funds above 99 million are booked as sundries (06E4:04BD).
 - `SecondLegWeek` returns what the stack held for a week without a second leg; no caller passes one.
+
+## SEASON, unit 01EE
+
+The week that menu line 1 plays, the start of a season, league and group tables, the transfer market, the scout, staff, sackings,
+job offers, and the ratings and ranks of the clubs. The scout screen names three fields of a player: hardness, confidence and
+fitness. The league table screen names all of its row.
+
+Quirks kept as they are, each marked in the source:
+
+- Goal difference is compared as a signed byte, so a difference beyond 127 counts as the opposite (01EE:43AF).
+- When a manager is sacked, the ability of an unrelated member of staff is halved: a staff number is used where a club number was meant (01EE:2A87).
+- After a transfer between two managers from the second squad, the seller's place there stays filled: the buyer's squad is searched
+  instead (01EE:0AC7).
+- The table of a nation's clubs has room for 100, of a foreign nation's for 20. A league file with more would overrun it (01EE:2B18).
+
+`PlayWeek` was compared with the match itself replaced by a stand-in. The played week in DOSBox runs everything.
 
 ## The start, segments 0000, 2306 and 2307
 

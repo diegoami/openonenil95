@@ -25,93 +25,93 @@
 0005:17DC	595	CAREER	game	near	pascal	DrawSeason	95-direct	identical
 0005:1A67	217	CAREER	game	near	pascal	ShowSeasons	95-direct	identical
 0005:1B52	814	CAREER	game	far	pascal	MainMenu	95-direct	identical
-01EE:0000	434	SEASON	game	near	generated			identical
-01EE:01B2	523	SEASON	game	near	generated			identical
-01EE:03BD	231	SEASON	game	near	generated			identical
-01EE:04A4	206	SEASON	game	near	generated			identical
-01EE:0572	180	SEASON	game	near	generated			identical
-01EE:0626	124	SEASON	game	near	generated			identical
-01EE:06A2	106	SEASON	game	near	generated			identical
-01EE:070C	176	SEASON	game	near	generated			identical
-01EE:07CC	851	SEASON	game	near	generated			identical
-01EE:0B1F	483	SEASON	game	near	generated			identical
-01EE:0D49	105	SEASON	game	near	generated			identical
-01EE:0DB2	203	SEASON	game	near	generated			identical
-01EE:0E7D	39	SEASON	game	near	generated			identical
-01EE:0EA4	244	SEASON	game	far	generated	ShowTransferMarket	95-direct	identical
-01EE:0F98	171	SEASON	game	far	generated	ShowSquad	95-direct	identical
-01EE:1043	110	SEASON	game	near	generated			identical
-01EE:10B1	138	SEASON	game	near	generated			identical
-01EE:113B	98	SEASON	game	near	generated			identical
-01EE:119D	106	SEASON	game	near	generated			identical
-01EE:1207	113	SEASON	game	near	generated			identical
-01EE:1278	172	SEASON	game	near	generated			identical
-01EE:1324	153	SEASON	game	near	generated			identical
-01EE:13BD	359	SEASON	game	near	generated			identical
-01EE:1569	1061	SEASON	game	far	generated	UseScout	95-direct	identical
-01EE:198E	41	SEASON	game	near	generated			identical
-01EE:19B7	676	SEASON	game	near	generated			identical
-01EE:1C5B	245	SEASON	game	near	generated			identical
-01EE:1D7A	304	SEASON	game	far	generated	ShowStatistics	95-direct	identical
-01EE:1EAA	328	SEASON	game	near	generated			identical
-01EE:1FF2	336	SEASON	game	near	generated			identical
-01EE:2142	174	SEASON	game	near	generated			identical
-01EE:21F0	222	SEASON	game	near	generated			identical
-01EE:22CE	97	SEASON	game	near	generated			identical
-01EE:232F	138	SEASON	game	near	generated			identical
-01EE:23B9	299	SEASON	game	near	generated			identical
-01EE:24E4	216	SEASON	game	near	generated			identical
-01EE:25BC	65	SEASON	game	near	generated			identical
-01EE:25FD	484	SEASON	game	near	generated			identical
-01EE:27E1	256	SEASON	game	far+near	generated	StartAtClub	95-direct	identical
-01EE:28E1	61	SEASON	game	near	generated			identical
-01EE:291E	176	SEASON	game	near	generated			identical
-01EE:29CE	230	SEASON	game	near	generated			identical
-01EE:2AB4	100	SEASON	game	near	generated			identical
-01EE:2B18	441	SEASON	game	near	generated			identical
-01EE:2CD1	199	SEASON	game	near	generated			identical
-01EE:2D98	66	SEASON	game	near	generated			identical
-01EE:2DDA	66	SEASON	game	near	generated			identical
-01EE:2E1C	76	SEASON	game	near	generated			identical
-01EE:2E68	146	SEASON	game	near	generated			identical
-01EE:2EFA	233	SEASON	game	near	generated			identical
-01EE:2FF3	238	SEASON	game	near	generated			identical
-01EE:311D	443	SEASON	game	near	generated			identical
-01EE:32DE	84	SEASON	game	near	generated			identical
-01EE:3332	32	SEASON	game	near	generated			identical
-01EE:3352	32	SEASON	game	near	generated			identical
-01EE:3377	429	SEASON	game	near	generated			identical
-01EE:3524	254	SEASON	game	far	generated	ShowNewStaff	95-direct	identical
-01EE:3622	104	SEASON	game	near	generated			identical
-01EE:368A	62	SEASON	game	near	generated			identical
-01EE:36E5	193	SEASON	game	near	generated			identical
-01EE:37A6	282	SEASON	game	near	generated			identical
-01EE:38C0	112	SEASON	game	far+near	generated	TakeJob	95-direct	identical
-01EE:3930	199	SEASON	game	near	generated			identical
-01EE:39F7	42	SEASON	game	near	generated			identical
-01EE:3A21	69	SEASON	game	near	generated			identical
-01EE:3A66	246	SEASON	game	near	generated			identical
-01EE:3B5C	341	SEASON	game	near	generated			identical
-01EE:3CB1	41	SEASON	game	near	generated			identical
-01EE:3CDA	255	SEASON	game	far	generated	SetUpNewGame	95-direct	identical
-01EE:3DD9	241	SEASON	game	near	generated			identical
-01EE:3EE3	224	SEASON	game	far+near	generated	ShowLeagueResults	95-direct	identical
-01EE:3FC3	222	SEASON	game	near	generated			identical
-01EE:40A1	331	SEASON	game	near	generated			identical
-01EE:41EC	59	SEASON	game	near	generated			identical
-01EE:4227	222	SEASON	game	near	generated			identical
-01EE:4305	331	SEASON	game	near	generated			identical
-01EE:4450	129	SEASON	game	near	generated			identical
-01EE:44D1	425	SEASON	game	near	generated			identical
-01EE:467A	201	SEASON	game	near	generated			identical
-01EE:4743	171	SEASON	game	far+near	generated	ShowLeagueTables	95-direct	identical
-01EE:47EE	142	SEASON	game	near	generated			identical
-01EE:487C	95	SEASON	game	near	generated			identical
-01EE:48DB	275	SEASON	game	far	generated	ShowCupResults	95-direct	identical
-01EE:49EE	161	SEASON	game	far	generated	DrawClubList	95-direct	identical
-01EE:4A8F	62	SEASON	game	near	generated			identical
-01EE:4ACD	441	SEASON	game	near	generated			identical
-01EE:4CD8	633	SEASON	game	far	generated	PlayWeek	95-direct	operands
+01EE:0000	434	SEASON	game	near	pascal	StepContracts	95-direct	identical
+01EE:01B2	523	SEASON	game	near	pascal	ListForSale	95-direct	identical
+01EE:03BD	231	SEASON	game	near	pascal	SortList	95-direct	identical
+01EE:04A4	206	SEASON	game	near	pascal	AddSquad	95-direct	identical
+01EE:0572	180	SEASON	game	near	pascal	FillMarket	95-direct	identical
+01EE:0626	124	SEASON	game	near	pascal	DrawList	95-direct	identical
+01EE:06A2	106	SEASON	game	near	pascal	RefusesToJoin	95-direct	identical
+01EE:070C	176	SEASON	game	near	pascal	RaisedPrice	95-direct	identical
+01EE:07CC	851	SEASON	game	near	pascal	TryToBuy	95-direct	identical
+01EE:0B1F	483	SEASON	game	near	pascal	MakeOffer	95-direct	identical
+01EE:0D49	105	SEASON	game	near	pascal	BuyPlayer	95-direct	identical
+01EE:0DB2	203	SEASON	game	near	pascal	ShowList	95-direct	identical
+01EE:0E7D	39	SEASON	game	near	pascal	RefillMarket	95-direct	identical
+01EE:0EA4	244	SEASON	game	far	pascal	ShowTransferMarket	95-direct	identical
+01EE:0F98	171	SEASON	game	far	pascal	ShowSquad	95-direct	identical
+01EE:1043	110	SEASON	game	near	pascal	FitsNation	95-direct	identical
+01EE:10B1	138	SEASON	game	near	pascal	FitsAge	95-direct	identical
+01EE:113B	98	SEASON	game	near	pascal	FitsHardness	95-direct	identical
+01EE:119D	106	SEASON	game	near	pascal	FitsConfidence	95-direct	identical
+01EE:1207	113	SEASON	game	near	pascal	FitsFitness	95-direct	identical
+01EE:1278	172	SEASON	game	near	pascal	FitsPrice	95-direct	identical
+01EE:1324	153	SEASON	game	near	pascal	FitsSearch	95-direct	identical
+01EE:13BD	359	SEASON	game	near	pascal	SearchPlayers	95-direct	identical
+01EE:1569	1061	SEASON	game	far	pascal	UseScout	95-direct	identical
+01EE:198E	41	SEASON	game	near	pascal	KeepBest	95-direct	identical
+01EE:19B7	676	SEASON	game	near	pascal	DrawLeagueStatistics	95-direct	identical
+01EE:1C5B	245	SEASON	game	near	pascal	DrawTopScorers	95-direct	identical
+01EE:1D7A	304	SEASON	game	far	pascal	ShowStatistics	95-direct	identical
+01EE:1EAA	328	SEASON	game	near	pascal	SetDivision	95-direct	identical
+01EE:1FF2	336	SEASON	game	near	pascal	ShowMoves	95-direct	identical
+01EE:2142	174	SEASON	game	near	pascal	SetDivisions	95-direct	identical
+01EE:21F0	222	SEASON	game	near	pascal	SortByRating	95-direct	identical
+01EE:22CE	97	SEASON	game	near	pascal	RankClubs	95-direct	identical
+01EE:232F	138	SEASON	game	near	pascal	StepSupport	95-direct	identical
+01EE:23B9	299	SEASON	game	near	pascal	PromoteAssistant	95-direct	identical
+01EE:24E4	216	SEASON	game	near	pascal	ReviewStaff	95-direct	identical
+01EE:25BC	65	SEASON	game	near	pascal	AddRating	95-direct	identical
+01EE:25FD	484	SEASON	game	near	pascal	RateClubs	95-direct	identical
+01EE:27E1	256	SEASON	game	far+near	pascal	StartAtClub	95-direct	identical
+01EE:28E1	61	SEASON	game	near	pascal	StaffColour	95-direct	identical
+01EE:291E	176	SEASON	game	near	pascal	SackManager	95-direct	identical
+01EE:29CE	230	SEASON	game	near	pascal	JudgeManager	95-direct	identical
+01EE:2AB4	100	SEASON	game	near	pascal	ShowSuccess	95-direct	identical
+01EE:2B18	441	SEASON	game	near	pascal	ChooseFeeders	95-direct	identical
+01EE:2CD1	199	SEASON	game	near	pascal	StartSeason	95-direct	identical
+01EE:2D98	66	SEASON	game	near	pascal	SigningCost	95-direct	identical
+01EE:2DDA	66	SEASON	game	near	pascal	ReleaseStaff	95-direct	identical
+01EE:2E1C	76	SEASON	game	near	pascal	EngageStaff	95-direct	identical
+01EE:2E68	146	SEASON	game	near	pascal	FindFreeStaff	95-direct	identical
+01EE:2EFA	233	SEASON	game	near	pascal	FillStaffList	95-direct	identical
+01EE:2FF3	238	SEASON	game	near	pascal	DrawStaff	95-direct	identical
+01EE:311D	443	SEASON	game	near	pascal	HireStaff	95-direct	identical
+01EE:32DE	84	SEASON	game	near	pascal	SackStaff	95-direct	identical
+01EE:3332	32	SEASON	game	near	pascal	NextStaffKind	95-direct	identical
+01EE:3352	32	SEASON	game	near	pascal	PreviousStaffKind	95-direct	identical
+01EE:3377	429	SEASON	game	near	pascal	DrawStaffList	95-direct	identical
+01EE:3524	254	SEASON	game	far	pascal	ShowNewStaff	95-direct	identical
+01EE:3622	104	SEASON	game	near	pascal	FindEmployer	95-direct	identical
+01EE:368A	62	SEASON	game	near	pascal	LeaveClub	95-direct	identical
+01EE:36E5	193	SEASON	game	near	pascal	SwapStaff	95-direct	identical
+01EE:37A6	282	SEASON	game	near	pascal	SwapStaffAmongClubs	95-direct	identical
+01EE:38C0	112	SEASON	game	far+near	pascal	TakeJob	95-direct	identical
+01EE:3930	199	SEASON	game	near	pascal	DrawJobScreen	95-direct	identical
+01EE:39F7	42	SEASON	game	near	pascal	TellAboutJob	95-direct	identical
+01EE:3A21	69	SEASON	game	near	pascal	AskAboutJob	95-direct	identical
+01EE:3A66	246	SEASON	game	near	pascal	OfferJobs	95-direct	identical
+01EE:3B5C	341	SEASON	game	near	pascal	CreateStaffKind	95-direct	identical
+01EE:3CB1	41	SEASON	game	near	pascal	CreateStaff	95-direct	identical
+01EE:3CDA	255	SEASON	game	far	pascal	SetUpNewGame	95-direct	identical
+01EE:3DD9	241	SEASON	game	near	pascal	DrawLeagueWeek	95-direct	identical
+01EE:3EE3	224	SEASON	game	far+near	pascal	ShowLeagueResults	95-direct	identical
+01EE:3FC3	222	SEASON	game	near	pascal	SortGroup	95-direct	identical
+01EE:40A1	331	SEASON	game	near	pascal	SortGroupTies	95-direct	identical
+01EE:41EC	59	SEASON	game	near	pascal	SortGroups	95-direct	identical
+01EE:4227	222	SEASON	game	near	pascal	SortTable	95-direct	identical
+01EE:4305	331	SEASON	game	near	pascal	SortTableTies	95-direct	identical
+01EE:4450	129	SEASON	game	near	pascal	SortTables	95-direct	identical
+01EE:44D1	425	SEASON	game	near	pascal	DrawTableRow	95-direct	identical
+01EE:467A	201	SEASON	game	near	pascal	DrawTable	95-direct	identical
+01EE:4743	171	SEASON	game	far+near	pascal	ShowLeagueTables	95-direct	identical
+01EE:47EE	142	SEASON	game	near	pascal	DrawGroupTable	95-direct	identical
+01EE:487C	95	SEASON	game	near	pascal	ShowGroupTables	95-direct	identical
+01EE:48DB	275	SEASON	game	far	pascal	ShowCupResults	95-direct	identical
+01EE:49EE	161	SEASON	game	far	pascal	DrawClubList	95-direct	identical
+01EE:4A8F	62	SEASON	game	near	pascal	DrawEuropeanRound	95-direct	identical
+01EE:4ACD	441	SEASON	game	near	pascal	ShowWeekResults	95-direct	identical
+01EE:4CD8	633	SEASON	game	far	pascal	PlayWeek	95-direct	operands
 06E4:0000	48	FINANCE	game	far+near	pascal	ReadPageKey	95-direct	identical
 06E4:0030	431	FINANCE	game	near	pascal	CountPlayerSalaries	95-direct	identical
 06E4:01DF	59	FINANCE	game	far+near	pascal	StaffSalary	95-direct	identical
@@ -458,7 +458,7 @@
 0AB5:E673	513	MATCH	game	near	generated			identical
 0AB5:E874	121	MATCH	game	near	generated			identical
 0AB5:E8ED	451	MATCH	game	near	generated			identical
-0AB5:EAB0	729	MATCH	game	far	generated			identical
+0AB5:EAB0	729	MATCH	game	far	generated	PlayGames	95-direct	identical
 0AB5:ED89	88	MATCH	game	far	generated	InitMatchPages	95-direct	identical
 1994:0000	88	MATCHAUX	game	handler	pascal	TimerTick	95-direct	identical
 1994:0058	45	MATCHAUX	game	near	pascal	HookTimer	95-direct	identical
@@ -511,7 +511,7 @@
 1994:186C	43	MATCHAUX	game	far+near	pascal	CountGame	95-direct	identical
 1994:1897	770	MATCHAUX	game	far	pascal	StepSquad	95-direct	identical
 1994:1B99	54	MATCHAUX	game	far+near	pascal	EitherManaged	95-direct	identical
-1B51:0000	40	COMPET	game	far	generated			identical
+1B51:0000	40	COMPET	game	far	generated	NationRating	95-direct	identical
 1B51:0055	106	COMPET	game	near	generated			identical
 1B51:00C1	107	COMPET	game	far+near	generated	ShortYear	95-direct	identical
 1B51:013C	282	COMPET	game	near	generated			identical
@@ -533,9 +533,9 @@
 1B51:0D48	28	COMPET	game	far+near	generated	SaveGame	95-direct	unmatched
 1B51:0DA0	58	COMPET	game	far	generated	QuitGame	95-direct	operands
 1B51:0DDA	40	COMPET	game	far+near	generated	IsManaged	95-direct	identical
-1B51:0E02	65	COMPET	game	far+near	generated			identical
+1B51:0E02	65	COMPET	game	far+near	generated	ClubColour	95-direct	identical
 1B51:0E43	88	COMPET	game	far+near	generated	DrawClubName	95-direct	identical
-1B51:0E9B	88	COMPET	game	far+near	generated			identical
+1B51:0E9B	88	COMPET	game	far+near	generated	DrawClubRight	95-direct	identical
 1B51:0EF5	137	COMPET	game	far+near	generated	MoneyText	95-direct	operands
 1B51:0F7E	143	COMPET	game	far+near	generated	DrawMoney	95-direct	identical
 1B51:100F	218	COMPET	game	near	generated			operands
@@ -560,22 +560,22 @@
 1B51:1B12	73	COMPET	game	near	generated			identical
 1B51:1B5B	158	COMPET	game	near	generated			identical
 1B51:1BF9	218	COMPET	game	far	generated	ChooseNation	95-direct	identical
-1B51:1CDE	274	COMPET	game	far+near	generated			operands
-1B51:1DF0	100	COMPET	game	far+near	generated			identical
-1B51:1E54	82	COMPET	game	far+near	generated			identical
+1B51:1CDE	274	COMPET	game	far+near	generated	DrawStaffRating	95-direct	operands
+1B51:1DF0	100	COMPET	game	far+near	generated	DrawStaffRight	95-direct	identical
+1B51:1E54	82	COMPET	game	far+near	generated	DrawStaffName	95-direct	identical
 1B51:1EA6	171	COMPET	game	near	generated			identical
-1B51:1F51	192	COMPET	game	far	generated			identical
+1B51:1F51	192	COMPET	game	far	generated	DrawListedPlayer	95-direct	identical
 1B51:2011	94	COMPET	game	near	generated			identical
 1B51:206F	304	COMPET	game	near	generated			identical
 1B51:219F	194	COMPET	game	near	generated			identical
 1B51:2261	450	COMPET	game	far	generated			identical
 1B51:2423	408	COMPET	game	far	generated			identical
 1B51:25BB	98	COMPET	game	far+near	generated	Strength	95-direct	identical
-1B51:261D	67	COMPET	game	far	generated			identical
+1B51:261D	67	COMPET	game	far	generated	ClubTarget	95-direct	identical
 1B51:2660	53	COMPET	game	far+near	generated	GroundCosts	95-direct	identical
 1B51:2695	281	COMPET	game	near	generated			identical
 1B51:27AE	558	COMPET	game	far	generated			identical
-1B51:29DC	83	COMPET	game	far	generated			identical
+1B51:29DC	83	COMPET	game	far	generated	GrowGrounds	95-direct	identical
 1B51:2A2F	75	COMPET	game	near	generated			identical
 1B51:2AA3	518	COMPET	game	near	generated			operands
 1B51:2D19	319	COMPET	game	near	generated			operands
@@ -586,14 +586,14 @@
 1B51:3283	311	COMPET	game	far+near	generated			identical
 1B51:33BA	87	COMPET	game	far	generated	DrawClubView	95-direct	identical
 1B51:3411	202	COMPET	game	far+near	generated	PayCupPrize	95-direct	identical
-1B51:34DB	122	COMPET	game	far+near	generated			identical
+1B51:34DB	122	COMPET	game	far+near	generated	StartingFunds	95-direct	identical
 1B51:3555	89	COMPET	game	near	generated			identical
 1B51:35AE	37	COMPET	game	far+near	generated	OverdraftLimit	95-direct	identical
 1B51:35D3	66	COMPET	game	near	generated			identical
 1B51:3615	95	COMPET	game	far	generated	IsOverdrawn	95-direct	identical
 1B51:3674	118	COMPET	game	near	generated			identical
-1B51:36EA	197	COMPET	game	far	generated			identical
-1B51:37D5	85	COMPET	game	far	generated			operands
+1B51:36EA	197	COMPET	game	far	generated	SettleDebt	95-direct	identical
+1B51:37D5	85	COMPET	game	far	generated	IsMoneyRefused	95-direct	operands
 1B51:382A	37	COMPET	game	far	generated	DirectorsGift	95-direct	identical
 1B51:384F	531	COMPET	game	far	generated	ShowCashflow	95-direct	identical
 1B51:3A62	151	COMPET	game	far+near	generated	DrawWeekDate	95-direct	identical
@@ -602,16 +602,16 @@
 1B51:3C45	136	COMPET	game	near	generated			identical
 1B51:3CCD	418	COMPET	game	far	generated	ArrangeFriendlies	95-direct	identical
 1B51:3E6F	266	COMPET	game	near	generated			identical
-1B51:3F79	198	COMPET	game	far	generated			identical
+1B51:3F79	198	COMPET	game	far	generated	SetUpLeague	95-direct	identical
 1B51:403F	58	COMPET	game	far+near	generated	IsFreeWeek	95-direct	identical
 1B51:4079	257	COMPET	game	far+near	generated	ToggleMarked	95-direct	identical
 1B51:417A	187	COMPET	game	far+near	generated			identical
 1B51:4237	517	COMPET	game	far	generated	ShowWeekFixtures	95-direct	operands
 1B51:443C	97	COMPET	game	far+near	generated	PlayerName	95-direct	identical
-1B51:449D	32	COMPET	game	far+near	generated			identical
+1B51:449D	32	COMPET	game	far+near	generated	AddToList	95-direct	identical
 1B51:44BD	222	COMPET	game	near	generated			identical
 1B51:459B	89	COMPET	game	near	generated			identical
-1B51:45F4	197	COMPET	game	far	generated			identical
+1B51:45F4	197	COMPET	game	far	generated	FindTopScorers	95-direct	identical
 1B51:46B9	51	COMPET	game	far	generated			identical
 1B51:46EC	176	COMPET	game	far	generated	DrawPlayerRecord	95-direct	identical
 1B51:479C	33	COMPET	game	far	generated	WageOf	95-direct	identical
@@ -624,7 +624,7 @@
 1B51:4BAA	194	COMPET	game	far	generated			operands
 1B51:4C6C	182	COMPET	game	far	generated			identical
 1B51:4D22	74	COMPET	game	far	generated			identical
-1B51:4D6C	117	COMPET	game	far+near	generated	InjuryRelief	95-direct	identical
+1B51:4D6C	117	COMPET	game	far+near	generated	Hardness	95-direct	identical
 1B51:4DE1	62	COMPET	game	far+near	generated			identical
 1B51:4E1F	70	COMPET	game	far	generated			identical
 1B51:4E65	132	COMPET	game	far+near	generated			identical
@@ -646,16 +646,16 @@
 1B51:5ABF	177	COMPET	game	near	generated			identical
 1B51:5B70	63	COMPET	game	near	generated			identical
 1B51:5BAF	59	COMPET	game	far	generated	SquadSlot	95-direct	identical
-1B51:5BEA	60	COMPET	game	far+near	generated			identical
-1B51:5C3C	98	COMPET	game	far+near	generated			operands
+1B51:5BEA	60	COMPET	game	far+near	generated	FreeSlot	95-direct	identical
+1B51:5C3C	98	COMPET	game	far+near	generated	IsSquadFull	95-direct	operands
 1B51:5C9E	106	COMPET	game	near	generated			identical
-1B51:5D08	149	COMPET	game	far	generated			identical
+1B51:5D08	149	COMPET	game	far	generated	HasEnoughPlayers	95-direct	identical
 1B51:5D9D	29	COMPET	game	near	generated			identical
 1B51:5DBA	759	COMPET	game	far	generated			identical
 1B51:60B1	276	COMPET	game	far+near	generated	CreatePlayer	95-direct	identical
-1B51:61C5	132	COMPET	game	far	generated			identical
+1B51:61C5	132	COMPET	game	far	generated	SetUpPlayers	95-direct	identical
 1B51:6249	72	COMPET	game	near	generated			identical
-1B51:6291	247	COMPET	game	far+near	generated			identical
+1B51:6291	247	COMPET	game	far+near	generated	AddTransfer	95-direct	identical
 1B51:6388	192	COMPET	game	far	generated	CheckRecords	95-direct	identical
 1B51:6448	80	COMPET	game	far+near	generated			identical
 1B51:6498	332	COMPET	game	far+near	generated	SetContract	95-direct	identical
@@ -665,16 +665,16 @@
 1B51:6727	37	COMPET	game	near	generated			identical
 1B51:674C	42	COMPET	game	near	generated			identical
 1B51:6776	182	COMPET	game	near	generated			identical
-1B51:682C	896	COMPET	game	far	generated			identical
+1B51:682C	896	COMPET	game	far	generated	LeaveSquad	95-direct	identical
 1B51:6BAC	153	COMPET	game	far	generated	WouldEmploy	95-direct	identical
 1B51:6C45	224	COMPET	game	near	generated			identical
 1B51:6D25	92	COMPET	game	near	generated			identical
 1B51:6D81	52	COMPET	game	near	generated			identical
-1B51:6DB5	107	COMPET	game	far	generated			identical
+1B51:6DB5	107	COMPET	game	far	generated	EverySixthWeek	95-direct	identical
 1B51:6E20	134	COMPET	game	near	generated			identical
-1B51:6EC0	273	COMPET	game	far+near	generated			operands
+1B51:6EC0	273	COMPET	game	far+near	generated	ShowHonours	95-direct	operands
 1B51:6FD1	212	COMPET	game	near	generated			identical
-1B51:70A5	230	COMPET	game	far	generated			identical
+1B51:70A5	230	COMPET	game	far	generated	EveryNinthWeek	95-direct	identical
 1B51:718B	140	COMPET	game	far+near	generated	NameColour	95-direct	identical
 1B51:7217	255	COMPET	game	near	generated			identical
 1B51:7316	93	COMPET	game	far	generated			identical
@@ -685,12 +685,12 @@
 1B51:75C9	239	COMPET	game	near	generated			identical
 1B51:76B8	175	COMPET	game	far+near	generated	PickTeam	95-direct	identical
 1B51:7767	248	COMPET	game	near	generated			identical
-1B51:785F	58	COMPET	game	far+near	generated			identical
+1B51:785F	58	COMPET	game	far+near	generated	PrepareResults	95-direct	identical
 1B51:789B	53	COMPET	game	far+near	generated	BaseName	95-direct	operands
-1B51:78D2	204	COMPET	game	far	generated			operands
+1B51:78D2	204	COMPET	game	far	generated	SaveSeason	95-direct	operands
 1B51:799E	188	COMPET	game	far	generated	LoadSeason	95-direct	identical
 1B51:7A5A	74	COMPET	game	far	generated			identical
-1B51:7AA4	76	COMPET	game	far	generated			identical
+1B51:7AA4	76	COMPET	game	far	generated	IsTooGood	95-direct	identical
 1B51:7B1F	48	COMPET	game	far	generated	InitGameFiles	95-direct	operands
 2306:0000	5	EMPTYU	game	far	pascal	EmptyUnit	95-direct	identical
 2307:0000	290	SMALLU	game	far	pascal	ReserveRecords	95-direct	identical

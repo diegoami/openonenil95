@@ -18,6 +18,7 @@ type
   PScreenPage = ^TScreenPage;
   TNibbles = array[0..1] of Byte;
   TBytes = array[1..80] of Byte;
+  PBytes = ^TBytes;
 
 const
   { Codes in LastKey. The arrows, Home, End, PgUp and PgDn are followed by variants of the same keys. }

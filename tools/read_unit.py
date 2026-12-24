@@ -229,7 +229,7 @@ class Reader:
                 targets.setdefault(t, []).append(o)
         pops, isstr, near = self.shape(a)
         self.out, self.regs, self.stack, self.saved, self.alias = [], {}, [], {}, {}
-        self.temp, self.params = 0, {}
+        self.temp, self.params, self.calls = 0, {}, {}
         stores = {}
         for o, i in code:
             if i.operands and i.operands[0].type == x86.X86_OP_MEM and i.operands[0].mem.base == x86.X86_REG_BP and not i.operands[0].mem.index \
@@ -694,7 +694,11 @@ class Reader:
             return
         if isstr:
             return text_result(f"{name}({', '.join(args)})")
-        entry = ["s", o, f"{name}({', '.join(args)})" if args else name, None]
+        text = f"{name}({', '.join(args)})" if args else name
+        self.calls[text] = self.calls.get(text, 0) + 1
+        if self.calls[text] > 1 and "Random" in name:
+            text += f"#{self.calls[text]}"          # two draws are not one value
+        entry = ["s", o, text, None]
         self.out.append(entry)
         regs.clear()
         text = entry[2]
@@ -703,10 +707,18 @@ class Reader:
 
 
 def opposite(text):
-    m = re.fullmatch(r"(.*) (=|<>|<|>|<=|>=) (.*?)", text)
+    """The negation. Only a comparison outside all brackets is turned round."""
     if text.startswith("not (") and text.endswith(")"):
         return text[5:-1]
-    return f"{m[1]} {NEGATE[m[2]]} {m[3]}" if m else f"not ({text})"
+    depth, quoted = 0, False
+    for n, c in enumerate(text):
+        quoted ^= c == "'"
+        if quoted:
+            continue
+        depth += (c in "([{") - (c in ")]}")
+        if c == " " and depth == 0 and (m := re.match(r" (<>|<=|>=|=|<|>) ", text[n:])):
+            return f"{text[:n]} {NEGATE[m[1]]} {text[n + len(m[0]):]}"
+    return f"not ({text})"
 
 
 def flatten(lines):

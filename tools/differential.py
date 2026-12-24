@@ -34,12 +34,13 @@ import match_cases  # noqa: E402
 import mz  # noqa: E402
 import savefile  # noqa: E402
 import start_cases  # noqa: E402
+import season_cases  # noqa: E402
 import stubs  # noqa: E402
 import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x06E4: (0x3D10, finance_cases), 0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
+UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x1994: (0x1BD0, match_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
 UNREACHABLE = {0x0005: {
     0x0018: "a new name longer than 12; the one caller passes an empty one",
@@ -50,7 +51,9 @@ UNREACHABLE = {0x0005: {
     0x0C66: "the first line behind the last one of its page", 0x0C88: "a line number above 65535",
     0x14F8: "a file name longer than 12; its parts have 8, 1 and 2 characters"}, 0x06E4: {
     0x010B: "the high word of a counter up to 20", 0x069D: "no managers", 0x260A: "no managers",
-    0x33AB: "the squad he just joined is empty", 0x3A3E: "a count of 0, tested before"}, 0x231A: {
+    0x33AB: "the squad he just joined is empty", 0x3A3E: "a count of 0, tested before"}, 0x01EE: {
+    0x1851: "behind the jump out of the loop", **dict.fromkeys((0x1A03, 0x1EC1, 0x3B76, 0x40B4, 0x40CD, 0x4318, 0x4331), "an empty range between constants"),
+    0x3A85: "no managers"}, 0x231A: {
     0x0820: "follows StopProgram, which ends the program", 0x0821: "follows StopProgram",
     0x08C7: "an empty range of rows; the one caller of PrintScreen passes 1..24",
     0x11D6: "follows Halt",
@@ -78,8 +81,8 @@ def built_symbols(path):
 def stage(module, symbols):
     s = worlds.Stage(module, symbols)
     devices.attach(s, symbols, PAGE, LAST_KEY)
-    table = {n: sig for _, m in UNITS.values() for n, sig in getattr(m, "STUBS", {}).items()}
-    stubs.attach(s, symbols, table, worlds.HEAP)
+    names = {n for _, m in UNITS.values() for n in getattr(m, "STUBS", {})}
+    stubs.attach(s, symbols, sorted(names), worlds.HEAP, LAST_KEY)
 
     def tick(machine):
         if s.devices is not None:
@@ -110,7 +113,7 @@ def run(s, world, case):
     words = [w for a in args for w in (far(*a) if isinstance(a, tuple) else (a,))]
     script = options.get("devices")
     s.devices = None if script is None else devices.Devices(**script)
-    s.stubbed, s.answers = options.get("stubs", frozenset()), random.Random(options.get("answers"))
+    s.stubbed, s.answers = options.get("stubs", {}), random.Random(options.get("answers"))
     interrupt = options.get("interrupt", False)
     s.uc.mem_write(16 * s.machine.ss, NOISE)            # no routine may lean on what an earlier call left there
     try:
@@ -162,7 +165,7 @@ def difference(world, a, b):
 def compare_unit(unit, old, new, world, rounds, seed=95):
     """(calls by routine, first mismatch or None)"""
     calls = Counter()
-    table = frozenset(getattr(UNITS[unit][1], "STUBS", ()))
+    table = stubs.make(getattr(UNITS[unit][1], "STUBS", {}))
     for case in UNITS[unit][1].cases(world, random.Random(seed), rounds):
         if case[3].get("stubs") is True:
             case[3]["stubs"] = table

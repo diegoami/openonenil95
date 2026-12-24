@@ -82,21 +82,34 @@ start: call far far_routine
         with self.assertRaisesRegex(omflink.LinkError, "Replaced"):
             omflink.link([*rest, assemble(folder, "two", self.TWO)], LAYOUT, ["TWO"])
 
-    def test_free_pascal_constants_join_the_data_segment(self):
-        code = ("segment TWO align=16 class=CODE\nglobal far_routine\nfar_routine: mov bx, constant\n"
-                "    mov dx, seg constant\n    mov cx, DGROUP\n    retf\n"
-                "segment rodata align=2 class=DATA\nconstant: dw 0x7777\n"
-                "segment data align=2 class=DATA\n    dw 0x5555\ngroup DGROUP rodata data\n")
-        exe, listing = self.build(two=code)
-        m = emu.Machine(mz.parse(exe), 2)
+    FAR = ("segment TWO align=16 class=CODE\nglobal far_routine\nfar_routine: mov bx, constant\n"
+           "    mov dx, seg constant\n    mov cx, DGROUP\n{extra}    retf\n"
+           "segment rodata align=2 class=DATA\nconstant: dw 0x7777\n"
+           "segment data align=2 class=DATA\n    dw 0x5555\ngroup DGROUP rodata data\n")
+
+    def constants(self, extra):
+        exe, listing = self.build(two=self.FAR.format(extra=extra))
+        ds = next(int(line[:4], 16) for line in listing if line.endswith("DATA data.obj"))
+        m = emu.Machine(mz.parse(exe), ds)
         m.call(0, 0)
         reg = m.uc.reg_read
         bx, cx, dx = (reg(r) for r in (emu.X.UC_X86_REG_BX, emu.X.UC_X86_REG_CX, emu.X.UC_X86_REG_DX))
-        self.assertEqual((cx, dx), (m.ds, m.ds))
-        self.assertEqual((bx, m.peek(bx)), (104, 0x7777))        # behind the 104 bytes of DATA
+        self.assertEqual(cx, m.ds)
+        self.assertEqual(bytes(m.uc.mem_read(16 * dx + bx, 2)), b"\x77\x77")
         self.assertTrue(any(line.startswith("dropped 00002 data") for line in listing))
+        return m.ds, bx, dx
+
+    def test_free_pascal_constants_join_the_data_segment(self):
+        near = "    mov ax, [constant]\n"                         # one access through DS, as for a set
+        ds, bx, dx = self.constants(near)
+        self.assertEqual((bx, dx), (104, ds))                     # behind the 104 bytes of DATA
         with self.assertRaisesRegex(omflink.LinkError, "64 KiB"):
-            self.build(two=code.replace("dw 0x7777", "times 8 dw 1"), data=self.DATA.replace("resb 100", "resb 0xFFF8"))
+            self.build(two=self.FAR.format(extra=near).replace("dw 0x7777", "times 8 dw 1"), data=self.DATA.replace("resb 100", "resb 0xFFF8"))
+
+    def test_free_pascal_constants_behind_far_addresses_leave_the_data_segment(self):
+        ds, bx, dx = self.constants("")
+        self.assertEqual(bx, 0)
+        self.assertNotEqual(dx, ds)
 
     def test_refusals(self):
         cases = {"Unresolved": dict(two="segment TWO class=CODE\nnop\n"),

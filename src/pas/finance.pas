@@ -397,8 +397,9 @@ begin
   DrawingCup := 1;
   ShowCup(Cup, True);
   DrawingCup := 0;
-  if Week in [14, 18, 25, 29, 35, 41] then
-    ArrangeFriendlies(Week);
+  case Week of
+    14, 18, 25, 29, 35, 41: ArrangeFriendlies(Week);
+  end;
   for Manager := 1 to GameState^.ManagerCount do
     PayCupPrize(Manager, Week, Cup);
 end;
@@ -1471,7 +1472,7 @@ var
     begin
       if AskAboutPlayer(Screen_211A, Screen_222E, Player) then
       begin
-        if not MakeContract(Player, 0, 0) then
+        if not MakeContract(Player, 0) then
           PlayerRecords^[Player].ContractStatus := 2;
       end
       else
@@ -1493,7 +1494,7 @@ var
       R^.SeasonGoals := 0;
       Inc(P^.Age);
       RestPlayer(Player);
-      R^.Unknown06 := ShortInt(RandomNumber(32));
+      R^.Confidence := ShortInt(RandomNumber(32));
       if P^.Age < P^.PeakAge + 6 then
       begin
         if not Managed then

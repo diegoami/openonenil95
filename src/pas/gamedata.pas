@@ -33,8 +33,8 @@ type
     CareerGoals: Word;               { conceded, for a goalkeeper }
     SeasonGames: Byte;               { counted with CareerGames, 1994:186C }
     SeasonGoals: Byte;               { counted with CareerGoals, 1994:1B5F }
-    Unknown06: ShortInt;             { 1..32 }
-    Unknown07: ShortInt;             { 1..32 }
+    Confidence: ShortInt;            { 1..32; above 16 confident on the scout screen, 01EE:11C0 }
+    Fitness: ShortInt;               { 1..32; above 8 fit on the scout screen, 01EE:1243 }
     Unknown08: ShortInt;             { 0 while Unknown0E runs down, 1994:1394 }
     Wage: Byte;                      { a step of the wage table, 06E4:3C49 and 1B51:479C }
     Unknown0A: Byte;
@@ -46,29 +46,34 @@ type
 
   TSquad = array[1..20] of Word;     { player numbers; 0 = empty }
 
+  PSquad = ^TSquad;
+
   TClub = packed record              { 62 bytes }
     Squad: TSquad;
     Staff: array[0..4] of Word;      { manager, assistant, physio, scout, chairman }
     SquadCount: Byte;
     Rank: Byte;                      { 1..176, the strongest first, 1B51:3CEC }
-    Unknown34: Byte;
+    Rating: Byte;                    { the higher, the better the rank; 0 after ranking, 01EE:21F0 }
     Unknown35: Byte;
     Place: Byte;                     { in its division, from 1 }
     Division: ShortInt;              { index of DivisionNames }
     EuropeanCup: Byte;               { 6, 7 or 8: qualified for it, 06E4:0C87 }
     Unknown39: Byte;
     Marked: Byte;                    { its games stand out in the lists; the managers' clubs and next opponents }
-    Unknown3B: array[0..2] of Byte;
+    Feeders: array[1..3] of Byte;    { clubs of the same nation, 01EE:2B18; new players take their numbers, 1B51:5ABF }
   end;
 
   PClub = ^TClub;
 
   TTableRow = packed record          { 12 bytes: a club's row in a league or group table }
-    Unknown00: Byte;
-    Points: Byte;                    { 06E4:250F, shown as most league points }
-    Unknown02: array[0..5] of Byte;
-    GoalsFor: Word;                  { 06E4:2552 }
-    Unknown0A: Word;
+    { The columns of the league table, 01EE:44D1. }
+    Played: Byte;
+    Points: Byte;
+    HomeWins, AwayWins: Byte;
+    HomeDraws, AwayDraws: Byte;
+    HomeLosses, AwayLosses: Byte;
+    GoalsFor: Word;
+    GoalsAgainst: Word;
   end;
 
   TFixture = packed record           { 3 bytes }
@@ -79,6 +84,15 @@ type
   PFixture = ^TFixture;
   TClubFixtures = array[1..WeekCount] of TFixture;
   TClubResults = array[1..WeekCount] of Byte;     { goals for in the low nibble, against in the high }
+
+  TManagerTarget = packed record     { 3 bytes: what a manager started with, 01EE:29CE }
+    Value: Byte;
+    Weeks: Byte;                     { up to 20 }
+    Week: Byte;                      { when he came }
+  end;
+  { The switches of the scout screen by its line: 1..8 price, 9..22 position, 23..28 age, 29 search,
+    30, 31 hardness, 32, 33 confidence, 34, 35 fitness, 36, 37 nation. }
+  TScoutLines = array[1..37] of Byte;
 
   TGameState = packed record         { 247 bytes }
     Week: Byte;                      { weeks played }
@@ -91,9 +105,13 @@ type
     CupFinalists: array[1..4] of Byte;            { two each for the cups 3 and 4 }
     ExtraPlaces: array[1..6] of Byte;             { places in ClubOrder the finalists move to, 06E4:1C24 }
     JobOffers: array[1..2] of Byte;  { club that offers a manager a job; 0 = none, 0005:01EA }
-    Unknown1B: array[0..60] of Byte;
+    Targets: array[1..2] of TManagerTarget;
+    Unknown21: array[0..14] of Byte;
+    { Current form, 01EE:1BCA: by division, consecutive wins, defeats, games without a win, without defeat. }
+    FormClubs: array[0..4, 1..4] of Byte;
+    FormGames: array[0..4, 1..4] of Byte;
     SecondSquad: array[1..2] of TSquad;           { a manager's further player list }
-    ScoutSearch: array[1..2] of array[0..36] of Byte;
+    ScoutSearch: array[1..2] of TScoutLines;
     WatchMatch: Boolean;
     Options: array[1..4] of Boolean; { sacking, auto save, friendlies, auto player select }
   end;
@@ -124,7 +142,7 @@ type
 
   TStaff = packed record             { 4 bytes }
     Club: Byte;
-    Unknown01: Byte;
+    LastClub: Byte;                  { 0 = none, 01EE:3098 }
     Ability: Byte;                   { times a rate by Kind is the salary, 06E4:01DF }
     Kind: Byte;                      { 0 manager, 1 assistant, 2 physio, 3 scout, 4 chairman }
   end;

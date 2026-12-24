@@ -36,6 +36,31 @@ def type_link(source, ref):
     return source.name in GROUPED and isinstance(ref, tuple) and ref[1].startswith(("RTTI_", "INIT_"))
 
 
+def free_constants(segments):
+    """Free Pascal keeps its constants in DGROUP. A module's constants that code only reaches by far addresses, an
+    offset beside a segment, get a segment of their own instead: DGROUP has little room behind the original's data.
+    One access through DS alone, as for a set, keeps them where they are: its offset is a displacement."""
+    for constants in [s for s in segments if s.name == "rodata"]:
+        pairs, near = [], False
+        for s in segments:
+            if s.module != constants.module or s.cls == "DWARF":
+                continue
+            fixups = sorted((f[0], n) for n, f in enumerate(s.fixups))
+            for k, (at, n) in enumerate(fixups):
+                if s.fixups[n][3] is not constants:
+                    continue
+                beside = [m for k2 in (k - 1, k + 1) if 0 <= k2 < len(fixups) for at2, m in [fixups[k2]]
+                          if s.fixups[m][3] == "DGROUP" and abs(at2 - at) <= 6 and (s, m) not in pairs]
+                value = s.data[at - 1] == 0x68 or 0xB8 <= s.data[at - 1] <= 0xBF       # PUSH or MOV of a value
+                near |= not beside or not value
+                pairs += [(s, m) for m in beside[:1]]
+        if pairs and not near:
+            constants.name = "constants"
+            for s, n in pairs:
+                f = s.fixups[n]
+                s.fixups[n] = (f[0], f[1], f[2], constants, f[4])
+
+
 class Reader:
     def __init__(self, raw):
         self.raw, self.at = raw, 0
@@ -181,6 +206,7 @@ def link(paths, layout, replaced=()):
     # Free Pascal writes type information nothing refers to: keep a grouped segment only when code uses it.
     # Jump tables share that segment, and type records name each other across units. Such a link alone does
     # not keep the other unit's records: it is left empty. A reference from code still counts.
+    free_constants(segments)
     idle = [s for s in segments if s.name in GROUPED]
     todo = [s for s in segments if s not in idle]
     while todo:

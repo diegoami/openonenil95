@@ -12,16 +12,16 @@
     "code_segment_padding_bytes": 86,
     "data_segment": {
       "stored_screens_bytes": 29386,
-      "typed_bytes": 10585,
-      "typed_with_inferred_extent_bytes": 1963,
+      "typed_bytes": 10597,
+      "typed_with_inferred_extent_bytes": 1951,
       "alignment_bytes": 112,
-      "items_declared": 842,
-      "items_named": 152,
+      "items_declared": 840,
+      "items_named": 187,
       "uninitialised_bytes": 22096,
       "uninitialised_not_understood_bytes": 6111
     },
     "record_field_operands_named": 1491,
-    "record_fields_understood": "117 of 144"
+    "record_fields_understood": "136 of 155"
   },
   "unknown": {
     "code_segment_constants_unclassified_bytes": 421,
@@ -32,7 +32,7 @@
     "runtime": 116,
     "studio": 85
   },
-  "routines_named": 298,
+  "routines_named": 400,
   "reassembly": {
     "instructions": 62335,
     "reassembled_as_plain_nasm_text": 57757,
@@ -47,21 +47,22 @@
     "routines_from_high_level_source": 0
   },
   "high_level": {
-    "routines_recovered": 209,
-    "routines_compiled_into_mixed_build": 209,
-    "routines_differentially_verified": 209,
-    "differential_calls": 17851,
+    "routines_recovered": 296,
+    "routines_compiled_into_mixed_build": 296,
+    "routines_differentially_verified": 296,
+    "differential_calls": 19199,
     "original_instructions_reached_by_unit": {
       "MAIN": "20 of 20",
-      "EMPTYU": "4 of 4",
-      "SMALLU": "114 of 114",
       "CAREER": "2877 of 2901",
+      "SEASON": "7194 of 7203",
       "FINANCE": "5679 of 5684",
       "MATCHAUX": "2660 of 2660",
+      "EMPTYU": "4 of 4",
+      "SMALLU": "114 of 114",
       "HELPERS": "1947 of 1952"
     },
-    "original_code_bytes_replaced_in_mixed_build": 35971,
-    "original_code_bytes_replaced_percent_of_code": 22.25
+    "original_code_bytes_replaced_in_mixed_build": 56291,
+    "original_code_bytes_replaced_percent_of_code": 34.81
   },
   "source": {
     "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",

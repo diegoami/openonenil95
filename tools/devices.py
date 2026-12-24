@@ -9,7 +9,7 @@ from unicorn import x86_const as X
 
 
 ESCAPE = 1
-MOST_KEYS, MOST_POLLS = 400, 20000      # a program that asks for more is lost
+MOST_KEYS, MOST_POLLS = 1200, 20000     # a program that asks for more is lost
 
 
 class Devices:

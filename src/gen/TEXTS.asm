@@ -6,4 +6,7 @@ segment TEXTS align=16 class=CODE use16
 global NoHistoryText
 NoHistoryText:  ; 0005:1A2F
     db '5No history available until a full season is completed'
+global SaveSeasonText
+SaveSeasonText:  ; 01EE:4C86
+    db '1Do you want to save the full seasonal information'
 %endif
