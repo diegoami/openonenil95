@@ -1,0 +1,170 @@
+"""Instruction text, the linker, and the hand-written sources, on synthetic programs."""
+import struct
+import subprocess
+import unittest
+from pathlib import Path
+
+from tests.support import LAYOUT, ROOT, STACK, assemble, needs_fpc, needs_nasm, temporary
+import emu
+import generate
+import mz
+import omflink
+import x86text
+
+ENCODINGS = """89e5 8bec 03f8 01c7 33c0 31c0 8ad0 668bca 86c4 87de 91 c8000100 c8020000 c8041f00 6a02 6aff 68feff
+83c004 83e8ff 81c30100 050100 3d0100 80fc39 c6461002 c746100200 c706345678ab 8b460a 8b860a00 8b05 8b8534f2 268b05
+268b4504 2ea11818 26a10200 a10200 36c47f04 c51d c43e84de ac 2eac f3a4 f3a5 f3ab f3a7 f2ae aa d1e0 c1e804 d3e8 f7e3
+f766f6 f72e3412 6bc00a 69c0ae00 6bfa19 fe06d0d6 ff76fe ff361234 cd21 e460 e643 ec ee 9c 9d 98 99 c9 cb c3 ca0600
+c20200 cf 0fa4c203 0facd008 66c1e210 66d3ea e2ee e3ec 74fe 7502 ebee e9fd7f e80300 0f84fe00 ff1e3412 ff2e3412
+8edb 8cd3 d7 f8 f5 fc fd fa fb 90 60 61""".split()
+
+
+@needs_nasm
+class Text(unittest.TestCase):
+    def test_every_encoding_survives_the_assembler(self):
+        md = x86text.disassembler()
+        listed = {}
+        for i, code in enumerate(ENCODINGS):
+            ins = next(md.disasm(bytes.fromhex(code), 0x100, 1))
+            self.assertEqual(ins.size, len(code) // 2, code)
+            listed[i, 0x100] = ins
+        good = generate.probe(listed, Path(temporary(self)))
+        bad = [(ENCODINGS[k[0]], x86text.render(v)) for k, v in listed.items() if k not in good]
+        self.assertEqual(bad, [])
+
+    def test_probe_reports_a_wrong_encoding(self):
+        ins = next(x86text.disassembler().disasm(bytes.fromhex("81c00100"), 0, 1))   # add ax, 1 the long way
+        self.assertEqual(generate.probe({(0, 0): ins}, Path(temporary(self))), set())
+
+
+@needs_nasm
+class Linker(unittest.TestCase):
+    ONE = """segment ONE align=16 class=CODE
+global start
+extern far_routine, value
+start: call far far_routine
+    mov ax, seg value
+    mov ds, ax
+    mov ax, [value]
+    retf
+"""
+    TWO = "segment TWO align=16 class=CODE\nglobal far_routine\n    nop\nfar_routine: retf\n"
+    DATA = "segment DATA align=16 class=DATA\nglobal value\n    dw 7\nvalue: dw 0x1234\n    resb 100\n"
+
+    def build(self, **parts):
+        folder = temporary(self)
+        texts = dict(one=self.ONE, two=self.TWO, data=self.DATA, stack=STACK) | parts
+        return omflink.link([assemble(folder, k, v) for k, v in texts.items()], LAYOUT)
+
+    def test_program(self):
+        exe, listing = self.build()
+        m = mz.parse(exe)
+        self.assertEqual(m.image[:5], b"\x9a\x01\x00\x01\x00")
+        self.assertEqual(m.relocs, [(0, 3), (0, 6)])
+        self.assertEqual(len(m.image), 48)                        # uninitialised data is not stored
+        self.assertEqual((m.header["ss"], m.header["sp"]), (9, 0x4000))
+        self.assertEqual(m.header["minalloc"], 6 + 0x400)
+        self.assertIn("0002:0002 value", listing)
+
+    def test_inserted_segment_moves_data_and_its_references(self):
+        m = mz.parse(self.build(extra="segment EXTRA align=16 class=CODE\ntimes 33 nop\n")[0])
+        r = emu.Machine(m, 5).call(0, 0)
+        self.assertEqual(r["ax"], 0x1234)
+
+    def test_refusals(self):
+        cases = {"Unresolved": dict(two="segment TWO class=CODE\nnop\n"),
+                 "twice": dict(extra="segment X class=CODE\nglobal value\nvalue: nop\n"),
+                 "near reference": dict(two=self.TWO + "extern value\ncall near value\n"),
+                 "missing": dict(data="segment D class=DATA\nglobal value\nvalue: dw 1\n")}
+        for message, change in cases.items():
+            with self.subTest(message), self.assertRaisesRegex(omflink.LinkError, message):
+                self.build(**change)
+
+
+def draw(seed, n):
+    seed = (seed * 0x7ABD + 0x1B0F) & 0xFFFF
+    return seed, ((seed * n >> 16) + 1) & 0xFFFF
+
+
+class Routines:
+    """The contract of the recovered routines, checked on whichever source `program` links."""
+    @classmethod
+    def machine(cls):
+        folder = cls.folder.name
+        names = "Studio_NextRandom Studio_Random Studio_OneIn Studio_CoinFlip Pitch_Within39x9 Pitch_Within37x8 Clamp1To32"
+        objects = [assemble(folder, "one", "segment ONE align=16 class=CODE\nglobal start\nstart: retf\n"),
+                   assemble(folder, "data", "segment DATA align=16 class=DATA\nglobal StudioSeedPtr\n"
+                                            "StudioSeedPtr: dw 8, 0\n    resw 8\n"),
+                   assemble(folder, "stack", STACK), *cls.objects(folder, names)]
+        exe, listing = omflink.link(objects, LAYOUT)
+        table = Path(folder) / "map"
+        table.write_text("\n".join(listing))
+        cls.at = emu.symbols(table)
+        cls.m = emu.Machine(mz.parse(exe), cls.at["StudioSeedPtr"][0])
+        cls.m.poke(0, 8, cls.m.ds)
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.folder.cleanup)
+        cls.machine()
+
+    def call(self, name, *args):
+        r = self.m.call(*self.at[name], *args)
+        self.assertEqual((r["sp"], r["bp"], r["ds"], r["ss"], r["df"]), (emu.STACK_TOP, 0x5A5A, 0, 0, 0), name)
+        return r
+
+    def test_random(self):
+        for seed in (0, 1, 0x7FFF, 0x8000, 0xFFFF, 12345):
+            for n in (0, 1, 2, 100, 0x8000, 0xFFFF):
+                after, value = draw(seed, n)
+                self.m.poke(8, seed)
+                r = self.call("Studio_Random", n)
+                self.assertEqual((r["ax"], r["writes"]), (value, [(8, 2, after)]))
+                self.m.poke(8, seed)
+                self.assertEqual(self.call("Studio_OneIn", n)["ax"] & 0xFF, value == 1)
+                self.m.poke(8, seed)
+                self.assertEqual(self.call("Studio_CoinFlip")["ax"] & 0xFF, draw(seed, 2)[1] == 1)
+                self.m.poke(12, seed)
+                self.assertEqual(self.call("Studio_NextRandom", self.m.ds, 12, n)["ax"], value)
+                self.assertEqual(self.m.peek(12), after)
+
+    def test_bounds_and_clamp(self):
+        signed = lambda b: b - 256 if b > 127 else b
+        for along in (0, 36, 37, 38, 39, 40, 127, 128, 129, 216, 217, 218, 219, 220, 255):
+            for across in (0, 7, 8, 9, 10, 127, 128, 246, 247, 248, 249, 255):
+                for name, w, h in (("Pitch_Within39x9", 39, 9), ("Pitch_Within37x8", 37, 8)):
+                    want = abs(signed(along)) <= w and abs(signed(across)) <= h
+                    r = self.call(name, along << 8 | across)
+                    self.assertEqual((r["ax"] & 0xFF, r["writes"]), (want, []), (name, along, across))
+        for b in range(256):
+            self.assertEqual(self.call("Clamp1To32", b)["ax"] & 0xFF, min(32, max(1, signed(b))))
+
+
+@needs_nasm
+class AssemblySource(Routines, unittest.TestCase):
+    @staticmethod
+    def objects(folder, names):
+        includes = "".join(f'%include "{f}"\n' for f in ("studio_random.asm", "match_bounds.asm", "match_clamp.asm"))
+        return [assemble(folder, "two", "bits 16\nextern StudioSeedPtr\nsegment TWO align=16 class=CODE\n"
+                         + "".join(f"global {n}\n" for n in names.split()) + includes)]
+
+
+@needs_nasm
+@needs_fpc
+class PascalSource(Routines, unittest.TestCase):
+    @staticmethod
+    def objects(folder, names):
+        fpc = ROOT / ".cache/fpc"
+        out = [assemble(folder, "two", "segment TWO align=16 class=CODE\nnop\n"),
+               assemble(folder, "support", (ROOT / "src/asm/fpc_support.asm").read_text())]
+        for unit in sorted((ROOT / "src/pas").glob("*.pas")):
+            subprocess.run([fpc / "ppcross8086", "-n", "-Tmsdos", "-Cp80286", "-WmLarge", "-O2", f"-Fu{fpc / 'units'}",
+                            f"-FE{folder}", unit], check=True, capture_output=True)
+            out.append(Path(folder) / f"{unit.stem}.o")
+        return out
+
+
+if __name__ == "__main__":
+    unittest.main()

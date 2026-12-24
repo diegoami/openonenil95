@@ -1,0 +1,24 @@
+# Names given to routines and data. provenance:
+#   95-direct    established on 1-095.EXE in this repository
+#   95-revalid   found by onenil-archaeology on 96, re-established here on 95
+#   95-inherited onenil-archaeology's claim about 95, not re-established here
+#   96-only      onenil-archaeology's claim about 96; correspondence to 95 not checked
+# Only 95-direct and 95-revalid entries may name code. address	name	provenance	evidence
+0000:0000	Program_Entry	95-direct	e_cs:e_ip after LZEXE
+26B9:0000	System_Init	95-direct	first far call; loads DS, saves 19 vectors, installs INT 00/23/24/3F
+26B9:0116	System_Halt	95-direct	the program's last call, with AX = 0; restores vectors and ends in INT 21h/4Ch
+26B9:1785	System_RandomWord	95-direct	Random(Word): (seed * n) >> 32; unreferenced
+26B9:17A2	System_RandomReal	95-direct	Random: Real; unreferenced
+26B9:17E2	System_NextRandom	95-direct	RandSeed := RandSeed * 08088405h + 1 (factor low word at 26B9:1818)
+26B9:181A	System_Randomize	95-direct	RandSeed := INT 21h/2Ch CX:DX
+24AC:0CDC	Studio_NextRandom	95-revalid	F02 item 4 (96: 24BC:0CDC); executed on 95 bytes by tests against the source
+24AC:0D01	Studio_Random	95-revalid	F02 item 4 (96: 24BC:0D01)
+24AC:0D1C	Studio_OneIn	95-revalid	F02 item 4 (96: 24BC:0D1C)
+24AC:0D3F	Studio_CoinFlip	95-revalid	F02 item 4 (96: 24BC:0D3F)
+24AC:1EEE	Studio_Init	95-direct	second call of the entry point
+244A:000D	Crt_Init	95-direct	third call of the entry point
+2854:A51C	RandSeed	95-direct	written by System_Randomize and stepped by System_NextRandom
+2854:DE84	StudioSeedPtr	95-revalid	F02 item 4; far pointer loaded by Studio_Random, set to RandSeed at 24AC:1F1F
+1994:081B	Pitch_Within39x9	95-direct	1994:081B-0848: |low byte| <= 9 and |high byte| <= 39, both signed; run on 95 bytes
+1994:084B	Pitch_Within37x8	95-revalid	F261, F355 (96: 1998:084B); 1994:084B-0878, run on 95 bytes
+1994:0DAE	Clamp1To32	95-revalid	F195 C2 (96: 1998:0DAE): the comparison is signed; run on 95 bytes
