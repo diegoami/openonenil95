@@ -34,13 +34,11 @@ ranges. With `-DMIXED` a range is vacated: far callers link to the Pascal, near 
 through a far jump, the rest is `INT3`. The Pascal units go before the data segment, which moves data and
 stack, so the run also tests that references between segments are symbolic.
 
-**First game routine for R4: Clamp1To32 (1994:0DAE).** It has one signed byte in, one out, no memory, no
-random draw, and callers in both match units. For a routine with state, the next candidate is 1994:1B99 (54
-bytes: is either club managed), which adds one far pointer and one record field.
+The unit at 1994 has since been ported whole: [r3-matchaux.md](r3-matchaux.md). The figures here are those of the first seven.
 
 ## Comparisons
 
-- `make differential`: 9,867 calls, original machine code against the compiled Pascal: result, SP, BP, DS, SS,
+- `make differential`, then 9,867 calls: original machine code against the compiled Pascal: result, SP, BP, DS, SS,
   direction flag and every write outside the stack. For one-byte results only AL
   is compared: the original leaves the draw's high byte in AH. On 95, 70 of the 75 far calls to these five routines
   are followed by an instruction that tests, widens or stores AL alone; the other five were not followed further.
@@ -52,7 +50,7 @@ bytes: is either club managed), which adds one far pointer and one record field.
 ## Limits
 
 - The watched match was run but is not compared: its draws depend on the timer, and two runs of the original itself differ.
-- The week run covers one save and one week. Whether it reaches the three match helpers was not traced; they rest on the differential.
+- The week run covers one save and one week.
 - References inside a unit that the code keeps as numbers (vector handlers, run-time tables) are not symbolic, so code
   cannot yet be inserted *inside* a unit. Between units it can.
 - Which plain immediates are addresses is decided by the compiler's push pattern. A wrong guess cannot

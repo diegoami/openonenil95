@@ -94,7 +94,8 @@ class Generator:
         self.data_map = datatypes.DataMap(program.ds)
         self.recovered = []
         rows = [r for r in analyze.rows(ROOT / "config/recovered.tsv") if recovered]
-        moved = {r[0] for r in rows if r[3] == "pascal"}
+        whole = datatypes.whole_units(rows, program.size)
+        moved = {r[0] for r in rows if r[3] == "pascal" and analyze.address(r[0])[0] not in whole}
         for start, end, file, method, symbols in rows:
             s, a = analyze.address(start)
             if method == "asm":     # last field: a mixed build takes this range from Pascal
@@ -172,7 +173,7 @@ class Generator:
                 continue
             value = o.mem.disp & 0xFFFF
             if value < analyze.DATA_SIZE:
-                item, sym["disp"] = self.data_map.reference(value, bool(o.mem.base or o.mem.index))
+                item, sym["disp"] = self.data_map.reference(value, bool(o.mem.base or o.mem.index), o.size)
                 refs.append((self.p.ds, item.offset))
         return sym, refs
 
@@ -220,16 +221,16 @@ class Generator:
             for o in used:
                 wanted[self.p.ds].add(o), cross[self.p.ds].add(o)
                 self.extern[r[0]].add((self.p.ds, o))
-        # Free Pascal sources name data too, and the linker resolves it: every named item is public.
+        # Free Pascal sources name data too, and the linker resolves it: every item is public.
         for item in self.data_map.items.values():
-            if not item.generic:
+            if item.name.split("_")[0] not in ("raw", "pad"):
                 wanted[self.p.ds].add(item.offset)
         for seg, size in self.p.segments:
             self.code(seg, size, text, wanted[seg], cross[seg], bases[seg], inside)
         self.data(wanted[self.p.ds])
         self.counts["recovered_asm_bytes"] = sum(r[2] - r[1] for r in self.recovered)
         (self.out / "generate.json").write_text(json.dumps(
-            dict(counts=self.counts, fallback=[f"{s:04X}:{o:04X} {h}" for s, o, h in self.fallback]), indent=1))
+            dict(counts=self.counts, segments={f"{s:04X}": n for s, n in self.p.segments}, fallback=[f"{s:04X}:{o:04X} {h}" for s, o, h in self.fallback]), indent=1))
         return self
 
     def header(self, seg, bases, cross):
@@ -310,6 +311,7 @@ class Generator:
         lines += self.data_map.emit(self.p.image[base:], self.counts)
         (self.out / f"{self.units[ds][0]}.asm").write_text("\n".join(lines) + "\n")
         (self.out / "records.inc").write_text(datatypes.nasm_records())
+        (self.out / "gamevars.pas").write_text(datatypes.pascal_variables(self.data_map))
 
 
 if __name__ == "__main__":

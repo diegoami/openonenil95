@@ -35,17 +35,18 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 
 ## R2 Symbol, type, record and run-time recovery
 
-- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 257 bytes; 2,078 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
+- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 249 bytes; 2,069 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
 - [x] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save (`make check-records`).
-- [ ] Every record field has a meaning shown on 95, or a stated reason why not. *25 of 56.*
+- [ ] Every record field has a meaning shown on 95, or a stated reason why not. *See `record_fields_understood` in progress.json.*
 - [ ] Every run-time and studio-library routine the game calls is named, with its contract. Borland's run-time is replaced by Free Pascal's or by own code, or linked from a compiler the owner supplies: an owner decision, recorded here.
 - [ ] `inventory/findings.tsv`: no `unverified` entry for any finding the source relies on.
 
 ## R3 Incremental high-level decompilation with mixed builds
 
 - [x] First routines compiled from Pascal, linked at another address and equal to the original in register, memory and side-effect comparisons, with a failing control.
-- [ ] The first whole unit (proposed: `MATCHAUX`, 7,120 bytes) in Pascal, its generated source removed from the mixed build.
-- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration.
+- [x] The first whole unit, `MATCHAUX` (7,120 bytes, 51 routines), in Pascal, its generated source removed from the mixed build ([docs/r3-matchaux.md](docs/r3-matchaux.md)).
+- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration. *True of all 55 so far; the unit and its cases are still named in the tool. Every original instruction must run, and `make mutate` tests the cases.*
+- [ ] The next unit: `HELPERS` (4,864 bytes) or `CAREER` (7,824).
 - [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
 
 ## R4 Match, player and management routines

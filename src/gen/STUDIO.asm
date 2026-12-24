@@ -54,11 +54,11 @@ extern g_DE1A
 extern g_DE1C
 extern g_DE1E
 extern g_DE22
-extern g_DE26
+extern BiosTicks
 extern g_DE30
 extern g_DE82
 extern StudioSeedPtr
-extern g_DE88
+extern LastKey
 extern g_DE8A
 extern g_DE8C
 extern g_DE8E
@@ -1172,7 +1172,7 @@ STUDIO_079C:
 STUDIO_07C9:
     push cs                                     ; 07C9
     call near STUDIO_0C17                       ; 07CA
-    mov al, byte [g_DE88]                       ; 07CD
+    mov al, byte [LastKey]                      ; 07CD
     cmp al, 0x1                                 ; 07D0
     je short STUDIO_07E4                        ; 07D2
     cmp al, 0x4E                                ; 07D4
@@ -1184,7 +1184,7 @@ STUDIO_07C9:
     cmp al, 0x79                                ; 07E0
     jne short STUDIO_07C9                       ; 07E2
 STUDIO_07E4:
-    mov al, byte [g_DE88]                       ; 07E4
+    mov al, byte [LastKey]                      ; 07E4
     push ax                                     ; 07E7
     call far SYSTEM_1986                        ; 07E8
     cmp al, 0x59                                ; 07ED
@@ -1356,7 +1356,7 @@ STUDIO_0949:
     push di                                     ; 096C
     push cs                                     ; 096D
     call near STUDIO_08C0                       ; 096E
-    les di, [g_DE26]                            ; 0971
+    les di, [BiosTicks]                         ; 0971
     mov ax, word [es:di]                        ; 0975
     mov dx, word [es:byte di+0x2]               ; 0978
     les di, [byte bp+0x6]                       ; 097C
@@ -1393,7 +1393,7 @@ STUDIO_09A0:
     cwd                                         ; 09CE
     RR mov, cx, ax                              ; 09CF
     RR mov, bx, dx                              ; 09D1
-    les di, [g_DE26]                            ; 09D3
+    les di, [BiosTicks]                         ; 09D3
     mov ax, word [es:di]                        ; 09D7
     mov dx, word [es:byte di+0x2]               ; 09DA
     les di, [byte bp+0x6]                       ; 09DE
@@ -1486,7 +1486,7 @@ STUDIO_0AAA:
     push di                                     ; 0AB2
     push cs                                     ; 0AB3
     call near STUDIO_08C0                       ; 0AB4
-    les di, [g_DE26]                            ; 0AB7
+    les di, [BiosTicks]                         ; 0AB7
     mov ax, word [es:di]                        ; 0ABB
     mov dx, word [es:byte di+0x2]               ; 0ABE
     les di, [byte bp+0x6]                       ; 0AC2
@@ -1652,7 +1652,7 @@ STUDIO_0C17:
     cmp word [g_DE8E], strict byte 0x0          ; 0C1A
     jbe short STUDIO_0C3D                       ; 0C1F
     mov ax, word [g_DE90]                       ; 0C21
-    mov word [g_DE88], ax                       ; 0C24
+    mov word [LastKey], ax                      ; 0C24
     mov di, g_DE92                              ; 0C27
     push ds                                     ; 0C2A
     push di                                     ; 0C2B
@@ -1670,11 +1670,11 @@ STUDIO_0C3D:
     or al, al                                   ; 0C41
     je short STUDIO_0C3D                        ; 0C43
     mov ax, word [g_DE8C]                       ; 0C45
-    mov word [g_DE88], ax                       ; 0C48
+    mov word [LastKey], ax                      ; 0C48
     xor ax, ax                                  ; 0C4B
     mov word [g_DE8C], ax                       ; 0C4D
 STUDIO_0C50:
-    mov ax, word [g_DE88]                       ; 0C50
+    mov ax, word [LastKey]                      ; 0C50
     mov word [g_DE8A], ax                       ; 0C53
     leave                                       ; 0C56
     retf                                        ; 0C57
@@ -1722,7 +1722,7 @@ STUDIO_0CA0:
     xor ax, ax                                  ; 0CA8
     mov word [g_DE8C], ax                       ; 0CAA
     xor ax, ax                                  ; 0CAD
-    mov word [g_DE88], ax                       ; 0CAF
+    mov word [LastKey], ax                      ; 0CAF
     mov di, g_DEA4                              ; 0CB2
     push ds                                     ; 0CB5
     push di                                     ; 0CB6
@@ -3064,14 +3064,14 @@ STUDIO_1912:
     jmp short STUDIO_1945                       ; 191F
 STUDIO_1921:
     inc word [g_A4CC]                           ; 1921
-    les di, [g_DE26]                            ; 1925
+    les di, [BiosTicks]                         ; 1925
     cmp word [es:byte di+0x2], strict byte 0x0  ; 1929
     jg short STUDIO_1938                        ; 192E
     jl short STUDIO_1945                        ; 1930
     cmp word [es:di], strict byte 0x0           ; 1932
     jbe short STUDIO_1945                       ; 1936
 STUDIO_1938:
-    les di, [g_DE26]                            ; 1938
+    les di, [BiosTicks]                         ; 1938
     sub word [es:di], strict byte 0x1           ; 193C
     sbb word [es:byte di+0x2], strict byte 0x0  ; 1940
 STUDIO_1945:
@@ -3139,7 +3139,7 @@ STUDIO_19A6:
     imul ax, word [byte bp+0x6], strict byte 0x12; 19B1
     mul dx                                      ; 19B5
     xor dx, dx                                  ; 19B7
-    les di, [g_DE26]                            ; 19B9
+    les di, [BiosTicks]                         ; 19B9
     add ax, word [es:di]                        ; 19BD
     adc dx, word [es:byte di+0x2]               ; 19C0
     mov word [byte bp-0x4], ax                  ; 19C4
@@ -3149,7 +3149,7 @@ STUDIO_19CA:
     call near STUDIO_0C58                       ; 19CB
     or al, al                                   ; 19CE
     jne short STUDIO_19E9                       ; 19D0
-    les di, [g_DE26]                            ; 19D2
+    les di, [BiosTicks]                         ; 19D2
     mov ax, word [es:di]                        ; 19D6
     mov dx, word [es:byte di+0x2]               ; 19D9
     cmp dx, word [byte bp-0x2]                  ; 19DD
@@ -3765,8 +3765,8 @@ Studio_Init:
     mov word [g_E0E0+2], dx                     ; 1F07
     mov ax, 0x6C                                ; 1F0B
     mov dx, word [g_A522]                       ; 1F0E
-    mov word [g_DE26], ax                       ; 1F12
-    mov word [g_DE26+2], dx                     ; 1F15
+    mov word [BiosTicks], ax                    ; 1F12
+    mov word [BiosTicks+2], dx                  ; 1F15
     mov word [g_E0DC], strict word 0x50         ; 1F19
     mov ax, 0xA51C                              ; 1F1F
     mov dx, ds                                  ; 1F22

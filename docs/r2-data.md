@@ -8,12 +8,12 @@ the generator.
 | Initialised data | Bytes |
 | --- | --- |
 | 130 stored screens, as readable rows | 29,386 |
-| Typed, shape from strings or from the code's strides | 10,461 |
-| Typed, but the array's extent is inferred: it runs to the next item | 2,078 |
-| Alignment | 106 |
-| Not understood (`raw`) | 257 |
+| Typed, shape from strings or from the code's strides | 10,477 |
+| Typed, but the array's extent is inferred: it runs to the next item | 2,069 |
+| Alignment | 107 |
+| Not understood (`raw`) | 249 |
 
-Of the 22,096 uninitialised bytes 6,111 are `raw`. **A type is not a meaning**: of 844 items 73 have names, the others are
+Of the 22,096 uninitialised bytes 6,111 are `raw`. **A type is not a meaning**: of 841 items 97 have names, the others are
 called after their offset.
 
 ## How types were established
@@ -45,7 +45,7 @@ Field names need evidence from 95. `make check-records` reads the sizes from the
 | `TManager.Money[21]` | 462,400 before and 463,781 after the week, as on the screen |
 | `TGameState.Week`, `WatchMatch` | 0 to 1 after the week; 1 to 0 after switching Watch match off |
 
-31 of 56 fields are `UnknownNN` or only grouped. The rows of the league table are among them: the saves at hand have no league match
+35 of 71 fields are `UnknownNN` or only grouped. The rows of the league table are among them: the saves at hand have no league match
 played. The archaeology has readings of 96 for most of them, to be tested here one by one.
 
 ## In the disassembly

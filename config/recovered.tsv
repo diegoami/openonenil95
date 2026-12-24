@@ -1,8 +1,8 @@
 # Hand-written source that replaces a generated range. method: asm (byte-matching) or pascal (mixed build).
+# A Pascal row that covers its whole segment replaces the unit; symbols * then means all its routines.
 # start	end	file	method	symbols
 24AC:0CDC	0D5F	src/asm/studio_random.asm	asm	Studio_NextRandom Studio_Random Studio_OneIn Studio_CoinFlip
 24AC:0CDC	0D5F	src/pas/studran.pas	pascal	Studio_NextRandom Studio_Random Studio_OneIn Studio_CoinFlip
 1994:081B	087B	src/asm/match_bounds.asm	asm	Pitch_Within39x9 Pitch_Within37x8
-1994:081B	087B	src/pas/matchhlp.pas	pascal	Pitch_Within39x9 Pitch_Within37x8
 1994:0DAE	0DD5	src/asm/match_clamp.asm	asm	Clamp1To32
-1994:0DAE	0DD5	src/pas/matchhlp.pas	pascal	Clamp1To32
+1994:0000	1BD0	src/pas/matchaux.pas	pascal	*

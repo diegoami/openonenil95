@@ -460,57 +460,57 @@
 0AB5:E8ED	451	MATCH	game	near	generated			identical
 0AB5:EAB0	729	MATCH	game	far	generated			identical
 0AB5:ED89	88	MATCH	game	far	generated			identical
-1994:0000	88	MATCHAUX	game	handler	generated			identical
-1994:0058	45	MATCHAUX	game	near	generated			identical
-1994:0085	17	MATCHAUX	game	near	generated			identical
-1994:0096	21	MATCHAUX	game	near	generated			identical
-1994:00AB	15	MATCHAUX	game	far+near	generated			identical
-1994:00BA	19	MATCHAUX	game	far	generated			identical
-1994:00CD	9	MATCHAUX	game	far	generated			identical
-1994:00D6	42	MATCHAUX	game	far+near	generated			identical
-1994:0100	52	MATCHAUX	game	near	generated			identical
-1994:0134	38	MATCHAUX	game	far	generated			identical
-1994:015A	134	MATCHAUX	game	near	generated			identical
-1994:01E0	75	MATCHAUX	game	far	generated			identical
-1994:022B	72	MATCHAUX	game	far+near	generated			identical
-1994:0273	108	MATCHAUX	game	far+near	generated			identical
-1994:02DF	89	MATCHAUX	game	far+near	generated			identical
-1994:0338	98	MATCHAUX	game	near	generated			identical
-1994:039A	65	MATCHAUX	game	near	generated			identical
-1994:03DB	122	MATCHAUX	game	near	generated			identical
-1994:045C	959	MATCHAUX	game	far	generated			identical
+1994:0000	88	MATCHAUX	game	handler	pascal	TimerTick	95-direct	identical
+1994:0058	45	MATCHAUX	game	near	pascal	HookTimer	95-direct	identical
+1994:0085	17	MATCHAUX	game	near	pascal	SaveTimerVector	95-direct	identical
+1994:0096	21	MATCHAUX	game	near	pascal	SetTimerRate	95-direct	identical
+1994:00AB	15	MATCHAUX	game	far+near	pascal	StopTimer	95-direct	identical
+1994:00BA	19	MATCHAUX	game	far	pascal	StartTimer	95-direct	identical
+1994:00CD	9	MATCHAUX	game	far	pascal	StopMatchTimer	95-direct	identical
+1994:00D6	42	MATCHAUX	game	far+near	pascal	WaitTicks	95-direct	identical
+1994:0100	52	MATCHAUX	game	near	pascal	PlayTone	95-direct	identical
+1994:0134	38	MATCHAUX	game	far	pascal	Beep	95-direct	identical
+1994:015A	134	MATCHAUX	game	near	pascal	PlayNote	95-direct	identical
+1994:01E0	75	MATCHAUX	game	far	pascal	PlayWhistle	95-direct	identical
+1994:022B	72	MATCHAUX	game	far+near	pascal	FirstLegWeek	95-direct	identical
+1994:0273	108	MATCHAUX	game	far+near	pascal	IsSecondLeg	95-direct	identical
+1994:02DF	89	MATCHAUX	game	far+near	pascal	ShowScore	95-direct	identical
+1994:0338	98	MATCHAUX	game	near	pascal	ShowHalfTime	95-direct	identical
+1994:039A	65	MATCHAUX	game	near	pascal	ShowFirstLeg	95-direct	identical
+1994:03DB	122	MATCHAUX	game	near	pascal	ShowShare	95-direct	identical
+1994:045C	959	MATCHAUX	game	far	pascal	ShowMatchStatistics	95-direct	identical
 1994:081B	48	MATCHAUX	game	far	asm+pascal	Pitch_Within39x9	95-direct	identical
 1994:084B	48	MATCHAUX	game	far	asm+pascal	Pitch_Within37x8	95-revalid	identical
-1994:087B	196	MATCHAUX	game	far+near	generated			identical
-1994:093F	72	MATCHAUX	game	far	generated			identical
-1994:0987	28	MATCHAUX	game	far	generated			identical
-1994:09A3	70	MATCHAUX	game	far	generated			identical
-1994:09E9	45	MATCHAUX	game	far	generated			identical
-1994:0A16	297	MATCHAUX	game	far	generated			identical
-1994:0B3F	55	MATCHAUX	game	far+near	generated			identical
-1994:0B76	36	MATCHAUX	game	far	generated			identical
-1994:0B9E	133	MATCHAUX	game	far	generated			identical
-1994:0C23	87	MATCHAUX	game	far+near	generated			identical
-1994:0C7A	255	MATCHAUX	game	far	generated			identical
-1994:0D79	53	MATCHAUX	game	far	generated			identical
+1994:087B	196	MATCHAUX	game	far+near	pascal	MoveMarker	95-direct	identical
+1994:093F	72	MATCHAUX	game	far	pascal	HideMarker	95-direct	identical
+1994:0987	28	MATCHAUX	game	far	pascal	ResetMarker	95-direct	identical
+1994:09A3	70	MATCHAUX	game	far	pascal	PlaceMarker	95-direct	identical
+1994:09E9	45	MATCHAUX	game	far	pascal	ResetBall	95-direct	identical
+1994:0A16	297	MATCHAUX	game	far	pascal	MoveBall	95-direct	identical
+1994:0B3F	55	MATCHAUX	game	far+near	pascal	WeightedDistance	95-direct	identical
+1994:0B76	36	MATCHAUX	game	far	pascal	LastUsableSlot	95-direct	identical
+1994:0B9E	133	MATCHAUX	game	far	pascal	ShowPercentage	95-direct	identical
+1994:0C23	87	MATCHAUX	game	far+near	pascal	SetTeamInstructions	95-direct	identical
+1994:0C7A	255	MATCHAUX	game	far	pascal	PrepareComputerTeams	95-direct	identical
+1994:0D79	53	MATCHAUX	game	far	pascal	PriceStep	95-direct	identical
 1994:0DAE	39	MATCHAUX	game	far+near	asm+pascal	Clamp1To32	95-revalid	identical
-1994:0DD5	80	MATCHAUX	game	near	generated			identical
-1994:0E25	225	MATCHAUX	game	near	generated			identical
-1994:0F06	120	MATCHAUX	game	near	generated			identical
-1994:0F7E	332	MATCHAUX	game	near	generated			identical
-1994:10CA	92	MATCHAUX	game	near	generated			identical
-1994:1126	198	MATCHAUX	game	far	generated			identical
-1994:11EC	210	MATCHAUX	game	near	generated			identical
-1994:12BE	214	MATCHAUX	game	far+near	generated			identical
-1994:1394	101	MATCHAUX	game	far	generated			identical
-1994:13F9	172	MATCHAUX	game	near	generated			identical
-1994:14A5	169	MATCHAUX	game	near	generated			identical
-1994:154E	172	MATCHAUX	game	near	generated			identical
-1994:15FA	183	MATCHAUX	game	far	generated			identical
-1994:16B1	443	MATCHAUX	game	far	generated			identical
-1994:186C	43	MATCHAUX	game	far+near	generated			identical
-1994:1897	770	MATCHAUX	game	far	generated			identical
-1994:1B99	54	MATCHAUX	game	far+near	generated			identical
+1994:0DD5	80	MATCHAUX	game	near	pascal	FormPull	95-direct	identical
+1994:0E25	225	MATCHAUX	game	near	pascal	AdjustForm	95-direct	identical
+1994:0F06	120	MATCHAUX	game	near	pascal	AdjustTeams	95-direct	identical
+1994:0F7E	332	MATCHAUX	game	near	pascal	RateForm	95-direct	identical
+1994:10CA	92	MATCHAUX	game	near	pascal	RateTeams	95-direct	identical
+1994:1126	198	MATCHAUX	game	far	pascal	AfterMatchForm	95-direct	identical
+1994:11EC	210	MATCHAUX	game	near	pascal	LimitFitness	95-direct	identical
+1994:12BE	214	MATCHAUX	game	far+near	pascal	StepPlayerFlags	95-direct	identical
+1994:1394	101	MATCHAUX	game	far	pascal	Injure	95-direct	identical
+1994:13F9	172	MATCHAUX	game	near	pascal	Recover	95-direct	identical
+1994:14A5	169	MATCHAUX	game	near	pascal	StepFitness	95-direct	identical
+1994:154E	172	MATCHAUX	game	near	pascal	StepSkill	95-direct	identical
+1994:15FA	183	MATCHAUX	game	far	pascal	RecoverIdleClubs	95-direct	identical
+1994:16B1	443	MATCHAUX	game	far	pascal	StepSecondSquad	95-direct	identical
+1994:186C	43	MATCHAUX	game	far+near	pascal	CountGame	95-direct	identical
+1994:1897	770	MATCHAUX	game	far	pascal	StepSquad	95-direct	identical
+1994:1B99	54	MATCHAUX	game	far+near	pascal	EitherManaged	95-direct	identical
 1B51:0000	40	COMPET	game	far	generated			identical
 1B51:0055	106	COMPET	game	near	generated			identical
 1B51:00C1	107	COMPET	game	far+near	generated			identical

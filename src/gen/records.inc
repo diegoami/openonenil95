@@ -12,8 +12,8 @@ TPlayer_size equ 8
 
 TPlayerRecord.CareerGames equ 0
 TPlayerRecord.CareerGoals equ 2
-TPlayerRecord.Unknown04 equ 4
-TPlayerRecord.Unknown05 equ 5
+TPlayerRecord.SeasonGames equ 4
+TPlayerRecord.SeasonGoals equ 5
 TPlayerRecord.Unknown06 equ 6
 TPlayerRecord.Unknown07 equ 7
 TPlayerRecord.Unknown08 equ 8
@@ -71,3 +71,26 @@ TStaff.Unknown01 equ 1
 TStaff.Unknown02 equ 2
 TStaff.Kind equ 3
 TStaff_size equ 4
+
+TScorer.Player equ 0
+TScorer.Minute equ 2
+TScorer_size equ 3
+
+TPlace.Across equ 0
+TPlace.Along equ 1
+TPlace_size equ 2
+
+TMarker.Place equ 0
+TMarker.Shown equ 2
+TMarker.Cell equ 4
+TMarker.Unknown06 equ 6
+TMarker.Unknown07 equ 7
+TMarker.Unknown09 equ 9
+TMarker.Unknown0B equ 11
+TMarker.Unknown0D equ 13
+TMarker.Unknown0E equ 14
+TMarker_size equ 15
+
+TCell.Shape equ 0
+TCell.Colour equ 1
+TCell_size equ 2

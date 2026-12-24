@@ -27,8 +27,8 @@ extern MATCH_95B3
 extern MATCH_AD43
 extern MATCH_C0A3
 extern MATCH_EAB0
-extern MATCHAUX_15FA
-extern MATCHAUX_16B1
+extern RecoverIdleClubs
+extern StepSecondSquad
 extern COMPET_0000
 extern COMPET_0DDA
 extern COMPET_0E02
@@ -106,7 +106,6 @@ extern SYSTEM_0E1F
 extern System_Randomize
 extern SYSTEM_1986
 extern StaffScopeNames
-extern g_0100
 extern g_0120
 extern g_0122
 extern g_0124
@@ -117,7 +116,8 @@ extern g_0198
 extern g_01BE
 extern g_01E3
 extern g_01E4
-extern g_01EC
+extern g_01E8
+extern g_01EA
 extern g_0210
 extern g_0212
 extern g_0214
@@ -167,7 +167,7 @@ extern Screen_7204
 extern Screen_76E6
 extern Screen_7766
 extern g_8606
-extern g_8708
+extern PositionColours
 extern g_8716
 extern PositionNames
 extern WeekLabels
@@ -178,7 +178,7 @@ extern g_A23C
 extern g_A262
 extern g_A26A
 extern g_A338
-extern g_D142
+extern ManOfTheMatch
 extern g_D1DC
 extern g_D4FC
 extern TopScorers
@@ -193,7 +193,7 @@ extern LeagueTable
 extern Fixtures
 extern GameState
 extern ClubOrder
-extern g_D886
+extern ClubFormations
 extern g_D936
 extern g_DCA6
 extern g_DCAE
@@ -207,10 +207,10 @@ extern StaffInitials
 extern LeagueNation
 extern ManagerBlocks
 extern DivisionNames
-extern g_DD58
-extern g_DD5C
-extern g_DD64
-extern g_DE88
+extern VisiblePage
+extern WorkPage
+extern TextColour
+extern LastKey
 segment SEASON align=16 class=GAME use16
 global SEASON_BASE
 SEASON_BASE:
@@ -292,7 +292,7 @@ SEASON_0092:
     inc ax                                      ; 0094
     RR mov, di, ax                              ; 0095
     shl di, 0x1                                 ; 0097
-    mov dx, word [word di+g_D142]               ; 0099
+    mov dx, word [word di+ManOfTheMatch]        ; 0099
     mov ax, word [byte bp-0x2]                  ; 009D
     shl ax, 0x1                                 ; 00A0
     les di, [byte bp+0x6]                       ; 00A2
@@ -435,11 +435,11 @@ SEASON_0202:
     mov byte [es:byte di+TGameState.ActiveManager], al; 0213
     mov di, word [byte bp-0x2]                  ; 0217
     shl di, 0x1                                 ; 021A
-    cmp word [word di+g_D142], strict byte 0x0  ; 021C
+    cmp word [word di+ManOfTheMatch], strict byte 0x0; 021C
     je short SEASON_0231                        ; 0221
     mov di, word [byte bp-0x2]                  ; 0223
     shl di, 0x1                                 ; 0226
-    push word [word di+g_D142]                  ; 0228
+    push word [word di+ManOfTheMatch]           ; 0228
     call far COMPET_449D                        ; 022C
 SEASON_0231:
     mov di, word [byte bp-0x2]                  ; 0231
@@ -845,7 +845,7 @@ SEASON_0626:
     mov di, Screen_317C                         ; 062F
     push ds                                     ; 0632
     push di                                     ; 0633
-    mov di, g_DD5C                              ; 0634
+    mov di, WorkPage                            ; 0634
     push ds                                     ; 0637
     push di                                     ; 0638
     call far HELPERS_052F                       ; 0639
@@ -856,7 +856,7 @@ SEASON_0626:
     push di                                     ; 0649
     push strict byte 0x2                        ; 064A
     push strict byte 0x3C                       ; 064C
-    mov di, g_DD5C                              ; 064E
+    mov di, WorkPage                            ; 064E
     push ds                                     ; 0651
     push di                                     ; 0652
     call far HELPERS_041B                       ; 0653
@@ -1067,7 +1067,7 @@ SEASON_0868:
     mov di, Screen_171E                         ; 086E
     push ds                                     ; 0871
     push di                                     ; 0872
-    mov di, g_DD5C                              ; 0873
+    mov di, WorkPage                            ; 0873
     push ds                                     ; 0876
     push di                                     ; 0877
     call far HELPERS_052F                       ; 0878
@@ -1367,7 +1367,7 @@ SEASON_0BB0:
     mov di, Screen_145E                         ; 0BD8
     push ds                                     ; 0BDB
     push di                                     ; 0BDC
-    mov di, g_DD5C                              ; 0BDD
+    mov di, WorkPage                            ; 0BDD
     push ds                                     ; 0BE0
     push di                                     ; 0BE1
     call far HELPERS_052F                       ; 0BE2
@@ -1380,37 +1380,37 @@ SEASON_0BF4:
     mov di, Screen_1862                         ; 0BF4
     push ds                                     ; 0BF7
     push di                                     ; 0BF8
-    mov di, g_DD5C                              ; 0BF9
+    mov di, WorkPage                            ; 0BF9
     push ds                                     ; 0BFC
     push di                                     ; 0BFD
     call far HELPERS_052F                       ; 0BFE
     mov di, Screen_1746                         ; 0C03
     push ds                                     ; 0C06
     push di                                     ; 0C07
-    mov di, g_DD5C                              ; 0C08
+    mov di, WorkPage                            ; 0C08
     push ds                                     ; 0C0B
     push di                                     ; 0C0C
     call far HELPERS_052F                       ; 0C0D
-    mov word [g_DD64], strict word 0x70         ; 0C12
+    mov word [TextColour], strict word 0x70     ; 0C12
     push word [byte bp-0x6]                     ; 0C18
     push word [byte bp-0x8]                     ; 0C1B
     push strict byte 0xC                        ; 0C1E
     push strict byte 0x4C                       ; 0C20
     call far COMPET_0F7E                        ; 0C22
-    les di, [g_DD5C]                            ; 0C27
+    les di, [WorkPage]                          ; 0C27
     push es                                     ; 0C2B
     push di                                     ; 0C2C
-    les di, [g_DD58]                            ; 0C2D
+    les di, [VisiblePage]                       ; 0C2D
     push es                                     ; 0C31
     push di                                     ; 0C32
     push strict word 0xFA0                      ; 0C33
     call far SYSTEM_0A12                        ; 0C36
     call far HELPERS_099B                       ; 0C3B
-    cmp byte [g_DE88], 0x1                      ; 0C40
+    cmp byte [LastKey], 0x1                     ; 0C40
     jne short SEASON_0C4A                       ; 0C45
     jmp near SEASON_0CFE                        ; 0C47
 SEASON_0C4A:
-    mov al, byte [g_DE88]                       ; 0C4A
+    mov al, byte [LastKey]                      ; 0C4A
     cmp al, 0x5                                 ; 0C4D
     jb short SEASON_0CB0                        ; 0C4F
     cmp al, 0xC                                 ; 0C51
@@ -1418,16 +1418,16 @@ SEASON_0C4A:
     mov di, Screen_145E                         ; 0C55
     push ds                                     ; 0C58
     push di                                     ; 0C59
-    mov di, g_DD5C                              ; 0C5A
+    mov di, WorkPage                            ; 0C5A
     push ds                                     ; 0C5D
     push di                                     ; 0C5E
     call far HELPERS_052F                       ; 0C5F
-    mov al, byte [g_DE88]                       ; 0C64
+    mov al, byte [LastKey]                      ; 0C64
     xor ah, ah                                  ; 0C67
     RR mov, di, ax                              ; 0C69
     shl di, 0x2                                 ; 0C6B
-    mov ax, word [word di+g_0100-20]            ; 0C6E
-    mov dx, word [word di+g_0100-18]            ; 0C72
+    mov ax, word [word di+StaffScopeNames+8]    ; 0C6E
+    mov dx, word [word di+StaffScopeNames+10]   ; 0C72
     add word [byte bp-0x8], ax                  ; 0C76
     adc word [byte bp-0x6], dx                  ; 0C79
     cmp word [byte bp-0x6], strict word 0x5F5   ; 0C7C
@@ -1452,7 +1452,7 @@ SEASON_0CA6:
 SEASON_0CAE:
     jmp short SEASON_0CCC                       ; 0CAE
 SEASON_0CB0:
-    cmp byte [g_DE88], 0xD                      ; 0CB0
+    cmp byte [LastKey], 0xD                     ; 0CB0
     jne short SEASON_0CCC                       ; 0CB5
     cmp byte [g_9A2A], 0x0                      ; 0CB7
     mov al, 0x0                                 ; 0CBC
@@ -1463,7 +1463,7 @@ SEASON_0CC1:
     push word [byte bp+0x4]                     ; 0CC4
     call far MATCH_95B3                         ; 0CC7
 SEASON_0CCC:
-    cmp byte [g_DE88], 0x2                      ; 0CCC
+    cmp byte [LastKey], 0x2                     ; 0CCC
     je short SEASON_0CD6                        ; 0CD1
     jmp near SEASON_0BEB                        ; 0CD3
 SEASON_0CD6:
@@ -1568,7 +1568,7 @@ SEASON_0E09:
     mov di, Screen_24C4                         ; 0E09
     push ds                                     ; 0E0C
     push di                                     ; 0E0D
-    mov di, g_DD5C                              ; 0E0E
+    mov di, WorkPage                            ; 0E0E
     push ds                                     ; 0E11
     push di                                     ; 0E12
     call far HELPERS_052F                       ; 0E13
@@ -1577,35 +1577,35 @@ SEASON_0E09:
     mov di, Screen_2B5A                         ; 0E1E
     push ds                                     ; 0E21
     push di                                     ; 0E22
-    mov di, g_DD5C                              ; 0E23
+    mov di, WorkPage                            ; 0E23
     push ds                                     ; 0E26
     push di                                     ; 0E27
     call far HELPERS_052F                       ; 0E28
     mov di, Screen_2B64                         ; 0E2D
     push ds                                     ; 0E30
     push di                                     ; 0E31
-    mov di, g_DD5C                              ; 0E32
+    mov di, WorkPage                            ; 0E32
     push ds                                     ; 0E35
     push di                                     ; 0E36
     call far HELPERS_052F                       ; 0E37
 SEASON_0E3C:
-    les di, [g_DD5C]                            ; 0E3C
+    les di, [WorkPage]                          ; 0E3C
     push es                                     ; 0E40
     push di                                     ; 0E41
-    les di, [g_DD58]                            ; 0E42
+    les di, [VisiblePage]                       ; 0E42
     push es                                     ; 0E46
     push di                                     ; 0E47
     push strict word 0xFA0                      ; 0E48
     call far SYSTEM_0A12                        ; 0E4B
     call far HELPERS_099B                       ; 0E50
-    cmp byte [g_DE88], 0x1                      ; 0E55
+    cmp byte [LastKey], 0x1                     ; 0E55
     mov al, 0x0                                 ; 0E5A
     jne short SEASON_0E5F                       ; 0E5C
     inc ax                                      ; 0E5E
 SEASON_0E5F:
     les di, [byte bp+0x4]                       ; 0E5F
     mov byte [es:di], al                        ; 0E62
-    cmp byte [g_DE88], 0xD                      ; 0E65
+    cmp byte [LastKey], 0xD                     ; 0E65
     jne short SEASON_0E79                       ; 0E6A
     cmp byte [g_9A2A], 0x0                      ; 0E6C
     mov al, 0x0                                 ; 0E71
@@ -1684,7 +1684,7 @@ SEASON_0EF7:
     push ss                                     ; 0F15
     push di                                     ; 0F16
     call near SEASON_0DB2                       ; 0F17
-    mov al, byte [g_DE88]                       ; 0F1A
+    mov al, byte [LastKey]                      ; 0F1A
     cmp al, 0x2                                 ; 0F1D
     jne short SEASON_0F62                       ; 0F1F
     cmp word [g_D686], strict byte 0x0          ; 0F21
@@ -1777,13 +1777,13 @@ SEASON_0FEB:
     mov al, byte [byte bp-0x2]                  ; 0FF0
     push ax                                     ; 0FF3
     call far MATCH_AD43                         ; 0FF4
-    cmp byte [g_DE88], 0x1                      ; 0FF9
+    cmp byte [LastKey], 0x1                     ; 0FF9
     mov al, 0x0                                 ; 0FFE
     jne short SEASON_1003                       ; 1000
     inc ax                                      ; 1002
 SEASON_1003:
     mov byte [byte bp-0x1], al                  ; 1003
-    cmp byte [g_DE88], 0x2                      ; 1006
+    cmp byte [LastKey], 0x2                     ; 1006
     jne short SEASON_1039                       ; 100B
     cmp byte [byte bp-0x2], 0x2                 ; 100D
     jne short SEASON_1039                       ; 1011
@@ -2052,10 +2052,10 @@ SEASON_12B7:
     call far COMPET_47BD                        ; 12CD
     mov di, word [byte bp-0x4]                  ; 12D2
     shl di, 0x2                                 ; 12D5
-    cmp dx, word [word di+g_01EC-2]             ; 12D8
+    cmp dx, word [word di+g_01EA]               ; 12D8
     jg short SEASON_12E6                        ; 12DC
     jl short SEASON_1317                        ; 12DE
-    cmp ax, word [word di+g_01EC-4]             ; 12E0
+    cmp ax, word [word di+g_01E8]               ; 12E0
     jb short SEASON_1317                        ; 12E4
 SEASON_12E6:
     mov di, word [byte bp+0x4]                  ; 12E6
@@ -2067,8 +2067,8 @@ SEASON_12E6:
     inc ax                                      ; 12F9
     RR mov, di, ax                              ; 12FA
     shl di, 0x2                                 ; 12FC
-    mov ax, word [word di+g_01EC-4]             ; 12FF
-    mov dx, word [word di+g_01EC-2]             ; 1303
+    mov ax, word [word di+g_01E8]               ; 12FF
+    mov dx, word [word di+g_01EA]               ; 1303
     RR cmp, dx, bx                              ; 1307
     jg short SEASON_1311                        ; 1309
     jl short SEASON_1317                        ; 130B
@@ -2350,7 +2350,7 @@ SEASON_15EB:
     mov di, Screen_6322                         ; 15FF
     push ds                                     ; 1602
     push di                                     ; 1603
-    mov di, g_DD5C                              ; 1604
+    mov di, WorkPage                            ; 1604
     push ds                                     ; 1607
     push di                                     ; 1608
     call far HELPERS_052F                       ; 1609
@@ -2358,7 +2358,7 @@ SEASON_160E:
     mov di, Screen_3EBC                         ; 160E
     push ds                                     ; 1611
     push di                                     ; 1612
-    mov di, g_DD5C                              ; 1613
+    mov di, WorkPage                            ; 1613
     push ds                                     ; 1616
     push di                                     ; 1617
     call far HELPERS_052F                       ; 1618
@@ -2369,7 +2369,7 @@ SEASON_1624:
     inc word [byte bp-0x2]                      ; 1624
 SEASON_1627:
     mov di, word [byte bp-0x2]                  ; 1627
-    mov al, byte [word di+g_8708]               ; 162A
+    mov al, byte [word di+PositionColours]      ; 162A
     push ax                                     ; 162E
     imul di, word [byte bp-0x2], strict byte 0x13; 162F
     add di, strict word PositionNames           ; 1633
@@ -2387,7 +2387,7 @@ SEASON_1627:
     xor ah, ah                                  ; 1652
     inc ax                                      ; 1654
     push ax                                     ; 1655
-    mov di, g_DD5C                              ; 1656
+    mov di, WorkPage                            ; 1656
     push ds                                     ; 1659
     push di                                     ; 165A
     call far HELPERS_041B                       ; 165B
@@ -2424,7 +2424,7 @@ SEASON_1670:
     mov al, byte [word di+g_0126-1]             ; 16AB
     push ax                                     ; 16AF
     push strict byte 0x4E                       ; 16B0
-    mov di, g_DD5C                              ; 16B2
+    mov di, WorkPage                            ; 16B2
     push ds                                     ; 16B5
     push di                                     ; 16B6
     call far HELPERS_041B                       ; 16B7
@@ -2462,7 +2462,7 @@ SEASON_16CC:
     mov al, byte [word di+g_0126-1]             ; 1707
     push ax                                     ; 170B
     push strict byte 0x31                       ; 170C
-    mov di, g_DD5C                              ; 170E
+    mov di, WorkPage                            ; 170E
     push ds                                     ; 1711
     push di                                     ; 1712
     call far HELPERS_041B                       ; 1713
@@ -2497,7 +2497,7 @@ SEASON_1728:
     mov al, byte [word di+g_0126-1]             ; 175E
     push ax                                     ; 1762
     push strict byte 0x1A                       ; 1763
-    mov di, g_DD5C                              ; 1765
+    mov di, WorkPage                            ; 1765
     push ds                                     ; 1768
     push di                                     ; 1769
     call far HELPERS_041B                       ; 176A
@@ -2534,7 +2534,7 @@ SEASON_177F:
     mov al, byte [word di+g_0126-1]             ; 17BA
     push ax                                     ; 17BE
     push strict byte 0x3D                       ; 17BF
-    mov di, g_DD5C                              ; 17C1
+    mov di, WorkPage                            ; 17C1
     push ds                                     ; 17C4
     push di                                     ; 17C5
     call far HELPERS_041B                       ; 17C6
@@ -2559,16 +2559,16 @@ SEASON_177F:
     xor ah, ah                                  ; 17F8
     push ax                                     ; 17FA
     call far HELPERS_0203                       ; 17FB
-    les di, [g_DD5C]                            ; 1800
+    les di, [WorkPage]                          ; 1800
     push es                                     ; 1804
     push di                                     ; 1805
-    les di, [g_DD58]                            ; 1806
+    les di, [VisiblePage]                       ; 1806
     push es                                     ; 180A
     push di                                     ; 180B
     push strict word 0xFA0                      ; 180C
     call far SYSTEM_0A12                        ; 180F
     call far HELPERS_099B                       ; 1814
-    cmp byte [g_DE88], 0x7                      ; 1819
+    cmp byte [LastKey], 0x7                     ; 1819
     jne short SEASON_1830                       ; 181E
     mov al, byte [g_01E3]                       ; 1820
     xor ah, ah                                  ; 1823
@@ -2577,7 +2577,7 @@ SEASON_177F:
     mov byte [g_01E3], al                       ; 182B
     jmp short SEASON_185F                       ; 182E
 SEASON_1830:
-    cmp byte [g_DE88], 0x8                      ; 1830
+    cmp byte [LastKey], 0x8                     ; 1830
     jne short SEASON_1847                       ; 1835
     mov al, byte [g_01E3]                       ; 1837
     xor ah, ah                                  ; 183A
@@ -2586,7 +2586,7 @@ SEASON_1830:
     mov byte [g_01E3], al                       ; 1842
     jmp short SEASON_185F                       ; 1845
 SEASON_1847:
-    cmp byte [g_DE88], 0x1                      ; 1847
+    cmp byte [LastKey], 0x1                     ; 1847
     jne short SEASON_1853                       ; 184C
     jmp near SEASON_198C                        ; 184E
 
@@ -2599,7 +2599,7 @@ SEASON_1853:
     push strict byte 0x25                       ; 1858
     call far HELPERS_0EC4                       ; 185A
 SEASON_185F:
-    cmp byte [g_DE88], 0x2                      ; 185F
+    cmp byte [LastKey], 0x2                     ; 185F
     jne short SEASON_18DD                       ; 1864
     mov al, byte [g_01E3]                       ; 1866
     xor ah, ah                                  ; 1869
@@ -2686,7 +2686,7 @@ SEASON_190A:
     push ss                                     ; 1918
     push di                                     ; 1919
     call near SEASON_0DB2                       ; 191A
-    cmp byte [g_DE88], 0x2                      ; 191D
+    cmp byte [LastKey], 0x2                     ; 191D
     je short SEASON_193B                        ; 1922
     mov di, g_01E3                              ; 1924
     push ds                                     ; 1927
@@ -2956,7 +2956,7 @@ SEASON_1B68:
     add ax, strict word 0x5                     ; 1BA3
     push ax                                     ; 1BA6
     push strict byte 0x50                       ; 1BA7
-    mov di, g_DD5C                              ; 1BA9
+    mov di, WorkPage                            ; 1BA9
     push ds                                     ; 1BAC
     push di                                     ; 1BAD
     call far HELPERS_0283                       ; 1BAE
@@ -3019,7 +3019,7 @@ SEASON_1BD0:
     add ax, strict word 0x10                    ; 1C3E
     push ax                                     ; 1C41
     push strict byte 0x50                       ; 1C42
-    mov di, g_DD5C                              ; 1C44
+    mov di, WorkPage                            ; 1C44
     push ds                                     ; 1C47
     push di                                     ; 1C48
     call far HELPERS_0283                       ; 1C49
@@ -3054,7 +3054,7 @@ SEASON_1C69:
     mov al, byte [es:byte di+TPlayer.Position]  ; 1C8C
     xor ah, ah                                  ; 1C90
     RR mov, di, ax                              ; 1C92
-    mov al, byte [word di+g_8708]               ; 1C94
+    mov al, byte [word di+PositionColours]      ; 1C94
     push ax                                     ; 1C98
     lea di, [word bp+0xFEFC]                    ; 1C99
     push ss                                     ; 1C9D
@@ -3073,7 +3073,7 @@ SEASON_1C69:
     add ax, strict word 0x3                     ; 1CC0
     push ax                                     ; 1CC3
     push strict byte 0x4                        ; 1CC4
-    mov di, g_DD5C                              ; 1CC6
+    mov di, WorkPage                            ; 1CC6
     push ds                                     ; 1CC9
     push di                                     ; 1CCA
     call far HELPERS_041B                       ; 1CCB
@@ -3086,7 +3086,7 @@ SEASON_1C69:
     add ax, strict word 0x3                     ; 1CE1
     push ax                                     ; 1CE4
     push strict byte 0x6                        ; 1CE5
-    mov di, g_DD5C                              ; 1CE7
+    mov di, WorkPage                            ; 1CE7
     push ds                                     ; 1CEA
     push di                                     ; 1CEB
     call far HELPERS_039D                       ; 1CEC
@@ -3096,7 +3096,7 @@ SEASON_1C69:
     imul ax, word [byte bp-0x4], strict byte 0xF; 1CF7
     les di, [PlayerRecords]                     ; 1CFB
     RR add, di, ax                              ; 1CFF
-    mov al, byte [es:byte di+TPlayerRecord.Unknown05]; 1D01
+    mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 1D01
     xor ah, ah                                  ; 1D05
     xor dx, dx                                  ; 1D07
     push dx                                     ; 1D09
@@ -3106,7 +3106,7 @@ SEASON_1C69:
     add ax, strict word 0x3                     ; 1D13
     push ax                                     ; 1D16
     push strict byte 0x24                       ; 1D17
-    mov di, g_DD5C                              ; 1D19
+    mov di, WorkPage                            ; 1D19
     push ds                                     ; 1D1C
     push di                                     ; 1D1D
     call far HELPERS_0283                       ; 1D1E
@@ -3187,14 +3187,14 @@ SEASON_1E00:
     mov di, Screen_3376                         ; 1E00
     push ds                                     ; 1E03
     push di                                     ; 1E04
-    mov di, g_DD5C                              ; 1E05
+    mov di, WorkPage                            ; 1E05
     push ds                                     ; 1E08
     push di                                     ; 1E09
     call far HELPERS_052F                       ; 1E0A
     mov di, Screen_6322                         ; 1E0F
     push ds                                     ; 1E12
     push di                                     ; 1E13
-    mov di, g_DD5C                              ; 1E14
+    mov di, WorkPage                            ; 1E14
     push ds                                     ; 1E17
     push di                                     ; 1E18
     call far HELPERS_052F                       ; 1E19
@@ -3216,7 +3216,7 @@ SEASON_1E00:
     push di                                     ; 1E3D
     push strict byte 0x1                        ; 1E3E
     push strict byte 0x29                       ; 1E40
-    mov di, g_DD5C                              ; 1E42
+    mov di, WorkPage                            ; 1E42
     push ds                                     ; 1E45
     push di                                     ; 1E46
     call far HELPERS_041B                       ; 1E47
@@ -3228,33 +3228,33 @@ SEASON_1E00:
     call near SEASON_1C5B                       ; 1E54
     push bp                                     ; 1E57
     call near SEASON_19B7                       ; 1E58
-    les di, [g_DD5C]                            ; 1E5B
+    les di, [WorkPage]                          ; 1E5B
     push es                                     ; 1E5F
     push di                                     ; 1E60
-    les di, [g_DD58]                            ; 1E61
+    les di, [VisiblePage]                       ; 1E61
     push es                                     ; 1E65
     push di                                     ; 1E66
     push strict word 0xFA0                      ; 1E67
     call far SYSTEM_0A12                        ; 1E6A
     call far HELPERS_099B                       ; 1E6F
-    cmp byte [g_DE88], 0x2                      ; 1E74
+    cmp byte [LastKey], 0x2                     ; 1E74
     jne short SEASON_1E82                       ; 1E79
-    mov byte [g_DE88], 0x6                      ; 1E7B
+    mov byte [LastKey], 0x6                     ; 1E7B
     jmp short SEASON_1E92                       ; 1E80
 SEASON_1E82:
-    mov al, byte [g_DE88]                       ; 1E82
+    mov al, byte [LastKey]                      ; 1E82
     cmp al, 0xE                                 ; 1E85
     jb short SEASON_1E92                        ; 1E87
     cmp al, 0xF                                 ; 1E89
     ja short SEASON_1E92                        ; 1E8B
-    mov byte [g_DE88], 0x5                      ; 1E8D
+    mov byte [LastKey], 0x5                     ; 1E8D
 SEASON_1E92:
     lea di, [byte bp-0x1]                       ; 1E92
     push ss                                     ; 1E95
     push di                                     ; 1E96
     push strict byte 0x5                        ; 1E97
     call far HELPERS_0EC4                       ; 1E99
-    cmp byte [g_DE88], 0x1                      ; 1E9E
+    cmp byte [LastKey], 0x1                     ; 1E9E
     je short SEASON_1EA8                        ; 1EA3
     jmp near SEASON_1E00                        ; 1EA5
 SEASON_1EA8:
@@ -3396,14 +3396,14 @@ SEASON_1FF6:
     les di, [byte bp+0x6]                       ; 1FF6
     push es                                     ; 1FF9
     push di                                     ; 1FFA
-    mov di, g_DD5C                              ; 1FFB
+    mov di, WorkPage                            ; 1FFB
     push ds                                     ; 1FFE
     push di                                     ; 1FFF
     call far HELPERS_052F                       ; 2000
     mov di, Screen_5A76                         ; 2005
     push ds                                     ; 2008
     push di                                     ; 2009
-    mov di, g_DD5C                              ; 200A
+    mov di, WorkPage                            ; 200A
     push ds                                     ; 200D
     push di                                     ; 200E
     call far HELPERS_052F                       ; 200F
@@ -3442,7 +3442,7 @@ SEASON_2026:
     RR mov, di, ax                              ; 2055
     mov al, byte [word di+g_0214]               ; 2057
     push ax                                     ; 205B
-    mov di, g_DD5C                              ; 205C
+    mov di, WorkPage                            ; 205C
     push ds                                     ; 205F
     push di                                     ; 2060
     call far HELPERS_041B                       ; 2061
@@ -3519,16 +3519,16 @@ SEASON_2112:
     je short SEASON_211B                        ; 2116
     jmp near SEASON_201A                        ; 2118
 SEASON_211B:
-    les di, [g_DD5C]                            ; 211B
+    les di, [WorkPage]                          ; 211B
     push es                                     ; 211F
     push di                                     ; 2120
-    les di, [g_DD58]                            ; 2121
+    les di, [VisiblePage]                       ; 2121
     push es                                     ; 2125
     push di                                     ; 2126
     push strict word 0xFA0                      ; 2127
     call far SYSTEM_0A12                        ; 212A
     call far FINANCE_0000                       ; 212F
-    cmp byte [g_DE88], 0xD                      ; 2134
+    cmp byte [LastKey], 0xD                     ; 2134
     jne short SEASON_213E                       ; 2139
     jmp near SEASON_1FF6                        ; 213B
 SEASON_213E:
@@ -4349,21 +4349,21 @@ SEASON_291E:
     mov di, Screen_5212                         ; 292C
     push ds                                     ; 292F
     push di                                     ; 2930
-    mov di, g_DD5C                              ; 2931
+    mov di, WorkPage                            ; 2931
     push ds                                     ; 2934
     push di                                     ; 2935
     call far HELPERS_052F                       ; 2936
     mov di, Screen_4EDA                         ; 293B
     push ds                                     ; 293E
     push di                                     ; 293F
-    mov di, g_DD5C                              ; 2940
+    mov di, WorkPage                            ; 2940
     push ds                                     ; 2943
     push di                                     ; 2944
     call far HELPERS_052F                       ; 2945
-    les di, [g_DD5C]                            ; 294A
+    les di, [WorkPage]                          ; 294A
     push es                                     ; 294E
     push di                                     ; 294F
-    les di, [g_DD58]                            ; 2950
+    les di, [VisiblePage]                       ; 2950
     push es                                     ; 2954
     push di                                     ; 2955
     push strict word 0xFA0                      ; 2956
@@ -4391,7 +4391,7 @@ SEASON_291E:
     push di                                     ; 2997
     push strict byte 0x1                        ; 2998
     push strict byte 0x1                        ; 299A
-    mov di, g_DD5C                              ; 299C
+    mov di, WorkPage                            ; 299C
     push ds                                     ; 299F
     push di                                     ; 29A0
     call far HELPERS_041B                       ; 29A1
@@ -5007,7 +5007,7 @@ SEASON_2FF3:
     mov word [byte bp-0x2], es                  ; 3006
     push word [byte bp+0x6]                     ; 3009
     call near SEASON_28E1                       ; 300C
-    mov word [g_DD64], ax                       ; 300F
+    mov word [TextColour], ax                   ; 300F
     push word [byte bp+0x6]                     ; 3012
     push strict byte 0x5                        ; 3015
     push strict byte 0x4B                       ; 3017
@@ -5024,7 +5024,7 @@ SEASON_2FF3:
     push di                                     ; 3036
     push strict byte 0x7                        ; 3037
     push strict byte 0x4B                       ; 3039
-    mov di, g_DD5C                              ; 303B
+    mov di, WorkPage                            ; 303B
     push ds                                     ; 303E
     push di                                     ; 303F
     call far HELPERS_0283                       ; 3040
@@ -5040,7 +5040,7 @@ SEASON_2FF3:
     push di                                     ; 305E
     push strict byte 0xB                        ; 305F
     push strict byte 0x4B                       ; 3061
-    mov di, g_DD5C                              ; 3063
+    mov di, WorkPage                            ; 3063
     push ds                                     ; 3066
     push di                                     ; 3067
     call far HELPERS_0283                       ; 3068
@@ -5062,7 +5062,7 @@ SEASON_3081:
     push di                                     ; 308F
     push strict byte 0xD                        ; 3090
     push strict byte 0x4B                       ; 3092
-    mov di, g_DD5C                              ; 3094
+    mov di, WorkPage                            ; 3094
     push ds                                     ; 3097
     push di                                     ; 3098
     call far HELPERS_0283                       ; 3099
@@ -5076,7 +5076,7 @@ SEASON_30A0:
     push strict byte 0x4B                       ; 30AC
     call far COMPET_0E9B                        ; 30AE
 SEASON_30B3:
-    mov word [g_DD64], strict word 0x70         ; 30B3
+    mov word [TextColour], strict word 0x70     ; 30B3
     push word [byte bp+0x6]                     ; 30B9
     call far FINANCE_01DF                       ; 30BC
     push dx                                     ; 30C1
@@ -5341,7 +5341,7 @@ SEASON_3377:
     mov di, Screen_6CC2                         ; 337B
     push ds                                     ; 337E
     push di                                     ; 337F
-    mov di, g_DD5C                              ; 3380
+    mov di, WorkPage                            ; 3380
     push ds                                     ; 3383
     push di                                     ; 3384
     call far HELPERS_052F                       ; 3385
@@ -5376,7 +5376,7 @@ SEASON_33A8:
     mov al, byte [byte bp-0x4]                  ; 33D3
     push ax                                     ; 33D6
     push strict byte 0xB                        ; 33D7
-    mov di, g_DD5C                              ; 33D9
+    mov di, WorkPage                            ; 33D9
     push ds                                     ; 33DC
     push di                                     ; 33DD
     call far HELPERS_041B                       ; 33DE
@@ -5390,7 +5390,7 @@ SEASON_33A8:
     mov al, byte [byte bp-0x4]                  ; 33F5
     push ax                                     ; 33F8
     push strict byte 0xD                        ; 33F9
-    mov di, g_DD5C                              ; 33FB
+    mov di, WorkPage                            ; 33FB
     push ds                                     ; 33FE
     push di                                     ; 33FF
     call far HELPERS_039D                       ; 3400
@@ -5433,7 +5433,7 @@ SEASON_3410:
     push di                                     ; 3466
     push strict byte 0x17                       ; 3467
     push strict byte 0x2C                       ; 3469
-    mov di, g_DD5C                              ; 346B
+    mov di, WorkPage                            ; 346B
     push ds                                     ; 346E
     push di                                     ; 346F
     call far HELPERS_041B                       ; 3470
@@ -5454,7 +5454,7 @@ SEASON_3475:
     push di                                     ; 349B
     push strict byte 0x17                       ; 349C
     push strict byte 0x31                       ; 349E
-    mov di, g_DD5C                              ; 34A0
+    mov di, WorkPage                            ; 34A0
     push ds                                     ; 34A3
     push di                                     ; 34A4
     call far HELPERS_041B                       ; 34A5
@@ -5469,7 +5469,7 @@ SEASON_3475:
     push di                                     ; 34BC
     push strict byte 0x15                       ; 34BD
     push strict byte 0x2B                       ; 34BF
-    mov di, g_DD5C                              ; 34C1
+    mov di, WorkPage                            ; 34C1
     push ds                                     ; 34C4
     push di                                     ; 34C5
     call far HELPERS_041B                       ; 34C6
@@ -5483,7 +5483,7 @@ SEASON_3475:
     push di                                     ; 34DB
     push strict byte 0x16                       ; 34DC
     push strict byte 0x2B                       ; 34DE
-    mov di, g_DD5C                              ; 34E0
+    mov di, WorkPage                            ; 34E0
     push ds                                     ; 34E3
     push di                                     ; 34E4
     call far HELPERS_039D                       ; 34E5
@@ -5496,7 +5496,7 @@ SEASON_3475:
     push di                                     ; 34F8
     push strict byte 0x2                        ; 34F9
     push strict byte 0x3D                       ; 34FB
-    mov di, g_DD5C                              ; 34FD
+    mov di, WorkPage                            ; 34FD
     push ds                                     ; 3500
     push di                                     ; 3501
     call far HELPERS_041B                       ; 3502
@@ -5528,32 +5528,32 @@ SEASON_352C:
     mov di, Screen_6322                         ; 353D
     push ds                                     ; 3540
     push di                                     ; 3541
-    mov di, g_DD5C                              ; 3542
+    mov di, WorkPage                            ; 3542
     push ds                                     ; 3545
     push di                                     ; 3546
     call far HELPERS_052F                       ; 3547
-    les di, [g_DD5C]                            ; 354C
+    les di, [WorkPage]                          ; 354C
     push es                                     ; 3550
     push di                                     ; 3551
-    les di, [g_DD58]                            ; 3552
+    les di, [VisiblePage]                       ; 3552
     push es                                     ; 3556
     push di                                     ; 3557
     push strict word 0xFA0                      ; 3558
     call far SYSTEM_0A12                        ; 355B
     call far HELPERS_099B                       ; 3560
-    cmp byte [g_DE88], 0x1                      ; 3565
+    cmp byte [LastKey], 0x1                     ; 3565
     mov al, 0x0                                 ; 356A
     jne short SEASON_356F                       ; 356C
     inc ax                                      ; 356E
 SEASON_356F:
     mov byte [byte bp-0x3], al                  ; 356F
-    mov al, byte [g_DE88]                       ; 3572
+    mov al, byte [LastKey]                      ; 3572
     cmp al, 0x8                                 ; 3575
     je short SEASON_357D                        ; 3577
     cmp al, 0xD                                 ; 3579
     jne short SEASON_3595                       ; 357B
 SEASON_357D:
-    mov byte [g_DE88], 0x6                      ; 357D
+    mov byte [LastKey], 0x6                     ; 357D
     mov di, g_027F                              ; 3582
     push ds                                     ; 3585
     push di                                     ; 3586
@@ -5570,7 +5570,7 @@ SEASON_3595:
     cmp al, 0xF                                 ; 359D
     jne short SEASON_35B8                       ; 359F
 SEASON_35A1:
-    mov byte [g_DE88], 0x5                      ; 35A1
+    mov byte [LastKey], 0x5                     ; 35A1
     mov di, g_027F                              ; 35A6
     push ds                                     ; 35A9
     push di                                     ; 35AA
@@ -5931,11 +5931,11 @@ SEASON_3930:
     les di, [byte bp+0x8]                       ; 393E
     push es                                     ; 3941
     push di                                     ; 3942
-    mov di, g_DD5C                              ; 3943
+    mov di, WorkPage                            ; 3943
     push ds                                     ; 3946
     push di                                     ; 3947
     call far HELPERS_052F                       ; 3948
-    mov word [g_DD64], strict word 0xF          ; 394D
+    mov word [TextColour], strict word 0xF      ; 394D
     mov ax, word [byte bp+0xC]                  ; 3953
     shl ax, 0x1                                 ; 3956
     les di, [byte bp-0x6]                       ; 3958
@@ -5975,7 +5975,7 @@ SEASON_3930:
     call far COMPET_0E02                        ; 39AE
     xor ah, ah                                  ; 39B3
     add ax, strict word 0x80                    ; 39B5
-    mov word [g_DD64], ax                       ; 39B8
+    mov word [TextColour], ax                   ; 39B8
     mov ax, word [byte bp+0xC]                  ; 39BB
     les di, [byte bp-0x6]                       ; 39BE
     RR add, di, ax                              ; 39C1
@@ -5989,10 +5989,10 @@ SEASON_3930:
     push strict byte 0x13                       ; 39D8
     call far COMPET_1E54                        ; 39DA
 SEASON_39DF:
-    les di, [g_DD5C]                            ; 39DF
+    les di, [WorkPage]                          ; 39DF
     push es                                     ; 39E3
     push di                                     ; 39E4
-    les di, [g_DD58]                            ; 39E5
+    les di, [VisiblePage]                       ; 39E5
     push es                                     ; 39E9
     push di                                     ; 39EA
     push strict word 0xFA0                      ; 39EB
@@ -6031,7 +6031,7 @@ SEASON_3A21:
     call near SEASON_3930                       ; 3A33
 SEASON_3A36:
     call far HELPERS_099B                       ; 3A36
-    mov al, byte [g_DE88]                       ; 3A3B
+    mov al, byte [LastKey]                      ; 3A3B
     push ax                                     ; 3A3E
     call far SYSTEM_1986                        ; 3A3F
     cmp al, 0x4E                                ; 3A44
@@ -6039,7 +6039,7 @@ SEASON_3A36:
     cmp al, 0x59                                ; 3A48
     jne short SEASON_3A36                       ; 3A4A
 SEASON_3A4C:
-    mov al, byte [g_DE88]                       ; 3A4C
+    mov al, byte [LastKey]                      ; 3A4C
     push ax                                     ; 3A4F
     call far SYSTEM_1986                        ; 3A50
     cmp al, 0x59                                ; 3A55
@@ -6350,7 +6350,7 @@ SEASON_3D3E:
     mov al, byte [word di+ClubOrder-1]          ; 3D5D
     xor ah, ah                                  ; 3D61
     RR mov, di, ax                              ; 3D63
-    mov al, byte [word di+g_D886-1]             ; 3D65
+    mov al, byte [word di+ClubFormations-1]     ; 3D65
     xor ah, ah                                  ; 3D69
     RR mov, di, ax                              ; 3D6B
     mov al, byte [word di+g_93F8-1]             ; 3D6D
@@ -6394,7 +6394,7 @@ SEASON_3DD9:
     mov di, Screen_7204                         ; 3DDD
     push ds                                     ; 3DE0
     push di                                     ; 3DE1
-    mov di, g_DD5C                              ; 3DE2
+    mov di, WorkPage                            ; 3DE2
     push ds                                     ; 3DE5
     push di                                     ; 3DE6
     call far HELPERS_052F                       ; 3DE7
@@ -6406,7 +6406,7 @@ SEASON_3DD9:
     push di                                     ; 3DF9
     push strict byte 0x3                        ; 3DFA
     push strict byte 0xA                        ; 3DFC
-    mov di, g_DD5C                              ; 3DFE
+    mov di, WorkPage                            ; 3DFE
     push ds                                     ; 3E01
     push di                                     ; 3E02
     call far HELPERS_041B                       ; 3E03
@@ -6434,7 +6434,7 @@ SEASON_3DD9:
     push di                                     ; 3E42
     push strict byte 0x5                        ; 3E43
     push strict byte 0x15                       ; 3E45
-    mov di, g_DD5C                              ; 3E47
+    mov di, WorkPage                            ; 3E47
     push ds                                     ; 3E4A
     push di                                     ; 3E4B
     call far HELPERS_041B                       ; 3E4C
@@ -6535,7 +6535,7 @@ SEASON_3F4C:
     mov di, Screen_4EDA                         ; 3F52
     push ds                                     ; 3F55
     push di                                     ; 3F56
-    mov di, g_DD5C                              ; 3F57
+    mov di, WorkPage                            ; 3F57
     push ds                                     ; 3F5A
     push di                                     ; 3F5B
     call far HELPERS_052F                       ; 3F5C
@@ -6544,7 +6544,7 @@ SEASON_3F63:
     mov di, Screen_6C12                         ; 3F63
     push ds                                     ; 3F66
     push di                                     ; 3F67
-    mov di, g_DD5C                              ; 3F68
+    mov di, WorkPage                            ; 3F68
     push ds                                     ; 3F6B
     push di                                     ; 3F6C
     call far HELPERS_052F                       ; 3F6D
@@ -6557,10 +6557,10 @@ SEASON_3F72:
     xor ah, ah                                  ; 3F80
     push ax                                     ; 3F82
     call near SEASON_3DD9                       ; 3F83
-    les di, [g_DD5C]                            ; 3F86
+    les di, [WorkPage]                          ; 3F86
     push es                                     ; 3F8A
     push di                                     ; 3F8B
-    les di, [g_DD58]                            ; 3F8C
+    les di, [VisiblePage]                       ; 3F8C
     push es                                     ; 3F90
     push di                                     ; 3F91
     push strict word 0xFA0                      ; 3F92
@@ -6571,11 +6571,11 @@ SEASON_3F72:
     push di                                     ; 3FA3
     push strict byte 0x5                        ; 3FA4
     call far HELPERS_0EC4                       ; 3FA6
-    cmp byte [g_DE88], 0x1                      ; 3FAB
+    cmp byte [LastKey], 0x1                     ; 3FAB
     je short SEASON_3FBF                        ; 3FB0
     cmp byte [byte bp+0x6], 0x0                 ; 3FB2
     je short SEASON_3F72                        ; 3FB6
-    cmp byte [g_DE88], 0xD                      ; 3FB8
+    cmp byte [LastKey], 0xD                     ; 3FB8
     je short SEASON_3F72                        ; 3FBD
 SEASON_3FBF:
     leave                                       ; 3FBF
@@ -7112,7 +7112,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 4502
     push ax                                     ; 4505
     push strict byte 0x1A                       ; 4506
-    mov di, g_DD5C                              ; 4508
+    mov di, WorkPage                            ; 4508
     push ds                                     ; 450B
     push di                                     ; 450C
     call far HELPERS_0283                       ; 450D
@@ -7129,7 +7129,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 452A
     push ax                                     ; 452D
     push strict byte 0x1F                       ; 452E
-    mov di, g_DD5C                              ; 4530
+    mov di, WorkPage                            ; 4530
     push ds                                     ; 4533
     push di                                     ; 4534
     call far HELPERS_0283                       ; 4535
@@ -7146,7 +7146,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 4552
     push ax                                     ; 4555
     push strict byte 0x24                       ; 4556
-    mov di, g_DD5C                              ; 4558
+    mov di, WorkPage                            ; 4558
     push ds                                     ; 455B
     push di                                     ; 455C
     call far HELPERS_0283                       ; 455D
@@ -7163,7 +7163,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 457A
     push ax                                     ; 457D
     push strict byte 0x29                       ; 457E
-    mov di, g_DD5C                              ; 4580
+    mov di, WorkPage                            ; 4580
     push ds                                     ; 4583
     push di                                     ; 4584
     call far HELPERS_0283                       ; 4585
@@ -7180,7 +7180,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 45A2
     push ax                                     ; 45A5
     push strict byte 0x2E                       ; 45A6
-    mov di, g_DD5C                              ; 45A8
+    mov di, WorkPage                            ; 45A8
     push ds                                     ; 45AB
     push di                                     ; 45AC
     call far HELPERS_0283                       ; 45AD
@@ -7197,7 +7197,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 45CA
     push ax                                     ; 45CD
     push strict byte 0x33                       ; 45CE
-    mov di, g_DD5C                              ; 45D0
+    mov di, WorkPage                            ; 45D0
     push ds                                     ; 45D3
     push di                                     ; 45D4
     call far HELPERS_0283                       ; 45D5
@@ -7214,7 +7214,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 45F2
     push ax                                     ; 45F5
     push strict byte 0x38                       ; 45F6
-    mov di, g_DD5C                              ; 45F8
+    mov di, WorkPage                            ; 45F8
     push ds                                     ; 45FB
     push di                                     ; 45FC
     call far HELPERS_0283                       ; 45FD
@@ -7230,7 +7230,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 4618
     push ax                                     ; 461B
     push strict byte 0x3E                       ; 461C
-    mov di, g_DD5C                              ; 461E
+    mov di, WorkPage                            ; 461E
     push ds                                     ; 4621
     push di                                     ; 4622
     call far HELPERS_0283                       ; 4623
@@ -7246,7 +7246,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 463E
     push ax                                     ; 4641
     push strict byte 0x44                       ; 4642
-    mov di, g_DD5C                              ; 4644
+    mov di, WorkPage                            ; 4644
     push ds                                     ; 4647
     push di                                     ; 4648
     call far HELPERS_0283                       ; 4649
@@ -7263,7 +7263,7 @@ SEASON_44D1:
     mov al, byte [byte bp+0x4]                  ; 4666
     push ax                                     ; 4669
     push strict byte 0x4A                       ; 466A
-    mov di, g_DD5C                              ; 466C
+    mov di, WorkPage                            ; 466C
     push ds                                     ; 466F
     push di                                     ; 4670
     call far HELPERS_0283                       ; 4671
@@ -7275,7 +7275,7 @@ SEASON_467A:
     mov di, Screen_7766                         ; 467E
     push ds                                     ; 4681
     push di                                     ; 4682
-    mov di, g_DD5C                              ; 4683
+    mov di, WorkPage                            ; 4683
     push ds                                     ; 4686
     push di                                     ; 4687
     call far HELPERS_052F                       ; 4688
@@ -7307,7 +7307,7 @@ SEASON_467A:
     dec ax                                      ; 46D1
     push ax                                     ; 46D2
     push strict byte 0x7                        ; 46D3
-    mov di, g_DD5C                              ; 46D5
+    mov di, WorkPage                            ; 46D5
     push ds                                     ; 46D8
     push di                                     ; 46D9
     call far HELPERS_041B                       ; 46DA
@@ -7342,10 +7342,10 @@ SEASON_46F8:
     cmp ax, word [byte bp-0x6]                  ; 4726
     jne short SEASON_46F5                       ; 4729
 SEASON_472B:
-    les di, [g_DD5C]                            ; 472B
+    les di, [WorkPage]                          ; 472B
     push es                                     ; 472F
     push di                                     ; 4730
-    les di, [g_DD58]                            ; 4731
+    les di, [VisiblePage]                       ; 4731
     push es                                     ; 4735
     push di                                     ; 4736
     push strict word 0xFA0                      ; 4737
@@ -7385,7 +7385,7 @@ SEASON_478A:
     mov di, Screen_6C6C                         ; 4790
     push ds                                     ; 4793
     push di                                     ; 4794
-    mov di, g_DD5C                              ; 4795
+    mov di, WorkPage                            ; 4795
     push ds                                     ; 4798
     push di                                     ; 4799
     call far HELPERS_052F                       ; 479A
@@ -7394,7 +7394,7 @@ SEASON_47A1:
     mov di, Screen_4EDA                         ; 47A1
     push ds                                     ; 47A4
     push di                                     ; 47A5
-    mov di, g_DD5C                              ; 47A6
+    mov di, WorkPage                            ; 47A6
     push ds                                     ; 47A9
     push di                                     ; 47AA
     call far HELPERS_052F                       ; 47AB
@@ -7407,11 +7407,11 @@ SEASON_47B0:
     push ax                                     ; 47BA
     call near SEASON_467A                       ; 47BB
     call far FINANCE_0000                       ; 47BE
-    cmp byte [g_DE88], 0xD                      ; 47C3
+    cmp byte [LastKey], 0xD                     ; 47C3
     je short SEASON_47D7                        ; 47C8
     cmp byte [byte bp+0x6], 0x0                 ; 47CA
     jne short SEASON_47D7                       ; 47CE
-    mov byte [g_DE88], 0x1                      ; 47D0
+    mov byte [LastKey], 0x1                     ; 47D0
     jmp short SEASON_47E3                       ; 47D5
 SEASON_47D7:
     lea di, [byte bp-0x1]                       ; 47D7
@@ -7420,7 +7420,7 @@ SEASON_47D7:
     push strict byte 0x5                        ; 47DC
     call far HELPERS_0EC4                       ; 47DE
 SEASON_47E3:
-    cmp byte [g_DE88], 0x1                      ; 47E3
+    cmp byte [LastKey], 0x1                     ; 47E3
     jne short SEASON_47B0                       ; 47E8
     leave                                       ; 47EA
     retf 0x2                                    ; 47EB
@@ -7490,7 +7490,7 @@ SEASON_487F:
     mov di, Screen_5666                         ; 487F
     push ds                                     ; 4882
     push di                                     ; 4883
-    mov di, g_DD5C                              ; 4884
+    mov di, WorkPage                            ; 4884
     push ds                                     ; 4887
     push di                                     ; 4888
     call far HELPERS_052F                       ; 4889
@@ -7505,15 +7505,15 @@ SEASON_487F:
     mov di, Screen_4EDA                         ; 48A0
     push ds                                     ; 48A3
     push di                                     ; 48A4
-    mov di, g_DD5C                              ; 48A5
+    mov di, WorkPage                            ; 48A5
     push ds                                     ; 48A8
     push di                                     ; 48A9
     call far HELPERS_052F                       ; 48AA
 SEASON_48AF:
-    les di, [g_DD5C]                            ; 48AF
+    les di, [WorkPage]                          ; 48AF
     push es                                     ; 48B3
     push di                                     ; 48B4
-    les di, [g_DD58]                            ; 48B5
+    les di, [VisiblePage]                       ; 48B5
     push es                                     ; 48B9
     push di                                     ; 48BA
     push strict word 0xFA0                      ; 48BB
@@ -7523,7 +7523,7 @@ SEASON_48AF:
     jmp short SEASON_48D7                       ; 48C9
 SEASON_48CB:
     call far FINANCE_0000                       ; 48CB
-    cmp byte [g_DE88], 0xD                      ; 48D0
+    cmp byte [LastKey], 0xD                     ; 48D0
     je short SEASON_487F                        ; 48D5
 SEASON_48D7:
     leave                                       ; 48D7
@@ -7538,7 +7538,7 @@ SEASON_48DB:
     mov di, Screen_76E6                         ; 48ED
     push ds                                     ; 48F0
     push di                                     ; 48F1
-    mov di, g_DD5C                              ; 48F2
+    mov di, WorkPage                            ; 48F2
     push ds                                     ; 48F5
     push di                                     ; 48F6
     call far HELPERS_052F                       ; 48F7
@@ -7591,7 +7591,7 @@ SEASON_4953:
     call far FINANCE_1615                       ; 4961
 SEASON_4966:
     call far FINANCE_0000                       ; 4966
-    mov al, byte [g_DE88]                       ; 496B
+    mov al, byte [LastKey]                      ; 496B
     push ax                                     ; 496E
     call far SYSTEM_1986                        ; 496F
     cmp al, 0x4C                                ; 4974
@@ -7631,7 +7631,7 @@ SEASON_49B0:
     les di, [byte bp-0x6]                       ; 49BB
     cmp al, byte [es:di]                        ; 49BE
     jbe short SEASON_49E2                       ; 49C1
-    mov al, byte [g_DE88]                       ; 49C3
+    mov al, byte [LastKey]                      ; 49C3
     cmp al, 0xA                                 ; 49C6
     je short SEASON_49CE                        ; 49C8
     cmp al, 0xC                                 ; 49CA
@@ -7648,7 +7648,7 @@ SEASON_49D4:
 SEASON_49E0:
     jmp short SEASON_49B0                       ; 49E0
 SEASON_49E2:
-    cmp byte [g_DE88], 0x1                      ; 49E2
+    cmp byte [LastKey], 0x1                     ; 49E2
     je short SEASON_49EC                        ; 49E7
     jmp near SEASON_48FC                        ; 49E9
 SEASON_49EC:
@@ -7660,7 +7660,7 @@ SEASON_49EE:
     mov di, Screen_4E12                         ; 49F2
     push ds                                     ; 49F5
     push di                                     ; 49F6
-    mov di, g_DD5C                              ; 49F7
+    mov di, WorkPage                            ; 49F7
     push ds                                     ; 49FA
     push di                                     ; 49FB
     call far HELPERS_052F                       ; 49FC
@@ -7692,7 +7692,7 @@ SEASON_49EE:
     dec ax                                      ; 4A45
     push ax                                     ; 4A46
     push strict byte 0x3                        ; 4A47
-    mov di, g_DD5C                              ; 4A49
+    mov di, WorkPage                            ; 4A49
     push ds                                     ; 4A4C
     push di                                     ; 4A4D
     call far HELPERS_041B                       ; 4A4E
@@ -8051,10 +8051,10 @@ SEASON_4DEB:
     inc word [byte bp-0x2]                      ; 4DEB
 SEASON_4DEE:
     push word [byte bp-0x2]                     ; 4DEE
-    call far MATCHAUX_16B1                      ; 4DF1
+    call far StepSecondSquad                    ; 4DF1
     cmp word [byte bp-0x2], strict byte 0x2     ; 4DF6
     jne short SEASON_4DEB                       ; 4DFA
-    call far MATCHAUX_15FA                      ; 4DFC
+    call far RecoverIdleClubs                   ; 4DFC
     call near SEASON_01B2                       ; 4E01
     call far FINANCE_3A1D                       ; 4E04
     mov word [byte bp-0x2], strict word 0x1     ; 4E09

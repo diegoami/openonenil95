@@ -5,7 +5,7 @@ ORIGINAL ?= .cache/orig/1-095.EXE
 GAMEDIR  ?= $(dir $(ORIGINAL))
 ORIGINAL96 ?= .cache/ref96/1-0.EXE
 
-.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify differential \
+.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify differential mutate \
         run-compare edition-delta check-records progress test check-private clean
 
 help:
@@ -18,6 +18,7 @@ help:
 	@echo "build-mixed       the same with the Pascal routines: build/1-095-mixed.EXE"
 	@echo "verify            compare build/1-095.EXE with the pinned digests"
 	@echo "differential  (*) run original and Pascal routines side by side under Unicorn"
+	@echo "mutate            change the Pascal in one place at a time; list changes the comparison misses"
 	@echo "run-compare   (*) play one match week in DOSBox: original, rebuilt, mixed"
 	@echo "edition-delta (*) refresh inventory/edition-delta.tsv (also needs the 96 executable)"
 	@echo "check-records (*) check the record types against the 95 code and save"
@@ -58,7 +59,10 @@ verify:
 	$(PYTHON) tools/verify.py
 
 differential: $(ORIGINAL)
-	$(PYTHON) tools/differential.py $(ORIGINAL)
+	$(PYTHON) tools/differential.py $(ORIGINAL) --save $(GAMEDIR)SAVE1.1-0 --league $(GAMEDIR)ENGL-94.DAT
+
+mutate:
+	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/matchaux.pas
 
 run-compare: $(ORIGINAL)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \

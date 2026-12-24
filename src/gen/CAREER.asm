@@ -21,7 +21,7 @@ extern MATCH_966F
 extern MATCH_9702
 extern MATCH_AD43
 extern MATCH_CBEA
-extern MATCHAUX_0B9E
+extern ShowPercentage
 extern COMPET_00C1
 extern COMPET_0D48
 extern COMPET_0DA0
@@ -120,7 +120,7 @@ extern Screen_7148
 extern Screen_7C7E
 extern Screen_8324
 extern g_8606
-extern g_8708
+extern PositionColours
 extern PositionNames
 extern g_A23C
 extern VenueNames
@@ -146,10 +146,10 @@ extern ManagerLogs
 extern g_DCE0
 extern ManagerBlocks
 extern DivisionNames
-extern g_DD58
-extern g_DD5C
-extern g_DD64
-extern g_DE88
+extern VisiblePage
+extern WorkPage
+extern TextColour
+extern LastKey
 extern g_DE8A
 segment CAREER align=16 class=GAME use16
 global CAREER_BASE
@@ -443,27 +443,27 @@ CAREER_02CA:
     mov di, Screen_4F5E                         ; 02CE
     push ds                                     ; 02D1
     push di                                     ; 02D2
-    mov di, g_DD5C                              ; 02D3
+    mov di, WorkPage                            ; 02D3
     push ds                                     ; 02D6
     push di                                     ; 02D7
     call far HELPERS_052F                       ; 02D8
     mov di, Screen_1AD6                         ; 02DD
     push ds                                     ; 02E0
     push di                                     ; 02E1
-    mov di, g_DD5C                              ; 02E2
+    mov di, WorkPage                            ; 02E2
     push ds                                     ; 02E5
     push di                                     ; 02E6
     call far HELPERS_052F                       ; 02E7
     mov di, Screen_6322                         ; 02EC
     push ds                                     ; 02EF
     push di                                     ; 02F0
-    mov di, g_DD5C                              ; 02F1
+    mov di, WorkPage                            ; 02F1
     push ds                                     ; 02F4
     push di                                     ; 02F5
     call far HELPERS_052F                       ; 02F6
     cmp byte [g_00E2], 0x2F                     ; 02FB
     jae short CAREER_0315                       ; 0300
-    les di, [g_DD5C]                            ; 0302
+    les di, [WorkPage]                          ; 0302
     add di, strict word 0xCB0                   ; 0306
     push es                                     ; 030A
     push di                                     ; 030B
@@ -473,7 +473,7 @@ CAREER_02CA:
 CAREER_0315:
     cmp byte [g_00E2], 0x1                      ; 0315
     jbe short CAREER_032F                       ; 031A
-    les di, [g_DD5C]                            ; 031C
+    les di, [WorkPage]                          ; 031C
     add di, strict word 0xCBA                   ; 0320
     push es                                     ; 0324
     push di                                     ; 0325
@@ -533,7 +533,7 @@ CAREER_0360:
     mov al, byte [byte bp-0x4]                  ; 03A9
     push ax                                     ; 03AC
     push strict byte 0x17                       ; 03AD
-    mov di, g_DD5C                              ; 03AF
+    mov di, WorkPage                            ; 03AF
     push ds                                     ; 03B2
     push di                                     ; 03B3
     call far HELPERS_041B                       ; 03B4
@@ -606,7 +606,7 @@ CAREER_044F:
     mov al, byte [byte bp-0x4]                  ; 0468
     push ax                                     ; 046B
     push strict byte 0x1E                       ; 046C
-    mov di, g_DD5C                              ; 046E
+    mov di, WorkPage                            ; 046E
     push ds                                     ; 0471
     push di                                     ; 0472
     call far HELPERS_030C                       ; 0473
@@ -634,7 +634,7 @@ CAREER_0494:
     mov al, byte [byte bp-0x4]                  ; 04AA
     push ax                                     ; 04AD
     push strict byte 0x38                       ; 04AE
-    mov di, g_DD5C                              ; 04B0
+    mov di, WorkPage                            ; 04B0
     push ds                                     ; 04B3
     push di                                     ; 04B4
     call far HELPERS_039D                       ; 04B5
@@ -659,7 +659,7 @@ CAREER_0494:
     mov al, byte [byte bp-0x4]                  ; 04EB
     push ax                                     ; 04EE
     push strict byte 0x30                       ; 04EF
-    mov di, g_DD5C                              ; 04F1
+    mov di, WorkPage                            ; 04F1
     push ds                                     ; 04F4
     push di                                     ; 04F5
     call far HELPERS_039D                       ; 04F6
@@ -803,7 +803,7 @@ CAREER_0645:
     mov di, Screen_7148                         ; 0649
     push ds                                     ; 064C
     push di                                     ; 064D
-    mov di, g_DD5C                              ; 064E
+    mov di, WorkPage                            ; 064E
     push ds                                     ; 0651
     push di                                     ; 0652
     call far HELPERS_052F                       ; 0653
@@ -820,7 +820,7 @@ CAREER_0645:
     call far HELPERS_07C9                       ; 066E
     push strict byte 0x19                       ; 0673
     push strict byte 0x4E                       ; 0675
-    mov di, g_DD5C                              ; 0677
+    mov di, WorkPage                            ; 0677
     push ds                                     ; 067A
     push di                                     ; 067B
     call far HELPERS_041B                       ; 067C
@@ -1064,7 +1064,7 @@ CAREER_08A1:
     mov di, Screen_63A8                         ; 08A7
     push ds                                     ; 08AA
     push di                                     ; 08AB
-    mov di, g_DD5C                              ; 08AC
+    mov di, WorkPage                            ; 08AC
     push ds                                     ; 08AF
     push di                                     ; 08B0
     call far HELPERS_052F                       ; 08B1
@@ -1076,10 +1076,10 @@ CAREER_08B6:
     push strict byte 0x2                        ; 08BF
     push strict byte 0x11                       ; 08C1
     call far HELPERS_0203                       ; 08C3
-    les di, [g_DD5C]                            ; 08C8
+    les di, [WorkPage]                          ; 08C8
     push es                                     ; 08CC
     push di                                     ; 08CD
-    les di, [g_DD58]                            ; 08CE
+    les di, [VisiblePage]                       ; 08CE
     push es                                     ; 08D2
     push di                                     ; 08D3
     push strict word 0xFA0                      ; 08D4
@@ -1088,7 +1088,7 @@ CAREER_08B6:
     mov al, 0x1                                 ; 08E1
     or al, al                                   ; 08E3
     je short CAREER_08EE                        ; 08E5
-    cmp byte [g_DE88], 0x1                      ; 08E7
+    cmp byte [LastKey], 0x1                     ; 08E7
     je short CAREER_08F2                        ; 08EC
 CAREER_08EE:
     mov al, 0x0                                 ; 08EE
@@ -1099,11 +1099,11 @@ CAREER_08F4:
     mov byte [byte bp-0x1], al                  ; 08F4
     cmp byte [byte bp-0x3], 0x0                 ; 08F7
     je short CAREER_0908                        ; 08FB
-    cmp byte [g_DE88], 0x1                      ; 08FD
+    cmp byte [LastKey], 0x1                     ; 08FD
     jne short CAREER_0908                       ; 0902
     mov byte [byte bp-0x3], 0x0                 ; 0904
 CAREER_0908:
-    mov al, byte [g_DE88]                       ; 0908
+    mov al, byte [LastKey]                      ; 0908
     push ax                                     ; 090B
     call far SYSTEM_1986                        ; 090C
     cmp al, 0xB                                 ; 0911
@@ -1300,21 +1300,21 @@ CAREER_0AA0:
     mov di, Screen_226C                         ; 0AA4
     push ds                                     ; 0AA7
     push di                                     ; 0AA8
-    mov di, g_DD5C                              ; 0AA9
+    mov di, WorkPage                            ; 0AA9
     push ds                                     ; 0AAC
     push di                                     ; 0AAD
     call far HELPERS_052F                       ; 0AAE
     mov di, Screen_49B2                         ; 0AB3
     push ds                                     ; 0AB6
     push di                                     ; 0AB7
-    mov di, g_DD5C                              ; 0AB8
+    mov di, WorkPage                            ; 0AB8
     push ds                                     ; 0ABB
     push di                                     ; 0ABC
     call far HELPERS_052F                       ; 0ABD
-    les di, [g_DD5C]                            ; 0AC2
+    les di, [WorkPage]                          ; 0AC2
     push es                                     ; 0AC6
     push di                                     ; 0AC7
-    les di, [g_DD58]                            ; 0AC8
+    les di, [VisiblePage]                       ; 0AC8
     push es                                     ; 0ACC
     push di                                     ; 0ACD
     push strict word 0xFA0                      ; 0ACE
@@ -1330,21 +1330,21 @@ CAREER_0AA0:
     mov di, Screen_3138                         ; 0AE7
     push ds                                     ; 0AEA
     push di                                     ; 0AEB
-    mov di, g_DD5C                              ; 0AEC
+    mov di, WorkPage                            ; 0AEC
     push ds                                     ; 0AEF
     push di                                     ; 0AF0
     call far HELPERS_052F                       ; 0AF1
     mov di, Screen_145E                         ; 0AF6
     push ds                                     ; 0AF9
     push di                                     ; 0AFA
-    mov di, g_DD5C                              ; 0AFB
+    mov di, WorkPage                            ; 0AFB
     push ds                                     ; 0AFE
     push di                                     ; 0AFF
     call far HELPERS_052F                       ; 0B00
-    les di, [g_DD5C]                            ; 0B05
+    les di, [WorkPage]                          ; 0B05
     push es                                     ; 0B09
     push di                                     ; 0B0A
-    les di, [g_DD58]                            ; 0B0B
+    les di, [VisiblePage]                       ; 0B0B
     push es                                     ; 0B0F
     push di                                     ; 0B10
     push strict word 0xFA0                      ; 0B11
@@ -1453,7 +1453,7 @@ CAREER_0C1E:
     mov di, Screen_4B7A                         ; 0C22
     push ds                                     ; 0C25
     push di                                     ; 0C26
-    mov di, g_DD5C                              ; 0C27
+    mov di, WorkPage                            ; 0C27
     push ds                                     ; 0C2A
     push di                                     ; 0C2B
     call far HELPERS_052F                       ; 0C2C
@@ -1518,7 +1518,7 @@ CAREER_0CC2:
     mov di, Screen_7C7E                         ; 0CC2
     push ds                                     ; 0CC5
     push di                                     ; 0CC6
-    mov di, g_DD5C                              ; 0CC7
+    mov di, WorkPage                            ; 0CC7
     push ds                                     ; 0CCA
     push di                                     ; 0CCB
     call far HELPERS_052F                       ; 0CCC
@@ -1557,7 +1557,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0D21
     push ax                                     ; 0D24
     push strict byte 0x2                        ; 0D25
-    mov di, g_DD5C                              ; 0D27
+    mov di, WorkPage                            ; 0D27
     push ds                                     ; 0D2A
     push di                                     ; 0D2B
     call far HELPERS_041B                       ; 0D2C
@@ -1574,7 +1574,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0D49
     push ax                                     ; 0D4C
     push strict byte 0x10                       ; 0D4D
-    mov di, g_DD5C                              ; 0D4F
+    mov di, WorkPage                            ; 0D4F
     push ds                                     ; 0D52
     push di                                     ; 0D53
     call far HELPERS_039D                       ; 0D54
@@ -1588,7 +1588,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0D6A
     push ax                                     ; 0D6D
     push strict byte 0x13                       ; 0D6E
-    mov di, g_DD5C                              ; 0D70
+    mov di, WorkPage                            ; 0D70
     push ds                                     ; 0D73
     push di                                     ; 0D74
     call far HELPERS_039D                       ; 0D75
@@ -1602,7 +1602,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0D8C
     push ax                                     ; 0D8F
     push strict byte 0x1A                       ; 0D90
-    mov di, g_DD5C                              ; 0D92
+    mov di, WorkPage                            ; 0D92
     push ds                                     ; 0D95
     push di                                     ; 0D96
     call far HELPERS_039D                       ; 0D97
@@ -1615,7 +1615,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0DAE
     push ax                                     ; 0DB1
     push strict byte 0x1C                       ; 0DB2
-    mov di, g_DD5C                              ; 0DB4
+    mov di, WorkPage                            ; 0DB4
     push ds                                     ; 0DB7
     push di                                     ; 0DB8
     call far HELPERS_039D                       ; 0DB9
@@ -1633,7 +1633,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0DD6
     push ax                                     ; 0DD9
     push strict byte 0x27                       ; 0DDA
-    mov di, g_DD5C                              ; 0DDC
+    mov di, WorkPage                            ; 0DDC
     push ds                                     ; 0DDF
     push di                                     ; 0DE0
     call far HELPERS_039D                       ; 0DE1
@@ -1649,7 +1649,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0DFE
     push ax                                     ; 0E01
     push strict byte 0x2C                       ; 0E02
-    mov di, g_DD5C                              ; 0E04
+    mov di, WorkPage                            ; 0E04
     push ds                                     ; 0E07
     push di                                     ; 0E08
     call far HELPERS_039D                       ; 0E09
@@ -1663,7 +1663,7 @@ CAREER_0CC2:
     mov al, byte [byte bp-0x4]                  ; 0E24
     push ax                                     ; 0E27
     push strict byte 0x40                       ; 0E28
-    mov di, g_DD5C                              ; 0E2A
+    mov di, WorkPage                            ; 0E2A
     push ds                                     ; 0E2D
     push di                                     ; 0E2E
     call far HELPERS_039D                       ; 0E2F
@@ -1681,7 +1681,7 @@ CAREER_0CC2:
     inc ax                                      ; 0E4F
     push ax                                     ; 0E50
     push strict byte 0xA                        ; 0E51
-    mov di, g_DD5C                              ; 0E53
+    mov di, WorkPage                            ; 0E53
     push ds                                     ; 0E56
     push di                                     ; 0E57
     call far HELPERS_039D                       ; 0E58
@@ -1698,7 +1698,7 @@ CAREER_0CC2:
     inc ax                                      ; 0E76
     push ax                                     ; 0E77
     push strict byte 0x18                       ; 0E78
-    mov di, g_DD5C                              ; 0E7A
+    mov di, WorkPage                            ; 0E7A
     push ds                                     ; 0E7D
     push di                                     ; 0E7E
     call far HELPERS_039D                       ; 0E7F
@@ -1730,7 +1730,7 @@ CAREER_0CC2:
     inc ax                                      ; 0EC6
     push ax                                     ; 0EC7
     push strict byte 0x23                       ; 0EC8
-    mov di, g_DD5C                              ; 0ECA
+    mov di, WorkPage                            ; 0ECA
     push ds                                     ; 0ECD
     push di                                     ; 0ECE
     call far HELPERS_039D                       ; 0ECF
@@ -1749,7 +1749,7 @@ CAREER_0ED6:
     inc ax                                      ; 0EEF
     push ax                                     ; 0EF0
     push strict byte 0x23                       ; 0EF1
-    mov di, g_DD5C                              ; 0EF3
+    mov di, WorkPage                            ; 0EF3
     push ds                                     ; 0EF6
     push di                                     ; 0EF7
     call far HELPERS_039D                       ; 0EF8
@@ -1773,12 +1773,12 @@ CAREER_0F1E:
     mov al, byte [word di+g_001E]               ; 0F21
     xor ah, ah                                  ; 0F25
     push ax                                     ; 0F27
-    call far MATCHAUX_0B9E                      ; 0F28
+    call far ShowPercentage                     ; 0F28
     les di, [byte bp-0xE]                       ; 0F2D
     mov al, byte [es:byte di+0x6]               ; 0F30
     xor ah, ah                                  ; 0F34
     RR mov, di, ax                              ; 0F36
-    mov al, byte [word di+g_8708]               ; 0F38
+    mov al, byte [word di+PositionColours]      ; 0F38
     push ax                                     ; 0F3C
     les di, [byte bp-0xE]                       ; 0F3D
     mov al, byte [es:byte di+0x6]               ; 0F40
@@ -1791,7 +1791,7 @@ CAREER_0F1E:
     inc ax                                      ; 0F52
     push ax                                     ; 0F53
     push strict byte 0x3C                       ; 0F54
-    mov di, g_DD5C                              ; 0F56
+    mov di, WorkPage                            ; 0F56
     push ds                                     ; 0F59
     push di                                     ; 0F5A
     call far HELPERS_041B                       ; 0F5B
@@ -1836,16 +1836,16 @@ CAREER_0FB8:
 CAREER_0FC4:
     push bp                                     ; 0FC4
     call near CAREER_0C1E                       ; 0FC5
-    les di, [g_DD5C]                            ; 0FC8
+    les di, [WorkPage]                          ; 0FC8
     push es                                     ; 0FCC
     push di                                     ; 0FCD
-    les di, [g_DD58]                            ; 0FCE
+    les di, [VisiblePage]                       ; 0FCE
     push es                                     ; 0FD2
     push di                                     ; 0FD3
     push strict word 0xFA0                      ; 0FD4
     call far SYSTEM_0A12                        ; 0FD7
     call far HELPERS_099B                       ; 0FDC
-    mov al, byte [g_DE88]                       ; 0FE1
+    mov al, byte [LastKey]                      ; 0FE1
     cmp al, 0xB                                 ; 0FE4
     jne short CAREER_0FFC                       ; 0FE6
     cmp word [byte bp-0x4], strict byte 0x7     ; 0FE8
@@ -1920,11 +1920,11 @@ CAREER_1061:
     push ax                                     ; 1078
     call far HELPERS_0F16                       ; 1079
 CAREER_107E:
-    cmp byte [g_DE88], 0x1                      ; 107E
+    cmp byte [LastKey], 0x1                     ; 107E
     je short CAREER_1088                        ; 1083
     jmp near CAREER_0FC4                        ; 1085
 CAREER_1088:
-    mov byte [g_DE88], 0x0                      ; 1088
+    mov byte [LastKey], 0x0                     ; 1088
     leave                                       ; 108D
     ret                                         ; 108E
 
@@ -1943,7 +1943,7 @@ CAREER_108F:
     mov al, byte [byte bp+0x6]                  ; 10AB
     push ax                                     ; 10AE
     push strict byte 0x4F                       ; 10AF
-    mov di, g_DD5C                              ; 10B1
+    mov di, WorkPage                            ; 10B1
     push ds                                     ; 10B4
     push di                                     ; 10B5
     call far HELPERS_041B                       ; 10B6
@@ -1961,7 +1961,7 @@ CAREER_10BF:
     mov di, Screen_145E                         ; 10D8
     push ds                                     ; 10DB
     push di                                     ; 10DC
-    mov di, g_DD5C                              ; 10DD
+    mov di, WorkPage                            ; 10DD
     push ds                                     ; 10E0
     push di                                     ; 10E1
     call far HELPERS_052F                       ; 10E2
@@ -1969,7 +1969,7 @@ CAREER_10E7:
     mov di, Screen_49E8                         ; 10E7
     push ds                                     ; 10EA
     push di                                     ; 10EB
-    mov di, g_DD5C                              ; 10EC
+    mov di, WorkPage                            ; 10EC
     push ds                                     ; 10EF
     push di                                     ; 10F0
     call far HELPERS_052F                       ; 10F1
@@ -2011,11 +2011,11 @@ CAREER_1117:
     push di                                     ; 1148
     push strict byte 0x6                        ; 1149
     call far HELPERS_0F8B                       ; 114B
-    cmp byte [g_DE88], 0x2                      ; 1150
+    cmp byte [LastKey], 0x2                     ; 1150
     jne short CAREER_1189                       ; 1155
     cmp byte [g_0020], 0x6                      ; 1157
     jne short CAREER_1165                       ; 115C
-    mov byte [g_DE88], 0x1                      ; 115E
+    mov byte [LastKey], 0x1                     ; 115E
     jmp short CAREER_1189                       ; 1163
 CAREER_1165:
     mov al, byte [g_0020]                       ; 1165
@@ -2034,7 +2034,7 @@ CAREER_1179:
     RR add, di, ax                              ; 1183
     mov byte [es:byte di-0x1], dl               ; 1185
 CAREER_1189:
-    cmp byte [g_DE88], 0x1                      ; 1189
+    cmp byte [LastKey], 0x1                     ; 1189
     je short CAREER_1193                        ; 118E
     jmp near CAREER_10E7                        ; 1190
 CAREER_1193:
@@ -2051,7 +2051,7 @@ CAREER_1197:
     mov di, Screen_6AEE                         ; 11A5
     push ds                                     ; 11A8
     push di                                     ; 11A9
-    mov di, g_DD5C                              ; 11AA
+    mov di, WorkPage                            ; 11AA
     push ds                                     ; 11AD
     push di                                     ; 11AE
     call far HELPERS_052F                       ; 11AF
@@ -2075,7 +2075,7 @@ CAREER_1197:
     push di                                     ; 11E3
     push strict byte 0x5                        ; 11E4
     push strict byte 0x3                        ; 11E6
-    mov di, g_DD5C                              ; 11E8
+    mov di, WorkPage                            ; 11E8
     push ds                                     ; 11EB
     push di                                     ; 11EC
     call far HELPERS_041B                       ; 11ED
@@ -2101,7 +2101,7 @@ CAREER_1207:
     call far COMPET_0EF5                        ; 1227
     push strict byte 0x7                        ; 122C
     push strict byte 0x3                        ; 122E
-    mov di, g_DD5C                              ; 1230
+    mov di, WorkPage                            ; 1230
     push ds                                     ; 1233
     push di                                     ; 1234
     call far HELPERS_039D                       ; 1235
@@ -2123,7 +2123,7 @@ CAREER_1207:
     call far HELPERS_07C9                       ; 1260
     push strict byte 0x8                        ; 1265
     push strict byte 0x11                       ; 1267
-    mov di, g_DD5C                              ; 1269
+    mov di, WorkPage                            ; 1269
     push ds                                     ; 126C
     push di                                     ; 126D
     call far HELPERS_0283                       ; 126E
@@ -2158,7 +2158,7 @@ CAREER_1207:
     call far SYSTEM_0BD2                        ; 12B7
     push strict byte 0x9                        ; 12BC
     push strict byte 0x11                       ; 12BE
-    mov di, g_DD5C                              ; 12C0
+    mov di, WorkPage                            ; 12C0
     push ds                                     ; 12C3
     push di                                     ; 12C4
     call far HELPERS_030C                       ; 12C5
@@ -2188,7 +2188,7 @@ CAREER_1207:
     call far COMPET_138B                        ; 1300
     push strict byte 0x15                       ; 1305
     push strict byte 0x2                        ; 1307
-    mov di, g_DD5C                              ; 1309
+    mov di, WorkPage                            ; 1309
     push ds                                     ; 130C
     push di                                     ; 130D
     call far HELPERS_041B                       ; 130E
@@ -2236,7 +2236,7 @@ CAREER_132C:
     push di                                     ; 1385
     push strict byte 0xF                        ; 1386
     push strict byte 0x3                        ; 1388
-    mov di, g_DD5C                              ; 138A
+    mov di, WorkPage                            ; 138A
     push ds                                     ; 138D
     push di                                     ; 138E
     call far HELPERS_039D                       ; 138F
@@ -2252,7 +2252,7 @@ CAREER_132C:
     push di                                     ; 13AD
     push strict byte 0x11                       ; 13AE
     push strict byte 0x3                        ; 13B0
-    mov di, g_DD5C                              ; 13B2
+    mov di, WorkPage                            ; 13B2
     push ds                                     ; 13B5
     push di                                     ; 13B6
     call far HELPERS_039D                       ; 13B7
@@ -2275,7 +2275,7 @@ CAREER_132C:
     call far HELPERS_07C9                       ; 13E7
     push strict byte 0x12                       ; 13EC
     push strict byte 0x11                       ; 13EE
-    mov di, g_DD5C                              ; 13F0
+    mov di, WorkPage                            ; 13F0
     push ds                                     ; 13F3
     push di                                     ; 13F4
     call far HELPERS_0283                       ; 13F5
@@ -2308,7 +2308,7 @@ CAREER_13FA:
     push di                                     ; 143A
     push strict byte 0x16                       ; 143B
     push strict byte 0x11                       ; 143D
-    mov di, g_DD5C                              ; 143F
+    mov di, WorkPage                            ; 143F
     push ds                                     ; 1442
     push di                                     ; 1443
     call far HELPERS_030C                       ; 1444
@@ -2324,7 +2324,7 @@ CAREER_144B:
     mov di, Screen_5066                         ; 1459
     push ds                                     ; 145C
     push di                                     ; 145D
-    mov di, g_DD5C                              ; 145E
+    mov di, WorkPage                            ; 145E
     push ds                                     ; 1461
     push di                                     ; 1462
     call far HELPERS_052F                       ; 1463
@@ -2337,7 +2337,7 @@ CAREER_144B:
     mov di, Screen_516E                         ; 147A
     push ds                                     ; 147D
     push di                                     ; 147E
-    mov di, g_DD5C                              ; 147F
+    mov di, WorkPage                            ; 147F
     push ds                                     ; 1482
     push di                                     ; 1483
     call far HELPERS_052F                       ; 1484
@@ -2346,7 +2346,7 @@ CAREER_148B:
     mov di, Screen_55D6                         ; 148B
     push ds                                     ; 148E
     push di                                     ; 148F
-    mov di, g_DD5C                              ; 1490
+    mov di, WorkPage                            ; 1490
     push ds                                     ; 1493
     push di                                     ; 1494
     call far HELPERS_052F                       ; 1495
@@ -2419,14 +2419,14 @@ CAREER_1553:
     mov di, Screen_4C6E                         ; 1553
     push ds                                     ; 1556
     push di                                     ; 1557
-    mov di, g_DD5C                              ; 1558
+    mov di, WorkPage                            ; 1558
     push ds                                     ; 155B
     push di                                     ; 155C
     call far HELPERS_052F                       ; 155D
     mov di, Screen_4342                         ; 1562
     push ds                                     ; 1565
     push di                                     ; 1566
-    mov di, g_DD5C                              ; 1567
+    mov di, WorkPage                            ; 1567
     push ds                                     ; 156A
     push di                                     ; 156B
     call far HELPERS_052F                       ; 156C
@@ -2437,7 +2437,7 @@ CAREER_1553:
     call far COMPET_789B                        ; 1579
     push strict byte 0x2                        ; 157E
     push strict byte 0x47                       ; 1580
-    mov di, g_DD5C                              ; 1582
+    mov di, WorkPage                            ; 1582
     push ds                                     ; 1585
     push di                                     ; 1586
     call far HELPERS_041B                       ; 1587
@@ -2456,7 +2456,7 @@ CAREER_1553:
     push strict byte 0x13                       ; 15AA
     push strict byte 0xB                        ; 15AC
     push strict byte 0x17                       ; 15AE
-    mov di, g_DD5C                              ; 15B0
+    mov di, WorkPage                            ; 15B0
     push ds                                     ; 15B3
     push di                                     ; 15B4
     call far HELPERS_0507                       ; 15B5
@@ -2482,14 +2482,14 @@ CAREER_15EC:
     mov di, Screen_6322                         ; 15EC
     push ds                                     ; 15EF
     push di                                     ; 15F0
-    mov di, g_DD5C                              ; 15F1
+    mov di, WorkPage                            ; 15F1
     push ds                                     ; 15F4
     push di                                     ; 15F5
     call far HELPERS_052F                       ; 15F6
     mov di, Screen_4C4A                         ; 15FB
     push ds                                     ; 15FE
     push di                                     ; 15FF
-    mov di, g_DD5C                              ; 1600
+    mov di, WorkPage                            ; 1600
     push ds                                     ; 1603
     push di                                     ; 1604
     call far HELPERS_052F                       ; 1605
@@ -2498,17 +2498,17 @@ CAREER_15EC:
     push di                                     ; 160E
     push strict byte 0x7                        ; 160F
     call far HELPERS_0F8B                       ; 1611
-    cmp byte [g_DE88], 0x1                      ; 1616
+    cmp byte [LastKey], 0x1                     ; 1616
     jne short CAREER_1623                       ; 161B
     mov byte [byte bp-0x10], 0x1                ; 161D
     jmp short CAREER_1687                       ; 1621
 CAREER_1623:
-    cmp byte [g_DE88], 0xD                      ; 1623
+    cmp byte [LastKey], 0xD                     ; 1623
     jne short CAREER_1631                       ; 1628
     call far COMPET_3068                        ; 162A
     jmp short CAREER_1687                       ; 162F
 CAREER_1631:
-    cmp byte [g_DE88], 0x2                      ; 1631
+    cmp byte [LastKey], 0x2                     ; 1631
     jne short CAREER_1687                       ; 1636
     mov al, byte [g_0028]                       ; 1638
     cmp al, 0x1                                 ; 163B
@@ -2554,7 +2554,7 @@ CAREER_1687:
     jne short CAREER_1690                       ; 168B
     jmp near CAREER_1553                        ; 168D
 CAREER_1690:
-    mov byte [g_DE88], 0x0                      ; 1690
+    mov byte [LastKey], 0x0                     ; 1690
     mov byte [g_DE8A], 0x0                      ; 1695
     call far STUDIO_1054                        ; 169A
     mov di, GamePath+69                         ; 169F
@@ -2658,11 +2658,11 @@ CAREER_175A:
     xor ah, ah                                  ; 179D
     cmp ax, word [byte bp+0xC]                  ; 179F
     jne short CAREER_17AC                       ; 17A2
-    mov word [g_DD64], strict word 0xF          ; 17A4
+    mov word [TextColour], strict word 0xF      ; 17A4
     jmp short CAREER_17B2                       ; 17AA
 CAREER_17AC:
     mov ax, word [byte bp+0xA]                  ; 17AC
-    mov word [g_DD64], ax                       ; 17AF
+    mov word [TextColour], ax                   ; 17AF
 CAREER_17B2:
     mov ax, word [byte bp+0xC]                  ; 17B2
     shl ax, 0x4                                 ; 17B5
@@ -2675,7 +2675,7 @@ CAREER_17B2:
     push ax                                     ; 17C7
     mov al, byte [byte bp+0x6]                  ; 17C8
     push ax                                     ; 17CB
-    mov di, g_DD5C                              ; 17CC
+    mov di, WorkPage                            ; 17CC
     push ds                                     ; 17CF
     push di                                     ; 17D0
     call far HELPERS_039D                       ; 17D1
@@ -2722,7 +2722,7 @@ CAREER_17DC:
     call far SYSTEM_0BD2                        ; 1836
     push strict byte 0x1                        ; 183B
     push strict byte 0x4A                       ; 183D
-    mov di, g_DD5C                              ; 183F
+    mov di, WorkPage                            ; 183F
     push ds                                     ; 1842
     push di                                     ; 1843
     call far HELPERS_041B                       ; 1844
@@ -2804,7 +2804,7 @@ CAREER_18CB:
     add ax, strict word 0x11                    ; 18EA
     push ax                                     ; 18ED
     push strict byte 0x5                        ; 18EE
-    mov di, g_DD5C                              ; 18F0
+    mov di, WorkPage                            ; 18F0
     push ds                                     ; 18F3
     push di                                     ; 18F4
     call far HELPERS_041B                       ; 18F5
@@ -2893,7 +2893,7 @@ CAREER_197B:
     add ax, strict word 0x11                    ; 19C0
     push ax                                     ; 19C3
     push strict byte 0x4C                       ; 19C4
-    mov di, g_DD5C                              ; 19C6
+    mov di, WorkPage                            ; 19C6
     push ds                                     ; 19C9
     push di                                     ; 19CA
     call far HELPERS_030C                       ; 19CB
@@ -2931,7 +2931,7 @@ CAREER_19D9:
     mov al, byte [word di+g_00D2-1]             ; 1A14
     push ax                                     ; 1A18
     push strict byte 0x3B                       ; 1A19
-    mov di, g_DD5C                              ; 1A1B
+    mov di, WorkPage                            ; 1A1B
     push ds                                     ; 1A1E
     push di                                     ; 1A1F
     call far HELPERS_039D                       ; 1A20
@@ -2982,22 +2982,22 @@ CAREER_1AB2:
     mov di, Screen_8324                         ; 1AB2
     push ds                                     ; 1AB5
     push di                                     ; 1AB6
-    mov di, g_DD5C                              ; 1AB7
+    mov di, WorkPage                            ; 1AB7
     push ds                                     ; 1ABA
     push di                                     ; 1ABB
     call far HELPERS_052F                       ; 1ABC
     push bp                                     ; 1AC1
     call near CAREER_17DC                       ; 1AC2
-    les di, [g_DD5C]                            ; 1AC5
+    les di, [WorkPage]                          ; 1AC5
     push es                                     ; 1AC9
     push di                                     ; 1ACA
-    les di, [g_DD58]                            ; 1ACB
+    les di, [VisiblePage]                       ; 1ACB
     push es                                     ; 1ACF
     push di                                     ; 1AD0
     push strict word 0xFA0                      ; 1AD1
     call far SYSTEM_0A12                        ; 1AD4
     call far HELPERS_099B                       ; 1AD9
-    cmp byte [g_DE88], 0x2                      ; 1ADE
+    cmp byte [LastKey], 0x2                     ; 1ADE
     jne short CAREER_1B24                       ; 1AE3
     lea di, [word bp+0xFEFC]                    ; 1AE5
     push ss                                     ; 1AE9
@@ -3032,7 +3032,7 @@ CAREER_1B24:
     push ax                                     ; 1B2E
     call far HELPERS_0E60                       ; 1B2F
 CAREER_1B34:
-    cmp byte [g_DE88], 0x1                      ; 1B34
+    cmp byte [LastKey], 0x1                     ; 1B34
     je short CAREER_1B3E                        ; 1B39
     jmp near CAREER_1AB2                        ; 1B3B
 CAREER_1B3E:
@@ -3050,14 +3050,14 @@ CAREER_1B60:
     mov di, Screen_45E6                         ; 1B60
     push ds                                     ; 1B63
     push di                                     ; 1B64
-    mov di, g_DD5C                              ; 1B65
+    mov di, WorkPage                            ; 1B65
     push ds                                     ; 1B68
     push di                                     ; 1B69
     call far HELPERS_052F                       ; 1B6A
     mov di, Screen_4342                         ; 1B6F
     push ds                                     ; 1B72
     push di                                     ; 1B73
-    mov di, g_DD5C                              ; 1B74
+    mov di, WorkPage                            ; 1B74
     push ds                                     ; 1B77
     push di                                     ; 1B78
     call far HELPERS_052F                       ; 1B79
@@ -3067,7 +3067,7 @@ CAREER_1B60:
     mov di, Screen_5A28                         ; 1B88
     push ds                                     ; 1B8B
     push di                                     ; 1B8C
-    mov di, g_DD5C                              ; 1B8D
+    mov di, WorkPage                            ; 1B8D
     push ds                                     ; 1B90
     push di                                     ; 1B91
     call far HELPERS_052F                       ; 1B92
@@ -3079,7 +3079,7 @@ CAREER_1B99:
     mov di, Screen_5A4E                         ; 1BA3
     push ds                                     ; 1BA6
     push di                                     ; 1BA7
-    mov di, g_DD5C                              ; 1BA8
+    mov di, WorkPage                            ; 1BA8
     push ds                                     ; 1BAB
     push di                                     ; 1BAC
     call far HELPERS_052F                       ; 1BAD
@@ -3088,7 +3088,7 @@ CAREER_1BB4:
     mov di, Screen_59EE                         ; 1BB4
     push ds                                     ; 1BB7
     push di                                     ; 1BB8
-    mov di, g_DD5C                              ; 1BB9
+    mov di, WorkPage                            ; 1BB9
     push ds                                     ; 1BBC
     push di                                     ; 1BBD
     call far HELPERS_052F                       ; 1BBE
@@ -3100,7 +3100,7 @@ CAREER_1BC3:
     call far COMPET_789B                        ; 1BCB
     push strict byte 0x2                        ; 1BD0
     push strict byte 0x47                       ; 1BD2
-    mov di, g_DD5C                              ; 1BD4
+    mov di, WorkPage                            ; 1BD4
     push ds                                     ; 1BD7
     push di                                     ; 1BD8
     call far HELPERS_041B                       ; 1BD9
@@ -3140,7 +3140,7 @@ CAREER_1C23:
     mov di, Screen_145E                         ; 1C35
     push ds                                     ; 1C38
     push di                                     ; 1C39
-    mov di, g_DD5C                              ; 1C3A
+    mov di, WorkPage                            ; 1C3A
     push ds                                     ; 1C3D
     push di                                     ; 1C3E
     call far HELPERS_052F                       ; 1C3F
@@ -3149,7 +3149,7 @@ CAREER_1C46:
     mov di, Screen_132E                         ; 1C46
     push ds                                     ; 1C49
     push di                                     ; 1C4A
-    mov di, g_DD5C                              ; 1C4B
+    mov di, WorkPage                            ; 1C4B
     push ds                                     ; 1C4E
     push di                                     ; 1C4F
     call far HELPERS_052F                       ; 1C50
@@ -3159,37 +3159,37 @@ CAREER_1C55:
     push di                                     ; 1C59
     push strict byte 0x12                       ; 1C5A
     call far HELPERS_0F8B                       ; 1C5C
-    cmp byte [g_DE88], 0x20                     ; 1C61
+    cmp byte [LastKey], 0x20                    ; 1C61
     jne short CAREER_1C72                       ; 1C66
     mov byte [g_00E0], 0x3                      ; 1C68
-    mov byte [g_DE88], 0x2                      ; 1C6D
+    mov byte [LastKey], 0x2                     ; 1C6D
 CAREER_1C72:
     cmp byte [g_00E0], 0x2                      ; 1C72
     jne short CAREER_1C8F                       ; 1C77
     les di, [byte bp-0x6]                       ; 1C79
     cmp byte [es:byte di+TGameState.ActiveManager], 0x2; 1C7C
     je short CAREER_1C8F                        ; 1C81
-    mov al, byte [g_DE88]                       ; 1C83
+    mov al, byte [LastKey]                      ; 1C83
     push ax                                     ; 1C86
     call far HELPERS_0783                       ; 1C87
     jmp near CAREER_1E7D                        ; 1C8C
 CAREER_1C8F:
-    cmp byte [g_DE88], 0xD2                     ; 1C8F
+    cmp byte [LastKey], 0xD2                    ; 1C8F
     jne short CAREER_1C9E                       ; 1C94
     call far COMPET_0DA0                        ; 1C96
     jmp near CAREER_1E7D                        ; 1C9B
 CAREER_1C9E:
-    cmp byte [g_DE88], 0xCF                     ; 1C9E
+    cmp byte [LastKey], 0xCF                    ; 1C9E
     jne short CAREER_1CAD                       ; 1CA3
     call far COMPET_0D48                        ; 1CA5
     jmp near CAREER_1E7D                        ; 1CAA
 CAREER_1CAD:
-    cmp byte [g_DE88], 0xD                      ; 1CAD
+    cmp byte [LastKey], 0xD                     ; 1CAD
     jne short CAREER_1CBC                       ; 1CB2
     call far COMPET_3068                        ; 1CB4
     jmp near CAREER_1E7D                        ; 1CB9
 CAREER_1CBC:
-    mov al, byte [g_DE88]                       ; 1CBC
+    mov al, byte [LastKey]                      ; 1CBC
     push ax                                     ; 1CBF
     call far SYSTEM_1986                        ; 1CC0
     cmp al, 0x54                                ; 1CC5
@@ -3210,7 +3210,7 @@ CAREER_1CBC:
     call far MATCH_966F                         ; 1CED
     jmp near CAREER_1E7D                        ; 1CF2
 CAREER_1CF5:
-    cmp byte [g_DE88], 0x2                      ; 1CF5
+    cmp byte [LastKey], 0x2                     ; 1CF5
     je short CAREER_1CFF                        ; 1CFA
     jmp near CAREER_1E7D                        ; 1CFC
 CAREER_1CFF:

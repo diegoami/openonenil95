@@ -3,8 +3,10 @@ bits 16
 cpu 286
 segment FPCSUP align=16 class=CODE use16
 
-; function fpc_mul_dword(a, b: LongWord): LongWord; far, removes its arguments. Low 32 bits in DX:AX.
-global fpc_mul_dword
+; function fpc_mul_dword(a, b: LongWord): LongWord; and the same for LongInt: the low 32 bits do not
+; depend on the sign. Far, removes its arguments, result in DX:AX.
+global fpc_mul_dword, fpc_mul_longint
+fpc_mul_longint:
 fpc_mul_dword:
 .b equ 6
 .a equ 10

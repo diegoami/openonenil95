@@ -37,6 +37,8 @@ global g_0198
 global g_01BE
 global g_01E3
 global g_01E4
+global g_01E8
+global g_01EA
 global g_01EC
 global g_0210
 global g_0212
@@ -180,9 +182,9 @@ global g_0D34
 global g_0D36
 global g_0D56
 global g_0D58
-global g_0D5A
-global g_0D5C
-global g_0D5E
+global TimerDivider
+global NoteTicks
+global NoteShift
 global g_0D60
 global g_0D62
 global g_0D64
@@ -190,9 +192,10 @@ global g_0D66
 global g_0D70
 global g_0D72
 global g_0D74
-global g_0D84
+global g_0D76
 global g_0D90
 global g_0D91
+global g_0D92
 global g_0D9A
 global g_0DA2
 global g_0DA4
@@ -223,6 +226,7 @@ global g_1086
 global g_1088
 global g_108A
 global g_108C
+global g_1098
 global MonthNames
 global g_10C8
 global g_1102
@@ -384,7 +388,7 @@ global Screen_8238
 global Screen_8324
 global g_8606
 global TacticsWords
-global g_8708
+global PositionColours
 global g_8716
 global PositionNames
 global WeekLabels
@@ -413,7 +417,7 @@ global g_A2A6
 global g_A2A7
 global g_A2CA
 global g_A2EA
-global g_A2EC
+global SoundOff
 global Screen_A2EE
 global g_A32E
 global g_A330
@@ -463,9 +467,12 @@ global g_A528
 global Test8086
 global g_A530
 global g_CCF0
+global g_CCF6
 global g_CCF8
 global g_CCFA
 global g_CCFE
+global g_CD00
+global g_CD02
 global g_CD04
 global MatchPlayers
 global g_CF2E
@@ -493,10 +500,10 @@ global g_D084
 global pad_D085
 global g_D086
 global g_D087
-global g_D088
-global g_D08A
+global MatchDelay
+global MatchView
 global g_D08E
-global g_D092
+global PitchView
 global g_D096
 global g_D09A
 global g_D09E
@@ -526,36 +533,33 @@ global g_D0BC
 global g_D0BD
 global g_D0BE
 global g_D0C0
-global g_D0C4
-global g_D0C5
-global g_D0C6
-global g_D0C7
-global g_D0C8
-global g_D0C9
+global MatchGoals
+global HalfTimeGoals
+global SideColours
 global g_D0CA
 global g_D0CB
 global g_D0CC
 global g_D0CE
 global g_D0D0
-global g_D0D2
-global g_D0E6
+global MatchCounts
+global MatchScorers
 global g_D128
+global g_D12A
 global g_D12C
-global g_D142
+global ManOfTheMatch
 global g_D144
 global g_D146
 global g_D148
 global g_D198
-global g_D1C0
-global g_D1C4
+global Possession
+global Territory
 global g_D1C8
 global g_D1C9
 global g_D1CA
 global g_D1CB
 global g_D1CC
 global g_D1CE
-global g_D1D0
-global g_D1D2
+global OldTimerVector
 global g_D1D4
 global g_D1D6
 global g_D1D8
@@ -567,7 +571,7 @@ global g_D674
 global g_D684
 global g_D686
 global g_D68C
-global g_D6DD
+global Competitive
 global g_D6DE
 global g_D6E0
 global g_D6E2
@@ -592,7 +596,7 @@ global Fixtures
 global Results
 global GameState
 global ClubOrder
-global g_D886
+global ClubFormations
 global g_D936
 global g_D9E6
 global g_DA96
@@ -614,10 +618,10 @@ global g_DCE0
 global ManagerBlocks
 global DivisionNames
 global g_DD56
-global g_DD58
-global g_DD5C
+global VisiblePage
+global WorkPage
 global g_DD60
-global g_DD64
+global TextColour
 global g_DE06
 global g_DE07
 global g_DE08
@@ -639,11 +643,11 @@ global g_DE1C
 global g_DE1E
 global g_DE22
 global g_DE24
-global g_DE26
+global BiosTicks
 global g_DE30
 global g_DE82
 global StudioSeedPtr
-global g_DE88
+global LastKey
 global g_DE8A
 global g_DE8C
 global g_DE8E
@@ -1218,11 +1222,11 @@ g_0D56:  ; 0D56 array[0..1] of byte
     db 11, 0
 g_0D58:  ; 0D58 array[0..1] of byte
     db 9, 2
-g_0D5A:  ; 0D5A word
+TimerDivider:  ; 0D5A word
     dw 0
-g_0D5C:  ; 0D5C word
+NoteTicks:  ; 0D5C word
     dw 100
-g_0D5E:  ; 0D5E byte
+NoteShift:  ; 0D5E byte
     db 0
 pad_0D5F:  ; 0D5F raw[1]
     db 0x00
@@ -1238,16 +1242,18 @@ g_0D70:  ; 0D70 array[0..1] of byte
     db 7, 9
 g_0D72:  ; 0D72 array[0..1] of byte
     db 32, 25
-g_0D74:  ; 0D74 array[0..7] of word
-    dw 516, 800, 500, 600, 600, 450, 550, 550
-g_0D84:  ; 0D84 array[0..11] of byte
-    db 38, 2, 250, 0, 64, 1, 64, 1, 50, 0, 50, 0
+g_0D74:  ; 0D74 array[0..1] of byte
+    db 4, 2
+g_0D76:  ; 0D76 array[1..13] of word
+    dw 800, 500, 600, 600, 450, 550, 550, 550, 250, 320, 320, 50, 50
 g_0D90:  ; 0D90 byte
     db 3
 g_0D91:  ; 0D91 byte
     db 0
-raw_0D92:  ; 0D92 raw[8]
-    db 0x06,0x03,0x0B,0x05,0x01,0x09,0x0C,0x00
+g_0D92:  ; 0D92 array[14..20] of byte
+    db 6, 3, 11, 5, 1, 9, 12
+pad_0D99:  ; 0D99 raw[1]
+    db 0x00
 g_0D9A:  ; 0D9A array[0..7] of byte
     db 6, 3, 7, 10, 4, 8, 11, 0
 g_0DA2:  ; 0DA2 array[0..1] of byte
@@ -3299,7 +3305,7 @@ TacticsWords:  ; 8608 array[1..8, 0..1] of string[15]
     PSTR 15, 'offside trap'
     PSTR 15, 'zonal'
     PSTR 15, 'man to man'
-g_8708:  ; 8708 array[0..13] of byte
+PositionColours:  ; 8708 array[0..13] of byte
     db 2, 12, 12, 12, 12, 3, 3, 3, 3, 3, 3, 3, 14, 14
 g_8716:  ; 8716 array[0..13] of byte
     db 71, 83, 67, 98, 66, 68, 128, 109, 77, 70, 119, 87, 155, 36
@@ -3824,7 +3830,7 @@ g_A2CA:  ; A2CA array[0..31] of byte
     db 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 g_A2EA:  ; A2EA array[0..1] of byte
     db 120, 251
-g_A2EC:  ; A2EC byte
+SoundOff:  ; A2EC byte
     db 1
 pad_A2ED:  ; A2ED raw[1]
     db 0x00
@@ -4033,11 +4039,11 @@ g_D084: resb 1  ; D084 byte
 pad_D085: resb 1  ; D085 raw[1]
 g_D086: resb 1  ; D086 byte
 g_D087: resb 1  ; D087 byte
-g_D088: resb 2  ; D088 word
-g_D08A: resb 4  ; D08A pointer
-g_D08E: resb 4  ; D08E pointer
-g_D092: resb 4  ; D092 pointer
-g_D096: resb 4  ; D096 pointer
+MatchDelay: resb 2  ; D088 word
+MatchView: resb 4  ; D08A ^TScreenPage
+g_D08E: resb 4  ; D08E ^TScreenPage
+PitchView: resb 4  ; D092 ^TScreenPage
+g_D096: resb 4  ; D096 ^TScreenPage
 g_D09A: resb 4  ; D09A pointer
 g_D09E: resb 1  ; D09E byte
 g_D09F: resb 1  ; D09F byte
@@ -4066,29 +4072,26 @@ g_D0BC: resb 1  ; D0BC byte
 g_D0BD: resb 1  ; D0BD byte
 g_D0BE: resb 2  ; D0BE word
 g_D0C0: resb 4  ; D0C0 pointer
-g_D0C4: resb 1  ; D0C4 byte
-g_D0C5: resb 1  ; D0C5 byte
-g_D0C6: resb 1  ; D0C6 byte
-g_D0C7: resb 1  ; D0C7 byte
-g_D0C8: resb 1  ; D0C8 byte
-g_D0C9: resb 1  ; D0C9 byte
+MatchGoals: resb 2  ; D0C4 array[0..1] of byte
+HalfTimeGoals: resb 2  ; D0C6 array[0..1] of byte
+SideColours: resb 2  ; D0C8 array[0..1] of byte
 g_D0CA: resb 1  ; D0CA byte
 g_D0CB: resb 1  ; D0CB byte
 g_D0CC: resb 2  ; D0CC word
 g_D0CE: resb 2  ; D0CE word
 g_D0D0: resb 2  ; D0D0 word
-g_D0D2: resb 20  ; D0D2 array[0..1] of raw[10]
-g_D0E6: resb 66  ; D0E6 array[0..1, 1..11] of TScorer
+MatchCounts: resb 20  ; D0D2 array[0..1, 0..9] of byte
+MatchScorers: resb 66  ; D0E6 array[0..1, 1..11] of TScorer
 g_D128: resb 2  ; D128 array[0..1] of byte
 g_D12A: resb 2  ; D12A word
 g_D12C: resb 22  ; D12C array[1..11] of word
-g_D142: resb 2  ; D142 word
+ManOfTheMatch: resb 2  ; D142 word
 g_D144: resb 2  ; D144 word
 g_D146: resb 2  ; D146 word
 g_D148: resb 80  ; D148 array[0..1, 1..20] of word
 g_D198: resb 40  ; D198 array[0..1, 1..20] of byte
-g_D1C0: resb 4  ; D1C0 array[0..1] of word
-g_D1C4: resb 4  ; D1C4 array[0..1] of word
+Possession: resb 4  ; D1C0 array[0..1] of word
+Territory: resb 4  ; D1C4 array[0..1] of word
 g_D1C8: resb 1  ; D1C8 byte
 g_D1C9: resb 1  ; D1C9 byte
 g_D1CA: resb 1  ; D1CA byte
@@ -4096,8 +4099,7 @@ g_D1CB: resb 1  ; D1CB byte
 g_D1CC: resb 1  ; D1CC byte
 pad_D1CD: resb 1  ; D1CD raw[1]
 g_D1CE: resb 2  ; D1CE array[0..1] of byte
-g_D1D0: resb 2  ; D1D0 word
-g_D1D2: resb 2  ; D1D2 word
+OldTimerVector: resb 4  ; D1D0 pointer
 g_D1D4: resb 2  ; D1D4 word
 g_D1D6: resb 2  ; D1D6 word
 g_D1D8: resb 2  ; D1D8 word
@@ -4110,7 +4112,7 @@ g_D684: resb 2  ; D684 word
 g_D686: resb 2  ; D686 word
 raw_D688: resb 4  ; D688 raw[4]
 g_D68C: resb 81  ; D68C string[80]
-g_D6DD: resb 1  ; D6DD byte
+Competitive: resb 1  ; D6DD byte
 g_D6DE: resb 2  ; D6DE array[0..1] of byte
 g_D6E0: resb 2  ; D6E0 array[0..1] of byte
 g_D6E2: resb 1  ; D6E2 byte
@@ -4136,7 +4138,7 @@ Fixtures: resb 4  ; D7CA ^TFixtures
 Results: resb 4  ; D7CE ^TResults
 GameState: resb 4  ; D7D2 ^TGameState
 ClubOrder: resb 176  ; D7D6 TClubBytes
-g_D886: resb 176  ; D886 TClubBytes
+ClubFormations: resb 176  ; D886 TClubBytes
 g_D936: resb 176  ; D936 TClubBytes
 g_D9E6: resb 176  ; D9E6 TClubBytes
 g_DA96: resb 528  ; DA96 array[1..176, 0..2] of byte
@@ -4161,10 +4163,10 @@ ManagerBlocks: resb 4  ; DCE2 ^TManagerBlocks
 DivisionNames: resb 112  ; DCE6 array[0..6] of string[15]
 g_DD56: resb 1  ; DD56 byte
 pad_DD57: resb 1  ; DD57 raw[1]
-g_DD58: resb 4  ; DD58 pointer
-g_DD5C: resb 4  ; DD5C pointer
+VisiblePage: resb 4  ; DD58 ^TScreenPage
+WorkPage: resb 4  ; DD5C ^TScreenPage
 g_DD60: resb 4  ; DD60 pointer
-g_DD64: resb 2  ; DD64 word
+TextColour: resb 2  ; DD64 word
 raw_DD66: resb 160  ; DD66 raw[160]
 g_DE06: resb 1  ; DE06 byte
 g_DE07: resb 1  ; DE07 byte
@@ -4189,13 +4191,13 @@ g_DE1C: resb 2  ; DE1C word
 g_DE1E: resb 4  ; DE1E pointer
 g_DE22: resb 2  ; DE22 word
 g_DE24: resb 2  ; DE24 word
-g_DE26: resb 4  ; DE26 pointer
+BiosTicks: resb 4  ; DE26 pointer
 raw_DE2A: resb 6  ; DE2A raw[6]
 g_DE30: resb 1  ; DE30 byte
 raw_DE31: resb 81  ; DE31 raw[81]
 g_DE82: resb 2  ; DE82 word
 StudioSeedPtr: resb 4  ; DE84 pointer
-g_DE88: resb 2  ; DE88 word
+LastKey: resb 2  ; DE88 word
 g_DE8A: resb 2  ; DE8A word
 g_DE8C: resb 2  ; DE8C word
 g_DE8E: resb 2  ; DE8E word

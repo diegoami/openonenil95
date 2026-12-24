@@ -31,11 +31,11 @@ type
   TPlayerRecord = packed record      { 15 bytes }
     CareerGames: Word;
     CareerGoals: Word;               { conceded, for a goalkeeper }
-    Unknown04: Byte;
-    Unknown05: Byte;
-    Unknown06: Byte;
-    Unknown07: Byte;
-    Unknown08: ShortInt;
+    SeasonGames: Byte;               { counted with CareerGames, 1994:186C }
+    SeasonGoals: Byte;               { counted with CareerGoals, 1994:1B5F }
+    Unknown06: ShortInt;             { 1..32 }
+    Unknown07: ShortInt;             { 1..32 }
+    Unknown08: ShortInt;             { 0 while Unknown0E runs down, 1994:1394 }
     Unknown09: Byte;
     Unknown0A: Byte;
     Unknown0B: Byte;
@@ -107,7 +107,32 @@ type
   TStaffName = string[10];
 
   TMatchPlayer = array[0..24] of Byte;            { one of the 22 on the pitch }
-  TScorer = array[0..2] of Byte;
+  TScorer = packed record            { a row of the match statistics }
+    Player: Word;                    { 0 = none }
+    Minute: Byte;                    { above 128: penalty or own goal, minute + 128 }
+  end;
+
+  { A place on the pitch in display steps from the centre, as the match packs it into one word. }
+  TPlace = packed record
+    Across, Along: ShortInt;
+  end;
+  { A character cell that moves over the pitch: a player of the display, or the ball. }
+  TMarker = packed record            { 15 bytes }
+    Place: TPlace;
+    Shown: TPlace;                   { where it was drawn last }
+    Cell: Word;                      { character and colour }
+    Unknown06: Byte;
+    Unknown07: Integer;
+    Unknown09: Integer;
+    Unknown0B: Word;
+    Unknown0D: Byte;
+    Unknown0E: Byte;
+  end;
+
+  TCell = packed record
+    Shape, Colour: Byte;
+  end;
+  TScreenPage = array[1..25, 1..80] of TCell;     { the 80x25 text page }
   TPathRecord = array[0..81] of Byte;             { a DOS path split by the studio library }
 
   { The blocks Allocate_World reserves and the save writes; sizes checked in both places. }
@@ -140,6 +165,9 @@ implementation
 {$if SizeOf(TClubFixtures) <> 174} {$fatal TClubFixtures} {$endif}
 {$if SizeOf(TGameState) <> 247} {$fatal TGameState} {$endif}
 {$if SizeOf(TManager) <> 94} {$fatal TManager} {$endif}
+{$if SizeOf(TScorer) <> 3} {$fatal TScorer} {$endif}
+{$if SizeOf(TMarker) <> 15} {$fatal TMarker} {$endif}
+{$if SizeOf(TScreenPage) <> 4000} {$fatal TScreenPage} {$endif}
 {$if SizeOf(TStaff) <> 4} {$fatal TStaff} {$endif}
 
 end.

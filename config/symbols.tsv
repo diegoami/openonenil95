@@ -17,6 +17,54 @@
 24AC:0D3F	Studio_CoinFlip	95-revalid	F02 item 4 (96: 24BC:0D3F)
 24AC:1EEE	Studio_Init	95-direct	second call of the entry point
 244A:000D	Crt_Init	95-direct	third call of the entry point
+1994:0000	TimerTick	95-direct	read at 1994:0000: INT 1Ch handler: counts MatchDelay down, holds the BIOS clock 63 of 64 ticks
+1994:0058	HookTimer	95-direct	read at 1994:0058: sets INT 1Ch to TimerTick or back
+1994:0085	SaveTimerVector	95-direct	read at 1994:0085: reads the INT 1Ch vector
+1994:0096	SetTimerRate	95-direct	read at 1994:0096: writes the divisor of timer channel 0
+1994:00AB	StopTimer	95-direct	read at 1994:00AB: divisor FFFFh, old vector back
+1994:00BA	StartTimer	95-direct	read at 1994:00BA: saves the vector, hooks it, divisor 400h
+1994:00CD	StopMatchTimer	95-direct	read at 1994:00CD: calls StopTimer
+1994:00D6	WaitTicks	95-direct	read at 1994:00D6: waits until MatchDelay is 0 or a key is pressed
+1994:0100	PlayTone	95-direct	read at 1994:0100: divisor of timer channel 2 from a frequency
+1994:0134	Beep	95-direct	read at 1994:0134: a tone for a number of ticks
+1994:015A	PlayNote	95-direct	read at 1994:015A: divisor of timer channel 2 from octave and semitone
+1994:01E0	PlayWhistle	95-direct	read at 1994:01E0: alternates two notes for a number of units
+1994:022B	FirstLegWeek	95-direct	read at 1994:022B: week of the first leg from the week of the second
+1994:0273	IsSecondLeg	95-direct	read at 1994:0273: kind and week of a club's fixture against the second-leg weeks
+1994:02DF	ShowScore	95-direct	read at 1994:02DF: prints MatchGoals
+1994:0338	ShowHalfTime	95-direct	read at 1994:0338: prints HalfTimeGoals over screen 1B10
+1994:039A	ShowFirstLeg	95-direct	read at 1994:039A: prints the first leg's result over screen 1CDC
+1994:03DB	ShowShare	95-direct	read at 1994:03DB: a 24-cell bar divided in the proportion of two words
+1994:045C	ShowMatchStatistics	95-direct	read at 1994:045C: composes the match statistics page
 1994:081B	Pitch_Within39x9	95-direct	1994:081B-0848: |low byte| <= 9 and |high byte| <= 39, both signed; run on 95 bytes
 1994:084B	Pitch_Within37x8	95-revalid	F261, F355 (96: 1998:084B); 1994:084B-0878, run on 95 bytes
+1994:087B	MoveMarker	95-direct	read at 1994:087B: moves a marker's cell on MatchView
+1994:093F	HideMarker	95-direct	read at 1994:093F: takes a marker off the pitch
+1994:0987	ResetMarker	95-direct	read at 1994:0987: a marker's start values
+1994:09A3	PlaceMarker	95-direct	read at 1994:09A3: gives a marker its cell and place
+1994:09E9	ResetBall	95-direct	read at 1994:09E9: the ball's start values
+1994:0A16	MoveBall	95-direct	read at 1994:0A16: moves the ball's cell where the pitch is empty
+1994:0B3F	WeightedDistance	95-direct	read at 1994:0B3F: (|a| + |b|) * weight of a marker
+1994:0B76	LastUsableSlot	95-direct	read at 1994:0B76: last squad slot of the match: 20 in a friendly, 14 otherwise
+1994:0B9E	ShowPercentage	95-direct	read at 1994:0B9E: prints a percentage, in brackets or not
+1994:0C23	SetTeamInstructions	95-direct	read at 1994:0C23: club byte 39h, then 1B51:535B for its squad
+1994:0C7A	PrepareComputerTeams	95-direct	read at 1994:0C7A: instructions and positions of sides no manager owns
+1994:0D79	PriceStep	95-direct	read at 1994:0D79: g_9828 times 100
 1994:0DAE	Clamp1To32	95-revalid	F195 C2 (96: 1998:0DAE): the comparison is signed; run on 95 bytes
+1994:0DD5	FormPull	95-direct	read at 1994:0DD5: 2, 1, 0 or -1 from the form quarter
+1994:0E25	AdjustForm	95-direct	read at 1994:0E25: steps a player's form after a result
+1994:0F06	AdjustTeams	95-direct	read at 1994:0F06: AdjustForm for the first eleven of both clubs
+1994:0F7E	RateForm	95-direct	read at 1994:0F7E: steps a player's form from his match mark
+1994:10CA	RateTeams	95-direct	read at 1994:10CA: RateForm for both squads
+1994:1126	AfterMatchForm	95-direct	read at 1994:1126: form of both clubs from the result and their strength
+1994:11EC	LimitFitness	95-direct	read at 1994:11EC: bounds by age and by the physio's rating
+1994:12BE	StepPlayerFlags	95-direct	read at 1994:12BE: shifts the weekly flags of a player
+1994:1394	Injure	95-direct	read at 1994:1394: fitness 0 and a random recovery count
+1994:13F9	Recover	95-direct	read at 1994:13F9: one step of recovery; true when complete
+1994:14A5	StepFitness	95-direct	read at 1994:14A5: a week's fitness of a player
+1994:154E	StepSkill	95-direct	read at 1994:154E: a week's step of player byte 04h
+1994:15FA	RecoverIdleClubs	95-direct	read at 1994:15FA: Recover for clubs without a fixture
+1994:16B1	StepSecondSquad	95-direct	read at 1994:16B1: a week of a manager's second squad
+1994:186C	CountGame	95-direct	read at 1994:186C: adds a game when Competitive
+1994:1897	StepSquad	95-direct	read at 1994:1897: a week of a club's squad after its match, goals included
+1994:1B99	EitherManaged	95-direct	read at 1994:1B99: club byte 3Ah of either club

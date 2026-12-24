@@ -73,6 +73,31 @@ start: call far far_routine
         r = emu.Machine(m, 5).call(0, 0)
         self.assertEqual(r["ax"], 0x1234)
 
+    def test_a_replaced_segment_may_be_missing(self):
+        folder = temporary(self)
+        rest = [assemble(folder, k, v) for k, v in dict(one=self.ONE, data=self.DATA, stack=STACK).items()]
+        other = assemble(folder, "other", "segment OTHER class=CODE\nglobal far_routine\nfar_routine: retf\n")
+        exe, _ = omflink.link([*rest, other], LAYOUT, ["TWO"])
+        self.assertEqual(emu.Machine(mz.parse(exe), 2).call(0, 0)["ax"], 0x1234)
+        with self.assertRaisesRegex(omflink.LinkError, "Replaced"):
+            omflink.link([*rest, assemble(folder, "two", self.TWO)], LAYOUT, ["TWO"])
+
+    def test_free_pascal_constants_join_the_data_segment(self):
+        code = ("segment TWO align=16 class=CODE\nglobal far_routine\nfar_routine: mov bx, constant\n"
+                "    mov dx, seg constant\n    mov cx, DGROUP\n    retf\n"
+                "segment rodata align=2 class=DATA\nconstant: dw 0x7777\n"
+                "segment data align=2 class=DATA\n    dw 0x5555\ngroup DGROUP rodata data\n")
+        exe, listing = self.build(two=code)
+        m = emu.Machine(mz.parse(exe), 2)
+        m.call(0, 0)
+        reg = m.uc.reg_read
+        bx, cx, dx = (reg(r) for r in (emu.X.UC_X86_REG_BX, emu.X.UC_X86_REG_CX, emu.X.UC_X86_REG_DX))
+        self.assertEqual((cx, dx), (m.ds, m.ds))
+        self.assertEqual((bx, m.peek(bx)), (104, 0x7777))        # behind the 104 bytes of DATA
+        self.assertTrue(any(line.startswith("dropped 00002 data") for line in listing))
+        with self.assertRaisesRegex(omflink.LinkError, "64 KiB"):
+            self.build(two=code.replace("dw 0x7777", "times 8 dw 1"), data=self.DATA.replace("resb 100", "resb 0xFFF8"))
+
     def test_refusals(self):
         cases = {"Unresolved": dict(two="segment TWO class=CODE\nnop\n"),
                  "twice": dict(extra="segment X class=CODE\nglobal value\nvalue: nop\n"),
@@ -147,7 +172,7 @@ class Routines:
                 self.assertEqual(self.call("Studio_NextRandom", self.m.ds, 12, n)["ax"], value)
                 self.assertEqual(self.m.peek(12), after)
 
-    def test_bounds_and_clamp(self):
+    def bounds_and_clamp(self):
         signed = lambda b: b - 256 if b > 127 else b
         for along in (0, 36, 37, 38, 39, 40, 127, 128, 129, 216, 217, 218, 219, 220, 255):
             for across in (0, 7, 8, 9, 10, 127, 128, 246, 247, 248, 249, 255):
@@ -161,6 +186,9 @@ class Routines:
 
 @needs_nasm
 class AssemblySource(Routines, unittest.TestCase):
+    def test_bounds_and_clamp(self):
+        self.bounds_and_clamp()
+
     @staticmethod
     def objects(folder, names):
         includes = "".join(f'%include "{f}"\n' for f in ("studio_random.asm", "match_bounds.asm", "match_clamp.asm"))
@@ -176,7 +204,7 @@ class PascalSource(Routines, unittest.TestCase):
         fpc = ROOT / ".cache/fpc"
         out = [assemble(folder, "two", "segment TWO align=16 class=CODE\nnop\n"),
                assemble(folder, "support", (ROOT / "src/asm/fpc_support.asm").read_text())]
-        for unit in sorted((ROOT / "src/pas").glob("*.pas")):
+        for unit in [ROOT / "src/pas/studran.pas"]:     # the unit at 1994 needs the whole game: tests/test_match.py
             subprocess.run([fpc / "ppcross8086", "-n", "-Tmsdos", "-Cp80286", "-WmLarge", "-O2", f"-Fu{fpc / 'units'}",
                             f"-FE{folder}", unit], check=True, capture_output=True)
             out.append(Path(folder) / f"{unit.stem}.o")

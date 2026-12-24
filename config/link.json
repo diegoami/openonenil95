@@ -3,7 +3,7 @@
             "HELPERS", "CRT", "STUDIO", "DOSUNIT", "SYSTEM", "DATA", "STACK"],
   "insert_before": "DATA",
   "discard_classes": ["DWARF"],
-  "drop_unreferenced": ["data"],
+  "data": "DATA",
   "entry": "Program_Entry",
   "stack": "STACK",
   "heap_min_paragraphs": 0,

@@ -21,4 +21,5 @@ F04 (DOSBox-X driver)	96-only	runs from DOSBox-X savestates	not used: plain DOSB
 F06, F08, F10 (traces)	96-only	draw traces of whole weeks	savestates and records are of 1-0.EXE
 F40 (watched reference)	96-only	complete watched match	a 1-0.EXE capture; cannot establish 95 parity
 F318 (new game record)	96-only	61,495 draws build a new game	recorded on 1-0.EXE
+F261, F268, F355 and others (unit 1998)	shared-confirmed	markers on the pitch, statistics page, a player's week after a match	ported whole from the 95 code at 1994 and run against it: every instruction, src/pas/matchaux.pas; 96 meanings of the player bytes are not taken over
 Other findings	unverified	about 420 further findings on 96	use inventory/edition-delta.tsv to find the 95 routine, then run it on 95

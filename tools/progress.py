@@ -20,8 +20,10 @@ import differential  # noqa: E402
 import emu  # noqa: E402
 import mz  # noqa: E402
 import records  # noqa: E402
+import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import verify  # noqa: E402
+import world as worlds  # noqa: E402
 
 
 def classify_gap(raw):
@@ -50,25 +52,37 @@ def main():
     names = {analyze.address(r[0]): (r[1], r[2]) for r in analyze.rows(ROOT / "config/symbols.tsv")}
     delta = {analyze.address(r[0]): r[3] if len(r) > 3 else r[-1]
              for r in analyze.rows(ROOT / "inventory/edition-delta.tsv")}
-    recovered, pascal, files = {}, {}, set()
+    recovered, pascal, files, replaced = {}, {}, set(), 0
     for start, end, file, method, symbols in analyze.rows(ROOT / "config/recovered.tsv"):
         s, o = analyze.address(start)
-        files.add((s, o, int(end, 16)))
-        (recovered if method == "asm" else pascal).update(dict.fromkeys(symbols.split(), file))
+        if method == "asm":
+            files.add((s, o, int(end, 16)))
+            recovered.update(dict.fromkeys(symbols.split(), file))
+            continue
+        replaced += int(end, 16) - o
+        inside = [names.get((x, y), ("",))[0] for x, y, _ in p.routines() if x == s and o <= y < int(end, 16)]
+        pascal.update(dict.fromkeys(inside if symbols == "*" else symbols.split(), file))
+        if "" in pascal:
+            raise SystemExit(f"{start}: a routine recovered in Pascal has no name in config/symbols.tsv")
 
     generated = json.loads((ROOT / "src/gen/generate.json").read_text())["counts"]
     built = mz.parse((ROOT / "build/1-095.EXE").read_bytes())
     wrong, _ = verify.compare(built, json.loads((ROOT / "target.json").read_text()))
-    compiled = differential_ok = None
-    calls = 0
+    compiled, differential_ok, calls, reached = None, None, 0, None
     mixed = ROOT / "build/1-095-mixed.EXE"
     if mixed.exists():
-        at = emu.symbols(mixed.with_suffix(".map"))
-        home = differential.ORIGINAL
-        compiled = [n for n in pascal if at.get(n, (0, 0)) != home[n]]
-        calls, bad = differential.compare(
-            emu.Machine(p.mz, p.ds), emu.Machine(mz.parse(mixed.read_bytes()), at["DATA_BASE"][0]), home, at)
-        differential_ok = 0 if bad else len(compiled)
+        at, home = differential.built_symbols(mixed.with_suffix(".map")), differential.original_symbols()
+        module = mz.parse(mixed.read_bytes())
+        table = mixed.with_suffix(".map").read_text()
+        compiled = [n for n, file in pascal.items() if f" {Path(file).stem}.o\n" in table]
+        calls, bad = studio_cases.compare(emu.Machine(p.mz, p.ds), emu.Machine(module, at["DATA_BASE"][0]), home, at)
+        old, new = differential.stage(p.mz, home), differential.stage(module, at)
+        seen = differential.watch(old)
+        by_routine, worse = differential.compare_match(old, new, worlds.World(p.ds), 25)
+        calls += sum(by_routine.values())
+        total_ins, rest = differential.missed(p.mz, seen)
+        reached = f"{total_ins - len(rest)} of {total_ins}"
+        differential_ok = 0 if bad or worse else len(compiled)
 
     lines, routines, code_bytes, gaps = [], Counter(), Counter(), Counter()
     for (s, o), ins in p.ins.items():
@@ -78,8 +92,8 @@ def main():
         kind = units[s][1]
         routines[kind] += 1
         status = "generated"
-        if name in recovered:
-            status = "asm+pascal" if name in pascal else "asm"
+        if name and (name in recovered or name in pascal):
+            status = "+".join(k for k, v in (("asm", recovered), ("pascal", pascal)) if name in v)
         lines.append(f"{s:04X}:{o:04X}\t{end - o}\t{units[s][0]}\t{kind}\t{'+'.join(sorted(p.roots[s, o]))}"
                      f"\t{status}\t{name}\t{provenance}\t{delta.get((s, o), '')}")
     for s, x, y in p.gaps():
@@ -140,6 +154,9 @@ def main():
             "routines_compiled_into_mixed_build": None if compiled is None else len(compiled),
             "routines_differentially_verified": differential_ok,
             "differential_calls": calls,
+            "original_instructions_of_unit_1994_reached": reached,
+            "original_code_bytes_replaced_in_mixed_build": replaced,
+            "original_code_bytes_replaced_percent_of_code": round(100 * replaced / sum(code_bytes.values()), 2),
         },
         "source": {
             "note": "generated source is committed, so building does not open the original; it is a mechanical "

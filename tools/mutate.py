@@ -1,0 +1,100 @@
+"""Does the differential notice mistakes? Change the Pascal in one place, rebuild, compare; repeat.
+
+    python3 tools/mutate.py ORIGINAL.EXE src/pas/matchaux.pas [--sample N] [--rounds N] [--jobs N]
+
+A mutant changes one number, comparison, sign or Boolean operator below `implementation`. Survivors are
+printed: each is a gap in tools/match_cases.py or a change without effect. Works in a temporary directory;
+the source and the build are not touched. Needs `make build-mixed` first.
+"""
+import argparse
+import random
+import re
+import subprocess
+import sys
+import tempfile
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SWAP = {"<": "<=", "<=": "<", ">": ">=", ">=": ">", "<>": "=", "+": "-", "-": "+", "and": "or", "or": "and",
+        "True": "False", "False": "True", "Inc": "Dec", "Dec": "Inc", "Gain": "Loss", "Loss": "Gain"}
+TOKEN = re.compile(r"\$[0-9A-Fa-f]+|\b\d+\b|<=|>=|<>|(?<!:)[<>]|(?<![(,=] )[+-](?= )|\b(?:and|or|True|False|Inc|Dec|Gain|Loss)\b")
+
+
+def mutants(source):
+    """[(line number, description, mutated source)]"""
+    start = source.index("implementation")
+    blank = re.sub(r"\{.*?\}", lambda m: re.sub(r"[^\n]", " ", m[0]), source, flags=re.S)
+    out, inside = [], False
+    at = 0
+    for number, line in enumerate(blank.splitlines(keepends=True), 1):
+        begin, at = at, at + len(line)
+        if re.match(r"\s*begin\b", line):
+            inside = True
+        if re.match(r"(function|procedure|const|var|type)\b", line):
+            inside = False
+        if begin < start or not inside:
+            continue
+        for m in TOKEN.finditer(line):
+            old = m[0]
+            if old in SWAP:
+                new = SWAP[old]
+            elif old.startswith("$"):
+                new = f"${(int(old[1:], 16) + 1) & 0xFFFF:X}"
+            else:
+                new = str(int(old) + 1)
+            a = begin + m.start()
+            out.append((number, f"{old} -> {new}: {source[begin:at].strip()}", source[:a] + new + source[a + len(old):]))
+    return out
+
+
+def trial(args, name, mutant):
+    number, what, text = mutant
+    with tempfile.TemporaryDirectory() as folder:
+        folder = Path(folder)
+        (folder / name).write_text(text)
+        fpc = ROOT / ".cache/fpc"
+        done = subprocess.run([fpc / "ppcross8086", "-n", "-Tmsdos", "-Cp80286", "-WmLarge", "-O2", f"-Fu{fpc / 'units'}",
+                               f"-Fu{ROOT}/src/pas", f"-Fu{ROOT}/src/gen", f"-FE{folder}", folder / name], capture_output=True)
+        if done.returncode:
+            return "does not compile", number, what
+        objects = [folder / o.name if o.stem == Path(name).stem else o for o in sorted((ROOT / "build/obj-mixed").iterdir())
+                   if o.suffix in (".obj", ".o")]
+        link = subprocess.run([sys.executable, ROOT / "tools/omflink.py", ROOT / "config/link.json", folder / "m.exe", *objects,
+                               "--map", folder / "m.map", "--replaced", "MATCHAUX"], capture_output=True, text=True)
+        if link.returncode:
+            return "does not link", number, what
+        try:
+            run = subprocess.run([sys.executable, ROOT / "tools/differential.py", args.original, "--built", folder / "m.exe",
+                                  "--rounds", str(args.rounds)], capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            return "noticed", number, what       # it never returned
+        return ("SURVIVED" if run.returncode == 0 else "noticed"), number, what
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("original", type=Path)
+    ap.add_argument("source", type=Path)
+    ap.add_argument("--sample", type=int, default=0, help="this many mutants, chosen by a fixed seed; 0 = all")
+    ap.add_argument("--lines", type=int, nargs="*", help="only mutants of these source lines")
+    ap.add_argument("--rounds", type=int, default=25)
+    ap.add_argument("--jobs", type=int, default=4)
+    args = ap.parse_args()
+    found = mutants(args.source.read_text())
+    if args.lines:
+        found = [m for m in found if m[0] in args.lines]
+    if args.sample:
+        found = sorted(random.Random(95).sample(found, min(args.sample, len(found))))
+    counts = Counter()
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for verdict, number, what in pool.map(lambda m: trial(args, args.source.name, m), found):
+            counts[verdict] += 1
+            if verdict == "SURVIVED":
+                print(f"SURVIVED line {number}: {what}", flush=True)
+    print(f"{len(found)} mutants: {dict(counts)}")
+
+
+if __name__ == "__main__":
+    main()

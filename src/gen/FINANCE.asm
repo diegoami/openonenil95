@@ -106,7 +106,7 @@ extern Screen_4EF4
 extern Screen_59A6
 extern Screen_6322
 extern Screen_72DE
-extern g_8708
+extern PositionColours
 extern g_9A2A
 extern g_A23C
 extern g_A25C
@@ -129,7 +129,7 @@ extern Fixtures
 extern Results
 extern GameState
 extern ClubOrder
-extern g_D886
+extern ClubFormations
 extern g_DCA6
 extern g_DCAE
 extern GroupTables
@@ -142,11 +142,11 @@ extern LeagueYear
 extern ManagerLogs
 extern ManagerBlocks
 extern DivisionNames
-extern g_DD58
-extern g_DD5C
+extern VisiblePage
+extern WorkPage
 extern g_DD60
-extern g_DD64
-extern g_DE88
+extern TextColour
+extern LastKey
 segment FINANCE align=16 class=GAME use16
 global FINANCE_BASE
 FINANCE_BASE:
@@ -175,16 +175,16 @@ FINANCE_0000:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
     call far HELPERS_099B                       ; 0003
-    mov al, byte [g_DE88]                       ; 0008
+    mov al, byte [LastKey]                      ; 0008
     cmp al, 0x2                                 ; 000B
     je short FINANCE_0013                       ; 000D
     cmp al, 0xC                                 ; 000F
     jne short FINANCE_001A                      ; 0011
 FINANCE_0013:
-    mov byte [g_DE88], 0x6                      ; 0013
+    mov byte [LastKey], 0x6                     ; 0013
     jmp short FINANCE_002E                      ; 0018
 FINANCE_001A:
-    mov al, byte [g_DE88]                       ; 001A
+    mov al, byte [LastKey]                      ; 001A
     cmp al, 0xB                                 ; 001D
     je short FINANCE_0029                       ; 001F
     cmp al, 0xE                                 ; 0021
@@ -192,7 +192,7 @@ FINANCE_001A:
     cmp al, 0xF                                 ; 0025
     ja short FINANCE_002E                       ; 0027
 FINANCE_0029:
-    mov byte [g_DE88], 0x5                      ; 0029
+    mov byte [LastKey], 0x5                     ; 0029
 FINANCE_002E:
     leave                                       ; 002E
     retf                                        ; 002F
@@ -2302,7 +2302,7 @@ FINANCE_14E6:
     push strict byte 0x50                       ; 14EE
     push strict byte 0x1                        ; 14F0
     push strict byte 0x18                       ; 14F2
-    mov di, g_DD5C                              ; 14F4
+    mov di, WorkPage                            ; 14F4
     push ds                                     ; 14F7
     push di                                     ; 14F8
     call far HELPERS_0507                       ; 14F9
@@ -2317,7 +2317,7 @@ FINANCE_14E6:
     call far COMPET_1211                        ; 150E
     push strict byte 0x2                        ; 1513
     push strict byte 0x1                        ; 1515
-    mov di, g_DD5C                              ; 1517
+    mov di, WorkPage                            ; 1517
     push ds                                     ; 151A
     push di                                     ; 151B
     call far HELPERS_041B                       ; 151C
@@ -2382,10 +2382,10 @@ FINANCE_15C0:
     je short FINANCE_15CA                       ; 15C5
     jmp near FINANCE_1532                       ; 15C7
 FINANCE_15CA:
-    les di, [g_DD5C]                            ; 15CA
+    les di, [WorkPage]                          ; 15CA
     push es                                     ; 15CE
     push di                                     ; 15CF
-    les di, [g_DD58]                            ; 15D0
+    les di, [VisiblePage]                       ; 15D0
     push es                                     ; 15D4
     push di                                     ; 15D5
     push strict word 0xFA0                      ; 15D6
@@ -2401,7 +2401,7 @@ FINANCE_15E2:
     mov di, Screen_4EF4                         ; 15EB
     push ds                                     ; 15EE
     push di                                     ; 15EF
-    mov di, g_DD5C                              ; 15F0
+    mov di, WorkPage                            ; 15F0
     push ds                                     ; 15F3
     push di                                     ; 15F4
     call far HELPERS_052F                       ; 15F5
@@ -2425,7 +2425,7 @@ FINANCE_1615:
     mov di, Screen_4EF4                         ; 161F
     push ds                                     ; 1622
     push di                                     ; 1623
-    mov di, g_DD5C                              ; 1624
+    mov di, WorkPage                            ; 1624
     push ds                                     ; 1627
     push di                                     ; 1628
     call far HELPERS_052F                       ; 1629
@@ -2441,7 +2441,7 @@ FINANCE_162E:
 FINANCE_1641:
     push cs                                     ; 1641
     call near FINANCE_0000                      ; 1642
-    cmp byte [g_DE88], 0xD                      ; 1645
+    cmp byte [LastKey], 0xD                     ; 1645
     je short FINANCE_162E                       ; 164A
 FINANCE_164C:
     leave                                       ; 164C
@@ -2667,7 +2667,7 @@ FINANCE_185F:
     push ax                                     ; 187B
     mov al, byte [byte bp-0x8]                  ; 187C
     push ax                                     ; 187F
-    mov di, g_DD5C                              ; 1880
+    mov di, WorkPage                            ; 1880
     push ds                                     ; 1883
     push di                                     ; 1884
     call far HELPERS_041B                       ; 1885
@@ -2685,7 +2685,7 @@ FINANCE_188E:
     push strict byte 0x50                       ; 18A0
     push strict byte 0x1                        ; 18A2
     push strict byte 0x18                       ; 18A4
-    mov di, g_DD5C                              ; 18A6
+    mov di, WorkPage                            ; 18A6
     push ds                                     ; 18A9
     push di                                     ; 18AA
     call far HELPERS_0507                       ; 18AB
@@ -2753,7 +2753,7 @@ FINANCE_192D:
     push strict byte 0x50                       ; 193F
     push strict byte 0x1                        ; 1941
     push strict byte 0x18                       ; 1943
-    mov di, g_DD5C                              ; 1945
+    mov di, WorkPage                            ; 1945
     push ds                                     ; 1948
     push di                                     ; 1949
     call far HELPERS_0507                       ; 194A
@@ -2921,7 +2921,7 @@ FINANCE_1AAA:
     push strict byte 0x50                       ; 1AB1
     push strict byte 0x1                        ; 1AB3
     push strict byte 0x18                       ; 1AB5
-    mov di, g_DD5C                              ; 1AB7
+    mov di, WorkPage                            ; 1AB7
     push ds                                     ; 1ABA
     push di                                     ; 1ABB
     call far HELPERS_0507                       ; 1ABC
@@ -2938,7 +2938,7 @@ FINANCE_1AAA:
     mov di, Screen_59A6                         ; 1ADE
     push ds                                     ; 1AE1
     push di                                     ; 1AE2
-    mov di, g_DD5C                              ; 1AE3
+    mov di, WorkPage                            ; 1AE3
     push ds                                     ; 1AE6
     push di                                     ; 1AE7
     call far HELPERS_052F                       ; 1AE8
@@ -2979,7 +2979,7 @@ FINANCE_1B2D:
 FINANCE_1B31:
     enter 0x2, 0                                ; 1B31
 FINANCE_1B35:
-    mov word [g_DD64], strict word 0x7          ; 1B35
+    mov word [TextColour], strict word 0x7      ; 1B35
     mov al, byte [byte bp+0x8]                  ; 1B3B
     cmp al, 0x3                                 ; 1B3E
     jb short FINANCE_1B4C                       ; 1B40
@@ -3003,7 +3003,7 @@ FINANCE_1B5C:
     mov di, Screen_4EAE                         ; 1B63
     push ds                                     ; 1B66
     push di                                     ; 1B67
-    mov di, g_DD5C                              ; 1B68
+    mov di, WorkPage                            ; 1B68
     push ds                                     ; 1B6B
     push di                                     ; 1B6C
     call far HELPERS_052F                       ; 1B6D
@@ -3014,15 +3014,15 @@ FINANCE_1B74:
     mov di, Screen_4EF4                         ; 1B7A
     push ds                                     ; 1B7D
     push di                                     ; 1B7E
-    mov di, g_DD5C                              ; 1B7F
+    mov di, WorkPage                            ; 1B7F
     push ds                                     ; 1B82
     push di                                     ; 1B83
     call far HELPERS_052F                       ; 1B84
 FINANCE_1B89:
-    les di, [g_DD5C]                            ; 1B89
+    les di, [WorkPage]                          ; 1B89
     push es                                     ; 1B8D
     push di                                     ; 1B8E
-    les di, [g_DD58]                            ; 1B8F
+    les di, [VisiblePage]                       ; 1B8F
     push es                                     ; 1B93
     push di                                     ; 1B94
     push strict word 0xFA0                      ; 1B95
@@ -3033,7 +3033,7 @@ FINANCE_1B89:
 FINANCE_1BA5:
     push cs                                     ; 1BA5
     call near FINANCE_0000                      ; 1BA6
-    cmp byte [g_DE88], 0xD                      ; 1BA9
+    cmp byte [LastKey], 0xD                     ; 1BA9
     je short FINANCE_1B35                       ; 1BAE
 FINANCE_1BB0:
     leave                                       ; 1BB0
@@ -3271,7 +3271,7 @@ FINANCE_1DA9:
     mov al, byte [byte bp+0x6]                  ; 1DDB
     push ax                                     ; 1DDE
     push strict byte 0x3D                       ; 1DDF
-    mov di, g_DD5C                              ; 1DE1
+    mov di, WorkPage                            ; 1DE1
     push ds                                     ; 1DE4
     push di                                     ; 1DE5
     call far HELPERS_041B                       ; 1DE6
@@ -3301,7 +3301,7 @@ FINANCE_1E1B:
     mov al, byte [es:byte di+0x5]               ; 1E1E
     xor ah, ah                                  ; 1E22
     RR mov, di, ax                              ; 1E24
-    mov al, byte [word di+g_8708]               ; 1E26
+    mov al, byte [word di+PositionColours]      ; 1E26
     push ax                                     ; 1E2A
     lea di, [word bp+0xFEFC]                    ; 1E2B
     push ss                                     ; 1E2F
@@ -3324,7 +3324,7 @@ FINANCE_1E1B:
     mov al, byte [byte bp+0x6]                  ; 1E5E
     push ax                                     ; 1E61
     push strict byte 0x31                       ; 1E62
-    mov di, g_DD5C                              ; 1E64
+    mov di, WorkPage                            ; 1E64
     push ds                                     ; 1E67
     push di                                     ; 1E68
     call far HELPERS_041B                       ; 1E69
@@ -3340,7 +3340,7 @@ FINANCE_1E1B:
     mov al, byte [byte bp+0x6]                  ; 1E84
     push ax                                     ; 1E87
     push strict byte 0x42                       ; 1E88
-    mov di, g_DD5C                              ; 1E8A
+    mov di, WorkPage                            ; 1E8A
     push ds                                     ; 1E8D
     push di                                     ; 1E8E
     call far HELPERS_0283                       ; 1E8F
@@ -3359,14 +3359,14 @@ FINANCE_1E98:
     mov di, Screen_72DE                         ; 1EB0
     push ds                                     ; 1EB3
     push di                                     ; 1EB4
-    mov di, g_DD5C                              ; 1EB5
+    mov di, WorkPage                            ; 1EB5
     push ds                                     ; 1EB8
     push di                                     ; 1EB9
     call far HELPERS_052F                       ; 1EBA
     mov di, Screen_6322                         ; 1EBF
     push ds                                     ; 1EC2
     push di                                     ; 1EC3
-    mov di, g_DD5C                              ; 1EC4
+    mov di, WorkPage                            ; 1EC4
     push ds                                     ; 1EC7
     push di                                     ; 1EC8
     call far HELPERS_052F                       ; 1EC9
@@ -3392,7 +3392,7 @@ FINANCE_1ED7:
     add ax, strict word 0x4                     ; 1EF6
     push ax                                     ; 1EF9
     push strict byte 0x1A                       ; 1EFA
-    mov di, g_DD5C                              ; 1EFC
+    mov di, WorkPage                            ; 1EFC
     push ds                                     ; 1EFF
     push di                                     ; 1F00
     call far HELPERS_041B                       ; 1F01
@@ -3414,7 +3414,7 @@ FINANCE_1ED7:
     add ax, strict word 0x4                     ; 1F28
     push ax                                     ; 1F2B
     push strict byte 0x2E                       ; 1F2C
-    mov di, g_DD5C                              ; 1F2E
+    mov di, WorkPage                            ; 1F2E
     push ds                                     ; 1F31
     push di                                     ; 1F32
     call far HELPERS_0283                       ; 1F33
@@ -3448,7 +3448,7 @@ FINANCE_1F53:
     RR mov, di, ax                              ; 1F77
     mov al, byte [word di+g_0356]               ; 1F79
     push ax                                     ; 1F7D
-    mov di, g_DD5C                              ; 1F7E
+    mov di, WorkPage                            ; 1F7E
     push ds                                     ; 1F81
     push di                                     ; 1F82
     call far HELPERS_0283                       ; 1F83
@@ -3471,7 +3471,7 @@ FINANCE_1F53:
     RR mov, di, ax                              ; 1FAC
     mov al, byte [word di+g_0356]               ; 1FAE
     push ax                                     ; 1FB2
-    mov di, g_DD5C                              ; 1FB3
+    mov di, WorkPage                            ; 1FB3
     push ds                                     ; 1FB6
     push di                                     ; 1FB7
     call far HELPERS_0283                       ; 1FB8
@@ -3489,7 +3489,7 @@ FINANCE_1F53:
     call far HELPERS_07C9                       ; 1FD6
     push strict byte 0xB                        ; 1FDB
     push strict byte 0x33                       ; 1FDD
-    mov di, g_DD5C                              ; 1FDF
+    mov di, WorkPage                            ; 1FDF
     push ds                                     ; 1FE2
     push di                                     ; 1FE3
     call far HELPERS_0283                       ; 1FE4
@@ -3504,7 +3504,7 @@ FINANCE_1F53:
     call far HELPERS_07C9                       ; 1FFA
     push strict byte 0xC                        ; 1FFF
     push strict byte 0x33                       ; 2001
-    mov di, g_DD5C                              ; 2003
+    mov di, WorkPage                            ; 2003
     push ds                                     ; 2006
     push di                                     ; 2007
     call far HELPERS_0283                       ; 2008
@@ -3532,7 +3532,7 @@ FINANCE_2016:
     RR mov, di, ax                              ; 203A
     mov al, byte [word di+g_0358]               ; 203C
     push ax                                     ; 2040
-    mov di, g_DD5C                              ; 2041
+    mov di, WorkPage                            ; 2041
     push ds                                     ; 2044
     push di                                     ; 2045
     call far HELPERS_0283                       ; 2046
@@ -3555,7 +3555,7 @@ FINANCE_2016:
     RR mov, di, ax                              ; 206F
     mov al, byte [word di+g_0358]               ; 2071
     push ax                                     ; 2075
-    mov di, g_DD5C                              ; 2076
+    mov di, WorkPage                            ; 2076
     push ds                                     ; 2079
     push di                                     ; 207A
     call far HELPERS_0283                       ; 207B
@@ -3578,7 +3578,7 @@ FINANCE_2016:
     RR mov, di, ax                              ; 20A4
     mov al, byte [word di+g_0358]               ; 20A6
     push ax                                     ; 20AA
-    mov di, g_DD5C                              ; 20AB
+    mov di, WorkPage                            ; 20AB
     push ds                                     ; 20AE
     push di                                     ; 20AF
     call far HELPERS_0283                       ; 20B0
@@ -3601,7 +3601,7 @@ FINANCE_2016:
     RR mov, di, ax                              ; 20D9
     mov al, byte [word di+g_0358]               ; 20DB
     push ax                                     ; 20DF
-    mov di, g_DD5C                              ; 20E0
+    mov di, WorkPage                            ; 20E0
     push ds                                     ; 20E3
     push di                                     ; 20E4
     call far HELPERS_0283                       ; 20E5
@@ -4786,7 +4786,7 @@ FINANCE_2C11:
     jmp near FINANCE_2CE3                       ; 2C42
 FINANCE_2C45:
     mov di, word [byte bp-0x4]                  ; 2C45
-    mov al, byte [word di+g_D886-1]             ; 2C48
+    mov al, byte [word di+ClubFormations-1]     ; 2C48
     xor ah, ah                                  ; 2C4C
     imul di, ax, strict byte 0xE                ; 2C4E
     lea ax, [word di+0x9404]                    ; 2C51
@@ -5138,14 +5138,14 @@ FINANCE_2FCC:
     les di, [byte bp+0x6]                       ; 2FD4
     push es                                     ; 2FD7
     push di                                     ; 2FD8
-    mov di, g_DD5C                              ; 2FD9
+    mov di, WorkPage                            ; 2FD9
     push ds                                     ; 2FDC
     push di                                     ; 2FDD
     call far HELPERS_052F                       ; 2FDE
     les di, [byte bp+0xA]                       ; 2FE3
     push es                                     ; 2FE6
     push di                                     ; 2FE7
-    mov di, g_DD5C                              ; 2FE8
+    mov di, WorkPage                            ; 2FE8
     push ds                                     ; 2FEB
     push di                                     ; 2FEC
     call far HELPERS_052F                       ; 2FED
@@ -5167,7 +5167,7 @@ FINANCE_2FCC:
     call far SYSTEM_0C6F                        ; 3018
     push strict byte 0x7                        ; 301D
     push strict byte 0x3B                       ; 301F
-    mov di, g_DD5C                              ; 3021
+    mov di, WorkPage                            ; 3021
     push ds                                     ; 3024
     push di                                     ; 3025
     call far HELPERS_041B                       ; 3026
@@ -5178,20 +5178,20 @@ FINANCE_2FCC:
     call far COMPET_443C                        ; 3034
     push strict byte 0x7                        ; 3039
     push strict byte 0x3D                       ; 303B
-    mov di, g_DD5C                              ; 303D
+    mov di, WorkPage                            ; 303D
     push ds                                     ; 3040
     push di                                     ; 3041
     call far HELPERS_039D                       ; 3042
-    les di, [g_DD5C]                            ; 3047
+    les di, [WorkPage]                          ; 3047
     push es                                     ; 304B
     push di                                     ; 304C
-    les di, [g_DD58]                            ; 304D
+    les di, [VisiblePage]                       ; 304D
     push es                                     ; 3051
     push di                                     ; 3052
     push strict word 0xFA0                      ; 3053
     call far SYSTEM_0A12                        ; 3056
     call far HELPERS_099B                       ; 305B
-    cmp byte [g_DE88], 0xD                      ; 3060
+    cmp byte [LastKey], 0xD                     ; 3060
     jne short FINANCE_3074                      ; 3065
     cmp byte [g_9A2A], 0x0                      ; 3067
     mov al, 0x0                                 ; 306C
@@ -5200,7 +5200,7 @@ FINANCE_2FCC:
 FINANCE_3071:
     mov byte [g_9A2A], al                       ; 3071
 FINANCE_3074:
-    cmp byte [g_DE88], 0xD                      ; 3074
+    cmp byte [LastKey], 0xD                     ; 3074
     jne short FINANCE_307E                      ; 3079
     jmp near FINANCE_2FCC                       ; 307B
 FINANCE_307E:
@@ -5218,18 +5218,18 @@ FINANCE_3086:
     push di                                     ; 308F
     push word [byte bp+0x6]                     ; 3090
     call near FINANCE_2FB1                      ; 3093
-    mov al, byte [g_DE88]                       ; 3096
+    mov al, byte [LastKey]                      ; 3096
     push ax                                     ; 3099
     call far SYSTEM_1986                        ; 309A
-    mov byte [g_DE88], al                       ; 309F
-    mov al, byte [g_DE88]                       ; 30A2
+    mov byte [LastKey], al                      ; 309F
+    mov al, byte [LastKey]                      ; 30A2
     mov ah, 0x1                                 ; 30A5
     mov dx, 0x20                                ; 30A7
     call far SYSTEM_0E1F                        ; 30AA
     RR mov, di, dx                              ; 30AF
     test byte [word di+g_A2CA], al              ; 30B1
     je short FINANCE_3086                       ; 30B5
-    cmp byte [g_DE88], 0x59                     ; 30B7
+    cmp byte [LastKey], 0x59                    ; 30B7
     mov al, 0x0                                 ; 30BC
     jne short FINANCE_30C1                      ; 30BE
     inc ax                                      ; 30C0
@@ -5313,8 +5313,8 @@ FINANCE_3145:
     mov word [byte bp-0xC], di                  ; 3177
     mov word [byte bp-0xA], es                  ; 317A
     les di, [byte bp-0x8]                       ; 317D
-    mov byte [es:byte di+TPlayerRecord.Unknown04], 0x0; 3180
-    mov byte [es:byte di+TPlayerRecord.Unknown05], 0x0; 3185
+    mov byte [es:byte di+TPlayerRecord.SeasonGames], 0x0; 3180
+    mov byte [es:byte di+TPlayerRecord.SeasonGoals], 0x0; 3185
     les di, [byte bp-0xC]                       ; 318A
     inc byte [es:byte di+TPlayer.Age]           ; 318D
     mov ax, word [byte bp-0x2]                  ; 3191
@@ -5617,14 +5617,14 @@ FINANCE_346F:
     mov di, Screen_2706                         ; 3481
     push ds                                     ; 3484
     push di                                     ; 3485
-    mov di, g_DD5C                              ; 3486
+    mov di, WorkPage                            ; 3486
     push ds                                     ; 3489
     push di                                     ; 348A
     call far HELPERS_052F                       ; 348B
     mov di, Screen_4EDA                         ; 3490
     push ds                                     ; 3493
     push di                                     ; 3494
-    mov di, g_DD5C                              ; 3495
+    mov di, WorkPage                            ; 3495
     push ds                                     ; 3498
     push di                                     ; 3499
     call far HELPERS_052F                       ; 349A
@@ -5676,7 +5676,7 @@ FINANCE_34DD:
     mov al, byte [ss:byte di-0x2]               ; 351B
     push ax                                     ; 351F
     push strict byte 0xC                        ; 3520
-    mov di, g_DD5C                              ; 3522
+    mov di, WorkPage                            ; 3522
     push ds                                     ; 3525
     push di                                     ; 3526
     call far HELPERS_041B                       ; 3527
@@ -5689,7 +5689,7 @@ FINANCE_34DD:
     mov al, byte [ss:byte di-0x2]               ; 353D
     push ax                                     ; 3541
     push strict byte 0xE                        ; 3542
-    mov di, g_DD5C                              ; 3544
+    mov di, WorkPage                            ; 3544
     push ds                                     ; 3547
     push di                                     ; 3548
     call far HELPERS_039D                       ; 3549
@@ -5770,7 +5770,7 @@ FINANCE_35FB:
     les di, [byte bp+0x8]                       ; 3615
     push es                                     ; 3618
     push di                                     ; 3619
-    mov di, g_DD5C                              ; 361A
+    mov di, WorkPage                            ; 361A
     push ds                                     ; 361D
     push di                                     ; 361E
     call far HELPERS_052F                       ; 361F
@@ -5825,7 +5825,7 @@ FINANCE_368B:
     push strict byte 0x19                       ; 36B4
     mov al, byte [byte bp+0x6]                  ; 36B6
     push ax                                     ; 36B9
-    mov di, g_DD5C                              ; 36BA
+    mov di, WorkPage                            ; 36BA
     push ds                                     ; 36BD
     push di                                     ; 36BE
     call far HELPERS_041B                       ; 36BF
@@ -5849,7 +5849,7 @@ FINANCE_36EA:
     RR add, di, ax                              ; 3708
     mov word [byte bp-0x14], di                 ; 370A
     mov word [byte bp-0x12], es                 ; 370D
-    les di, [g_DD5C]                            ; 3710
+    les di, [WorkPage]                          ; 3710
     push es                                     ; 3714
     push di                                     ; 3715
     les di, [g_DD60]                            ; 3716
@@ -5914,7 +5914,7 @@ FINANCE_3798:
     mov di, Screen_2828                         ; 37A0
     push ds                                     ; 37A3
     push di                                     ; 37A4
-    mov di, g_DD5C                              ; 37A5
+    mov di, WorkPage                            ; 37A5
     push ds                                     ; 37A8
     push di                                     ; 37A9
     call far HELPERS_052F                       ; 37AA
@@ -5928,7 +5928,7 @@ FINANCE_3798:
     mov di, Screen_2004                         ; 37C5
     push ds                                     ; 37C8
     push di                                     ; 37C9
-    mov di, g_DD5C                              ; 37CA
+    mov di, WorkPage                            ; 37CA
     push ds                                     ; 37CD
     push di                                     ; 37CE
     call far HELPERS_052F                       ; 37CF
@@ -5938,7 +5938,7 @@ FINANCE_3798:
     push di                                     ; 37DA
     push strict byte 0x7                        ; 37DB
     push strict byte 0x42                       ; 37DD
-    mov di, g_DD5C                              ; 37DF
+    mov di, WorkPage                            ; 37DF
     push ds                                     ; 37E2
     push di                                     ; 37E3
     call far HELPERS_041B                       ; 37E4
@@ -5961,7 +5961,7 @@ FINANCE_37E9:
     call far SYSTEM_0C6F                        ; 380F
     push strict byte 0x12                       ; 3814
     push strict byte 0x43                       ; 3816
-    mov di, g_DD5C                              ; 3818
+    mov di, WorkPage                            ; 3818
     push ds                                     ; 381B
     push di                                     ; 381C
     call far HELPERS_041B                       ; 381D
@@ -5972,34 +5972,34 @@ FINANCE_37E9:
     call far COMPET_443C                        ; 382B
     push strict byte 0x12                       ; 3830
     push strict byte 0x45                       ; 3832
-    mov di, g_DD5C                              ; 3834
+    mov di, WorkPage                            ; 3834
     push ds                                     ; 3837
     push di                                     ; 3838
     call far HELPERS_039D                       ; 3839
-    mov word [g_DD64], strict word 0x70         ; 383E
+    mov word [TextColour], strict word 0x70     ; 383E
     push word [byte bp-0x6]                     ; 3844
     push word [byte bp-0x8]                     ; 3847
     push strict byte 0xC                        ; 384A
     push strict byte 0x4C                       ; 384C
     call far COMPET_0F7E                        ; 384E
-    les di, [g_DD5C]                            ; 3853
+    les di, [WorkPage]                          ; 3853
     push es                                     ; 3857
     push di                                     ; 3858
-    les di, [g_DD58]                            ; 3859
+    les di, [VisiblePage]                       ; 3859
     push es                                     ; 385D
     push di                                     ; 385E
     push strict word 0xFA0                      ; 385F
     call far SYSTEM_0A12                        ; 3862
     call far HELPERS_099B                       ; 3867
-    mov al, byte [g_DE88]                       ; 386C
+    mov al, byte [LastKey]                      ; 386C
     push ax                                     ; 386F
     call far SYSTEM_1986                        ; 3870
-    mov byte [g_DE88], al                       ; 3875
-    cmp byte [g_DE88], 0xD                      ; 3878
+    mov byte [LastKey], al                      ; 3875
+    cmp byte [LastKey], 0xD                     ; 3878
     je short FINANCE_389A                       ; 387D
     cmp byte [byte bp-0x2], 0x0                 ; 387F
     je short FINANCE_389E                       ; 3883
-    mov al, byte [g_DE88]                       ; 3885
+    mov al, byte [LastKey]                      ; 3885
     mov ah, 0x1                                 ; 3888
     mov dx, 0x20                                ; 388A
     call far SYSTEM_0E1F                        ; 388D
@@ -6013,7 +6013,7 @@ FINANCE_389E:
     mov al, 0x1                                 ; 389E
 FINANCE_38A0:
     mov byte [byte bp-0x1], al                  ; 38A0
-    mov al, byte [g_DE88]                       ; 38A3
+    mov al, byte [LastKey]                      ; 38A3
     cmp al, 0xD                                 ; 38A6
     jne short FINANCE_38B9                      ; 38A8
     cmp byte [g_9A2A], 0x0                      ; 38AA
@@ -6055,7 +6055,7 @@ FINANCE_38F6:
     les di, [g_DD60]                            ; 38F6
     push es                                     ; 38FA
     push di                                     ; 38FB
-    les di, [g_DD5C]                            ; 38FC
+    les di, [WorkPage]                          ; 38FC
     push es                                     ; 3900
     push di                                     ; 3901
     push strict word 0xFA0                      ; 3902
@@ -6273,10 +6273,10 @@ FINANCE_3B3D:
     jne short FINANCE_3B45                      ; 3B41
     jmp short FINANCE_3B5E                      ; 3B43
 FINANCE_3B45:
-    les di, [g_DD5C]                            ; 3B45
+    les di, [WorkPage]                          ; 3B45
     push es                                     ; 3B49
     push di                                     ; 3B4A
-    les di, [g_DD58]                            ; 3B4B
+    les di, [VisiblePage]                       ; 3B4B
     push es                                     ; 3B4F
     push di                                     ; 3B50
     push strict word 0xFA0                      ; 3B51
@@ -6318,7 +6318,7 @@ FINANCE_3B6B:
     mov di, Screen_145E                         ; 3BC5
     push ds                                     ; 3BC8
     push di                                     ; 3BC9
-    mov di, g_DD5C                              ; 3BCA
+    mov di, WorkPage                            ; 3BCA
     push ds                                     ; 3BCD
     push di                                     ; 3BCE
     call far HELPERS_052F                       ; 3BCF
@@ -6328,7 +6328,7 @@ FINANCE_3BD4:
     mov di, Screen_2FA4                         ; 3BDC
     push ds                                     ; 3BDF
     push di                                     ; 3BE0
-    mov di, g_DD5C                              ; 3BE1
+    mov di, WorkPage                            ; 3BE1
     push ds                                     ; 3BE4
     push di                                     ; 3BE5
     call far HELPERS_052F                       ; 3BE6
@@ -6349,7 +6349,7 @@ FINANCE_3BD4:
     call far COMPET_443C                        ; 3C10
     push strict byte 0x6                        ; 3C15
     push strict byte 0x3B                       ; 3C17
-    mov di, g_DD5C                              ; 3C19
+    mov di, WorkPage                            ; 3C19
     push ds                                     ; 3C1C
     push di                                     ; 3C1D
     call far HELPERS_041B                       ; 3C1E
@@ -6366,34 +6366,34 @@ FINANCE_3BD4:
     call far HELPERS_07C9                       ; 3C38
     push strict byte 0x9                        ; 3C3D
     push strict byte 0x3B                       ; 3C3F
-    mov di, g_DD5C                              ; 3C41
+    mov di, WorkPage                            ; 3C41
     push ds                                     ; 3C44
     push di                                     ; 3C45
     call far HELPERS_041B                       ; 3C46
-    les di, [g_DD5C]                            ; 3C4B
+    les di, [WorkPage]                          ; 3C4B
     push es                                     ; 3C4F
     push di                                     ; 3C50
-    les di, [g_DD58]                            ; 3C51
+    les di, [VisiblePage]                       ; 3C51
     push es                                     ; 3C55
     push di                                     ; 3C56
     push strict word 0xFA0                      ; 3C57
     call far SYSTEM_0A12                        ; 3C5A
     call far HELPERS_099B                       ; 3C5F
-    cmp byte [g_DE88], 0x1                      ; 3C64
+    cmp byte [LastKey], 0x1                     ; 3C64
     jne short FINANCE_3C6E                      ; 3C69
     jmp near FINANCE_3D03                       ; 3C6B
 FINANCE_3C6E:
-    cmp byte [g_DE88], 0x5                      ; 3C6E
+    cmp byte [LastKey], 0x5                     ; 3C6E
     jne short FINANCE_3C7C                      ; 3C73
-    mov byte [g_DE88], 0x6                      ; 3C75
+    mov byte [LastKey], 0x6                     ; 3C75
     jmp short FINANCE_3C9E                      ; 3C7A
 FINANCE_3C7C:
-    cmp byte [g_DE88], 0x6                      ; 3C7C
+    cmp byte [LastKey], 0x6                     ; 3C7C
     jne short FINANCE_3C8A                      ; 3C81
-    mov byte [g_DE88], 0x5                      ; 3C83
+    mov byte [LastKey], 0x5                     ; 3C83
     jmp short FINANCE_3C9E                      ; 3C88
 FINANCE_3C8A:
-    cmp byte [g_DE88], 0xD                      ; 3C8A
+    cmp byte [LastKey], 0xD                     ; 3C8A
     jne short FINANCE_3C9E                      ; 3C8F
     cmp byte [g_9A2A], 0x0                      ; 3C91
     mov al, 0x0                                 ; 3C96
@@ -6407,7 +6407,7 @@ FINANCE_3C9E:
     push di                                     ; 3CA2
     push strict word 0xFF                       ; 3CA3
     call far HELPERS_0EC4                       ; 3CA6
-    cmp byte [g_DE88], 0x2                      ; 3CAB
+    cmp byte [LastKey], 0x2                     ; 3CAB
     je short FINANCE_3CB5                       ; 3CB0
     jmp near FINANCE_3BD4                       ; 3CB2
 FINANCE_3CB5:
@@ -6429,14 +6429,14 @@ FINANCE_3CD2:
     mov di, Screen_30BE                         ; 3CD2
     push ds                                     ; 3CD5
     push di                                     ; 3CD6
-    mov di, g_DD58                              ; 3CD7
+    mov di, VisiblePage                         ; 3CD7
     push ds                                     ; 3CDA
     push di                                     ; 3CDB
     call far HELPERS_052F                       ; 3CDC
     mov di, Screen_4EDA                         ; 3CE1
     push ds                                     ; 3CE4
     push di                                     ; 3CE5
-    mov di, g_DD58                              ; 3CE6
+    mov di, VisiblePage                         ; 3CE6
     push ds                                     ; 3CE9
     push di                                     ; 3CEA
     call far HELPERS_052F                       ; 3CEB

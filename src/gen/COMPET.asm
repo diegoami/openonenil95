@@ -70,8 +70,8 @@ extern SYSTEM_0DAA
 extern SYSTEM_0E1F
 extern SYSTEM_190A
 extern SYSTEM_1986
-extern g_0D84
 extern g_0D90
+extern g_0D92
 extern g_0D9A
 extern g_0DA2
 extern g_0DA4
@@ -159,7 +159,7 @@ extern Screen_7B96
 extern Screen_7CC4
 extern Screen_8238
 extern TacticsWords
-extern g_8708
+extern PositionColours
 extern g_8716
 extern PositionNames
 extern WeekLabels
@@ -191,7 +191,7 @@ extern g_D674
 extern g_D684
 extern g_D686
 extern g_D68C
-extern g_D6DD
+extern Competitive
 extern g_D6DE
 extern g_D6E0
 extern MatchClubs
@@ -215,7 +215,7 @@ extern Fixtures
 extern Results
 extern GameState
 extern ClubOrder
-extern g_D886
+extern ClubFormations
 extern g_D936
 extern g_D9E6
 extern g_DA96
@@ -236,11 +236,11 @@ extern ManagerLogs
 extern g_DCE0
 extern ManagerBlocks
 extern DivisionNames
-extern g_DD58
-extern g_DD5C
-extern g_DD64
+extern VisiblePage
+extern WorkPage
+extern TextColour
 extern StudioSeedPtr
-extern g_DE88
+extern LastKey
 extern g_DE8A
 extern g_DF02
 extern g_F924
@@ -402,7 +402,7 @@ COMPET_006D:
     mov di, g_0E8A                              ; 0075
     push ds                                     ; 0078
     push di                                     ; 0079
-    mov di, g_DD58                              ; 007A
+    mov di, VisiblePage                         ; 007A
     push ds                                     ; 007D
     push di                                     ; 007E
     call far HELPERS_052F                       ; 007F
@@ -753,7 +753,7 @@ COMPET_03A5:
     mov di, COMPET_0368                         ; 03AB
     push cs                                     ; 03AE
     push di                                     ; 03AF
-    mov di, g_DD58                              ; 03B0
+    mov di, VisiblePage                         ; 03B0
     push ds                                     ; 03B3
     push di                                     ; 03B4
     call far HELPERS_0555                       ; 03B5
@@ -784,14 +784,14 @@ COMPET_03F1:
     mov di, Screen_8238                         ; 03F1
     push ds                                     ; 03F4
     push di                                     ; 03F5
-    mov di, g_DD5C                              ; 03F6
+    mov di, WorkPage                            ; 03F6
     push ds                                     ; 03F9
     push di                                     ; 03FA
     call far HELPERS_052F                       ; 03FB
     mov di, Screen_4366                         ; 0400
     push ds                                     ; 0403
     push di                                     ; 0404
-    mov di, g_DD5C                              ; 0405
+    mov di, WorkPage                            ; 0405
     push ds                                     ; 0408
     push di                                     ; 0409
     call far HELPERS_052F                       ; 040A
@@ -819,7 +819,7 @@ COMPET_042F:
     mov al, byte [byte bp-0x6]                  ; 0446
     push ax                                     ; 0449
     push strict byte 0x1C                       ; 044A
-    mov di, g_DD5C                              ; 044C
+    mov di, WorkPage                            ; 044C
     push ds                                     ; 044F
     push di                                     ; 0450
     call far HELPERS_041B                       ; 0451
@@ -835,10 +835,10 @@ COMPET_045F:
     push strict byte 0x1B                       ; 0468
     push strict byte 0x12                       ; 046A
     call far HELPERS_0203                       ; 046C
-    les di, [g_DD5C]                            ; 0471
+    les di, [WorkPage]                          ; 0471
     push es                                     ; 0475
     push di                                     ; 0476
-    les di, [g_DD58]                            ; 0477
+    les di, [VisiblePage]                       ; 0477
     push es                                     ; 047B
     push di                                     ; 047C
     push strict word 0xFA0                      ; 047D
@@ -853,7 +853,7 @@ COMPET_045F:
     push strict byte 0x9                        ; 0494
     push word [byte bp-0x2]                     ; 0496
     call far HELPERS_0FD7                       ; 0499
-    cmp byte [g_DE88], 0x2                      ; 049E
+    cmp byte [LastKey], 0x2                     ; 049E
     jne short COMPET_04B6                       ; 04A3
     mov al, byte [g_0EA6]                       ; 04A5
     xor ah, ah                                  ; 04A8
@@ -984,7 +984,7 @@ COMPET_05D8:
     mov di, COMPET_059F                         ; 05DE
     push cs                                     ; 05E1
     push di                                     ; 05E2
-    mov di, g_DD58                              ; 05E3
+    mov di, VisiblePage                         ; 05E3
     push ds                                     ; 05E6
     push di                                     ; 05E7
     call far HELPERS_0555                       ; 05E8
@@ -1014,7 +1014,7 @@ COMPET_0622:
     mov di, Screen_8238                         ; 0622
     push ds                                     ; 0625
     push di                                     ; 0626
-    mov di, g_DD5C                              ; 0627
+    mov di, WorkPage                            ; 0627
     push ds                                     ; 062A
     push di                                     ; 062B
     call far HELPERS_052F                       ; 062C
@@ -1048,7 +1048,7 @@ COMPET_0654:
     mov al, byte [byte bp-0x6]                  ; 0674
     push ax                                     ; 0677
     push strict byte 0x1C                       ; 0678
-    mov di, g_DD5C                              ; 067A
+    mov di, WorkPage                            ; 067A
     push ds                                     ; 067D
     push di                                     ; 067E
     call far HELPERS_041B                       ; 067F
@@ -1080,7 +1080,7 @@ COMPET_0654:
     mov al, byte [byte bp-0x6]                  ; 06C1
     push ax                                     ; 06C4
     push strict byte 0x25                       ; 06C5
-    mov di, g_DD5C                              ; 06C7
+    mov di, WorkPage                            ; 06C7
     push ds                                     ; 06CA
     push di                                     ; 06CB
     call far HELPERS_041B                       ; 06CC
@@ -1097,10 +1097,10 @@ COMPET_06DD:
     push strict byte 0x1B                       ; 06E6
     push strict byte 0x12                       ; 06E8
     call far HELPERS_0203                       ; 06EA
-    les di, [g_DD5C]                            ; 06EF
+    les di, [WorkPage]                          ; 06EF
     push es                                     ; 06F3
     push di                                     ; 06F4
-    les di, [g_DD58]                            ; 06F5
+    les di, [VisiblePage]                       ; 06F5
     push es                                     ; 06F9
     push di                                     ; 06FA
     push strict word 0xFA0                      ; 06FB
@@ -1115,7 +1115,7 @@ COMPET_06DD:
     push strict byte 0x9                        ; 0712
     push word [byte bp-0x2]                     ; 0714
     call far HELPERS_0FD7                       ; 0717
-    cmp byte [g_DE88], 0x2                      ; 071C
+    cmp byte [LastKey], 0x2                     ; 071C
     jne short COMPET_0729                       ; 0721
     push bp                                     ; 0723
     call near COMPET_050B                       ; 0724
@@ -1133,7 +1133,7 @@ COMPET_0730:
     push strict byte 0x50                       ; 0738
     push strict byte 0x19                       ; 073A
     push strict byte 0x19                       ; 073C
-    mov di, g_DD5C                              ; 073E
+    mov di, WorkPage                            ; 073E
     push ds                                     ; 0741
     push di                                     ; 0742
     call far HELPERS_0507                       ; 0743
@@ -1231,7 +1231,7 @@ COMPET_0752:
     push di                                     ; 082C
     push strict word 0xF51                      ; 082D
     call far HELPERS_1208                       ; 0830
-    mov di, g_D886                              ; 0835
+    mov di, ClubFormations                      ; 0835
     push ds                                     ; 0838
     push di                                     ; 0839
     push strict word 0xB0                       ; 083A
@@ -1288,7 +1288,7 @@ COMPET_0873:
     push strict byte 0x3F                       ; 08C5
     push strict byte 0xE                        ; 08C7
     push strict byte 0x19                       ; 08C9
-    mov di, g_DD5C                              ; 08CB
+    mov di, WorkPage                            ; 08CB
     push ds                                     ; 08CE
     push di                                     ; 08CF
     call far HELPERS_0507                       ; 08D0
@@ -1343,7 +1343,7 @@ COMPET_091D:
     push cs                                     ; 0946
     push di                                     ; 0947
     call far SYSTEM_0BD2                        ; 0948
-    mov di, g_DD58                              ; 094D
+    mov di, VisiblePage                         ; 094D
     push ds                                     ; 0950
     push di                                     ; 0951
     call far HELPERS_0555                       ; 0952
@@ -1540,15 +1540,15 @@ COMPET_0AE5:
     mov di, g_0EC6                              ; 0AE9
     push ds                                     ; 0AEC
     push di                                     ; 0AED
-    mov di, g_DD5C                              ; 0AEE
+    mov di, WorkPage                            ; 0AEE
     push ds                                     ; 0AF1
     push di                                     ; 0AF2
     call far HELPERS_052F                       ; 0AF3
-    les di, [g_DD5C]                            ; 0AF8
+    les di, [WorkPage]                          ; 0AF8
     add di, strict word 0xF00                   ; 0AFC
     push es                                     ; 0B00
     push di                                     ; 0B01
-    les di, [g_DD58]                            ; 0B02
+    les di, [VisiblePage]                       ; 0B02
     add di, strict word 0xF00                   ; 0B06
     push es                                     ; 0B0A
     push di                                     ; 0B0B
@@ -1627,7 +1627,7 @@ COMPET_0BAF:
     mov di, Screen_7B96                         ; 0BAF
     push ds                                     ; 0BB2
     push di                                     ; 0BB3
-    mov di, g_DD5C                              ; 0BB4
+    mov di, WorkPage                            ; 0BB4
     push ds                                     ; 0BB7
     push di                                     ; 0BB8
     call far HELPERS_052F                       ; 0BB9
@@ -1645,7 +1645,7 @@ COMPET_0BCA:
     push di                                     ; 0BD5
     push strict byte 0x18                       ; 0BD6
     push strict byte 0x24                       ; 0BD8
-    mov di, g_DD5C                              ; 0BDA
+    mov di, WorkPage                            ; 0BDA
     push ds                                     ; 0BDD
     push di                                     ; 0BDE
     call far HELPERS_041B                       ; 0BDF
@@ -1667,7 +1667,7 @@ COMPET_0BF0:
     push di                                     ; 0C05
     push strict byte 0x2                        ; 0C06
     call far HELPERS_0F8B                       ; 0C08
-    mov al, byte [g_DE88]                       ; 0C0D
+    mov al, byte [LastKey]                      ; 0C0D
     cmp al, 0x2                                 ; 0C10
     jne short COMPET_0C20                       ; 0C12
     mov al, byte [g_0F04]                       ; 0C14
@@ -1736,14 +1736,14 @@ COMPET_0CBB:
     mov di, Screen_6734                         ; 0CBF
     push ds                                     ; 0CC2
     push di                                     ; 0CC3
-    mov di, g_DD5C                              ; 0CC4
+    mov di, WorkPage                            ; 0CC4
     push ds                                     ; 0CC7
     push di                                     ; 0CC8
     call far HELPERS_052F                       ; 0CC9
-    les di, [g_DD5C]                            ; 0CCE
+    les di, [WorkPage]                          ; 0CCE
     push es                                     ; 0CD2
     push di                                     ; 0CD3
-    les di, [g_DD58]                            ; 0CD4
+    les di, [VisiblePage]                       ; 0CD4
     push es                                     ; 0CD8
     push di                                     ; 0CD9
     push strict word 0xFA0                      ; 0CDA
@@ -1907,7 +1907,7 @@ COMPET_0E43:
     push ax                                     ; 0E50
     mov al, byte [byte bp+0x6]                  ; 0E51
     push ax                                     ; 0E54
-    mov di, g_DD5C                              ; 0E55
+    mov di, WorkPage                            ; 0E55
     push ds                                     ; 0E58
     push di                                     ; 0E59
     call far HELPERS_041B                       ; 0E5A
@@ -1919,7 +1919,7 @@ COMPET_0E67:
     push cs                                     ; 0E6A
     call near COMPET_0E02                       ; 0E6B
     xor ah, ah                                  ; 0E6E
-    mov word [g_DD64], ax                       ; 0E70
+    mov word [TextColour], ax                   ; 0E70
     mov ax, word [byte bp+0xA]                  ; 0E73
     shl ax, 0x4                                 ; 0E76
     les di, [ClubNames]                         ; 0E79
@@ -1931,7 +1931,7 @@ COMPET_0E67:
     push ax                                     ; 0E88
     mov al, byte [byte bp+0x6]                  ; 0E89
     push ax                                     ; 0E8C
-    mov di, g_DD5C                              ; 0E8D
+    mov di, WorkPage                            ; 0E8D
     push ds                                     ; 0E90
     push di                                     ; 0E91
     call far HELPERS_039D                       ; 0E92
@@ -1950,7 +1950,7 @@ COMPET_0E9B:
     push ax                                     ; 0EA8
     mov al, byte [byte bp+0x6]                  ; 0EA9
     push ax                                     ; 0EAC
-    mov di, g_DD5C                              ; 0EAD
+    mov di, WorkPage                            ; 0EAD
     push ds                                     ; 0EB0
     push di                                     ; 0EB1
     call far HELPERS_030C                       ; 0EB2
@@ -1962,7 +1962,7 @@ COMPET_0EBF:
     push cs                                     ; 0EC2
     call near COMPET_0E02                       ; 0EC3
     xor ah, ah                                  ; 0EC6
-    mov word [g_DD64], ax                       ; 0EC8
+    mov word [TextColour], ax                   ; 0EC8
     mov ax, word [byte bp+0xA]                  ; 0ECB
     shl ax, 0x4                                 ; 0ECE
     les di, [ClubNames]                         ; 0ED1
@@ -1974,7 +1974,7 @@ COMPET_0EBF:
     push ax                                     ; 0EE0
     mov al, byte [byte bp+0x6]                  ; 0EE1
     push ax                                     ; 0EE4
-    mov di, g_DD5C                              ; 0EE5
+    mov di, WorkPage                            ; 0EE5
     push ds                                     ; 0EE8
     push di                                     ; 0EE9
     call far HELPERS_0283                       ; 0EEA
@@ -2048,7 +2048,7 @@ COMPET_0F69:
 
 COMPET_0F7E:
     enter 0x11A, 0                              ; 0F7E
-    mov al, byte [g_DD64]                       ; 0F82
+    mov al, byte [TextColour]                   ; 0F82
     mov byte [g_0F20], al                       ; 0F85
     lea di, [word bp+0xFEE6]                    ; 0F88
     push ss                                     ; 0F8C
@@ -2096,7 +2096,7 @@ COMPET_0FC2:
     xor ah, ah                                  ; 0FE9
     add ax, word [byte bp+0x6]                  ; 0FEB
     push ax                                     ; 0FEE
-    mov di, g_DD5C                              ; 0FEF
+    mov di, WorkPage                            ; 0FEF
     push ds                                     ; 0FF2
     push di                                     ; 0FF3
     call far HELPERS_041B                       ; 0FF4
@@ -2651,10 +2651,10 @@ COMPET_14C7:
     RR mov, di, ax                              ; 14C8
     mov al, byte [word di+g_0FE0]               ; 14CA
     xor ah, ah                                  ; 14CE
-    mov word [g_DD64], ax                       ; 14D0
+    mov word [TextColour], ax                   ; 14D0
     jmp short COMPET_14DB                       ; 14D3
 COMPET_14D5:
-    mov word [g_DD64], strict word 0x6          ; 14D5
+    mov word [TextColour], strict word 0x6      ; 14D5
 COMPET_14DB:
     lea di, [word bp+0xFEFE]                    ; 14DB
     push ss                                     ; 14DF
@@ -2669,7 +2669,7 @@ COMPET_14DB:
     push ax                                     ; 14F2
     mov al, byte [byte bp+0x6]                  ; 14F3
     push ax                                     ; 14F6
-    mov di, g_DD5C                              ; 14F7
+    mov di, WorkPage                            ; 14F7
     push ds                                     ; 14FA
     push di                                     ; 14FB
     call far HELPERS_0283                       ; 14FC
@@ -2688,7 +2688,7 @@ COMPET_14DB:
     inc ax                                      ; 151C
     inc ax                                      ; 151D
     push ax                                     ; 151E
-    mov di, g_DD5C                              ; 151F
+    mov di, WorkPage                            ; 151F
     push ds                                     ; 1522
     push di                                     ; 1523
     call far HELPERS_039D                       ; 1524
@@ -2724,7 +2724,7 @@ COMPET_152F:
     dec ax                                      ; 1567
     dec ax                                      ; 1568
     push ax                                     ; 1569
-    mov di, g_DD5C                              ; 156A
+    mov di, WorkPage                            ; 156A
     push ds                                     ; 156D
     push di                                     ; 156E
     call far HELPERS_039D                       ; 156F
@@ -2764,7 +2764,7 @@ COMPET_1576:
     mov ax, word [byte bp+0x4]                  ; 15C6
     add ax, strict word 0x4                     ; 15C9
     push ax                                     ; 15CC
-    mov di, g_DD5C                              ; 15CD
+    mov di, WorkPage                            ; 15CD
     push ds                                     ; 15D0
     push di                                     ; 15D1
     call far HELPERS_039D                       ; 15D2
@@ -2811,7 +2811,7 @@ COMPET_15DD:
     mov ax, word [byte bp+0x6]                  ; 162A
     inc ax                                      ; 162D
     push ax                                     ; 162E
-    mov di, g_DD5C                              ; 162F
+    mov di, WorkPage                            ; 162F
     push ds                                     ; 1632
     push di                                     ; 1633
     call far HELPERS_041B                       ; 1634
@@ -3033,7 +3033,7 @@ COMPET_181B:
     mov ax, word [byte bp+0x6]                  ; 1855
     sub ax, strict word 0x11                    ; 1858
     push ax                                     ; 185B
-    mov di, g_DD5C                              ; 185C
+    mov di, WorkPage                            ; 185C
     push ds                                     ; 185F
     push di                                     ; 1860
     call far HELPERS_041B                       ; 1861
@@ -3045,7 +3045,7 @@ COMPET_181B:
     push ax                                     ; 1871
     mov al, byte [byte bp+0x6]                  ; 1872
     push ax                                     ; 1875
-    mov di, g_DD5C                              ; 1876
+    mov di, WorkPage                            ; 1876
     push ds                                     ; 1879
     push di                                     ; 187A
     call far HELPERS_039D                       ; 187B
@@ -3363,11 +3363,11 @@ COMPET_1B5B:
     mov di, Screen_7076                         ; 1B5F
     push ds                                     ; 1B62
     push di                                     ; 1B63
-    mov di, g_DD5C                              ; 1B64
+    mov di, WorkPage                            ; 1B64
     push ds                                     ; 1B67
     push di                                     ; 1B68
     call far HELPERS_052F                       ; 1B69
-    mov word [g_DD64], strict word 0x2          ; 1B6E
+    mov word [TextColour], strict word 0x2      ; 1B6E
     mov word [byte bp-0x4], strict word 0x4     ; 1B74
     mov di, word [byte bp+0x4]                  ; 1B79
     mov ax, word [ss:byte di-0x4]               ; 1B7C
@@ -3391,7 +3391,7 @@ COMPET_1B97:
     mov al, byte [byte bp-0x4]                  ; 1BA7
     push ax                                     ; 1BAA
     push strict byte 0x3A                       ; 1BAB
-    mov di, g_DD5C                              ; 1BAD
+    mov di, WorkPage                            ; 1BAD
     push ds                                     ; 1BB0
     push di                                     ; 1BB1
     call far HELPERS_039D                       ; 1BB2
@@ -3427,7 +3427,7 @@ COMPET_1BF9:
     mov di, Screen_6322                         ; 1BFD
     push ds                                     ; 1C00
     push di                                     ; 1C01
-    mov di, g_DD5C                              ; 1C02
+    mov di, WorkPage                            ; 1C02
     push ds                                     ; 1C05
     push di                                     ; 1C06
     call far HELPERS_052F                       ; 1C07
@@ -3437,16 +3437,16 @@ COMPET_1BF9:
 COMPET_1C14:
     push bp                                     ; 1C14
     call near COMPET_1B5B                       ; 1C15
-    les di, [g_DD5C]                            ; 1C18
+    les di, [WorkPage]                          ; 1C18
     push es                                     ; 1C1C
     push di                                     ; 1C1D
-    les di, [g_DD58]                            ; 1C1E
+    les di, [VisiblePage]                       ; 1C1E
     push es                                     ; 1C22
     push di                                     ; 1C23
     push strict word 0xFA0                      ; 1C24
     call far SYSTEM_0A12                        ; 1C27
     call far HELPERS_099B                       ; 1C2C
-    mov al, byte [g_DE88]                       ; 1C31
+    mov al, byte [LastKey]                      ; 1C31
     cmp al, 0x5                                 ; 1C34
     je short COMPET_1C3C                        ; 1C36
     cmp al, 0x7                                 ; 1C38
@@ -3508,7 +3508,7 @@ COMPET_1CA9:
     mov word [byte bp-0x4], strict word 0x71    ; 1CAD
     mov byte [byte bp-0x5], 0x10                ; 1CB2
 COMPET_1CB6:
-    cmp byte [g_DE88], 0x2                      ; 1CB6
+    cmp byte [LastKey], 0x2                     ; 1CB6
     je short COMPET_1CC0                        ; 1CBB
     jmp near COMPET_1C14                        ; 1CBD
 COMPET_1CC0:
@@ -3626,7 +3626,7 @@ COMPET_1DC9:
     push ax                                     ; 1DDD
     mov al, byte [byte bp+0x6]                  ; 1DDE
     push ax                                     ; 1DE1
-    mov di, g_DD5C                              ; 1DE2
+    mov di, WorkPage                            ; 1DE2
     push ds                                     ; 1DE5
     push di                                     ; 1DE6
     call far HELPERS_0283                       ; 1DE7
@@ -3644,7 +3644,7 @@ COMPET_1DF0:
     push ax                                     ; 1E03
     mov al, byte [byte bp+0x6]                  ; 1E04
     push ax                                     ; 1E07
-    mov di, g_DD5C                              ; 1E08
+    mov di, WorkPage                            ; 1E08
     push ds                                     ; 1E0B
     push di                                     ; 1E0C
     call far HELPERS_0283                       ; 1E0D
@@ -3669,7 +3669,7 @@ COMPET_1DF0:
     mov ax, word [byte bp+0x6]                  ; 1E40
     RR sub, ax, dx                              ; 1E43
     push ax                                     ; 1E45
-    mov di, g_DD5C                              ; 1E46
+    mov di, WorkPage                            ; 1E46
     push ds                                     ; 1E49
     push di                                     ; 1E4A
     call far HELPERS_0283                       ; 1E4B
@@ -3691,7 +3691,7 @@ COMPET_1E54:
     push ax                                     ; 1E73
     mov al, byte [byte bp+0x6]                  ; 1E74
     push ax                                     ; 1E77
-    mov di, g_DD5C                              ; 1E78
+    mov di, WorkPage                            ; 1E78
     push ds                                     ; 1E7B
     push di                                     ; 1E7C
     call far HELPERS_039D                       ; 1E7D
@@ -3706,7 +3706,7 @@ COMPET_1E54:
     inc ax                                      ; 1E95
     inc ax                                      ; 1E96
     push ax                                     ; 1E97
-    mov di, g_DD5C                              ; 1E98
+    mov di, WorkPage                            ; 1E98
     push ds                                     ; 1E9B
     push di                                     ; 1E9C
     call far HELPERS_039D                       ; 1E9D
@@ -3724,7 +3724,7 @@ COMPET_1EA6:
     mov di, Screen_39AA                         ; 1EBE
     push ds                                     ; 1EC1
     push di                                     ; 1EC2
-    mov di, g_DD5C                              ; 1EC3
+    mov di, WorkPage                            ; 1EC3
     push ds                                     ; 1EC6
     push di                                     ; 1EC7
     call far HELPERS_052F                       ; 1EC8
@@ -3767,7 +3767,7 @@ COMPET_1EE6:
     inc ax                                      ; 1F26
     push ax                                     ; 1F27
     push strict byte 0x35                       ; 1F28
-    mov di, g_DD5C                              ; 1F2A
+    mov di, WorkPage                            ; 1F2A
     push ds                                     ; 1F2D
     push di                                     ; 1F2E
     call far HELPERS_0283                       ; 1F2F
@@ -3819,7 +3819,7 @@ COMPET_1F70:
     push ax                                     ; 1F9D
     mov al, byte [byte bp+0x6]                  ; 1F9E
     push ax                                     ; 1FA1
-    mov di, g_DD5C                              ; 1FA2
+    mov di, WorkPage                            ; 1FA2
     push ds                                     ; 1FA5
     push di                                     ; 1FA6
     call far HELPERS_041B                       ; 1FA7
@@ -3835,7 +3835,7 @@ COMPET_1F70:
     inc ax                                      ; 1FC0
     inc ax                                      ; 1FC1
     push ax                                     ; 1FC2
-    mov di, g_DD5C                              ; 1FC3
+    mov di, WorkPage                            ; 1FC3
     push ds                                     ; 1FC6
     push di                                     ; 1FC7
     call far HELPERS_039D                       ; 1FC8
@@ -3843,7 +3843,7 @@ COMPET_1F70:
     mov al, byte [es:byte di+TPlayer.Position]  ; 1FD0
     xor ah, ah                                  ; 1FD4
     RR mov, di, ax                              ; 1FD6
-    mov al, byte [word di+g_8708]               ; 1FD8
+    mov al, byte [word di+PositionColours]      ; 1FD8
     push ax                                     ; 1FDC
     lea di, [word bp+0xFEFC]                    ; 1FDD
     push ss                                     ; 1FE1
@@ -3860,7 +3860,7 @@ COMPET_1F70:
     mov ax, word [byte bp+0x6]                  ; 1FFC
     add ax, strict word 0xE                     ; 1FFF
     push ax                                     ; 2002
-    mov di, g_DD5C                              ; 2003
+    mov di, WorkPage                            ; 2003
     push ds                                     ; 2006
     push di                                     ; 2007
     call far HELPERS_041B                       ; 2008
@@ -4477,7 +4477,7 @@ COMPET_2695:
     xor dx, dx                                  ; 26DE
     mov word [byte bp-0x8], ax                  ; 26E0
     mov word [byte bp-0x6], dx                  ; 26E3
-    cmp byte [g_D6DD], 0x0                      ; 26E6
+    cmp byte [Competitive], 0x0                 ; 26E6
     jne short COMPET_26F4                       ; 26EB
     mov word [byte bp-0xE], strict word 0x8     ; 26ED
     jmp short COMPET_2709                       ; 26F2
@@ -4816,11 +4816,11 @@ COMPET_2A2F:
     les di, [byte bp+0x6]                       ; 2A32
     push es                                     ; 2A35
     push di                                     ; 2A36
-    mov di, g_DD5C                              ; 2A37
+    mov di, WorkPage                            ; 2A37
     push ds                                     ; 2A3A
     push di                                     ; 2A3B
     call far HELPERS_052F                       ; 2A3C
-    mov word [g_DD64], strict word 0xF          ; 2A41
+    mov word [TextColour], strict word 0xF      ; 2A41
     mov di, word [byte bp+0x4]                  ; 2A47
     mov ax, word [ss:byte di+0x6]               ; 2A4A
     shl ax, 0x1                                 ; 2A4E
@@ -4831,10 +4831,10 @@ COMPET_2A2F:
     push strict byte 0x1                        ; 2A5C
     push cs                                     ; 2A5E
     call near COMPET_1E54                       ; 2A5F
-    les di, [g_DD5C]                            ; 2A62
+    les di, [WorkPage]                          ; 2A62
     push es                                     ; 2A66
     push di                                     ; 2A67
-    les di, [g_DD58]                            ; 2A68
+    les di, [VisiblePage]                       ; 2A68
     push es                                     ; 2A6C
     push di                                     ; 2A6D
     push strict word 0xFA0                      ; 2A6E
@@ -4924,7 +4924,7 @@ COMPET_2B61:
     mov di, Screen_331E                         ; 2B67
     push ds                                     ; 2B6A
     push di                                     ; 2B6B
-    mov di, g_DD5C                              ; 2B6C
+    mov di, WorkPage                            ; 2B6C
     push ds                                     ; 2B6F
     push di                                     ; 2B70
     call far HELPERS_052F                       ; 2B71
@@ -4943,7 +4943,7 @@ COMPET_2B61:
     call near COMPET_0EF5                       ; 2B91
     push strict byte 0x19                       ; 2B94
     push strict byte 0x10                       ; 2B96
-    mov di, g_DD5C                              ; 2B98
+    mov di, WorkPage                            ; 2B98
     push ds                                     ; 2B9B
     push di                                     ; 2B9C
     call far HELPERS_041B                       ; 2B9D
@@ -4961,29 +4961,29 @@ COMPET_2B61:
     call near COMPET_0EF5                       ; 2BBC
     push strict byte 0x19                       ; 2BBF
     push strict byte 0x2A                       ; 2BC1
-    mov di, g_DD5C                              ; 2BC3
+    mov di, WorkPage                            ; 2BC3
     push ds                                     ; 2BC6
     push di                                     ; 2BC7
     call far HELPERS_039D                       ; 2BC8
-    les di, [g_DD5C]                            ; 2BCD
+    les di, [WorkPage]                          ; 2BCD
     add di, strict word 0xF00                   ; 2BD1
     push es                                     ; 2BD5
     push di                                     ; 2BD6
-    les di, [g_DD58]                            ; 2BD7
+    les di, [VisiblePage]                       ; 2BD7
     add di, strict word 0xF00                   ; 2BDB
     push es                                     ; 2BDF
     push di                                     ; 2BE0
     push strict word 0xA0                       ; 2BE1
     call far SYSTEM_0A12                        ; 2BE4
     call far HELPERS_099B                       ; 2BE9
-    cmp byte [g_DE88], 0x5                      ; 2BEE
+    cmp byte [LastKey], 0x5                     ; 2BEE
     jne short COMPET_2BFC                       ; 2BF3
-    mov byte [g_DE88], 0x6                      ; 2BF5
+    mov byte [LastKey], 0x6                     ; 2BF5
     jmp short COMPET_2C08                       ; 2BFA
 COMPET_2BFC:
-    cmp byte [g_DE88], 0x6                      ; 2BFC
+    cmp byte [LastKey], 0x6                     ; 2BFC
     jne short COMPET_2C08                       ; 2C01
-    mov byte [g_DE88], 0x5                      ; 2C03
+    mov byte [LastKey], 0x5                     ; 2C03
 COMPET_2C08:
     lea di, [byte bp-0x6]                       ; 2C08
     push ss                                     ; 2C0B
@@ -4997,11 +4997,11 @@ COMPET_2C08:
     xor dx, dx                                  ; 2C1D
     mov word [byte bp-0x4], ax                  ; 2C1F
     mov word [byte bp-0x2], dx                  ; 2C22
-    cmp byte [g_DE88], 0x1                      ; 2C25
+    cmp byte [LastKey], 0x1                     ; 2C25
     jne short COMPET_2C2E                       ; 2C2A
     jmp short COMPET_2CA5                       ; 2C2C
 COMPET_2C2E:
-    cmp byte [g_DE88], 0x2                      ; 2C2E
+    cmp byte [LastKey], 0x2                     ; 2C2E
     je short COMPET_2C38                        ; 2C33
     jmp near COMPET_2B61                        ; 2C35
 COMPET_2C38:
@@ -5095,7 +5095,7 @@ COMPET_2D54:
     mov word [es:di], ax                        ; 2D93
     jmp short COMPET_2DD9                       ; 2D96
 COMPET_2D98:
-    cmp byte [g_DE88], 0xD                      ; 2D98
+    cmp byte [LastKey], 0xD                     ; 2D98
     jne short COMPET_2DD9                       ; 2D9D
     lea di, [word bp+0xFDF8]                    ; 2D9F
     push ss                                     ; 2DA3
@@ -5122,7 +5122,7 @@ COMPET_2D98:
 COMPET_2DD9:
     jmp short COMPET_2E4F                       ; 2DD9
 COMPET_2DDB:
-    cmp byte [g_DE88], 0xD                      ; 2DDB
+    cmp byte [LastKey], 0xD                     ; 2DDB
     jne short COMPET_2E4F                       ; 2DE0
     mov di, word [byte bp+0x6]                  ; 2DE2
     mov al, byte [word di+ManagerClubs-1]       ; 2DE5
@@ -5197,7 +5197,7 @@ COMPET_2E5A:
     mov di, Screen_23D8                         ; 2E72
     push ds                                     ; 2E75
     push di                                     ; 2E76
-    mov di, g_DD5C                              ; 2E77
+    mov di, WorkPage                            ; 2E77
     push ds                                     ; 2E7A
     push di                                     ; 2E7B
     call far HELPERS_052F                       ; 2E7C
@@ -5221,7 +5221,7 @@ COMPET_2E8B:
     mov di, word [byte bp-0x2]                  ; 2EA5
     mov al, byte [word di+g_108C-1]             ; 2EA8
     push ax                                     ; 2EAC
-    mov di, g_DD5C                              ; 2EAD
+    mov di, WorkPage                            ; 2EAD
     push ds                                     ; 2EB0
     push di                                     ; 2EB1
     call far HELPERS_041B                       ; 2EB2
@@ -5244,7 +5244,7 @@ COMPET_2E8B:
     push di                                     ; 2EE1
     push strict byte 0x8                        ; 2EE2
     push strict byte 0x35                       ; 2EE4
-    mov di, g_DD5C                              ; 2EE6
+    mov di, WorkPage                            ; 2EE6
     push ds                                     ; 2EE9
     push di                                     ; 2EEA
     call far HELPERS_0283                       ; 2EEB
@@ -5258,7 +5258,7 @@ COMPET_2E8B:
     push di                                     ; 2F02
     push strict byte 0xA                        ; 2F03
     push strict byte 0x35                       ; 2F05
-    mov di, g_DD5C                              ; 2F07
+    mov di, WorkPage                            ; 2F07
     push ds                                     ; 2F0A
     push di                                     ; 2F0B
     call far HELPERS_0283                       ; 2F0C
@@ -5274,7 +5274,7 @@ COMPET_2E8B:
     call far HELPERS_07C9                       ; 2F24
     push strict byte 0xC                        ; 2F29
     push strict byte 0x35                       ; 2F2B
-    mov di, g_DD5C                              ; 2F2D
+    mov di, WorkPage                            ; 2F2D
     push ds                                     ; 2F30
     push di                                     ; 2F31
     call far HELPERS_0283                       ; 2F32
@@ -5289,7 +5289,7 @@ COMPET_2E8B:
     call far HELPERS_07C9                       ; 2F46
     push strict byte 0xE                        ; 2F4B
     push strict byte 0x35                       ; 2F4D
-    mov di, g_DD5C                              ; 2F4F
+    mov di, WorkPage                            ; 2F4F
     push ds                                     ; 2F52
     push di                                     ; 2F53
     call far HELPERS_0283                       ; 2F54
@@ -5315,7 +5315,7 @@ COMPET_2E8B:
     push di                                     ; 2F86
     push strict byte 0x10                       ; 2F87
     push strict byte 0x35                       ; 2F89
-    mov di, g_DD5C                              ; 2F8B
+    mov di, WorkPage                            ; 2F8B
     push ds                                     ; 2F8E
     push di                                     ; 2F8F
     call far HELPERS_0283                       ; 2F90
@@ -5331,7 +5331,7 @@ COMPET_2E8B:
     call far HELPERS_07C9                       ; 2FA8
     push strict byte 0x12                       ; 2FAD
     push strict byte 0x35                       ; 2FAF
-    mov di, g_DD5C                              ; 2FB1
+    mov di, WorkPage                            ; 2FB1
     push ds                                     ; 2FB4
     push di                                     ; 2FB5
     call far HELPERS_0283                       ; 2FB6
@@ -5363,11 +5363,11 @@ COMPET_2FF7:
     mov di, Screen_2522                         ; 2FF7
     push ds                                     ; 2FFA
     push di                                     ; 2FFB
-    mov di, g_DD5C                              ; 2FFC
+    mov di, WorkPage                            ; 2FFC
     push ds                                     ; 2FFF
     push di                                     ; 3000
     call far HELPERS_052F                       ; 3001
-    mov word [g_DD64], strict word 0x70         ; 3006
+    mov word [TextColour], strict word 0x70     ; 3006
     push word [byte bp+0x8]                     ; 300C
     push cs                                     ; 300F
     call near COMPET_0DDA                       ; 3010
@@ -5419,7 +5419,7 @@ COMPET_3064:
 COMPET_3068:
     push bp                                     ; 3068
     mov bp, sp                                  ; 3069
-    mov byte [g_DE88], 0x6                      ; 306B
+    mov byte [LastKey], 0x6                     ; 306B
     mov di, g_0D90                              ; 3070
     push ds                                     ; 3073
     push di                                     ; 3074
@@ -5616,7 +5616,7 @@ COMPET_320D:
 COMPET_3265:
     cmp word [byte bp-0x2], strict byte 0xB     ; 3265
     jne short COMPET_320A                       ; 3269
-    mov word [g_DD64], strict word 0x70         ; 326B
+    mov word [TextColour], strict word 0x70     ; 326B
     push word [byte bp-0x4]                     ; 3271
     push word [byte bp-0x6]                     ; 3274
     push strict byte 0xE                        ; 3277
@@ -5638,7 +5638,7 @@ COMPET_3283:
     mov di, Screen_3B82                         ; 32A0
     push ds                                     ; 32A3
     push di                                     ; 32A4
-    mov di, g_DD5C                              ; 32A5
+    mov di, WorkPage                            ; 32A5
     push ds                                     ; 32A8
     push di                                     ; 32A9
     call far HELPERS_052F                       ; 32AA
@@ -5670,7 +5670,7 @@ COMPET_32C4:
     add ax, strict word 0xF                     ; 32EB
     push ax                                     ; 32EE
     push strict byte 0x35                       ; 32EF
-    mov di, g_DD5C                              ; 32F1
+    mov di, WorkPage                            ; 32F1
     push ds                                     ; 32F4
     push di                                     ; 32F5
     call far HELPERS_0283                       ; 32F6
@@ -5684,7 +5684,7 @@ COMPET_32C4:
     call near COMPET_100F                       ; 330B
     push strict byte 0x2                        ; 330E
     push strict byte 0x35                       ; 3310
-    mov di, g_DD5C                              ; 3312
+    mov di, WorkPage                            ; 3312
     push ds                                     ; 3315
     push di                                     ; 3316
     call far HELPERS_0283                       ; 3317
@@ -5701,7 +5701,7 @@ COMPET_32C4:
     push di                                     ; 3337
     push strict byte 0x4                        ; 3338
     push strict byte 0x35                       ; 333A
-    mov di, g_DD5C                              ; 333C
+    mov di, WorkPage                            ; 333C
     push ds                                     ; 333F
     push di                                     ; 3340
     call far HELPERS_0283                       ; 3341
@@ -5715,7 +5715,7 @@ COMPET_32C4:
     push di                                     ; 335A
     push strict byte 0x5                        ; 335B
     push strict byte 0x35                       ; 335D
-    mov di, g_DD5C                              ; 335F
+    mov di, WorkPage                            ; 335F
     push ds                                     ; 3362
     push di                                     ; 3363
     call far HELPERS_0283                       ; 3364
@@ -5729,7 +5729,7 @@ COMPET_32C4:
     push di                                     ; 337D
     push strict byte 0x6                        ; 337E
     push strict byte 0x35                       ; 3380
-    mov di, g_DD5C                              ; 3382
+    mov di, WorkPage                            ; 3382
     push ds                                     ; 3385
     push di                                     ; 3386
     call far HELPERS_0283                       ; 3387
@@ -5743,7 +5743,7 @@ COMPET_32C4:
     push di                                     ; 33A0
     push strict byte 0x7                        ; 33A1
     push strict byte 0x35                       ; 33A3
-    mov di, g_DD5C                              ; 33A5
+    mov di, WorkPage                            ; 33A5
     push ds                                     ; 33A8
     push di                                     ; 33A9
     call far HELPERS_0283                       ; 33AA
@@ -5759,14 +5759,14 @@ COMPET_33BA:
     mov di, Screen_132E                         ; 33BD
     push ds                                     ; 33C0
     push di                                     ; 33C1
-    mov di, g_DD5C                              ; 33C2
+    mov di, WorkPage                            ; 33C2
     push ds                                     ; 33C5
     push di                                     ; 33C6
     call far HELPERS_052F                       ; 33C7
     mov di, Screen_6346                         ; 33CC
     push ds                                     ; 33CF
     push di                                     ; 33D0
-    mov di, g_DD5C                              ; 33D1
+    mov di, WorkPage                            ; 33D1
     push ds                                     ; 33D4
     push di                                     ; 33D5
     call far HELPERS_052F                       ; 33D6
@@ -6103,7 +6103,7 @@ COMPET_36EA:
     jne short COMPET_372C                       ; 3727
     jmp near COMPET_37AB                        ; 3729
 COMPET_372C:
-    les di, [g_DD58]                            ; 372C
+    les di, [VisiblePage]                       ; 372C
     add di, strict word 0xF00                   ; 3730
     push es                                     ; 3734
     push di                                     ; 3735
@@ -6115,7 +6115,7 @@ COMPET_372C:
     mov di, Screen_2E6A                         ; 3744
     push ds                                     ; 3747
     push di                                     ; 3748
-    mov di, g_DD5C                              ; 3749
+    mov di, WorkPage                            ; 3749
     push ds                                     ; 374C
     push di                                     ; 374D
     call far HELPERS_052F                       ; 374E
@@ -6127,11 +6127,11 @@ COMPET_372C:
     push strict byte 0x1                        ; 375F
     push cs                                     ; 3761
     call near COMPET_0E43                       ; 3762
-    les di, [g_DD5C]                            ; 3765
+    les di, [WorkPage]                          ; 3765
     add di, strict word 0xF00                   ; 3769
     push es                                     ; 376D
     push di                                     ; 376E
-    les di, [g_DD58]                            ; 376F
+    les di, [VisiblePage]                       ; 376F
     add di, strict word 0xF00                   ; 3773
     push es                                     ; 3777
     push di                                     ; 3778
@@ -6146,7 +6146,7 @@ COMPET_372C:
     lea di, [word bp+0xFF5E]                    ; 3793
     push ss                                     ; 3797
     push di                                     ; 3798
-    les di, [g_DD58]                            ; 3799
+    les di, [VisiblePage]                       ; 3799
     add di, strict word 0xF00                   ; 379D
     push es                                     ; 37A1
     push di                                     ; 37A2
@@ -6231,7 +6231,7 @@ COMPET_386F:
     mov di, Screen_7CC4                         ; 386F
     push ds                                     ; 3872
     push di                                     ; 3873
-    mov di, g_DD5C                              ; 3874
+    mov di, WorkPage                            ; 3874
     push ds                                     ; 3877
     push di                                     ; 3878
     call far HELPERS_052F                       ; 3879
@@ -6255,7 +6255,7 @@ COMPET_386F:
     add di, strict word 0xFFA2                  ; 38AA
     mov word [byte bp-0x8], di                  ; 38AE
     mov word [byte bp-0x6], es                  ; 38B1
-    mov word [g_DD64], strict word 0x70         ; 38B4
+    mov word [TextColour], strict word 0x70     ; 38B4
     push word [es:byte di+TManager.Money+30]    ; 38BA
     push word [es:byte di+TManager.Money+28]    ; 38BE
     push strict byte 0x6                        ; 38C2
@@ -6311,7 +6311,7 @@ COMPET_386F:
     push strict byte 0x26                       ; 3949
     push cs                                     ; 394B
     call near COMPET_0F7E                       ; 394C
-    mov word [g_DD64], strict word 0x40         ; 394F
+    mov word [TextColour], strict word 0x40     ; 394F
     les di, [byte bp-0x8]                       ; 3955
     push word [es:byte di+TManager.Money+74]    ; 3958
     push word [es:byte di+TManager.Money+72]    ; 395C
@@ -6377,7 +6377,7 @@ COMPET_386F:
     push strict byte 0x4F                       ; 39FA
     push cs                                     ; 39FC
     call near COMPET_0F7E                       ; 39FD
-    mov word [g_DD64], strict word 0x50         ; 3A00
+    mov word [TextColour], strict word 0x50     ; 3A00
     les di, [byte bp-0x4]                       ; 3A06
     mov al, byte [es:byte di+TGameState.ActiveManager]; 3A09
     xor ah, ah                                  ; 3A0D
@@ -6400,10 +6400,10 @@ COMPET_386F:
     push strict byte 0x26                       ; 3A33
     push cs                                     ; 3A35
     call near COMPET_0F7E                       ; 3A36
-    les di, [g_DD5C]                            ; 3A39
+    les di, [WorkPage]                          ; 3A39
     push es                                     ; 3A3D
     push di                                     ; 3A3E
-    les di, [g_DD58]                            ; 3A3F
+    les di, [VisiblePage]                       ; 3A3F
     push es                                     ; 3A43
     push di                                     ; 3A44
     push strict word 0xFA0                      ; 3A45
@@ -6458,7 +6458,7 @@ COMPET_3A8C:
     mov ax, word [byte bp+0x6]                  ; 3AB0
     sub ax, strict word 0x4                     ; 3AB3
     push ax                                     ; 3AB6
-    mov di, g_DD5C                              ; 3AB7
+    mov di, WorkPage                            ; 3AB7
     push ds                                     ; 3ABA
     push di                                     ; 3ABB
     call far HELPERS_041B                       ; 3ABC
@@ -6479,7 +6479,7 @@ COMPET_3A8C:
     push ax                                     ; 3AE6
     mov al, byte [byte bp+0x6]                  ; 3AE7
     push ax                                     ; 3AEA
-    mov di, g_DD5C                              ; 3AEB
+    mov di, WorkPage                            ; 3AEB
     push ds                                     ; 3AEE
     push di                                     ; 3AEF
     call far HELPERS_039D                       ; 3AF0
@@ -6635,7 +6635,7 @@ COMPET_3C5B:
     mov di, Screen_26D0                         ; 3C60
     push ds                                     ; 3C63
     push di                                     ; 3C64
-    mov di, g_DD5C                              ; 3C65
+    mov di, WorkPage                            ; 3C65
     push ds                                     ; 3C68
     push di                                     ; 3C69
     call far HELPERS_052F                       ; 3C6A
@@ -6654,11 +6654,11 @@ COMPET_3C5B:
     push strict byte 0x1D                       ; 3C8A
     push cs                                     ; 3C8C
     call near COMPET_3A62                       ; 3C8D
-    les di, [g_DD5C]                            ; 3C90
+    les di, [WorkPage]                          ; 3C90
     add di, strict word 0xF00                   ; 3C94
     push es                                     ; 3C98
     push di                                     ; 3C99
-    les di, [g_DD58]                            ; 3C9A
+    les di, [VisiblePage]                       ; 3C9A
     add di, strict word 0xF00                   ; 3C9E
     push es                                     ; 3CA2
     push di                                     ; 3CA3
@@ -7266,14 +7266,14 @@ COMPET_4274:
     mov di, Screen_2906                         ; 4274
     push ds                                     ; 4277
     push di                                     ; 4278
-    mov di, g_DD5C                              ; 4279
+    mov di, WorkPage                            ; 4279
     push ds                                     ; 427C
     push di                                     ; 427D
     call far HELPERS_052F                       ; 427E
     mov di, Screen_4342                         ; 4283
     push ds                                     ; 4286
     push di                                     ; 4287
-    mov di, g_DD5C                              ; 4288
+    mov di, WorkPage                            ; 4288
     push ds                                     ; 428B
     push di                                     ; 428C
     call far HELPERS_052F                       ; 428D
@@ -7288,7 +7288,7 @@ COMPET_4274:
     call far HELPERS_07C9                       ; 42A1
     push strict byte 0x2                        ; 42A6
     push strict byte 0x18                       ; 42A8
-    mov di, g_DD5C                              ; 42AA
+    mov di, WorkPage                            ; 42AA
     push ds                                     ; 42AD
     push di                                     ; 42AE
     call far HELPERS_030C                       ; 42AF
@@ -7328,7 +7328,7 @@ COMPET_42ED:
     mov al, byte [byte bp-0x6]                  ; 4301
     push ax                                     ; 4304
     push strict byte 0x11                       ; 4305
-    mov di, g_DD5C                              ; 4307
+    mov di, WorkPage                            ; 4307
     push ds                                     ; 430A
     push di                                     ; 430B
     call far HELPERS_030C                       ; 430C
@@ -7362,7 +7362,7 @@ COMPET_42ED:
     mov al, byte [byte bp-0x6]                  ; 435B
     push ax                                     ; 435E
     push strict byte 0x13                       ; 435F
-    mov di, g_DD5C                              ; 4361
+    mov di, WorkPage                            ; 4361
     push ds                                     ; 4364
     push di                                     ; 4365
     call far HELPERS_041B                       ; 4366
@@ -7390,7 +7390,7 @@ COMPET_436B:
     mov al, byte [byte bp-0x6]                  ; 4398
     push ax                                     ; 439B
     push strict byte 0x3E                       ; 439C
-    mov di, g_DD5C                              ; 439E
+    mov di, WorkPage                            ; 439E
     push ds                                     ; 43A1
     push di                                     ; 43A2
     call far HELPERS_041B                       ; 43A3
@@ -7404,7 +7404,7 @@ COMPET_43B6:
     mov di, Screen_1CFC                         ; 43B6
     push ds                                     ; 43B9
     push di                                     ; 43BA
-    mov di, g_DD5C                              ; 43BB
+    mov di, WorkPage                            ; 43BB
     push ds                                     ; 43BE
     push di                                     ; 43BF
     call far HELPERS_052F                       ; 43C0
@@ -7421,16 +7421,16 @@ COMPET_43B6:
     push strict byte 0x17                       ; 43E0
     push strict byte 0x16                       ; 43E2
     call far HELPERS_0167                       ; 43E4
-    les di, [g_DD5C]                            ; 43E9
+    les di, [WorkPage]                          ; 43E9
     push es                                     ; 43ED
     push di                                     ; 43EE
-    les di, [g_DD58]                            ; 43EF
+    les di, [VisiblePage]                       ; 43EF
     push es                                     ; 43F3
     push di                                     ; 43F4
     push strict word 0xFA0                      ; 43F5
     call far SYSTEM_0A12                        ; 43F8
     call far HELPERS_099B                       ; 43FD
-    mov al, byte [g_DE88]                       ; 4402
+    mov al, byte [LastKey]                      ; 4402
     cmp al, 0x2                                 ; 4405
     jne short COMPET_4419                       ; 4407
     mov di, word [byte bp-0xA]                  ; 4409
@@ -7451,7 +7451,7 @@ COMPET_4419:
     push word [g_D686]                          ; 4425
     call far HELPERS_0FD7                       ; 4429
 COMPET_442E:
-    cmp byte [g_DE88], 0x1                      ; 442E
+    cmp byte [LastKey], 0x1                     ; 442E
     je short COMPET_4438                        ; 4433
     jmp near COMPET_4274                        ; 4435
 COMPET_4438:
@@ -7527,7 +7527,7 @@ COMPET_44BD:
     imul ax, word [word di+g_D1DC-2], strict byte 0xF; 44D9
     les di, [PlayerRecords]                     ; 44DE
     RR add, di, ax                              ; 44E2
-    mov al, byte [es:byte di+TPlayerRecord.Unknown05]; 44E4
+    mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 44E4
     xor ah, ah                                  ; 44E8
     mov word [byte bp-0x8], ax                  ; 44EA
 COMPET_44ED:
@@ -7536,7 +7536,7 @@ COMPET_44ED:
     imul ax, word [word di+g_D1DC-2], strict byte 0xF; 44F2
     les di, [PlayerRecords]                     ; 44F7
     RR add, di, ax                              ; 44FB
-    mov al, byte [es:byte di+TPlayerRecord.Unknown05]; 44FD
+    mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 44FD
     xor ah, ah                                  ; 4501
     cmp ax, word [byte bp-0x8]                  ; 4503
     jbe short COMPET_450D                       ; 4506
@@ -7548,7 +7548,7 @@ COMPET_450D:
     imul ax, word [word di+g_D1DC-2], strict byte 0xF; 4512
     les di, [PlayerRecords]                     ; 4517
     RR add, di, ax                              ; 451B
-    mov al, byte [es:byte di+TPlayerRecord.Unknown05]; 451D
+    mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 451D
     xor ah, ah                                  ; 4521
     cmp ax, word [byte bp-0x8]                  ; 4523
     jae short COMPET_452D                       ; 4526
@@ -7724,7 +7724,7 @@ COMPET_46B9:
     mov al, byte [word di+g_D6DE]               ; 46C3
     xor ah, ah                                  ; 46C7
     RR mov, cx, ax                              ; 46C9
-    mov al, byte [g_D6DD]                       ; 46CB
+    mov al, byte [Competitive]                  ; 46CB
     xor ah, ah                                  ; 46CE
     RR mov, dx, ax                              ; 46D0
     mov al, byte [byte bp+0x6]                  ; 46D2
@@ -7744,7 +7744,7 @@ COMPET_46EC:
     mov di, Screen_1D5E                         ; 46F0
     push ds                                     ; 46F3
     push di                                     ; 46F4
-    mov di, g_DD5C                              ; 46F5
+    mov di, WorkPage                            ; 46F5
     push ds                                     ; 46F8
     push di                                     ; 46F9
     call far HELPERS_052F                       ; 46FA
@@ -7758,7 +7758,7 @@ COMPET_4708:
     RR add, di, ax                              ; 4712
     mov word [byte bp-0xA], di                  ; 4714
     mov word [byte bp-0x8], es                  ; 4717
-    mov word [g_DD64], strict word 0x70         ; 471A
+    mov word [TextColour], strict word 0x70     ; 471A
     mov al, byte [es:byte di+TPlayer.Unknown04] ; 4720
     xor ah, ah                                  ; 4724
     mov word [byte bp-0x2], ax                  ; 4726
@@ -7792,12 +7792,12 @@ COMPET_4736:
     mov ax, word [byte bp-0x6]                  ; 4772
     inc ax                                      ; 4775
     imul ax, ax, strict word 0xA0               ; 4776
-    les di, [g_DD5C]                            ; 477A
+    les di, [WorkPage]                          ; 477A
     RR add, di, ax                              ; 477E
     add di, strict word 0xFF8A                  ; 4780
     push es                                     ; 4784
     push di                                     ; 4785
-    mov al, byte [g_DD64]                       ; 4786
+    mov al, byte [TextColour]                   ; 4786
     push ax                                     ; 4789
     push word [byte bp-0x4]                     ; 478A
     call far STUDIO_034B                        ; 478D
@@ -8231,7 +8231,7 @@ COMPET_4BC8:
     push ax                                     ; 4BE1
     mov al, byte [byte bp+0x6]                  ; 4BE2
     push ax                                     ; 4BE5
-    mov di, g_DD5C                              ; 4BE6
+    mov di, WorkPage                            ; 4BE6
     push ds                                     ; 4BE9
     push di                                     ; 4BEA
     call far HELPERS_039D                       ; 4BEB
@@ -8250,7 +8250,7 @@ COMPET_4BF2:
     push ax                                     ; 4C0D
     mov al, byte [byte bp+0x6]                  ; 4C0E
     push ax                                     ; 4C11
-    mov di, g_DD5C                              ; 4C12
+    mov di, WorkPage                            ; 4C12
     push ds                                     ; 4C15
     push di                                     ; 4C16
     call far HELPERS_039D                       ; 4C17
@@ -8268,7 +8268,7 @@ COMPET_4C1E:
     push ax                                     ; 4C35
     mov al, byte [byte bp+0x6]                  ; 4C36
     push ax                                     ; 4C39
-    mov di, g_DD5C                              ; 4C3A
+    mov di, WorkPage                            ; 4C3A
     push ds                                     ; 4C3D
     push di                                     ; 4C3E
     call far HELPERS_039D                       ; 4C3F
@@ -8276,7 +8276,7 @@ COMPET_4C1E:
     shl ax, 0x1                                 ; 4C47
     RR mov, dx, ax                              ; 4C49
     imul ax, word [byte bp+0x8], strict word 0xA0; 4C4B
-    les di, [g_DD5C]                            ; 4C50
+    les di, [WorkPage]                          ; 4C50
     RR add, di, ax                              ; 4C54
     RR add, di, dx                              ; 4C56
     add di, strict word 0xFF5E                  ; 4C58
@@ -8341,7 +8341,7 @@ COMPET_4CD2:
     push ax                                     ; 4CEB
     mov al, byte [byte bp+0x6]                  ; 4CEC
     push ax                                     ; 4CEF
-    mov di, g_DD5C                              ; 4CF0
+    mov di, WorkPage                            ; 4CF0
     push ds                                     ; 4CF3
     push di                                     ; 4CF4
     call far HELPERS_041B                       ; 4CF5
@@ -8349,7 +8349,7 @@ COMPET_4CD2:
     shl ax, 0x1                                 ; 4CFD
     RR mov, dx, ax                              ; 4CFF
     imul ax, word [byte bp+0x8], strict word 0xA0; 4D01
-    les di, [g_DD5C]                            ; 4D06
+    les di, [WorkPage]                          ; 4D06
     RR add, di, ax                              ; 4D0A
     RR add, di, dx                              ; 4D0C
     add di, strict word 0xFF5E                  ; 4D0E
@@ -9364,7 +9364,7 @@ COMPET_567B:
     mov al, byte [es:di]                        ; 56BF
     xor ah, ah                                  ; 56C2
     RR mov, di, ax                              ; 56C4
-    mov al, byte [word di+g_D886-1]             ; 56C6
+    mov al, byte [word di+ClubFormations-1]     ; 56C6
     xor ah, ah                                  ; 56CA
     imul di, ax, strict byte 0xE                ; 56CC
     RR add, di, dx                              ; 56CF
@@ -9374,14 +9374,14 @@ COMPET_567B:
     jmp short COMPET_5709                       ; 56DC
 COMPET_56DE:
     mov di, word [byte bp-0x2]                  ; 56DE
-    mov al, byte [word di+g_0D84]               ; 56E1
+    mov al, byte [word di+g_0D92-14]            ; 56E1
     xor ah, ah                                  ; 56E5
     RR mov, dx, ax                              ; 56E7
     les di, [byte bp-0xC]                       ; 56E9
     mov al, byte [es:di]                        ; 56EC
     xor ah, ah                                  ; 56EF
     RR mov, di, ax                              ; 56F1
-    mov al, byte [word di+g_D886-1]             ; 56F3
+    mov al, byte [word di+ClubFormations-1]     ; 56F3
     xor ah, ah                                  ; 56F7
     imul di, ax, strict byte 0xE                ; 56F9
     RR add, di, dx                              ; 56FC
@@ -9651,7 +9651,7 @@ COMPET_59CF:
     mov di, Screen_145E                         ; 59CF
     push ds                                     ; 59D2
     push di                                     ; 59D3
-    mov di, g_DD5C                              ; 59D4
+    mov di, WorkPage                            ; 59D4
     push ds                                     ; 59D7
     push di                                     ; 59D8
     call far HELPERS_052F                       ; 59D9
@@ -9659,7 +9659,7 @@ COMPET_59DE:
     mov di, Screen_136A                         ; 59DE
     push ds                                     ; 59E1
     push di                                     ; 59E2
-    mov di, g_DD5C                              ; 59E3
+    mov di, WorkPage                            ; 59E3
     push ds                                     ; 59E6
     push di                                     ; 59E7
     call far HELPERS_052F                       ; 59E8
@@ -9670,7 +9670,7 @@ COMPET_59F4:
     inc word [byte bp-0x4]                      ; 59F4
 COMPET_59F7:
     mov di, word [byte bp-0x4]                  ; 59F7
-    mov al, byte [word di+g_8708]               ; 59FA
+    mov al, byte [word di+PositionColours]      ; 59FA
     push ax                                     ; 59FE
     imul di, word [byte bp-0x4], strict byte 0x13; 59FF
     add di, strict word PositionNames           ; 5A03
@@ -9680,7 +9680,7 @@ COMPET_59F7:
     add ax, strict word 0x5                     ; 5A0C
     push ax                                     ; 5A0F
     push strict byte 0x3C                       ; 5A10
-    mov di, g_DD5C                              ; 5A12
+    mov di, WorkPage                            ; 5A12
     push ds                                     ; 5A15
     push di                                     ; 5A16
     call far HELPERS_041B                       ; 5A17
@@ -9694,10 +9694,10 @@ COMPET_59F7:
     push strict byte 0x3B                       ; 5A2C
     push strict byte 0x14                       ; 5A2E
     call far HELPERS_0203                       ; 5A30
-    les di, [g_DD5C]                            ; 5A35
+    les di, [WorkPage]                          ; 5A35
     push es                                     ; 5A39
     push di                                     ; 5A3A
-    les di, [g_DD58]                            ; 5A3B
+    les di, [VisiblePage]                       ; 5A3B
     push es                                     ; 5A3F
     push di                                     ; 5A40
     push strict word 0xFA0                      ; 5A41
@@ -9708,11 +9708,11 @@ COMPET_59F7:
     push di                                     ; 5A52
     push strict byte 0xE                        ; 5A53
     call far HELPERS_0EC4                       ; 5A55
-    cmp byte [g_DE88], 0x1                      ; 5A5A
+    cmp byte [LastKey], 0x1                     ; 5A5A
     jne short COMPET_5A63                       ; 5A5F
     jmp short COMPET_5A76                       ; 5A61
 COMPET_5A63:
-    cmp byte [g_DE88], 0x2                      ; 5A63
+    cmp byte [LastKey], 0x2                     ; 5A63
     je short COMPET_5A6D                        ; 5A68
     jmp near COMPET_59DE                        ; 5A6A
 COMPET_5A6D:
@@ -10653,7 +10653,7 @@ COMPET_63E4:
     jmp short COMPET_6444                       ; 63F7
 COMPET_63F9:
     les di, [byte bp-0x8]                       ; 63F9
-    mov al, byte [es:byte di+TPlayerRecord.Unknown05]; 63FC
+    mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 63FC
     xor ah, ah                                  ; 6400
     les di, [byte bp-0x4]                       ; 6402
     cmp ax, word [es:byte di+0x1E]              ; 6405
@@ -10663,7 +10663,7 @@ COMPET_63F9:
     push di                                     ; 6410
     push word [byte bp+0xE]                     ; 6411
     les di, [byte bp-0x8]                       ; 6414
-    mov al, byte [es:byte di+TPlayerRecord.Unknown05]; 6417
+    mov al, byte [es:byte di+TPlayerRecord.SeasonGoals]; 6417
     xor ah, ah                                  ; 641B
     push ax                                     ; 641D
     call near COMPET_6249                       ; 641E
@@ -11093,7 +11093,7 @@ COMPET_682C:
     mov word [byte bp-0x10], di                 ; 6854
     mov word [byte bp-0xE], es                  ; 6857
     mov di, word [byte bp-0x2]                  ; 685A
-    mov al, byte [word di+g_D886-1]             ; 685D
+    mov al, byte [word di+ClubFormations-1]     ; 685D
     xor ah, ah                                  ; 6861
     RR mov, di, ax                              ; 6863
     mov al, byte [word di+g_93F8-1]             ; 6865
@@ -11249,7 +11249,7 @@ COMPET_69B6:
     push word [byte bp-0x4]                     ; 69C7
     mov dx, word [byte bp-0x4]                  ; 69CA
     mov di, word [byte bp-0x2]                  ; 69CD
-    mov al, byte [word di+g_D886-1]             ; 69D0
+    mov al, byte [word di+ClubFormations-1]     ; 69D0
     xor ah, ah                                  ; 69D4
     imul di, ax, strict byte 0xE                ; 69D6
     RR add, di, dx                              ; 69D9
@@ -11284,11 +11284,11 @@ COMPET_6A0F:
     jne short COMPET_6A47                       ; 6A1E
     push word [byte bp-0x4]                     ; 6A20
     mov di, word [byte bp-0x4]                  ; 6A23
-    mov al, byte [word di+g_0D84]               ; 6A26
+    mov al, byte [word di+g_0D92-14]            ; 6A26
     xor ah, ah                                  ; 6A2A
     RR mov, dx, ax                              ; 6A2C
     mov di, word [byte bp-0x2]                  ; 6A2E
-    mov al, byte [word di+g_D886-1]             ; 6A31
+    mov al, byte [word di+ClubFormations-1]     ; 6A31
     xor ah, ah                                  ; 6A35
     imul di, ax, strict byte 0xE                ; 6A37
     RR add, di, dx                              ; 6A3A
@@ -11391,7 +11391,7 @@ COMPET_6B03:
     jae short COMPET_6B42                       ; 6B24
     mov dx, word [byte bp-0x4]                  ; 6B26
     mov di, word [byte bp-0x2]                  ; 6B29
-    mov al, byte [word di+g_D886-1]             ; 6B2C
+    mov al, byte [word di+ClubFormations-1]     ; 6B2C
     xor ah, ah                                  ; 6B30
     imul di, ax, strict byte 0xE                ; 6B32
     RR add, di, dx                              ; 6B35
@@ -11717,7 +11717,7 @@ COMPET_6E38:
     mov di, Screen_2B70                         ; 6E40
     push ds                                     ; 6E43
     push di                                     ; 6E44
-    mov di, g_DD5C                              ; 6E45
+    mov di, WorkPage                            ; 6E45
     push ds                                     ; 6E48
     push di                                     ; 6E49
     call far HELPERS_052F                       ; 6E4A
@@ -11733,7 +11733,7 @@ COMPET_6E38:
     mov di, Screen_4EDA                         ; 6E65
     push ds                                     ; 6E68
     push di                                     ; 6E69
-    mov di, g_DD5C                              ; 6E6A
+    mov di, WorkPage                            ; 6E6A
     push ds                                     ; 6E6D
     push di                                     ; 6E6E
     call far HELPERS_052F                       ; 6E6F
@@ -11743,14 +11743,14 @@ COMPET_6E38:
     push di                                     ; 6E7A
     push strict byte 0x17                       ; 6E7B
     push strict byte 0x1                        ; 6E7D
-    mov di, g_DD5C                              ; 6E7F
+    mov di, WorkPage                            ; 6E7F
     push ds                                     ; 6E82
     push di                                     ; 6E83
     call far HELPERS_041B                       ; 6E84
-    les di, [g_DD5C]                            ; 6E89
+    les di, [WorkPage]                          ; 6E89
     push es                                     ; 6E8D
     push di                                     ; 6E8E
-    les di, [g_DD58]                            ; 6E8F
+    les di, [VisiblePage]                       ; 6E8F
     push es                                     ; 6E93
     push di                                     ; 6E94
     push strict word 0xFA0                      ; 6E95
@@ -11879,14 +11879,14 @@ COMPET_6FD1:
     mov di, Screen_716A                         ; 6FD5
     push ds                                     ; 6FD8
     push di                                     ; 6FD9
-    mov di, g_DD5C                              ; 6FDA
+    mov di, WorkPage                            ; 6FDA
     push ds                                     ; 6FDD
     push di                                     ; 6FDE
     call far HELPERS_052F                       ; 6FDF
     mov di, Screen_4EDA                         ; 6FE4
     push ds                                     ; 6FE7
     push di                                     ; 6FE8
-    mov di, g_DD5C                              ; 6FE9
+    mov di, WorkPage                            ; 6FE9
     push ds                                     ; 6FEC
     push di                                     ; 6FED
     call far HELPERS_052F                       ; 6FEE
@@ -11915,7 +11915,7 @@ COMPET_6FFC:
     add ax, strict word 0x13                    ; 7025
     push ax                                     ; 7028
     push strict byte 0xF                        ; 7029
-    mov di, g_DD5C                              ; 702B
+    mov di, WorkPage                            ; 702B
     push ds                                     ; 702E
     push di                                     ; 702F
     call far HELPERS_041B                       ; 7030
@@ -11948,7 +11948,7 @@ COMPET_6FFC:
     add ax, strict word 0x13                    ; 7071
     push ax                                     ; 7074
     push strict byte 0x20                       ; 7075
-    mov di, g_DD5C                              ; 7077
+    mov di, WorkPage                            ; 7077
     push ds                                     ; 707A
     push di                                     ; 707B
     call far HELPERS_039D                       ; 707C
@@ -11956,10 +11956,10 @@ COMPET_6FFC:
     je short COMPET_708A                        ; 7085
     jmp near COMPET_6FF9                        ; 7087
 COMPET_708A:
-    les di, [g_DD5C]                            ; 708A
+    les di, [WorkPage]                          ; 708A
     push es                                     ; 708E
     push di                                     ; 708F
-    les di, [g_DD58]                            ; 7090
+    les di, [VisiblePage]                       ; 7090
     push es                                     ; 7094
     push di                                     ; 7095
     push strict word 0xFA0                      ; 7096
@@ -12107,7 +12107,7 @@ COMPET_71EB:
     jmp short COMPET_7210                       ; 7204
 COMPET_7206:
     mov di, word [byte bp+0x6]                  ; 7206
-    mov al, byte [word di+g_8708]               ; 7209
+    mov al, byte [word di+PositionColours]      ; 7209
     mov byte [byte bp-0x1], al                  ; 720D
 COMPET_7210:
     mov al, byte [byte bp-0x1]                  ; 7210

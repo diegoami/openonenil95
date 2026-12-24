@@ -15,7 +15,7 @@ needs_nasm = unittest.skipUnless(shutil.which("nasm"), "nasm is not installed")
 needs_original = unittest.skipUnless(ORIGINAL.exists(), "the private 1-095.EXE is not available")
 needs_fpc = unittest.skipUnless((ROOT / ".cache/fpc/units/system.ppu").exists(), "run `make bootstrap-pascal`")
 LAYOUT = dict(order=["ONE", "TWO", "DATA", "STACK"], insert_before="DATA", discard_classes=["DWARF"],
-              drop_unreferenced=["data"], entry="start", stack="STACK", heap_min_paragraphs=0, heap_max_paragraphs=16)
+              data="DATA", entry="start", stack="STACK", heap_min_paragraphs=0, heap_max_paragraphs=16)
 STACK = "segment STACK align=16 class=STACK\nresb 0x4000\n"
 
 

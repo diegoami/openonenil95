@@ -47,20 +47,20 @@ extern SYSTEM_1986
 extern g_A2A6
 extern g_A2A7
 extern g_A2CA
-extern g_A2EC
+extern SoundOff
 extern Screen_A2EE
 extern g_A32E
 extern g_A330
 extern g_A332
-extern g_DD58
-extern g_DD5C
+extern VisiblePage
+extern WorkPage
 extern g_DD60
-extern g_DD64
+extern TextColour
 extern g_DE1E
 extern g_DE22
 extern g_DE24
-extern g_DE26
-extern g_DE88
+extern BiosTicks
+extern LastKey
 extern g_DF02
 extern g_DF04
 extern g_F872
@@ -172,7 +172,7 @@ HELPERS_0085:
     mov di, Screen_A2EE                         ; 0088
     push ds                                     ; 008B
     push di                                     ; 008C
-    mov di, g_DD58                              ; 008D
+    mov di, VisiblePage                         ; 008D
     push ds                                     ; 0090
     push di                                     ; 0091
     push cs                                     ; 0092
@@ -299,7 +299,7 @@ HELPERS_0167:
     shl ax, 0x1                                 ; 0175
     RR mov, dx, ax                              ; 0177
     imul ax, word [byte bp+0x8], strict word 0xA0; 0179
-    les di, [g_DD5C]                            ; 017E
+    les di, [WorkPage]                          ; 017E
     RR add, di, ax                              ; 0182
     RR add, di, dx                              ; 0184
     add di, strict word 0xFF5E                  ; 0186
@@ -317,7 +317,7 @@ HELPERS_0195:
     shl ax, 0x1                                 ; 01A1
     RR mov, dx, ax                              ; 01A3
     imul ax, word [byte bp+0x8], strict word 0xA0; 01A5
-    les di, [g_DD5C]                            ; 01AA
+    les di, [WorkPage]                          ; 01AA
     RR add, di, ax                              ; 01AE
     RR add, di, dx                              ; 01B0
     add di, strict word 0xFF5E                  ; 01B2
@@ -367,7 +367,7 @@ HELPERS_0203:
     shl ax, 0x1                                 ; 0209
     RR mov, dx, ax                              ; 020B
     imul ax, word [byte bp+0xA], strict word 0xA0; 020D
-    les di, [g_DD5C]                            ; 0212
+    les di, [WorkPage]                          ; 0212
     RR add, di, ax                              ; 0216
     RR add, di, dx                              ; 0218
     add di, strict word 0xFF5E                  ; 021A
@@ -382,7 +382,7 @@ HELPERS_0203:
 HELPERS_022E:
     push bp                                     ; 022E
     mov bp, sp                                  ; 022F
-    cmp byte [g_A2EC], 0x0                      ; 0231
+    cmp byte [SoundOff], 0x0                    ; 0231
     jne short HELPERS_023E                      ; 0236
     in al, 0x61                                 ; 0238
     and al, 0xFC                                ; 023A
@@ -394,7 +394,7 @@ HELPERS_023E:
 HELPERS_0240:
     push bp                                     ; 0240
     mov bp, sp                                  ; 0241
-    cmp byte [g_A2EC], 0x0                      ; 0243
+    cmp byte [SoundOff], 0x0                    ; 0243
     jne short HELPERS_0254                      ; 0248
     mov al, 0xB6                                ; 024A
     out 0x43, al                                ; 024C
@@ -410,12 +410,12 @@ HELPERS_0256:
     mov bp, sp                                  ; 0257
     push cs                                     ; 0259
     call near HELPERS_022E                      ; 025A
-    cmp byte [g_A2EC], 0x0                      ; 025D
+    cmp byte [SoundOff], 0x0                    ; 025D
     mov al, 0x0                                 ; 0262
     jne short HELPERS_0267                      ; 0264
     inc ax                                      ; 0266
 HELPERS_0267:
-    mov byte [g_A2EC], al                       ; 0267
+    mov byte [SoundOff], al                     ; 0267
     leave                                       ; 026A
     retf                                        ; 026B
 
@@ -464,7 +464,7 @@ HELPERS_0283:
     add di, strict word 0xFF5E                  ; 02C5
     push es                                     ; 02C9
     push di                                     ; 02CA
-    mov al, byte [g_DD64]                       ; 02CB
+    mov al, byte [TextColour]                   ; 02CB
     push ax                                     ; 02CE
     mov al, byte [word bp+0xFF00]               ; 02CF
     xor ah, ah                                  ; 02D3
@@ -507,7 +507,7 @@ HELPERS_030C:
     mov ds, bx                                  ; 0325
     mov al, byte [byte bp+0x12]                 ; 0327
     xor ah, ah                                  ; 032A
-    mov word [g_DD64], ax                       ; 032C
+    mov word [TextColour], ax                   ; 032C
     mov al, byte [word bp+0xFF00]               ; 032F
     xor ah, ah                                  ; 0333
     RR mov, dx, ax                              ; 0335
@@ -527,7 +527,7 @@ HELPERS_030C:
     add di, strict word 0xFF5E                  ; 0356
     push es                                     ; 035A
     push di                                     ; 035B
-    mov al, byte [g_DD64]                       ; 035C
+    mov al, byte [TextColour]                   ; 035C
     push ax                                     ; 035F
     mov al, byte [word bp+0xFF00]               ; 0360
     xor ah, ah                                  ; 0364
@@ -582,7 +582,7 @@ HELPERS_039D:
     add di, strict word 0xFF5E                  ; 03D4
     push es                                     ; 03D8
     push di                                     ; 03D9
-    mov al, byte [g_DD64]                       ; 03DA
+    mov al, byte [TextColour]                   ; 03DA
     push ax                                     ; 03DD
     mov al, byte [word bp+0xFF00]               ; 03DE
     xor ah, ah                                  ; 03E2
@@ -625,7 +625,7 @@ HELPERS_041B:
     mov ds, bx                                  ; 0434
     mov al, byte [byte bp+0x12]                 ; 0436
     xor ah, ah                                  ; 0439
-    mov word [g_DD64], ax                       ; 043B
+    mov word [TextColour], ax                   ; 043B
     mov al, byte [byte bp+0xA]                  ; 043E
     xor ah, ah                                  ; 0441
     shl ax, 0x1                                 ; 0443
@@ -640,7 +640,7 @@ HELPERS_041B:
     add di, strict word 0xFF5E                  ; 045A
     push es                                     ; 045E
     push di                                     ; 045F
-    mov al, byte [g_DD64]                       ; 0460
+    mov al, byte [TextColour]                   ; 0460
     push ax                                     ; 0463
     mov al, byte [word bp+0xFF00]               ; 0464
     xor ah, ah                                  ; 0468
@@ -701,7 +701,7 @@ HELPERS_04BB:
     RR sub, ax, dx                              ; 04E9
     inc ax                                      ; 04EB
     push ax                                     ; 04EC
-    mov ax, word [g_DD64]                       ; 04ED
+    mov ax, word [TextColour]                   ; 04ED
     shl ax, 0x8                                 ; 04F0
     add ax, strict word 0x20                    ; 04F3
     push ax                                     ; 04F6
@@ -719,7 +719,7 @@ HELPERS_0507:
     mov bp, sp                                  ; 0508
     mov al, byte [byte bp+0x12]                 ; 050A
     xor ah, ah                                  ; 050D
-    mov word [g_DD64], ax                       ; 050F
+    mov word [TextColour], ax                   ; 050F
     mov al, byte [byte bp+0x10]                 ; 0512
     push ax                                     ; 0515
     mov al, byte [byte bp+0xE]                  ; 0516
@@ -976,7 +976,7 @@ HELPERS_06FD:
     lea di, [byte bp-0x52]                      ; 0732
     push ss                                     ; 0735
     push di                                     ; 0736
-    mov di, g_DD58                              ; 0737
+    mov di, VisiblePage                         ; 0737
     push ds                                     ; 073A
     push di                                     ; 073B
     push cs                                     ; 073C
@@ -986,7 +986,7 @@ HELPERS_06FD:
     push di                                     ; 0744
     push cs                                     ; 0745
     call near HELPERS_0795                      ; 0746
-    mov al, byte [g_DE88]                       ; 0749
+    mov al, byte [LastKey]                      ; 0749
     push ax                                     ; 074C
     call far SYSTEM_1986                        ; 074D
     cmp al, 0x59                                ; 0752
@@ -996,7 +996,7 @@ HELPERS_06FD:
 HELPERS_0759:
     mov byte [byte bp-0x1], al                  ; 0759
     call far STUDIO_0598                        ; 075C
-    mov byte [g_DE88], 0x0                      ; 0761
+    mov byte [LastKey], 0x0                     ; 0761
     mov al, byte [byte bp-0x1]                  ; 0766
     leave                                       ; 0769
     retf 0x4                                    ; 076A
@@ -1034,7 +1034,7 @@ HELPERS_0795:
 HELPERS_07AD:
     push cs                                     ; 07AD
     call near HELPERS_099B                      ; 07AE
-    mov al, byte [g_DE88]                       ; 07B1
+    mov al, byte [LastKey]                      ; 07B1
     mov ah, 0x1                                 ; 07B4
     mov dx, 0x20                                ; 07B6
     call far SYSTEM_0E1F                        ; 07B9
@@ -1154,7 +1154,7 @@ HELPERS_08EE:
     shl ax, 0x1                                 ; 08F1
     RR mov, dx, ax                              ; 08F3
     imul ax, word [byte bp-0x6], strict word 0xA0; 08F5
-    les di, [g_DD5C]                            ; 08FA
+    les di, [WorkPage]                          ; 08FA
     RR add, di, ax                              ; 08FE
     RR add, di, dx                              ; 0900
     mov al, byte [es:word di+0xFF5E]            ; 0902
@@ -1215,7 +1215,7 @@ HELPERS_0987:
     mov ax, word [byte bp-0x2]                  ; 0987
     mov word [g_DF04], ax                       ; 098A
     call far STUDIO_0598                        ; 098D
-    mov byte [g_DE88], 0xCD                     ; 0992
+    mov byte [LastKey], 0xCD                    ; 0992
 HELPERS_0997:
     leave                                       ; 0997
     retf 0x8                                    ; 0998
@@ -1225,7 +1225,7 @@ HELPERS_099B:
     mov bp, sp                                  ; 099C
 HELPERS_099E:
     call far STUDIO_0C17                        ; 099E
-    cmp byte [g_DE88], 0xCD                     ; 09A3
+    cmp byte [LastKey], 0xCD                    ; 09A3
     jne short HELPERS_09B6                      ; 09A8
     push strict byte 0x1                        ; 09AA
     push strict byte 0x50                       ; 09AC
@@ -1234,7 +1234,7 @@ HELPERS_099E:
     push cs                                     ; 09B2
     call near HELPERS_0869                      ; 09B3
 HELPERS_09B6:
-    cmp byte [g_DE88], 0xCD                     ; 09B6
+    cmp byte [LastKey], 0xCD                    ; 09B6
     je short HELPERS_099E                       ; 09BB
     leave                                       ; 09BD
     retf                                        ; 09BE
@@ -1245,7 +1245,7 @@ HELPERS_09BF:
     shl ax, 0x1                                 ; 09C6
     RR mov, dx, ax                              ; 09C8
     imul ax, word [byte bp+0x8], strict word 0xA0; 09CA
-    les di, [g_DD58]                            ; 09CF
+    les di, [VisiblePage]                       ; 09CF
     RR add, di, ax                              ; 09D3
     RR add, di, dx                              ; 09D5
     mov ax, word [es:word di+0xFF5E]            ; 09D7
@@ -1254,7 +1254,7 @@ HELPERS_09DF:
     call far STUDIO_0C58                        ; 09DF
     or al, al                                   ; 09E4
     jne short HELPERS_0A3E                      ; 09E6
-    les di, [g_DE26]                            ; 09E8
+    les di, [BiosTicks]                         ; 09E8
     mov ax, word [es:di]                        ; 09EC
     xor dx, dx                                  ; 09EF
     mov cx, 0x3                                 ; 09F1
@@ -1266,7 +1266,7 @@ HELPERS_09DF:
     shl ax, 0x1                                 ; 0A00
     RR mov, dx, ax                              ; 0A02
     imul ax, word [byte bp+0x8], strict word 0xA0; 0A04
-    les di, [g_DD58]                            ; 0A09
+    les di, [VisiblePage]                       ; 0A09
     RR add, di, ax                              ; 0A0D
     RR add, di, dx                              ; 0A0F
     mov word [es:word di+0xFF5E], cx            ; 0A11
@@ -1280,7 +1280,7 @@ HELPERS_0A18:
     shl ax, 0x1                                 ; 0A26
     RR mov, dx, ax                              ; 0A28
     imul ax, word [byte bp+0x8], strict word 0xA0; 0A2A
-    les di, [g_DD58]                            ; 0A2F
+    les di, [VisiblePage]                       ; 0A2F
     RR add, di, ax                              ; 0A33
     RR add, di, dx                              ; 0A35
     mov word [es:word di+0xFF5E], cx            ; 0A37
@@ -1292,7 +1292,7 @@ HELPERS_0A3E:
     shl ax, 0x1                                 ; 0A44
     RR mov, dx, ax                              ; 0A46
     imul ax, word [byte bp+0x8], strict word 0xA0; 0A48
-    les di, [g_DD58]                            ; 0A4D
+    les di, [VisiblePage]                       ; 0A4D
     RR add, di, ax                              ; 0A51
     RR add, di, dx                              ; 0A53
     mov word [es:word di+0xFF5E], cx            ; 0A55
@@ -1303,7 +1303,7 @@ HELPERS_0A5E:
 
 HELPERS_0A60:
     enter 0x100, 0                              ; 0A60
-    mov word [g_DD64], strict word 0x6          ; 0A64
+    mov word [TextColour], strict word 0x6      ; 0A64
     mov di, word [byte bp+0x4]                  ; 0A6A
     les di, [ss:byte di+0xE]                    ; 0A6D
     mov al, byte [es:byte di+0x1]               ; 0A71
@@ -1351,7 +1351,7 @@ HELPERS_0A60:
     push ax                                     ; 0AE4
     mov al, byte [ss:byte di+0xA]               ; 0AE5
     push ax                                     ; 0AE9
-    mov di, g_DD58                              ; 0AEA
+    mov di, VisiblePage                         ; 0AEA
     push ds                                     ; 0AED
     push di                                     ; 0AEE
     push cs                                     ; 0AEF
@@ -1389,7 +1389,7 @@ HELPERS_0AF3:
     xor ah, ah                                  ; 0B47
     RR add, ax, dx                              ; 0B49
     push ax                                     ; 0B4B
-    mov di, g_DD58                              ; 0B4C
+    mov di, VisiblePage                         ; 0B4C
     push ds                                     ; 0B4F
     push di                                     ; 0B50
     push cs                                     ; 0B51
@@ -1432,7 +1432,7 @@ HELPERS_0B55:
     push ax                                     ; 0BA6
     call far STUDIO_04FA                        ; 0BA7
     push ax                                     ; 0BAC
-    mov di, g_DD58                              ; 0BAD
+    mov di, VisiblePage                         ; 0BAD
     push ds                                     ; 0BB0
     push di                                     ; 0BB1
     push cs                                     ; 0BB2
@@ -1544,7 +1544,7 @@ HELPERS_0C9F:
     call near HELPERS_09BF                      ; 0CBC
     push cs                                     ; 0CBF
     call near HELPERS_099B                      ; 0CC0
-    mov al, byte [g_DE88]                       ; 0CC3
+    mov al, byte [LastKey]                      ; 0CC3
     cmp al, 0x20                                ; 0CC6
     jb short HELPERS_0D30                       ; 0CC8
     cmp al, 0x7E                                ; 0CCA
@@ -1554,7 +1554,7 @@ HELPERS_0C9F:
     lea di, [word bp+0xFCFA]                    ; 0CD5
     push ss                                     ; 0CD9
     push di                                     ; 0CDA
-    mov al, byte [g_DE88]                       ; 0CDB
+    mov al, byte [LastKey]                      ; 0CDB
     push ax                                     ; 0CDE
     call far SYSTEM_1986                        ; 0CDF
     push ax                                     ; 0CE4
@@ -1572,7 +1572,7 @@ HELPERS_0CF9:
     RR add, di, ax                              ; 0D00
     cmp byte [es:di], 0x20                      ; 0D02
     jne short HELPERS_0D18                      ; 0D06
-    mov al, byte [g_DE88]                       ; 0D08
+    mov al, byte [LastKey]                      ; 0D08
     push ax                                     ; 0D0B
     call far SYSTEM_1986                        ; 0D0C
     push ax                                     ; 0D11
@@ -1580,7 +1580,7 @@ HELPERS_0CF9:
     call near HELPERS_0BBA                      ; 0D13
     jmp short HELPERS_0D20                      ; 0D16
 HELPERS_0D18:
-    mov al, byte [g_DE88]                       ; 0D18
+    mov al, byte [LastKey]                      ; 0D18
     push ax                                     ; 0D1B
     push bp                                     ; 0D1C
     call near HELPERS_0BBA                      ; 0D1D
@@ -1701,7 +1701,7 @@ HELPERS_0DF2:
     mov word [byte bp-0x4], ax                  ; 0E10
 HELPERS_0E13:
     mov byte [word bp+0xFDFB], 0x0              ; 0E13
-    mov al, byte [g_DE88]                       ; 0E18
+    mov al, byte [LastKey]                      ; 0E18
     cmp al, 0x1                                 ; 0E1B
     jae short HELPERS_0E22                      ; 0E1D
     jmp near HELPERS_0C9F                       ; 0E1F
@@ -1725,9 +1725,9 @@ HELPERS_0E47:
     mov word [byte bp-0x4], strict word 0x1     ; 0E47
     push bp                                     ; 0E4C
     call near HELPERS_0A60                      ; 0E4D
-    cmp byte [g_DE88], 0x1                      ; 0E50
+    cmp byte [LastKey], 0x1                     ; 0E50
     jne short HELPERS_0E5C                      ; 0E55
-    mov byte [g_DE88], 0x0                      ; 0E57
+    mov byte [LastKey], 0x0                     ; 0E57
 HELPERS_0E5C:
     leave                                       ; 0E5C
     retf 0xC                                    ; 0E5D
@@ -1735,7 +1735,7 @@ HELPERS_0E5C:
 HELPERS_0E60:
     push bp                                     ; 0E60
     mov bp, sp                                  ; 0E61
-    mov ax, word [g_DE88]                       ; 0E63
+    mov ax, word [LastKey]                      ; 0E63
     cmp ax, strict word 0x5                     ; 0E66
     je short HELPERS_0E70                       ; 0E69
     cmp ax, strict word 0x7                     ; 0E6B
@@ -1786,7 +1786,7 @@ HELPERS_0EC0:
 HELPERS_0EC4:
     push bp                                     ; 0EC4
     mov bp, sp                                  ; 0EC5
-    mov ax, word [g_DE88]                       ; 0EC7
+    mov ax, word [LastKey]                      ; 0EC7
     cmp ax, strict word 0x5                     ; 0ECA
     je short HELPERS_0ED4                       ; 0ECD
     cmp ax, strict word 0x7                     ; 0ECF
@@ -1830,7 +1830,7 @@ HELPERS_0F12:
 HELPERS_0F16:
     push bp                                     ; 0F16
     mov bp, sp                                  ; 0F17
-    mov ax, word [g_DE88]                       ; 0F19
+    mov ax, word [LastKey]                      ; 0F19
     cmp ax, strict word 0x5                     ; 0F1C
     je short HELPERS_0F26                       ; 0F1F
     cmp ax, strict word 0x7                     ; 0F21
@@ -1890,10 +1890,10 @@ HELPERS_0F87:
 HELPERS_0F8B:
     push bp                                     ; 0F8B
     mov bp, sp                                  ; 0F8C
-    les di, [g_DD5C]                            ; 0F8E
+    les di, [WorkPage]                          ; 0F8E
     push es                                     ; 0F92
     push di                                     ; 0F93
-    les di, [g_DD58]                            ; 0F94
+    les di, [VisiblePage]                       ; 0F94
     push es                                     ; 0F98
     push di                                     ; 0F99
     push strict word 0xFA0                      ; 0F9A
@@ -1932,7 +1932,7 @@ HELPERS_0FD7:
     add ax, word [es:di]                        ; 0FE6
     dec ax                                      ; 0FE9
     mov word [byte bp-0x2], ax                  ; 0FEA
-    mov al, byte [g_DE88]                       ; 0FED
+    mov al, byte [LastKey]                      ; 0FED
     cmp al, 0x6                                 ; 0FF0
     jne short HELPERS_1034                      ; 0FF2
     mov ax, word [byte bp-0x2]                  ; 0FF4
@@ -2291,12 +2291,12 @@ HELPERS_12C0:
     mov bp, sp                                  ; 12C1
     mov ax, word [g_DE1E]                       ; 12C3
     mov dx, word [g_DE1E+2]                     ; 12C6
-    mov word [g_DD58], ax                       ; 12CA
-    mov word [g_DD58+2], dx                     ; 12CD
+    mov word [VisiblePage], ax                  ; 12CA
+    mov word [VisiblePage+2], dx                ; 12CD
     mov ax, word [g_DE22]                       ; 12D1
     mov dx, word [g_DE24]                       ; 12D4
-    mov word [g_DD5C], ax                       ; 12D8
-    mov word [g_DD5C+2], dx                     ; 12DB
+    mov word [WorkPage], ax                     ; 12D8
+    mov word [WorkPage+2], dx                   ; 12DB
     mov di, g_DD60                              ; 12DF
     push ds                                     ; 12E2
     push di                                     ; 12E3

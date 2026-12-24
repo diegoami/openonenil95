@@ -5,8 +5,8 @@
 Supported records: THEADR, COMENT (ignored), LNAMES, SEGDEF, GRPDEF, EXTDEF, PUBDEF (and their module-local forms), LEDATA, LIDATA,
 FIXUPP (threads included), MODEND, each in the 16- and 32-bit forms the two tools emit. Anything
 else stops the link: nothing is skipped silently. Frames: a fixup is relative to the segment that
-holds its target, which is what one segment per unit needs; groups are read, and refused
-when a kept segment uses one.
+holds its target, which is what one segment per unit needs; Free Pascal's DGROUP
+is the exception: it is the original's data segment, and its constants are placed behind that segment's variables.
 """
 import argparse
 import json
@@ -17,6 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mz  # noqa: E402
 
+GROUPED = ("rodata", "data", "bss")     # Free Pascal's DGROUP: placed behind the original's data, in its frame
 ALIGN = {1: 1, 2: 2, 3: 16, 4: 256, 5: 4}
 
 
@@ -27,7 +28,7 @@ class LinkError(Exception):
 class Segment:
     def __init__(self, module, name, cls, align, size):
         self.module, self.name, self.cls, self.align = module, name, cls, align
-        self.data, self.filled, self.fixups, self.base = bytearray(size), 0, [], None
+        self.data, self.filled, self.fixups, self.base, self.frame = bytearray(size), 0, [], None, None
 
 
 class Reader:
@@ -143,10 +144,13 @@ def read_object(path):
                     ref = segments[datum]
                 elif method == 2:
                     ref = externs[datum]
+                elif method == 1 and groups[datum] == "DGROUP" and location == 2:
+                    ref, frame = "DGROUP", None         # the value DS must have: the original's data segment
                 else:
                     ref, frame, disp = None, None, LinkError(f"{path}: fixup target method {method} is not supported")
                 if frame and frame[0] == 1:
-                    disp = LinkError(f"{path}: group {groups[frame[1]]} used as a frame")
+                    if not (method == 0 and segments[datum].name in GROUPED):
+                        disp = LinkError(f"{path}: group {groups[frame[1]]} used as a frame")
                 last[0].fixups.append((last[1] + offset, location, relative, ref, disp))
         elif kind in (0x8A, 0x8B):
             ended = True
@@ -155,8 +159,11 @@ def read_object(path):
     return segments[1:], publics
 
 
-def link(paths, layout):
-    """Return (mz file bytes, map lines). `layout` is config/link.json."""
+def link(paths, layout, replaced=()):
+    """Return (mz file bytes, map lines). `layout` is config/link.json.
+
+    `replaced` names segments of the layout that other objects stand in for.
+    """
     segments, symbols = [], {}
     for path in paths:
         got, publics = read_object(path)
@@ -166,26 +173,38 @@ def link(paths, layout):
                 raise LinkError(f"Symbol {name[1]} is defined twice")
             symbols[name] = (seg, off)
     dropped = []
-    for name in layout.get("drop_unreferenced", []):     # Free Pascal's type information
-        for seg in [s for s in segments if s.name == name]:
-            uses = [f for s in segments if s is not seg for f in s.fixups
-                    if f[3] is seg or (not isinstance(f[3], Segment) and symbols.get(f[3], (None,))[0] is seg)]
-            if uses:
-                raise LinkError(f"{seg.module}: segment {name} is in use; placing it is not supported yet")
-            segments.remove(seg)
-            dropped.append(f"dropped {len(seg.data):05X} {name} {Path(seg.module).name}")
+    # Free Pascal writes type information nothing refers to: keep a grouped segment only when code uses it.
+    idle = [s for s in segments if s.name in GROUPED]
+    todo = [s for s in segments if s not in idle]
+    while todo:
+        for f in todo.pop().fixups:
+            target = f[3] if isinstance(f[3], Segment) else symbols.get(f[3], (None,))[0]
+            if target in idle:
+                idle.remove(target)
+                todo.append(target)
+    for seg in idle:
+        segments.remove(seg)
+        dropped.append(f"dropped {len(seg.data):05X} {seg.name} {Path(seg.module).name}")
     order = {name: i for i, name in enumerate(layout["order"])}
     insert = order[layout["insert_before"]] - 0.5
     segments = [s for s in segments if len(s.data)]
-    segments.sort(key=lambda s: order.get(s.name, insert))
-    missing = set(order) - {s.name for s in segments}
+    behind = order[layout["data"]] + 0.5
+    segments.sort(key=lambda s: behind if s.name in GROUPED else order.get(s.name, insert))
+    missing = set(order) - {s.name for s in segments} - set(replaced)
+    if set(replaced) & {s.name for s in segments}:
+        raise LinkError(f"Replaced segments are also linked: {sorted(replaced)}")
     if missing:
         raise LinkError(f"Segments missing from the objects: {sorted(missing)}")
     at = 0
     for s in segments:
-        step = max(16, s.align)         # one frame per segment
+        step = s.align if s.name in GROUPED else max(16, s.align)       # one frame per segment, or DGROUP's
         s.base = at = (at + step - 1) // step * step
+        if s.name == layout["data"]:
+            group = s.base
+        s.frame = group if s.name in GROUPED else s.base
         at += len(s.data)
+        if at - s.frame > 0x10000:
+            raise LinkError(f"{s.name} of {s.module} does not fit in its 64 KiB")
     end = (at + 15) // 16 * 16
     if end > 0x100000:
         raise LinkError("The program does not fit in 1 MiB")
@@ -194,6 +213,8 @@ def link(paths, layout):
     def find(ref):
         if isinstance(ref, Segment):
             return ref, 0
+        if ref == "DGROUP":
+            return next(s for s in segments if s.name == layout["data"]), 0
         if ref not in symbols:
             raise LinkError(f"Unresolved symbol {ref[1]}")
         return symbols[ref]
@@ -209,7 +230,7 @@ def link(paths, layout):
             seg, value = find(ref)
             if seg.base is None:
                 raise LinkError(f"Fixup into discarded segment {seg.name}")
-            a, value = s.base + off, value + disp
+            a, value = s.base + off, value + disp + seg.base - seg.frame
             old = struct.unpack_from("<H", image, a)[0]
             if relative:
                 if location not in (1, 5) or seg is not s:
@@ -218,12 +239,12 @@ def link(paths, layout):
             elif location in (1, 5):
                 struct.pack_into("<H", image, a, (old + value) & 0xFFFF)
             elif location == 2:
-                struct.pack_into("<H", image, a, (old + seg.base // 16) & 0xFFFF)
+                struct.pack_into("<H", image, a, (old + seg.frame // 16) & 0xFFFF)
                 relocs.append(a)
             elif location == 3:
                 struct.pack_into("<H", image, a, (old + value) & 0xFFFF)
                 high = struct.unpack_from("<H", image, a + 2)[0]
-                struct.pack_into("<H", image, a + 2, (high + seg.base // 16) & 0xFFFF)
+                struct.pack_into("<H", image, a + 2, (high + seg.frame // 16) & 0xFFFF)
                 relocs.append(a + 2)
             else:
                 raise LinkError(f"{s.name}:{off:04X}: fixup location {location} is not supported")
@@ -237,8 +258,8 @@ def link(paths, layout):
     exe = mz.build(bytes(image[:size]), [(a >> 4, a & 15) for a in sorted(relocs)],
                    entry=(entry_seg.base // 16, entry_off), stack=(stack.base // 16, len(stack.data)),
                    minalloc=low, maxalloc=high)
-    listing = [f"{s.base // 16:04X} {len(s.data):05X} {s.filled:05X} {s.name} {Path(s.module).name}" for s in segments]
-    listing += [f"{seg.base // 16:04X}:{off:04X} {name}" for (scope, name), (seg, off) in
+    listing = [f"{s.frame // 16:04X} {len(s.data):05X} {s.filled:05X} {s.name} {Path(s.module).name}" for s in segments]
+    listing += [f"{seg.frame // 16:04X}:{off + seg.base - seg.frame:04X} {name}" for (scope, name), (seg, off) in
                 sorted(symbols.items(), key=lambda i: ((i[1][0].base or 0) + i[1][1], i[0][1])) if seg.base is not None and scope is None]
     return exe, listing + dropped
 
@@ -249,9 +270,10 @@ if __name__ == "__main__":
     ap.add_argument("out", type=Path)
     ap.add_argument("objects", nargs="+")
     ap.add_argument("--map", type=Path)
+    ap.add_argument("--replaced", action="append", default=[], help="a segment other objects stand in for")
     a = ap.parse_args()
     try:
-        exe, listing = link(a.objects, json.loads(a.layout.read_text()))
+        exe, listing = link(a.objects, json.loads(a.layout.read_text()), a.replaced)
     except LinkError as e:
         raise SystemExit(f"omflink: {e}")
     a.out.write_bytes(exe)
