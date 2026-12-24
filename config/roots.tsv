@@ -1,0 +1,98 @@
+# Reviewed code addresses that direct control flow from the entry point does not reach.
+# Every line was read as instructions; constants, strings and tables next to them stay data.
+# kind: handler (a routine), fragment (code the run-time reaches by stored or computed offsets),
+# dead (an unreachable jump inside a routine)
+# segment:offset	kind	evidence
+01EE:1851	dead	unreachable JMP SHORT the compiler emits after a jump
+0AB5:382A	dead	unreachable JMP SHORT the compiler emits after a jump
+0AB5:498F	dead	unreachable JMP SHORT the compiler emits after a jump
+0AB5:C297	dead	unreachable JMP SHORT the compiler emits after a jump
+1994:0000	handler	interrupt handler: register pushes before the prologue at 0008 (timer, INT 1Ch)
+244A:0138	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0177	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:018C	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:01CC	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:01E6	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:01FA	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:01FF	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:021F	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:024B	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0257	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0263	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:027D	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0295	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:029B	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:02A1	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:02A8	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:02D4	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0301	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0308	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0367	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:044C	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0472	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:047D	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0511	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0547	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0556	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0563	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:056B	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:059A	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:05A0	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:05A6	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:05AC	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+244A:0608	fragment	Borland Crt run-time: not reached by direct flow; decodes whole and ends in a transfer
+24AC:0AD0	handler	interrupt handler: register pushes before the prologue at 0AD8 (keyboard)
+24AC:18F7	handler	interrupt handler: register pushes before the prologue at 18FF
+26B9:00D6	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:00DB	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0104	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:010C	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0113	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:02B9	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:02CB	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:02E7	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:02EC	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:02F2	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0308	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0541	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0576	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:05C2	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0613	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:063B	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0643	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0668	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0688	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:07C3	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:07D4	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:07E1	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0860	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0874	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:08F3	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0B0D	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0B24	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0B30	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0B47	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0D6A	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0DCB	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0DFF	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0E3F	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0E5B	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0E79	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0E95	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0EAC	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0ECA	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0F57	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:0F9A	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:10CB	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:12CC	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:12D2	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:12E8	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:12F0	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:1326	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:133A	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:1360	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:1388	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:138B	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:13FE	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:1785	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer
+26B9:17A2	fragment	Borland System run-time: not reached by direct flow; decodes whole and ends in a transfer

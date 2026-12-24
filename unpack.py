@@ -1,9 +1,12 @@
-"""Decode the pinned LZ91 stream into a private, unrelocated DOS load image."""
+"""Decode the pinned LZ91 file into a private load image, or a plain MZ with its relocations."""
 import hashlib
 import json
 from pathlib import Path
 import struct
 import sys
+
+sys.path.append(str(Path(__file__).resolve().parent / 'tools'))
+import mz  # noqa: E402
 
 
 def decode(data):
@@ -59,22 +62,48 @@ def decode(data):
     raise ValueError("Image too large")
 
 
-def measure(data):
+def recover(data):
+    """The plain executable of an LZEXE 0.91 file as an mz.Mz, relocations included."""
     image, entry, stack = decode(data)
-    return image, dict(size=len(data), sha256=hashlib.sha256(data).hexdigest(),
-                       image_size=len(image), image_sha256=hashlib.sha256(image).hexdigest(),
-                       entry=entry, stack=stack)
+    relocs = mz.lz91_relocations(data, len(image))
+    low, high = mz.lz91_allocation(data)
+    pair = [tuple(int(x, 16) for x in v.split(':')) for v in (entry, stack)]
+    return mz.parse(mz.build(image, relocs, entry=pair[0], stack=pair[1], minalloc=low, maxalloc=high))
+
+
+def reloc_digest(relocs):
+    return hashlib.sha256(b''.join(struct.pack('<I', 16 * s + o) for s, o in relocs)).hexdigest()
+
+
+def report(data, module):
+    h = module.header
+    return dict(size=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                image_size=len(module.image), image_sha256=hashlib.sha256(module.image).hexdigest(),
+                entry=f"{h['cs']:04X}:{h['ip']:04X}", stack=f"{h['ss']:04X}:{h['sp']:04X}",
+                relocations=len(module.relocs), relocations_sha256=reloc_digest(module.relocs),
+                minalloc=h['minalloc'], maxalloc=h['maxalloc'])
+
+
+def main(argv):
+    if len(argv) not in (2, 3, 4):
+        raise SystemExit('Usage: unpack.py 1-095.EXE [image.bin [unpacked.exe]]')
+    expected = json.loads(Path(__file__).with_name('target.json').read_text())
+    data = Path(argv[1]).read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected['sha256']:
+        raise SystemExit('Wrong build. Check target.json.')
+    module = recover(data)
+    result = report(data, module)
+    if result != expected:
+        raise SystemExit('Unexpected image, relocations or register state')
+    print(json.dumps(result, indent=2))
+    h = module.header
+    outputs = [module.image, mz.build(module.image, module.relocs, entry=(h['cs'], h['ip']),
+                                      stack=(h['ss'], h['sp']), minalloc=h['minalloc'],
+                                      maxalloc=h['maxalloc'])]
+    for path, content in zip(argv[2:], outputs):
+        with open(path, 'xb') as dest:
+            dest.write(content)
 
 
 if __name__ == '__main__':
-    expected = json.loads(Path(__file__).with_name('target.json').read_text())
-    data = Path(sys.argv[1]).read_bytes()
-    if hashlib.sha256(data).hexdigest() != expected['sha256']:
-        raise SystemExit('Wrong build. Check target.json.')
-    image, report = measure(data)
-    if report != expected:
-        raise SystemExit('Unexpected image or register state')
-    print(json.dumps(report, indent=2))
-    if len(sys.argv) > 2:
-        with open(sys.argv[2], 'xb') as dest:
-            dest.write(image)
+    main(sys.argv)

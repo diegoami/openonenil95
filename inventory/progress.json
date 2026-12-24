@@ -1,0 +1,83 @@
+{
+  "target": "1-095.EXE, unpacked load image",
+  "load_image_bytes": 207472,
+  "relocations": 2649,
+  "classified": {
+    "code_bytes": {
+      "game": 145964,
+      "runtime": 8086,
+      "studio": 7646
+    },
+    "code_segment_strings_bytes": 2981,
+    "code_segment_padding_bytes": 86,
+    "data_segment": {
+      "stored_screens_bytes": 29386,
+      "typed_bytes": 10509,
+      "typed_with_inferred_extent_bytes": 2037,
+      "alignment_bytes": 107,
+      "items_declared": 840,
+      "items_named": 103,
+      "uninitialised_bytes": 22096,
+      "uninitialised_not_understood_bytes": 6111
+    },
+    "record_field_operands_named": 1417,
+    "record_fields_understood": "36 of 71"
+  },
+  "unknown": {
+    "code_segment_constants_unclassified_bytes": 421,
+    "initialised_data_not_understood_bytes": 249
+  },
+  "routines_identified": {
+    "game": 744,
+    "runtime": 116,
+    "studio": 85
+  },
+  "routines_named": 113,
+  "reassembly": {
+    "instructions": 62335,
+    "reassembled_as_plain_nasm_text": 57757,
+    "reassembled_through_the_RR_encoding_macro": 4461,
+    "instructions_from_db_fallback": 0,
+    "instructions_in_hand_written_source": 117,
+    "load_image_relocations_and_header_identical": true
+  },
+  "byte_matching": {
+    "routines_from_generated_disassembly": 938,
+    "routines_from_hand_written_assembly": 7,
+    "routines_from_high_level_source": 0
+  },
+  "high_level": {
+    "routines_recovered": 104,
+    "routines_compiled_into_mixed_build": 104,
+    "routines_differentially_verified": 104,
+    "differential_calls": 15528,
+    "original_instructions_reached_by_unit": {
+      "MATCHAUX": "2660 of 2660",
+      "HELPERS": "1947 of 1952"
+    },
+    "original_code_bytes_replaced_in_mixed_build": 12115,
+    "original_code_bytes_replaced_percent_of_code": 7.49
+  },
+  "source": {
+    "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",
+    "generated_disassembly_and_code_constants_bytes": 164918,
+    "generated_data_directives_bytes": 42288,
+    "hand_written_bytes": 266,
+    "hand_written_percent": 0.128,
+    "original_needed_to_build": false,
+    "raw_binary_inclusions": 0
+  },
+  "packed_distribution_file": "not reproduced: no LZEXE 0.91 compressor yet",
+  "inherited_findings": {
+    "95-direct": 5,
+    "96-only": 4,
+    "corrected": 2,
+    "shared-confirmed": 6,
+    "unverified": 4
+  },
+  "edition_delta_routines": {
+    "identical": 907,
+    "operands": 33,
+    "unmatched": 5
+  }
+}

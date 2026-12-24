@@ -1,0 +1,90 @@
+# One-Nil 95 reconstruction. ORIGINAL is the owner's private 1-095.EXE; only the targets marked (*)
+# open it. `build`, `verify` and `test` do not.
+PYTHON   ?= python3
+ORIGINAL ?= .cache/orig/1-095.EXE
+GAMEDIR  ?= $(dir $(ORIGINAL))
+ORIGINAL96 ?= .cache/ref96/1-0.EXE
+
+.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify differential mutate \
+        run-compare edition-delta check-records progress test check-private clean
+
+help:
+	@echo "bootstrap         check nasm and install the pinned Python packages"
+	@echo "bootstrap-pascal  build Free Pascal for i8086 into .cache/fpc (mixed builds)"
+	@echo "fetch             copy the private One-Nil95 folder from the configured rclone remote"
+	@echo "unpack        (*) verify the original and write the unpacked image and MZ to .cache"
+	@echo "analyze       (*) regenerate the disassembly in src/gen (committed)"
+	@echo "build             assemble and link build/1-095.EXE from source"
+	@echo "build-mixed       the same with the Pascal routines: build/1-095-mixed.EXE"
+	@echo "verify            compare build/1-095.EXE with the pinned digests"
+	@echo "differential  (*) run original and Pascal routines side by side under Unicorn"
+	@echo "mutate            change the Pascal in one place at a time; list changes the comparison misses"
+	@echo "run-compare   (*) play one match week in DOSBox: original, rebuilt, mixed"
+	@echo "edition-delta (*) refresh inventory/edition-delta.tsv (also needs the 96 executable)"
+	@echo "check-records (*) check the record types against the 95 code and save"
+	@echo "progress      (*) measure and write inventory/progress.json and routines.tsv"
+	@echo "test              public tests; private ones run when the original is present"
+	@echo "check-private     refuse tracked game bytes"
+	@echo "clean             remove build/ (keeps .cache)"
+
+bootstrap:
+	@command -v nasm >/dev/null || { echo "nasm is missing (apt install nasm)"; exit 1; }
+	@nasm -v
+	$(PYTHON) -m pip install -q -r requirements.txt
+
+bootstrap-pascal:
+	tools/bootstrap_fpc.sh
+
+fetch:
+	rclone copy onenildrive:One-Nil95 $(GAMEDIR)
+
+$(ORIGINAL):
+	@echo "The private executable $(ORIGINAL) is missing: run 'make fetch' or set ORIGINAL=path."; exit 1
+
+unpack: $(ORIGINAL)
+	@mkdir -p .cache/unpacked
+	@rm -f .cache/unpacked/image.bin .cache/unpacked/1-095.EXE
+	$(PYTHON) unpack.py $(ORIGINAL) .cache/unpacked/image.bin .cache/unpacked/1-095.EXE
+
+analyze: $(ORIGINAL)
+	$(PYTHON) tools/generate.py $(ORIGINAL) src/gen
+
+build:
+	$(PYTHON) tools/build.py
+
+build-mixed:
+	$(PYTHON) tools/build.py --mixed
+
+verify:
+	$(PYTHON) tools/verify.py
+
+differential: $(ORIGINAL)
+	$(PYTHON) tools/differential.py $(ORIGINAL) --save $(GAMEDIR)SAVE1.1-0 --league $(GAMEDIR)ENGL-94.DAT
+
+mutate:
+	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/matchaux.pas
+	$(PYTHON) tools/mutate.py build/1-095.EXE src/pas/helpers.pas
+
+run-compare: $(ORIGINAL)
+	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
+	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/week --keys $$(cat config/week.keys)
+	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
+	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/newgame --keys $$(cat config/newgame.keys)
+
+edition-delta: $(ORIGINAL)
+	$(PYTHON) tools/edition_delta.py $(ORIGINAL) $(ORIGINAL96) inventory/edition-delta.tsv
+
+check-records: $(ORIGINAL)
+	$(PYTHON) tools/savefile.py $(ORIGINAL) $(GAMEDIR)SAVE1.1-0 $(GAMEDIR)ENGL-94.DAT
+
+progress: $(ORIGINAL)
+	$(PYTHON) tools/progress.py $(ORIGINAL)
+
+test:
+	ORIGINAL=$(ORIGINAL) $(PYTHON) -m unittest discover -t . -s . -v
+
+check-private:
+	$(PYTHON) tools/check_private.py $(GAMEDIR)
+
+clean:
+	rm -rf build

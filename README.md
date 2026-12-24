@@ -1,21 +1,71 @@
-# One-Nil 95 executable reference
+# One-Nil 95 reconstruction
 
-Recover compilable routines from the owner-supplied DOS executable, then compare their effects with the same build. This repository is independent of [onenil](https://github.com/diegoami/onenil) and [onenil-archaeology](https://github.com/diegoami/onenil-archaeology).
+Recover human-readable, compilable source for the DOS game *One-Nil 95* (`1-095.EXE`) and rebuild a
+working executable from it. The original executable is the oracle, not an ingredient: the end state
+builds from this repository's source alone. No gameplay changes, no modernisation.
 
-## First run
+[onenil-archaeology](https://github.com/diegoami/onenil-archaeology) (research) and
+[onenil](https://github.com/diegoami/onenil) (a modern engine) are separate, read-only references.
 
-With Python 3.10+ and a private copy of 1-095.EXE, run from the root
+## Where it stands
 
-    python3 -m unittest -v
-    mkdir -p .cache
-    python3 unpack.py /private/1-095.EXE .cache/image.bin
+| | |
+| --- | --- |
+| Rebuilt program | `build/1-095.EXE`: the unpacked program reproduced exactly (207,472 image bytes, 2,649 relocations, entry, stack, allocation). It runs in DOSBox with the original data |
+| How | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
+| Source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen` |
+| Data | the whole data segment is declared and typed: screens and texts are readable, 249 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
+| High-level source | 104 routines in Pascal, 7.5 % of the code bytes, among them two whole units. Compiled into a mixed build that starts a new game, plays a match week and writes the same save as the original; none matches the original byte for byte |
+| Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
-Omit the output argument for verification only. Output creation refuses to overwrite a file. Use rclone copyto from a configured private Drive path if needed. Keep both inputs and generated images out of Git.
+Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
+Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain),
+[docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits), [docs/r2-data.md](docs/r2-data.md) (data and records),
+[docs/r3-matchaux.md](docs/r3-matchaux.md) and [docs/r3-helpers.md](docs/r3-helpers.md) (the units in Pascal).
 
-## R0 observations
+## Build
 
-The MZ file has an LZ91 marker. The decoder produced 207,472 bytes before relocation. See target.json for both hashes and register pairs. The first three direct far calls at the recovered entry point target 26B9:0000, 24AC:1EEE, 244A:000D relative to the load module. These are investigation leads. The image is neither a runnable EXE nor a relocated memory snapshot.
+Python 3.10+ and NASM 2.16. The original executable is not needed:
 
-Check tools/static/unlzexe.py and docs/artifacts.md in onenil-archaeology. F40 is for the 96 edition. Re-establish every address and test vector on 95. Start with one deterministic player or team calculation.
+```sh
+make bootstrap        # check NASM, install capstone and unicorn at pinned versions
+make build            # source -> build/1-095.EXE
+make verify           # against the digests in target.json
+make test             # public tests; the ones on the original skip without it
+```
 
-See [the roadmap](PLAN.md) and [first session](CLAUDE.md).
+To play, copy `build/1-095.EXE` into a folder with your own One-Nil 95 data files and start it in DOSBox.
+
+With the owner's private `1-095.EXE`, the generated source can be derived again:
+
+```sh
+make fetch            # private Drive folder -> .cache/orig, or set ORIGINAL=/path/1-095.EXE
+make analyze          # original -> src/gen; `git diff` stays empty
+make check-records    # record types against the code and a 95 save
+```
+
+The mixed build with compiled Pascal, and its comparison with the original:
+
+```sh
+sudo apt install fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-source-3.2.2 \
+    dosbox xvfb xdotool imagemagick
+make bootstrap-pascal build-mixed
+make differential     # original machine code against compiled Pascal, under Unicorn
+make mutate           # would the comparison notice a mistake? about half an hour
+make run-compare      # a match week and a new game in DOSBox: original, rebuilt, mixed
+```
+
+`make progress` measures the figures above again; `make check-private` refuses tracked game bytes.
+
+## Layout
+
+| Path | |
+| --- | --- |
+| `src/asm`, `src/pas` | hand-written recovered source: matching assembly, and Pascal |
+| `src/gen` | generated disassembly, one module per original segment; not edited by hand |
+| `config/` | segments, the data segment item by item (`data.tsv`), names with their evidence, reviewed code addresses, recovered ranges, link order |
+| `inventory/` | measured progress, every routine, inherited findings by provenance, the 95/96 delta |
+| `tools/` | analysis, source generator, OMF linker, verification, emulator and DOSBox comparison |
+| `build/`, `.cache/` | ignored: executables, screenshots and the private originals |
+
+Addresses are `SEGMENT:OFFSET`, SEGMENT being the paragraph in the unrelocated module.

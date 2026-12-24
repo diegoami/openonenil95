@@ -1,0 +1,11 @@
+{
+  "order": ["MAIN", "CAREER", "SEASON", "FINANCE", "MATCH", "MATCHAUX", "COMPET", "EMPTYU", "SMALLU",
+            "HELPERS", "CRT", "STUDIO", "DOSUNIT", "SYSTEM", "DATA", "STACK"],
+  "insert_before": "DATA",
+  "discard_classes": ["DWARF"],
+  "data": "DATA",
+  "entry": "Program_Entry",
+  "stack": "STACK",
+  "heap_min_paragraphs": 0,
+  "heap_max_paragraphs": 40960
+}

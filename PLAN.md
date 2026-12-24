@@ -1,11 +1,81 @@
-# One-Nil 95 decompilation milestones
+# Roadmap
 
-- [R0](https://github.com/diegoami/openonenil95/issues/1) (started) — Reproduce the pinned input and load image. Independently validate the decoder, recover relocation entries and check the first three calls against a second loader.
-- [R1](https://github.com/diegoami/openonenil95/issues/2) — Recover segmented control flow. Index far and near calls, aliases and runtime boundaries. Track evidence for each label.
-- [R2](https://github.com/diegoami/openonenil95/issues/3) — Establish the data segment, record layouts, integer widths, calling conventions and random state. Test a representative record.
-- [R3](https://github.com/diegoami/openonenil95/issues/4) — Compile one game routine. Compare register outputs and changed memory with original execution for typical and boundary inputs. Preserve the first mismatch.
-- [R4](https://github.com/diegoami/openonenil95/issues/5) — Integrate recovered routines into a headless match step. Compare ordered random draws and state transitions for a fixed input.
-- [R5](https://github.com/diegoami/openonenil95/issues/6) — Link match, team management, season and persistence paths. Verify save and resume with the exact edition.
-- [R6](https://github.com/diegoami/openonenil95/issues/7) — Rebuild from a clean checkout and run held-out differential cases. Record coverage and known gaps before proposing a reference tag.
+The only roadmap of this repository. Issues hold the status of each milestone; figures are in
+[inventory/progress.json](inventory/progress.json). The end state:
 
-Keep discovered, named, compiled and differentially verified counts separate. A listing is insufficient for verification.
+```sh
+make bootstrap && make build && make verify      # build/1-095.EXE, no original needed to build
+```
+
+| | Milestone | Deliverable | Depends on |
+| --- | --- | --- | --- |
+| [R0](https://github.com/diegoami/openonenil95/issues/1) | Binary analysis and reproducible toolchain | verified image, pinned tools | |
+| [R1](https://github.com/diegoami/openonenil95/issues/2) | Complete disassembly and executable reassembly | `build/1-095.EXE` from generated source | R0 |
+| [R2](https://github.com/diegoami/openonenil95/issues/3) | Symbol, type, record and run-time recovery | typed data source, named routines | R1 |
+| [R3](https://github.com/diegoami/openonenil95/issues/4) | Incremental high-level decompilation with mixed builds | `build/1-095-mixed.EXE` with whole units in Pascal | R1; types from R2 as needed |
+| [R4](https://github.com/diegoami/openonenil95/issues/5) | Match, player and management routines | the game units as source | R2, R3 |
+| [R5](https://github.com/diegoami/openonenil95/issues/6) | Complete source-based reconstruction | the executable built from recovered source only | R4 |
+| [R6](https://github.com/diegoami/openonenil95/issues/7) | Verification and frozen release | release candidate and coverage report | R5 |
+
+## R0 Binary analysis and reproducible toolchain
+
+- [x] `make unpack` reproduces every value in `target.json`; an independent unpacker gives the same image and relocations.
+- [x] Header, relocations, entry registers, stack, data segment and calling conventions documented with evidence and discrepancies ([docs/r0-binary.md](docs/r0-binary.md)).
+- [x] Compiler family identified with stated confidence; open tools selected and pinned.
+- [x] Relocation decoding tested on synthetic files, two load segments and out-of-range entries included.
+
+## R1 Complete disassembly and executable reassembly
+
+- [x] `make analyze build verify`: image, relocations, entry, stack and allocation identical, with no raw binary inclusion.
+- [x] Every instruction is assembler text; `db` is left for constants only, and is counted.
+- [x] The rebuilt executable plays a match week in DOSBox like the original.
+- [ ] The 421 unclassified constant bytes in code segments are explained or typed (Borland real constants, vector list, emulator code).
+- [ ] Offsets that code keeps as plain numbers are symbolic, shown by a build with padding inserted inside every unit that still passes `make run-compare`.
+- [x] The original's uninitialised data is laid out as variables, not as address labels ([config/data.tsv](config/data.tsv); 6,111 of 22,096 bytes are declared as not understood).
+
+## R2 Symbol, type, record and run-time recovery
+
+- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 249 bytes; 2,069 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
+- [x] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save (`make check-records`).
+- [ ] Every record field has a meaning shown on 95, or a stated reason why not. *See `record_fields_understood` in progress.json.*
+- [ ] Every run-time and studio-library routine the game calls is named, with its contract. Borland's run-time is replaced by Free Pascal's or by own code, or linked from a compiler the owner supplies: an owner decision, recorded here.
+- [ ] `inventory/findings.tsv`: no `unverified` entry for any finding the source relies on.
+
+## R3 Incremental high-level decompilation with mixed builds
+
+- [x] First routines compiled from Pascal, linked at another address and equal to the original in register, memory and side-effect comparisons, with a failing control.
+- [x] The first whole unit, `MATCHAUX` (7,120 bytes, 51 routines), in Pascal, its generated source removed from the mixed build ([docs/r3-matchaux.md](docs/r3-matchaux.md)).
+- [x] The second, `HELPERS` (4,864 bytes, 49 routines), called by every other game unit ([docs/r3-helpers.md](docs/r3-helpers.md)).
+- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration. *True of all 104 so far; the units and their cases are still named in the tool. Every original instruction that can run must run, and `make mutate` tests the cases.*
+- [ ] The next unit: `CAREER` (7,824 bytes).
+- [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
+
+## R4 Match, player and management routines
+
+- [ ] `MATCH`, `MATCHAUX`: quick match and watched match, with the ordered random draws equal to the original's from fixed seeds on 95.
+- [ ] `SEASON`, `CAREER`, `FINANCE`, `COMPET`: a season's weeks give the same save files as the original.
+- [ ] First divergence reported for every comparison; truncated traces rejected.
+
+## R5 Complete source-based executable reconstruction
+
+- [x] The build does not open the original: `make build verify` passes in a clean checkout.
+- [ ] Generated source in `progress.json` is zero: every module of `src/gen` is replaced by recovered source, apart from data files the player supplies.
+- [ ] That fully recovered executable boots, loads a 95 save, plays and saves.
+
+## R6 Binary and behavioural verification, frozen release
+
+- [ ] Reported apart: matching the unpacked program, matching the packed file, matching behaviour.
+- [ ] Held-out differential scenarios with denominators; known gaps listed.
+- [ ] The packed file: an LZEXE 0.91 compressor that reproduces the 106,784 bytes, or a statement that it is out of scope.
+- [ ] Tracked files audited for private material; release notes and tag proposed to the owner.
+
+## Owner decisions
+
+**Decided 2026-12-24:** the generated disassembly, with the game's code, texts and tables, is committed in
+`src/gen`. Executables, data files, saves and screenshots stay out.
+
+Needed:
+
+1. **Is a private Turbo Pascal 7 available?** Without it high-level source can be shown equivalent, not byte-identical.
+2. **Borland's run-time** (8,086 bytes, `CRT`, `DOSUNIT`, `SYSTEM`): replace it or link the owner's copy. Its
+   disassembly is in `src/gen` with the rest; it is Borland's work, not the game's.

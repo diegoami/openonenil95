@@ -1,0 +1,119 @@
+# Names given to routines (data: config/data.tsv). provenance:
+#   95-direct    established on 1-095.EXE in this repository
+#   95-revalid   found by onenil-archaeology on 96, re-established here on 95
+#   95-inherited onenil-archaeology's claim about 95, not re-established here
+#   96-only      onenil-archaeology's claim about 96; correspondence to 95 not checked
+# Only 95-direct and 95-revalid entries may name code. address	name	provenance	evidence
+0000:0000	Program_Entry	95-direct	e_cs:e_ip after LZEXE
+26B9:0000	System_Init	95-direct	first far call; loads DS, saves 19 vectors, installs INT 00/23/24/3F
+26B9:0116	System_Halt	95-direct	the program's last call, with AX = 0; restores vectors and ends in INT 21h/4Ch
+26B9:1785	System_RandomWord	95-direct	Random(Word): (seed * n) >> 32; unreferenced
+26B9:17A2	System_RandomReal	95-direct	Random: Real; unreferenced
+26B9:17E2	System_NextRandom	95-direct	RandSeed := RandSeed * 08088405h + 1 (factor low word at 26B9:1818)
+26B9:181A	System_Randomize	95-direct	RandSeed := INT 21h/2Ch CX:DX
+24AC:0CDC	Studio_NextRandom	95-revalid	F02 item 4 (96: 24BC:0CDC); executed on 95 bytes by tests against the source
+24AC:0D01	Studio_Random	95-revalid	F02 item 4 (96: 24BC:0D01)
+24AC:0D1C	Studio_OneIn	95-revalid	F02 item 4 (96: 24BC:0D1C)
+24AC:0D3F	Studio_CoinFlip	95-revalid	F02 item 4 (96: 24BC:0D3F)
+24AC:1EEE	Studio_Init	95-direct	second call of the entry point
+244A:000D	Crt_Init	95-direct	third call of the entry point
+1994:0000	TimerTick	95-direct	read at 1994:0000: INT 1Ch handler: counts MatchDelay down, holds the BIOS clock 63 of 64 ticks
+1994:0058	HookTimer	95-direct	read at 1994:0058: sets INT 1Ch to TimerTick or back
+1994:0085	SaveTimerVector	95-direct	read at 1994:0085: reads the INT 1Ch vector
+1994:0096	SetTimerRate	95-direct	read at 1994:0096: writes the divisor of timer channel 0
+1994:00AB	StopTimer	95-direct	read at 1994:00AB: divisor FFFFh, old vector back
+1994:00BA	StartTimer	95-direct	read at 1994:00BA: saves the vector, hooks it, divisor 400h
+1994:00CD	StopMatchTimer	95-direct	read at 1994:00CD: calls StopTimer
+1994:00D6	WaitTicks	95-direct	read at 1994:00D6: waits until MatchDelay is 0 or a key is pressed
+1994:0100	PlayTone	95-direct	read at 1994:0100: divisor of timer channel 2 from a frequency
+1994:0134	Beep	95-direct	read at 1994:0134: a tone for a number of ticks
+1994:015A	PlayNote	95-direct	read at 1994:015A: divisor of timer channel 2 from octave and semitone
+1994:01E0	PlayWhistle	95-direct	read at 1994:01E0: alternates two notes for a number of units
+1994:022B	FirstLegWeek	95-direct	read at 1994:022B: week of the first leg from the week of the second
+1994:0273	IsSecondLeg	95-direct	read at 1994:0273: kind and week of a club's fixture against the second-leg weeks
+1994:02DF	ShowScore	95-direct	read at 1994:02DF: prints MatchGoals
+1994:0338	ShowHalfTime	95-direct	read at 1994:0338: prints HalfTimeGoals over screen 1B10
+1994:039A	ShowFirstLeg	95-direct	read at 1994:039A: prints the first leg's result over screen 1CDC
+1994:03DB	ShowShare	95-direct	read at 1994:03DB: a 24-cell bar divided in the proportion of two words
+1994:045C	ShowMatchStatistics	95-direct	read at 1994:045C: composes the match statistics page
+1994:081B	Pitch_Within39x9	95-direct	1994:081B-0848: |low byte| <= 9 and |high byte| <= 39, both signed; run on 95 bytes
+1994:084B	Pitch_Within37x8	95-revalid	F261, F355 (96: 1998:084B); 1994:084B-0878, run on 95 bytes
+1994:087B	MoveMarker	95-direct	read at 1994:087B: moves a marker's cell on MatchView
+1994:093F	HideMarker	95-direct	read at 1994:093F: takes a marker off the pitch
+1994:0987	ResetMarker	95-direct	read at 1994:0987: a marker's start values
+1994:09A3	PlaceMarker	95-direct	read at 1994:09A3: gives a marker its cell and place
+1994:09E9	ResetBall	95-direct	read at 1994:09E9: the ball's start values
+1994:0A16	MoveBall	95-direct	read at 1994:0A16: moves the ball's cell where the pitch is empty
+1994:0B3F	WeightedDistance	95-direct	read at 1994:0B3F: (|a| + |b|) * weight of a marker
+1994:0B76	LastUsableSlot	95-direct	read at 1994:0B76: last squad slot of the match: 20 in a friendly, 14 otherwise
+1994:0B9E	ShowPercentage	95-direct	read at 1994:0B9E: prints a percentage, in brackets or not
+1994:0C23	SetTeamInstructions	95-direct	read at 1994:0C23: club byte 39h, then 1B51:535B for its squad
+1994:0C7A	PrepareComputerTeams	95-direct	read at 1994:0C7A: instructions and positions of sides no manager owns
+1994:0D79	PriceStep	95-direct	read at 1994:0D79: g_9828 times 100
+1994:0DAE	Clamp1To32	95-revalid	F195 C2 (96: 1998:0DAE): the comparison is signed; run on 95 bytes
+1994:0DD5	FormPull	95-direct	read at 1994:0DD5: 2, 1, 0 or -1 from the form quarter
+1994:0E25	AdjustForm	95-direct	read at 1994:0E25: steps a player's form after a result
+1994:0F06	AdjustTeams	95-direct	read at 1994:0F06: AdjustForm for the first eleven of both clubs
+1994:0F7E	RateForm	95-direct	read at 1994:0F7E: steps a player's form from his match mark
+1994:10CA	RateTeams	95-direct	read at 1994:10CA: RateForm for both squads
+1994:1126	AfterMatchForm	95-direct	read at 1994:1126: form of both clubs from the result and their strength
+1994:11EC	LimitFitness	95-direct	read at 1994:11EC: bounds by age and by the physio's rating
+1994:12BE	StepPlayerFlags	95-direct	read at 1994:12BE: shifts the weekly flags of a player
+1994:1394	Injure	95-direct	read at 1994:1394: fitness 0 and a random recovery count
+1994:13F9	Recover	95-direct	read at 1994:13F9: one step of recovery; true when complete
+1994:14A5	StepFitness	95-direct	read at 1994:14A5: a week's fitness of a player
+1994:154E	StepSkill	95-direct	read at 1994:154E: a week's step of player byte 04h
+1994:15FA	RecoverIdleClubs	95-direct	read at 1994:15FA: Recover for clubs without a fixture
+1994:16B1	StepSecondSquad	95-direct	read at 1994:16B1: a week of a manager's second squad
+1994:186C	CountGame	95-direct	read at 1994:186C: adds a game when Competitive
+1994:1897	StepSquad	95-direct	read at 1994:1897: a week of a club's squad after its match, goals included
+1994:1B99	EitherManaged	95-direct	read at 1994:1B99: club byte 3Ah of either club
+231A:0008	LoadFont	95-direct	read at 231A:0008: loads 1-0.tfn as the font of the text mode
+231A:005E	LoadPalette	95-direct	read at 231A:005E: loads 1-0.pal
+231A:0085	ShowHangOn	95-direct	read at 231A:0085: screen A2EE, HANG ON A TICK, on the display
+231A:0098	ReportIf	95-direct	read at 231A:0098: shows a message when a condition holds and returns it
+231A:00D5	SetBit	95-direct	read at 231A:00D5: bit N (from 1) of a byte := 1
+231A:00F8	ClearBit	95-direct	read at 231A:00F8: bit N of a byte := 0
+231A:011D	AssignBit	95-direct	read at 231A:011D: SetBit or ClearBit
+231A:0144	ToggleBit	95-direct	read at 231A:0144: bit N of a byte inverted
+231A:0167	ShowMoreMarks	95-direct	read at 231A:0167: colours the marks of a list that goes on
+231A:01C5	PackNibbles	95-direct	read at 231A:01C5: two values into one byte
+231A:01E3	UnpackNibbles	95-direct	read at 231A:01E3: one byte into two values
+231A:0203	Highlight	95-direct	read at 231A:0203: colour 70h for some cells of WorkPage
+231A:022E	SpeakerOff	95-direct	read at 231A:022E: port 61h bits 0-1 cleared
+231A:0240	SpeakerOn	95-direct	read at 231A:0240: timer channel 2 square wave, port 61h bits 0-1 set
+231A:0256	ToggleSound	95-direct	read at 231A:0256: inverts SoundOff
+231A:026C	FillCells	95-direct	read at 231A:026C: fills cells with one word
+231A:0283	DrawRight	95-direct	read at 231A:0283: text ending in a column
+231A:030C	DrawRightIn	95-direct	read at 231A:030C: the same with a colour
+231A:039D	DrawText	95-direct	read at 231A:039D: text from a column
+231A:041B	DrawTextIn	95-direct	read at 231A:041B: the same with a colour
+231A:04A1	ClearBox	95-direct	read at 231A:04A1: blanks in TextColour
+231A:0507	ClearBoxIn	95-direct	read at 231A:0507: the same with a colour
+231A:052F	DrawScreen	95-direct	read at 231A:052F: unpacks a stored screen on a page
+231A:0555	DrawPrompt	95-direct	read at 231A:0555: a centred line of 80
+231A:06E5	Confirm	95-direct	read at 231A:06E5: asks a question with ? (Y/N)
+231A:076D	RandomNumber	95-direct	read at 231A:076D: Studio_Random
+231A:0783	PutKey	95-direct	read at 231A:0783: queues a key code
+231A:0795	WaitForKey	95-direct	read at 231A:0795: waits for a key of a set
+231A:07C9	NumberString	95-direct	read at 231A:07C9: a number as a string, a string function
+231A:07F6	StopWithMessage	95-direct	read at 231A:07F6: ends the program with a message
+231A:0869	PrintScreen	95-direct	read at 231A:0869: asks, then prints WorkPage
+231A:099B	ReadKey	95-direct	read at 231A:099B: waits for a key; the print key prints
+231A:09BF	BlinkCursor	95-direct	read at 231A:09BF: blinks a cell until a key is pressed
+231A:0A60	ShowField	95-direct	read at 231A:0A60: draws the text being edited
+231A:0BBA	PutCharacter	95-direct	read at 231A:0BBA: inserts or overwrites a character
+231A:0C5C	EditLine	95-direct	read at 231A:0C5C: line editor
+231A:0E60	StepByte	95-direct	read at 231A:0E60: moves a value by the arrow keys
+231A:0EC4	StepByteRound	95-direct	read at 231A:0EC4: the same, wrapping round
+231A:0F16	StepInteger	95-direct	read at 231A:0F16: the same for a word
+231A:0F8B	ShowAndStep	95-direct	read at 231A:0F8B: shows WorkPage, reads a key, steps a value
+231A:0FB6	SetListPlace	95-direct	read at 231A:0FB6: stores line and top of a list
+231A:0FD7	ScrollList	95-direct	read at 231A:0FD7: moves a cursor through a list
+231A:1194	RetryAfterError	95-direct	read at 231A:1194: asks try again after a disk error
+231A:11E3	WriteBlock	95-direct	read at 231A:11E3: writes bytes, true without an error
+231A:1208	ReadBlock	95-direct	read at 231A:1208: reads bytes
+231A:121C	CreateNamedFile	95-direct	read at 231A:121C: creates a file
+231A:1250	OpenNamedFile	95-direct	read at 231A:1250: opens a file
+231A:1284	LoadFile	95-direct	read at 231A:1284: reads a whole file
+231A:12C0	InitHelpers	95-direct	read at 231A:12C0: pages, font and palette at the start

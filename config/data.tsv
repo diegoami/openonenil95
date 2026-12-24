@@ -1,0 +1,845 @@
+# Every byte of the data segment 2854 in order. The generator refuses a gap, an overlap or a value a type cannot hold.
+# offset	name	type	provenance	base	evidence
+# type: standard Pascal types, types of src/pas/gamedata.pas, and raw[n] (not understood), screen, set.
+# base: bytes by which indexed code addresses the item below its start (its lower bound times its strides).
+# "extent to the next item" is an inference; so is the lower bound that goes with it. Unnamed items are g_OFFSET.
+0000	raw_0000	raw[2]	95-direct	0	no reference found
+0002	g_0002	array[0..1] of byte	95-direct	0	indexed at 0005:097C; extent to the next item
+0004	SaleWords	array[0..1] of string[6]	95-direct	0	text and stride
+0012	g_0012	array[0..1] of byte	95-direct	0	indexed at 0005:0CDB; extent to the next item
+0014	FromToWords	array[0..1] of string[4]	95-direct	0	text and stride
+001E	g_001E	array[0..1] of byte	95-direct	0	indexed at 0005:0F21; extent to the next item
+0020	g_0020	byte	95-direct	0	byte access at 0005:10F6
+0021	pad_0021	raw[1]	95-direct	0	alignment
+0022	g_0022	array[1..6] of byte	95-direct	1	size and stride in the code
+0028	g_0028	byte	95-direct	0	byte access at 0005:158C
+0029	pad_0029	raw[1]	95-direct	0	alignment
+002A	g_002A	array[1..7] of byte	95-direct	1	size and stride in the code
+0031	pad_0031	raw[1]	95-direct	0	alignment
+0032	CupStageNames	array[1..10] of string[13]	95-direct	14	text and stride
+00BE	g_00BE	array[1..10] of byte	95-direct	1	indexed at 0005:16F5; extent to the next item
+00C8	g_00C8	array[1..10] of byte	95-direct	1	indexed at 0005:1703; extent to the next item
+00D2	g_00D2	array[1..8] of byte	95-direct	1	indexed at 0005:189B; extent to the next item
+00DA	g_00DA	array[0..1] of byte	95-direct	0	indexed at 0005:18A8; extent to the next item
+00DC	g_00DC	array[1..4] of byte	95-direct	1	indexed at 0005:1938; extent to the next item
+00E0	g_00E0	byte	95-direct	0	byte access at 0005:1BDE
+00E1	pad_00E1	raw[1]	95-direct	0	alignment
+00E2	g_00E2	byte	95-direct	0	byte access at 0005:02FB
+00E3	pad_00E3	raw[1]	95-direct	0	alignment
+00E4	StaffScopeNames	array[0..2] of string[8]	95-direct	0	text and stride
+00FF	pad_00FF	raw[1]	95-direct	0	alignment
+0100	g_0100	array[5..12] of longint	95-direct	20	size and stride in the code
+0120	g_0120	array[1..2] of byte	95-direct	1	indexed at 01EE:07F2; extent to the next item
+0122	g_0122	array[0..1] of byte	95-direct	0	indexed at 01EE:1699; extent to the next item
+0124	g_0124	array[0..1] of byte	95-direct	0	indexed at 01EE:167F; extent to the next item
+0126	g_0126	array[1..38] of byte	95-direct	1	indexed at 01EE:1641; extent to the next item
+014C	g_014C	array[1..38] of byte	95-direct	1	indexed at 01EE:1827; extent to the next item
+0172	g_0172	array[1..38] of byte	95-direct	1	indexed at 01EE:183E; extent to the next item
+0198	g_0198	array[1..38] of byte	95-direct	1	indexed at 01EE:164E; extent to the next item
+01BE	g_01BE	array[1..37] of byte	95-direct	1	indexed at 01EE:17F4; extent to the next item
+01E3	g_01E3	byte	95-direct	0	byte access at 01EE:110F
+01E4	g_01E4	array[1..4] of byte	95-direct	1	indexed at 01EE:110F; extent to the next item
+01E8	g_01E8	word	95-direct	0	access at 01EE:12E0
+01EA	g_01EA	word	95-direct	0	access at 01EE:12D8
+01EC	g_01EC	array[1..9] of longint	95-direct	4	size and stride in the code
+0210	g_0210	array[1..2] of byte	95-direct	1	indexed at 01EE:146C; extent to the next item
+0212	g_0212	array[0..1] of byte	95-direct	0	indexed at 01EE:2029; extent to the next item
+0214	g_0214	array[0..5] of byte	95-direct	0	indexed at 01EE:2057; extent to the next item
+021A	g_021A	array[0..7] of byte	95-direct	0	indexed at 01EE:2376; extent to the next item
+0222	g_0222	array[1..16] of byte	95-direct	1	indexed at 01EE:2631; extent to the next item
+0232	g_0232	set	95-direct	0	size and stride in the code
+0252	g_0252	set	95-direct	0	size and stride in the code
+0272	g_0272	array[0..4] of word	95-direct	0	size and stride in the code
+027C	g_027C	word	95-direct	0	word access at 01EE:338F
+027E	g_027E	byte	95-direct	0	byte access at 01EE:2F99
+027F	g_027F	byte	95-direct	0	byte access at 01EE:2F67
+0280	g_0280	array[1..3] of word	95-direct	2	size and stride in the code
+0286	StaffGroupTitles	array[1..3] of string[12]	95-direct	13	text and stride
+02AD	pad_02AD	raw[1]	95-direct	0	alignment
+02AE	g_02AE	array[1..8] of byte	95-direct	1	indexed at 01EE:37CE; extent to the next item
+02B6	g_02B6	array[1..6] of byte	95-direct	1	indexed at 01EE:3F7C; extent to the next item
+02BC	g_02BC	array[0..1] of byte	95-direct	0	indexed at 01EE:47FE; extent to the next item
+02BE	g_02BE	array[1..12] of byte	95-direct	1	indexed at 01EE:49B7; extent to the next item
+02CA	g_02CA	array[1..10] of byte	95-direct	1	indexed at 01EE:4917; extent to the next item
+02D4	g_02D4	array[0..1] of byte	95-direct	0	indexed at 01EE:4937; extent to the next item
+02D6	g_02D6	byte	95-direct	0	byte access at 06E4:0BAF
+02D7	pad_02D7	raw[1]	95-direct	0	alignment
+02D8	g_02D8	array[1..4] of byte	95-direct	1	indexed at 06E4:28B4; extent to the next item
+02DC	g_02DC	array[0..5] of byte	95-direct	0	indexed at 06E4:01FF; extent to the next item
+02E2	g_02E2	array[0..5] of byte	95-direct	0	indexed at 06E4:035F; extent to the next item
+02E8	g_02E8	array[0..5] of byte	95-direct	0	indexed at 06E4:0319; extent to the next item
+02EE	g_02EE	array[0..4, 1..3] of byte	95-direct	1	size and stride in the code
+02FD	pad_02FD	raw[1]	95-direct	0	alignment
+02FE	g_02FE	array[0..41] of byte	95-direct	0	indexed at 06E4:05FE; extent to the next item
+0328	g_0328	array[1..32] of byte	95-direct	1	indexed at 06E4:12DA; extent to the next item
+0348	g_0348	byte	95-direct	0	byte access at 06E4:195C
+0349	raw_0349	raw[1]	95-direct	0	no reference found
+034A	g_034A	byte	95-direct	0	byte access at 06E4:199C
+034B	g_034B	byte	95-direct	0	byte access at 06E4:19C6
+034C	raw_034C	raw[2]	95-direct	0	no reference found
+034E	g_034E	byte	95-direct	0	byte access at 06E4:1962
+034F	g_034F	byte	95-direct	0	byte access at 06E4:1982
+0350	raw_0350	raw[4]	95-direct	0	no reference found
+0354	g_0354	array[0..1] of byte	95-direct	0	indexed at 06E4:1A10; extent to the next item
+0356	g_0356	array[0..1] of byte	95-direct	0	indexed at 06E4:1F79; extent to the next item
+0358	g_0358	array[0..1] of byte	95-direct	0	indexed at 06E4:203C; extent to the next item
+035A	g_035A	array[0..5] of byte	95-direct	0	indexed at 06E4:248B; extent to the next item
+0360	g_0360	array[0..1] of byte	95-direct	0	indexed at 06E4:281A; extent to the next item
+0362	g_0362	array[0..13] of byte	95-direct	0	indexed at 06E4:2B89; extent to the next item
+0370	g_0370	array[0..7] of byte	95-direct	0	indexed at 06E4:2DAE; extent to the next item
+0378	g_0378	array[0..1] of byte	95-direct	0	indexed at 06E4:3A8B; extent to the next item
+037A	g_037A	array[1..4] of byte	95-direct	1	indexed at 06E4:364B; extent to the next item
+037E	g_037E	byte	95-direct	0	byte access at 01EE:1013
+037F	pad_037F	raw[1]	95-direct	0	alignment
+0380	g_0380	word	95-direct	0	word access at 0AB5:06DA
+0382	CommentaryTexts	array[0..67] of string[20]	95-direct	0	text and stride
+0916	CommentaryFlags	array[0..67] of byte	95-direct	0	one byte per commentary text, directly after them
+095A	g_095A	array[0..7] of word	95-direct	0	indexed at 0AB5:008E; extent to the next item
+096A	g_096A	byte	95-direct	0	access at 0AB5:0160
+096B	g_096B	byte	95-direct	0	byte access at 0AB5:01C2
+096C	g_096C	array[0..1] of byte	95-direct	0	indexed at 0AB5:02AD; extent to the next item
+096E	g_096E	array[0..1] of byte	95-direct	0	indexed at 0AB5:0290; extent to the next item
+0970	g_0970	array[0..1] of byte	95-direct	0	indexed at 0AB5:05B7; extent to the next item
+0972	g_0972	array[0..1] of byte	95-direct	0	indexed at 0AB5:098A; extent to the next item
+0974	g_0974	array[0..1] of byte	95-direct	0	indexed at 0AB5:0C6C; extent to the next item
+0976	g_0976	array[0..1] of word	95-direct	0	indexed at 0AB5:0B8F; extent to the next item
+097A	g_097A	array[0..53] of shortint	95-direct	0	indexed at 0AB5:0F70; extent to the next item
+09B0	g_09B0	array[0..69] of byte	95-direct	0	indexed at 0AB5:1058; extent to the next item
+09F6	g_09F6	array[0..5] of byte	95-direct	0	indexed at 0AB5:147B; extent to the next item
+09FC	g_09FC	array[1..22] of byte	95-direct	1	indexed at 0AB5:1B91; extent to the next item
+0A12	g_0A12	array[0..1] of byte	95-direct	0	indexed at 0AB5:21AF; extent to the next item
+0A14	g_0A14	array[0..1] of byte	95-direct	0	indexed at 0AB5:236C; extent to the next item
+0A16	g_0A16	array[1..12] of byte	95-direct	1	indexed at 0AB5:27BE; extent to the next item
+0A22	g_0A22	array[0..1] of byte	95-direct	0	indexed at 0AB5:2B6B; extent to the next item
+0A24	g_0A24	array[0..1] of byte	95-direct	0	indexed at 0AB5:2B89; extent to the next item
+0A26	g_0A26	array[0..1] of byte	95-direct	0	indexed at 0AB5:2C2C; extent to the next item
+0A28	g_0A28	array[0..1] of byte	95-direct	0	indexed at 0AB5:2C5A; extent to the next item
+0A2A	g_0A2A	array[0..5] of byte	95-direct	0	indexed at 0AB5:2D1F; extent to the next item
+0A30	g_0A30	array[0..1] of byte	95-direct	0	indexed at 0AB5:2EA9; extent to the next item
+0A32	g_0A32	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F3C; extent to the next item
+0A34	g_0A34	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F2F; extent to the next item
+0A36	g_0A36	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F7F; extent to the next item
+0A38	g_0A38	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F1F; extent to the next item
+0A3A	g_0A3A	array[0..13] of integer	95-direct	0	indexed at 0AB5:31C8; extent to the next item
+0A56	g_0A56	array[0..3] of byte	95-direct	0	indexed at 0AB5:32CA; extent to the next item
+0A5A	g_0A5A	array[0..13] of byte	95-direct	0	indexed at 0AB5:33BC; extent to the next item
+0A68	g_0A68	array[1..16] of byte	95-direct	1	indexed at 0AB5:3551; extent to the next item
+0A78	g_0A78	array[1..8] of byte	95-direct	1	indexed at 0AB5:343B; extent to the next item
+0A80	g_0A80	array[0..1] of byte	95-direct	0	indexed at 0AB5:3CF1; extent to the next item
+0A82	g_0A82	array[1..14] of byte	95-direct	1	indexed at 0AB5:3EF2; extent to the next item
+0A90	g_0A90	array[0..1] of byte	95-direct	0	indexed at 0AB5:41E0; extent to the next item
+0A92	g_0A92	array[0..1] of byte	95-direct	0	indexed at 0AB5:418E; extent to the next item
+0A94	g_0A94	array[0..1] of byte	95-direct	0	indexed at 0AB5:41D3; extent to the next item
+0A96	g_0A96	array[0..1] of byte	95-direct	0	indexed at 0AB5:473D; extent to the next item
+0A98	g_0A98	array[0..1] of byte	95-direct	0	indexed at 0AB5:466E; extent to the next item
+0A9A	g_0A9A	array[0..1] of byte	95-direct	0	indexed at 0AB5:4948; extent to the next item
+0A9C	g_0A9C	array[0..1] of byte	95-direct	0	indexed at 0AB5:4ACE; extent to the next item
+0A9E	g_0A9E	array[0..1] of byte	95-direct	0	indexed at 0AB5:4D8B; extent to the next item
+0AA0	g_0AA0	array[0..1] of byte	95-direct	0	indexed at 0AB5:4D5F; extent to the next item
+0AA2	g_0AA2	array[0..1] of byte	95-direct	0	indexed at 0AB5:4BD1; extent to the next item
+0AA4	g_0AA4	array[0..5] of byte	95-direct	0	indexed at 0AB5:55B5; extent to the next item
+0AAA	g_0AAA	array[0..13] of byte	95-direct	0	indexed at 0AB5:5641; extent to the next item
+0AB8	g_0AB8	word	95-direct	0	word access at 0AB5:56A0
+0ABA	g_0ABA	word	95-direct	0	word access at 0AB5:5683
+0ABC	g_0ABC	word	95-direct	0	word access at 0AB5:56FF
+0ABE	raw_0ABE	raw[40]	95-direct	0	no reference found
+0AE6	g_0AE6	word	95-direct	0	word access at 0AB5:5EE2
+0AE8	g_0AE8	array[1..22] of integer	95-direct	2	indexed at 0AB5:5EE2; extent to the next item
+0B14	g_0B14	array[0..1] of word	95-direct	0	indexed at 0AB5:6AF5; extent to the next item
+0B18	g_0B18	array[1..22] of byte	95-direct	1	indexed at 0AB5:7B13; extent to the next item
+0B2E	g_0B2E	array[0..1, 1..22] of byte	95-direct	1	size and stride in the code
+0B5A	MarkingWords	array[0..1] of string[10]	95-direct	0	text and stride
+0B70	KeeperRangeWords	array[0..1] of string[15]	95-direct	0	text and stride
+0B90	KeeperReleaseWords	array[0..1] of string[15]	95-direct	0	text and stride
+0BB0	FootWords	array[0..1] of string[5]	95-direct	0	text and stride
+0BBC	ContractStatusNames	array[0..3] of string[10]	95-direct	0	text and stride
+0BE8	g_0BE8	byte	95-direct	0	byte access at 0AB5:9618
+0BE9	pad_0BE9	raw[1]	95-direct	0	alignment
+0BEA	g_0BEA	array[1..4] of byte	95-direct	1	indexed at 0AB5:961F; extent to the next item
+0BEE	g_0BEE	byte	95-direct	0	byte access at 0AB5:96AD
+0BEF	pad_0BEF	raw[1]	95-direct	0	alignment
+0BF0	g_0BF0	array[1..118] of byte	95-direct	1	indexed at 0AB5:975B; extent to the next item
+0C66	g_0C66	array[0..1] of byte	95-direct	0	indexed at 0AB5:A2D4; extent to the next item
+0C68	g_0C68	array[1..4] of byte	95-direct	1	indexed at 0AB5:A697; extent to the next item
+0C6C	g_0C6C	array[1..2] of byte	95-direct	1	indexed at 0AB5:B927; extent to the next item
+0C6E	g_0C6E	array[1..6] of byte	95-direct	1	indexed at 0AB5:A6A5; extent to the next item
+0C74	g_0C74	byte	95-direct	0	byte access at 0AB5:B2DE
+0C75	pad_0C75	raw[1]	95-direct	0	alignment
+0C76	SetPieceNames	array[1..5] of string[10]	95-direct	11	text and stride
+0CAD	pad_0CAD	raw[1]	95-direct	0	alignment
+0CAE	g_0CAE	array[1..4] of byte	95-direct	1	indexed at 0AB5:BB87; extent to the next item
+0CB2	g_0CB2	word	95-direct	0	access at 0AB5:BC9B
+0CB4	g_0CB4	array[0..1] of byte	95-direct	0	indexed at 0AB5:BBB5; extent to the next item
+0CB6	g_0CB6	array[1..22] of byte	95-direct	1	indexed at 0AB5:BD15; extent to the next item
+0CCC	g_0CCC	array[1..8] of byte	95-direct	1	indexed at 0AB5:C608; extent to the next item
+0CD4	g_0CD4	byte	95-direct	0	byte access at 0AB5:C4BF
+0CD5	raw_0CD5	raw[3]	95-direct	0	no reference found
+0CD8	g_0CD8	byte	95-direct	0	byte access at 0AB5:D79D
+0CD9	raw_0CD9	raw[2]	95-direct	0	no reference found
+0CDB	g_0CDB	byte	95-direct	0	byte access at 0AB5:D7B9
+0CDC	g_0CDC	array[0..1] of byte	95-direct	0	indexed at 0AB5:D6FA; extent to the next item
+0CDE	g_0CDE	array[0..1] of byte	95-direct	0	indexed at 0AB5:DAAC; extent to the next item
+0CE0	g_0CE0	array[1..30] of byte	95-direct	1	indexed at 0AB5:DE58; extent to the next item
+0CFE	g_0CFE	array[0..1] of byte	95-direct	0	indexed at 0AB5:DD6C; extent to the next item
+0D00	g_0D00	array[0..11] of byte	95-direct	0	indexed at 0AB5:DBD2; extent to the next item
+0D0C	g_0D0C	array[0..11] of byte	95-direct	0	indexed at 0AB5:E8BC; extent to the next item
+0D18	g_0D18	byte	95-direct	0	byte access at 0AB5:1577
+0D19	pad_0D19	raw[1]	95-direct	0	alignment
+0D1A	g_0D1A	array[0..13] of shortint	95-direct	0	indexed at 0AB5:511A; extent to the next item
+0D28	g_0D28	byte	95-direct	0	byte access at 0AB5:73F2
+0D29	g_0D29	byte	95-direct	0	byte access at 0AB5:1BAE
+0D2A	g_0D2A	byte	95-direct	0	byte access at 0AB5:E08E
+0D2B	pad_0D2B	raw[1]	95-direct	0	alignment
+0D2C	g_0D2C	word	95-direct	0	word access at 0AB5:86C0
+0D2E	g_0D2E	word	95-direct	0	word access at 0AB5:573A
+0D30	g_0D30	word	95-direct	0	word access at 0AB5:5740
+0D32	g_0D32	word	95-direct	0	word access at 0AB5:5731
+0D34	g_0D34	word	95-direct	0	word access at 0AB5:2D4E
+0D36	g_0D36	array[0..31] of byte	95-direct	0	indexed at 0AB5:70BF; extent to the next item
+0D56	g_0D56	array[0..1] of byte	95-direct	0	indexed at 0AB5:0367; extent to the next item
+0D58	g_0D58	array[0..1] of byte	95-direct	0	indexed at 0AB5:87F1; extent to the next item
+0D5A	TimerDivider	word	95-direct	0	1..64 in TimerTick 1994:001B
+0D5C	NoteTicks	word	95-direct	0	ticks per unit of 1994:01E0
+0D5E	NoteShift	byte	95-direct	0	added to the note at 1994:0165
+0D5F	pad_0D5F	raw[1]	95-direct	0	alignment
+0D60	g_0D60	array[0..1] of byte	95-direct	0	indexed at 1994:0632; extent to the next item
+0D62	g_0D62	array[0..1] of byte	95-direct	0	indexed at 1994:06D5; extent to the next item
+0D64	g_0D64	array[0..1] of byte	95-direct	0	indexed at 1994:05CA; extent to the next item
+0D66	g_0D66	array[0..9] of byte	95-direct	0	indexed at 1994:0592; extent to the next item
+0D70	g_0D70	array[0..1] of byte	95-direct	0	indexed at 1994:0ABF; extent to the next item
+0D72	g_0D72	array[0..1] of byte	95-direct	0	indexed at 1994:122A; extent to the next item
+0D74	g_0D74	array[0..1] of byte	95-direct	0	indexed at 1994:179D
+0D76	g_0D76	array[1..13] of word	95-direct	2	indexed by Position at 1994:1B31; extent to the next item
+0D90	g_0D90	byte	95-direct	0	byte access at 0005:087C
+0D91	g_0D91	byte	95-direct	0	byte access at 0AB5:8A12
+0D92	g_0D92	array[14..20] of byte	95-direct	14	indexed by squad slot at 1B51:56E1 and 6A26; extent to the next item
+0D99	pad_0D99	raw[1]	95-direct	0	alignment
+0D9A	g_0D9A	array[0..7] of byte	95-direct	0	indexed at 0AB5:98C7; extent to the next item
+0DA2	g_0DA2	array[0..1] of byte	95-direct	0	indexed at 0005:0452; extent to the next item
+0DA4	g_0DA4	byte	95-direct	0	byte access at 1B51:576E
+0DA5	pad_0DA5	raw[1]	95-direct	0	alignment
+0DA6	g_0DA6	array[0..13, 0..13] of byte	95-direct	0	size and stride in the code
+0E6A	g_0E6A	array[1..32] of byte	95-direct	1	size and stride in the code
+0E8A	g_0E8A	array[0..27] of byte	95-direct	0	indexed at 1B51:0075; extent to the next item
+0EA6	g_0EA6	byte	95-direct	0	byte access at 1B51:045F
+0EA7	pad_0EA7	raw[1]	95-direct	0	alignment
+0EA8	g_0EA8	word	95-direct	0	word access at 1B51:0414
+0EAA	g_0EAA	byte	95-direct	0	byte access at 1B51:050E
+0EAB	pad_0EAB	raw[1]	95-direct	0	alignment
+0EAC	g_0EAC	word	95-direct	0	word access at 1B51:0513
+0EAE	SaveLoadWords	array[0..1] of string[10]	95-direct	0	text and stride
+0EC4	g_0EC4	byte	95-direct	0	byte access at 1B51:096D
+0EC5	pad_0EC5	raw[1]	95-direct	0	alignment
+0EC6	g_0EC6	array[0..61] of byte	95-direct	0	indexed at 1B51:0AE9; extent to the next item
+0F04	g_0F04	byte	95-direct	0	byte access at 1B51:0BC0
+0F05	pad_0F05	raw[1]	95-direct	0	alignment
+0F06	g_0F06	array[0..1] of byte	95-direct	0	indexed at 1B51:0BF3; extent to the next item
+0F08	PlayerCountWords	array[0..1] of string[3]	95-direct	0	text and stride
+0F10	DashLine	string[15]	95-direct	0	text and stride
+0F20	g_0F20	byte	95-direct	0	byte access at 1B51:0F85
+0F21	raw_0F21	raw[1]	95-direct	0	no reference found
+0F22	g_0F22	array[2..15] of byte	95-direct	2	indexed at 1B51:106E; extent to the next item
+0F30	CompetitionNames	array[0..10] of string[15]	95-direct	0	text and stride
+0FE0	g_0FE0	array[0..1] of byte	95-direct	0	indexed at 1B51:14CA; extent to the next item
+0FE2	g_0FE2	array[1..58] of byte	95-direct	1	indexed at 1B51:1DAC; extent to the next item
+101C	g_101C	array[0..5] of byte	95-direct	0	indexed at 1B51:263C; extent to the next item
+1022	g_1022	array[0..81] of byte	95-direct	0	indexed at 1B51:2747; extent to the next item
+1074	g_1074	array[0..7] of byte	95-direct	0	indexed at 1B51:2946; extent to the next item
+107C	g_107C	array[0..9] of shortint	95-direct	0	indexed at 1B51:295D; extent to the next item
+1086	g_1086	array[0..1] of byte	95-direct	0	indexed at 1B51:286F; extent to the next item
+1088	g_1088	array[0..1] of byte	95-direct	0	indexed at 1B51:2A11; extent to the next item
+108A	g_108A	word	95-direct	0	access at 1B51:349D
+108C	g_108C	array[1..12] of byte	95-direct	1	indexed at 1B51:2EA8; extent to the next item
+1098	g_1098	array[0..3] of byte	95-direct	0	indexed at 1B51:3AA6; extent to the next item
+109C	MonthNames	array[1..10] of string[3]	95-direct	4	text and stride
+10C4	raw_10C4	raw[4]	95-direct	0	no reference found
+10C8	g_10C8	array[1..58] of byte	95-direct	1	indexed at 1B51:3A9B; extent to the next item
+1102	g_1102	array[1..56] of byte	95-direct	1	indexed at 1B51:3AC4; extent to the next item
+113A	g_113A	array[1..2] of byte	95-direct	1	indexed at 1B51:3C0A; extent to the next item
+113C	g_113C	array[0..1] of byte	95-direct	0	indexed at 1B51:3B7B; extent to the next item
+113E	g_113E	array[0..13] of byte	95-direct	0	indexed at 1B51:3BCF; extent to the next item
+114C	g_114C	array[1..8] of byte	95-direct	1	indexed at 1B51:3C28; extent to the next item
+1154	g_1154	array[0..16, 1..16] of byte	95-direct	1	size and stride in the code
+1264	g_1264	array[1..12] of byte	95-direct	1	indexed at 1B51:3D76; extent to the next item
+1270	g_1270	array[1..4] of byte	95-direct	1	indexed at 1B51:3F08; extent to the next item
+1274	g_1274	array[0..15] of shortint	95-direct	0	indexed at 1B51:4863; extent to the next item
+1284	g_1284	array[0..1] of byte	95-direct	0	indexed at 1B51:47F3; extent to the next item
+1286	g_1286	array[0..1] of byte	95-direct	0	indexed at 1B51:4B2F; extent to the next item
+1288	g_1288	array[1..8] of byte	95-direct	1	indexed at 1B51:4CD7; extent to the next item
+1290	g_1290	array[0..13] of byte	95-direct	0	indexed at 1B51:4D5A; extent to the next item
+129E	g_129E	array[0..1, 0..13] of byte	95-direct	0	size and stride in the code
+12BA	g_12BA	array[0..3] of byte	95-direct	0	indexed at 1B51:4E06; extent to the next item
+12BE	g_12BE	array[0..13] of byte	95-direct	0	indexed at 1B51:50F9; extent to the next item
+12CC	g_12CC	array[0..1] of byte	95-direct	0	indexed at 1B51:51AA; extent to the next item
+12CE	g_12CE	array[0..1] of byte	95-direct	0	indexed at 1B51:52F2; extent to the next item
+12D0	g_12D0	array[1..14] of byte	95-direct	1	indexed at 1B51:5548; extent to the next item
+12DE	g_12DE	array[0..1] of byte	95-direct	0	indexed at 1B51:574A; extent to the next item
+12E0	g_12E0	byte	95-direct	0	byte access at 1B51:5A22
+12E1	pad_12E1	raw[1]	95-direct	0	alignment
+12E2	g_12E2	byte	95-direct	0	byte access at 1B51:5DA1
+12E3	raw_12E3	raw[1]	95-direct	0	no reference found
+12E4	g_12E4	array[2..39] of byte	95-direct	2	indexed at 1B51:5DA1; extent to the next item
+130A	g_130A	array[0..7] of byte	95-direct	0	indexed at 1B51:5FDC; extent to the next item
+1312	g_1312	array[0..1] of byte	95-direct	0	indexed at 1B51:616C; extent to the next item
+1314	g_1314	byte	95-direct	0	byte access at 1B51:64D2
+1315	raw_1315	raw[3]	95-direct	0	no reference found
+1318	OnWinningText	string[15]	95-direct	0	text and stride
+1328	g_1328	array[1..6] of byte	95-direct	1	indexed at 1B51:7877; extent to the next item
+132E	Screen_132E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+136A	Screen_136A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+145D	pad_145D	raw[1]	95-direct	0	alignment
+145E	Screen_145E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1467	pad_1467	raw[1]	95-direct	0	alignment
+1468	Screen_1468	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+149F	pad_149F	raw[1]	95-direct	0	alignment
+14A0	Screen_14A0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1600	Screen_1600	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1648	Screen_1648	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+165F	pad_165F	raw[1]	95-direct	0	alignment
+1660	Screen_1660	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+16BF	pad_16BF	raw[1]	95-direct	0	alignment
+16C0	Screen_16C0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+171E	Screen_171E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1746	Screen_1746	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+176C	Screen_176C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1862	Screen_1862	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+19DE	Screen_19DE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1A1B	pad_1A1B	raw[1]	95-direct	0	alignment
+1A1C	Screen_1A1C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1A81	pad_1A81	raw[1]	95-direct	0	alignment
+1A82	Screen_1A82	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1AD6	Screen_1AD6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1B10	Screen_1B10	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1B2F	pad_1B2F	raw[1]	95-direct	0	alignment
+1B30	Screen_1B30	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1B5B	pad_1B5B	raw[1]	95-direct	0	alignment
+1B5C	Screen_1B5C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1C6D	pad_1C6D	raw[1]	95-direct	0	alignment
+1C6E	Screen_1C6E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1CC0	Screen_1CC0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1CDC	Screen_1CDC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1CFB	pad_1CFB	raw[1]	95-direct	0	alignment
+1CFC	Screen_1CFC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D0E	Screen_1D0E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D23	pad_1D23	raw[1]	95-direct	0	alignment
+1D24	Screen_1D24	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D37	pad_1D37	raw[1]	95-direct	0	alignment
+1D38	Screen_1D38	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D5E	Screen_1D5E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2004	Screen_2004	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+202F	pad_202F	raw[1]	95-direct	0	alignment
+2030	Screen_2030	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+205F	pad_205F	raw[1]	95-direct	0	alignment
+2060	Screen_2060	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2097	pad_2097	raw[1]	95-direct	0	alignment
+2098	Screen_2098	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+211A	Screen_211A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+222D	pad_222D	raw[1]	95-direct	0	alignment
+222E	Screen_222E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+226C	Screen_226C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+22AC	Screen_22AC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+22BE	Screen_22BE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+23A3	pad_23A3	raw[1]	95-direct	0	alignment
+23A4	Screen_23A4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+23D8	Screen_23D8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+24C4	Screen_24C4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2509	pad_2509	raw[1]	95-direct	0	alignment
+250A	Screen_250A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2521	pad_2521	raw[1]	95-direct	0	alignment
+2522	Screen_2522	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+25B1	pad_25B1	raw[1]	95-direct	0	alignment
+25B2	Screen_25B2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+25CB	pad_25CB	raw[1]	95-direct	0	alignment
+25CC	Screen_25CC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+26D0	Screen_26D0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2705	pad_2705	raw[1]	95-direct	0	alignment
+2706	Screen_2706	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2827	pad_2827	raw[1]	95-direct	0	alignment
+2828	Screen_2828	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2905	pad_2905	raw[1]	95-direct	0	alignment
+2906	Screen_2906	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B27	pad_2B27	raw[1]	95-direct	0	alignment
+2B28	Screen_2B28	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B59	pad_2B59	raw[1]	95-direct	0	alignment
+2B5A	Screen_2B5A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B63	pad_2B63	raw[1]	95-direct	0	alignment
+2B64	Screen_2B64	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B6F	pad_2B6F	raw[1]	95-direct	0	alignment
+2B70	Screen_2B70	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2E06	Screen_2E06	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2E3C	Screen_2E3C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2E6A	Screen_2E6A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2EB7	pad_2EB7	raw[1]	95-direct	0	alignment
+2EB8	Screen_2EB8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2EF0	Screen_2EF0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2FA3	pad_2FA3	raw[1]	95-direct	0	alignment
+2FA4	Screen_2FA4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+30BD	pad_30BD	raw[1]	95-direct	0	alignment
+30BE	Screen_30BE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+30E7	pad_30E7	raw[1]	95-direct	0	alignment
+30E8	Screen_30E8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3138	Screen_3138	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+317B	pad_317B	raw[1]	95-direct	0	alignment
+317C	Screen_317C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+32D9	pad_32D9	raw[1]	95-direct	0	alignment
+32DA	Screen_32DA	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+331E	Screen_331E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3376	Screen_3376	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+35AC	Screen_35AC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+39A9	pad_39A9	raw[1]	95-direct	0	alignment
+39AA	Screen_39AA	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3B82	Screen_3B82	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3D72	Screen_3D72	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3EB0	Screen_3EB0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3EBB	pad_3EBB	raw[1]	95-direct	0	alignment
+3EBC	Screen_3EBC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4341	pad_4341	raw[1]	95-direct	0	alignment
+4342	Screen_4342	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4366	Screen_4366	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4379	pad_4379	raw[1]	95-direct	0	alignment
+437A	Screen_437A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+44E4	Screen_44E4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+45E5	pad_45E5	raw[1]	95-direct	0	alignment
+45E6	Screen_45E6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4872	Screen_4872	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4924	Screen_4924	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+498C	Screen_498C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+49B1	pad_49B1	raw[1]	95-direct	0	alignment
+49B2	Screen_49B2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+49E7	pad_49E7	raw[1]	95-direct	0	alignment
+49E8	Screen_49E8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4B11	pad_4B11	raw[1]	95-direct	0	alignment
+4B12	Screen_4B12	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4B7A	Screen_4B7A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4C49	pad_4C49	raw[1]	95-direct	0	alignment
+4C4A	Screen_4C4A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4C6D	pad_4C6D	raw[1]	95-direct	0	alignment
+4C6E	Screen_4C6E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4E11	pad_4E11	raw[1]	95-direct	0	alignment
+4E12	Screen_4E12	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4EAD	pad_4EAD	raw[1]	95-direct	0	alignment
+4EAE	Screen_4EAE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4ED9	pad_4ED9	raw[1]	95-direct	0	alignment
+4EDA	Screen_4EDA	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4EF3	pad_4EF3	raw[1]	95-direct	0	alignment
+4EF4	Screen_4EF4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4F1F	pad_4F1F	raw[1]	95-direct	0	alignment
+4F20	Screen_4F20	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4F5E	Screen_4F5E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5066	Screen_5066	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+516D	pad_516D	raw[1]	95-direct	0	alignment
+516E	Screen_516E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5211	pad_5211	raw[1]	95-direct	0	alignment
+5212	Screen_5212	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+55D5	pad_55D5	raw[1]	95-direct	0	alignment
+55D6	Screen_55D6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5666	Screen_5666	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+59A5	pad_59A5	raw[1]	95-direct	0	alignment
+59A6	Screen_59A6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+59EE	Screen_59EE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A27	pad_5A27	raw[1]	95-direct	0	alignment
+5A28	Screen_5A28	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A4D	pad_5A4D	raw[1]	95-direct	0	alignment
+5A4E	Screen_5A4E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A75	pad_5A75	raw[1]	95-direct	0	alignment
+5A76	Screen_5A76	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A89	pad_5A89	raw[1]	95-direct	0	alignment
+5A8A	Screen_5A8A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5E0F	pad_5E0F	raw[1]	95-direct	0	alignment
+5E10	Screen_5E10	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6187	pad_6187	raw[1]	95-direct	0	alignment
+6188	Screen_6188	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6322	Screen_6322	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6345	pad_6345	raw[1]	95-direct	0	alignment
+6346	Screen_6346	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6358	Screen_6358	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+636F	pad_636F	raw[1]	95-direct	0	alignment
+6370	Screen_6370	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+63A8	Screen_63A8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+63E2	Screen_63E2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+66B3	pad_66B3	raw[1]	95-direct	0	alignment
+66B4	Screen_66B4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6733	pad_6733	raw[1]	95-direct	0	alignment
+6734	Screen_6734	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+685D	pad_685D	raw[1]	95-direct	0	alignment
+685E	Screen_685E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6AED	pad_6AED	raw[1]	95-direct	0	alignment
+6AEE	Screen_6AEE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6C11	pad_6C11	raw[1]	95-direct	0	alignment
+6C12	Screen_6C12	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6C6B	pad_6C6B	raw[1]	95-direct	0	alignment
+6C6C	Screen_6C6C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6CC2	Screen_6CC2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7076	Screen_7076	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7147	pad_7147	raw[1]	95-direct	0	alignment
+7148	Screen_7148	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+716A	Screen_716A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7203	pad_7203	raw[1]	95-direct	0	alignment
+7204	Screen_7204	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+72DD	pad_72DD	raw[1]	95-direct	0	alignment
+72DE	Screen_72DE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+76E5	pad_76E5	raw[1]	95-direct	0	alignment
+76E6	Screen_76E6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7765	pad_7765	raw[1]	95-direct	0	alignment
+7766	Screen_7766	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7B96	Screen_7B96	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7C7D	pad_7C7D	raw[1]	95-direct	0	alignment
+7C7E	Screen_7C7E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7CC3	pad_7CC3	raw[1]	95-direct	0	alignment
+7CC4	Screen_7CC4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+8238	Screen_8238	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+8323	pad_8323	raw[1]	95-direct	0	alignment
+8324	Screen_8324	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+8605	pad_8605	raw[1]	95-direct	0	alignment
+8606	g_8606	byte	95-direct	0	byte access at 0005:081F
+8607	pad_8607	raw[1]	95-direct	0	alignment
+8608	TacticsWords	array[1..8, 0..1] of string[15]	95-direct	32	text and stride
+8708	PositionColours	array[0..13] of byte	95-direct	0	colour of a player name by Position, 1994:0688
+8716	g_8716	array[0..13] of byte	95-direct	0	indexed at 01EE:1CB3; extent to the next item
+8724	PositionNames	array[0..13] of string[18]	95-direct	0	text and stride
+882E	WeekLabels	array[1..58] of string[7]	95-direct	8	one per week of the season
+89FE	g_89FE	array[1..30] of byte	95-direct	1	size and stride in the code
+8A1C	RatingWords	array[1..148] of string[15]	95-direct	16	text and stride
+935C	g_935C	array[1..32] of byte	95-direct	1	size and stride in the code
+937C	g_937C	array[0..17] of byte	95-direct	0	indexed at 0AB5:8FFA; extent to the next item
+938E	g_938E	array[0..17] of byte	95-direct	0	indexed at 1B51:4C21; extent to the next item
+93A0	g_93A0	array[0..33] of byte	95-direct	0	indexed at 0AB5:8F7B; extent to the next item
+93C2	g_93C2	array[0..33] of byte	95-direct	0	indexed at 0AB5:8FCF; extent to the next item
+93E4	g_93E4	array[0..7] of byte	95-direct	0	indexed at 0AB5:92C2; extent to the next item
+93EC	g_93EC	array[0..11] of byte	95-direct	0	indexed at 1B51:2F76; extent to the next item
+93F8	g_93F8	array[1..26] of byte	95-direct	1	size and stride in the code
+9412	FormationPositions	array[1..26, 0..13] of byte	95-direct	14	stride 14, position numbers 0..13
+957E	g_957E	array[0..13, 1..22] of byte	95-direct	1	size and stride in the code
+96B2	g_96B2	array[0..16, 1..22] of byte	95-direct	1	size and stride in the code
+9828	g_9828	array[0..256] of word	95-direct	0	size and stride in the code
+9A2A	g_9A2A	byte	95-direct	0	byte access at 01EE:0BCB
+9A2B	pad_9A2B	raw[1]	95-direct	0	alignment
+9A2C	NationNames	array[0..128] of string[15]	95-direct	0	text and stride
+A23C	g_A23C	array[0..7] of byte	95-direct	0	indexed at 0005:18D1; extent to the next item
+A244	VenueNames	array[0..2] of string[7]	95-direct	0	text and stride
+A25C	g_A25C	array[1..6] of byte	95-direct	1	indexed at 06E4:1304; extent to the next item
+A262	g_A262	array[0..7] of byte	95-direct	0	indexed at 01EE:06DF; extent to the next item
+A26A	g_A26A	array[0..59] of byte	95-direct	0	indexed at 0005:0445; extent to the next item
+A2A6	g_A2A6	byte	95-direct	0	byte access at 231A:0633
+A2A7	g_A2A7	byte	95-direct	0	byte access at 231A:06A0
+A2A8	raw_A2A8	raw[34]	95-direct	0	no reference found
+A2CA	YesNoKeys	set	95-direct	0	keys Escape, N, n, Y and y accepted at 231A:0740
+A2EA	g_A2EA	array[0..1] of byte	95-direct	0	indexed at 0005:10A1; extent to the next item
+A2EC	SoundOff	byte	95-direct	0	nonzero skips every speaker write, 231A:0231, 0243, 1994:0103, 015E
+A2ED	pad_A2ED	raw[1]	95-direct	0	alignment
+A2EE	Screen_A2EE	screen	95-direct	0	decoded by 24AC:0000; HANG ON A TICK
+A32D	pad_A32D	raw[1]	95-direct	0	alignment
+A32E	g_A32E	array[0..1] of byte	95-direct	0	indexed at 231A:08A4; extent to the next item
+A330	g_A330	array[0..1] of byte	95-direct	0	indexed at 231A:0967; extent to the next item
+A332	InsertMode	byte	95-direct	0	toggled by Insert in the line editor, 231A:0D83
+A333	pad_A333	raw[1]	95-direct	0	alignment
+A334	g_A334	byte	95-direct	0	byte access at 24AC:0657
+A335	g_A335	byte	95-direct	0	byte access at 24AC:07A8
+A336	g_A336	byte	95-direct	0	byte access at 24AC:056B
+A337	pad_A337	raw[1]	95-direct	0	alignment
+A338	g_A338	array[0..1] of shortint	95-direct	0	indexed at 01EE:18C5; extent to the next item
+A33A	g_A33A	word	95-direct	0	word access at 24AC:0395
+A33C	raw_A33C	raw[4]	95-direct	0	no reference found
+A340	ScanCodeChars	array[0..1, 1..86] of byte	95-direct	1	plain and shifted characters by scan code
+A3EC	g_A3EC	byte	95-direct	0	byte access at 24AC:0B2B
+A3ED	g_A3ED	byte	95-direct	0	byte access at 24AC:0B3F
+A3EE	g_A3EE	byte	95-direct	0	byte access at 24AC:0B67
+A3EF	g_A3EF	byte	95-direct	0	byte access at 24AC:0B53
+A3F0	raw_A3F0	raw[1]	95-direct	0	no reference found
+A3F1	g_A3F1	byte	95-direct	0	byte access at 24AC:0EA2
+A3F2	g_A3F2	byte	95-direct	0	byte access at 24AC:179F
+A3F3	raw_A3F3	raw[74]	95-direct	0	no reference found
+A43D	g_A43D	array[0..12] of byte	95-direct	0	indexed at 24AC:11D1; extent to the next item
+A44A	g_A44A	byte	95-direct	0	byte access at 24AC:1E8E
+A44B	raw_A44B	raw[49]	95-direct	0	no reference found
+A47C	DefaultPalette	array[0..15, 0..2] of byte	95-direct	0	16 RGB triples
+A4AC	g_A4AC	set	95-direct	0	size and stride in the code
+A4CC	g_A4CC	word	95-direct	0	word access at 24AC:1912
+A4CE	ColourMap	array[0..16] of byte	95-direct	0	passed to INT 10h/1002h: 16 palette registers and the border
+A4DF	raw_A4DF	raw[3]	95-direct	0	no reference found
+A4E2	g_A4E2	word	95-direct	0	word access at 26B9:0024
+A4E4	raw_A4E4	raw[4]	95-direct	0	no reference found
+A4E8	g_A4E8	word	95-direct	0	word access at 26B9:001E
+A4EA	g_A4EA	word	95-direct	0	word access at 26B9:0021
+A4EC	g_A4EC	word	95-direct	0	word access at 26B9:0028
+A4EE	g_A4EE	word	95-direct	0	word access at 26B9:0129
+A4F0	raw_A4F0	raw[4]	95-direct	0	no reference found
+A4F4	g_A4F4	word	95-direct	0	word access at 26B9:0430
+A4F6	g_A4F6	word	95-direct	0	word access at 26B9:002B
+A4F8	g_A4F8	word	95-direct	0	word access at 26B9:02C0
+A4FA	g_A4FA	word	95-direct	0	word access at 26B9:002E
+A4FC	g_A4FC	word	95-direct	0	word access at 26B9:0323
+A4FE	g_A4FE	word	95-direct	0	word access at 26B9:003C
+A500	g_A500	pointer	95-direct	0	LES at 26B9:02DC
+A504	raw_A504	raw[4]	95-direct	0	no reference found
+A508	g_A508	word	95-direct	0	word access at 26B9:003F
+A50A	g_A50A	word	95-direct	0	word access at 26B9:0045
+A50C	ExitProc	pointer	95-direct	0	chained and cleared at 26B9:016E
+A510	ExitCode	word	95-direct	0	passed to INT 21h/4Ch at 26B9:01E9
+A512	ErrorAddr	pointer	95-direct	0	printed after "Runtime error " at 26B9:01D2
+A516	PrefixSeg	word	95-direct	0	PSP segment stored at 26B9:0005
+A518	raw_A518	raw[2]	95-direct	0	no reference found
+A51A	g_A51A	word	95-direct	0	word access at 26B9:0180
+A51C	RandSeed	longint	95-direct	0	written by System_Randomize and stepped by System_NextRandom
+A520	raw_A520	raw[2]	95-direct	0	no reference found
+A522	g_A522	word	95-direct	0	word access at 244A:0071
+A524	g_A524	word	95-direct	0	word access at 24AC:1F00
+A526	g_A526	word	95-direct	0	word access at 244A:05DE
+A528	g_A528	word	95-direct	0	word access at 244A:05D9
+A52A	Test8086	byte	95-direct	0	processor test result stored at 26B9:00D2
+A52B	raw_A52B	raw[5]	95-direct	0	no reference found
+A530	g_A530	array[0..10175] of byte	95-direct	0	indexed at 0AB5:8703; extent to the next item
+CCF0	g_CCF0	array[1..6] of shortint	95-direct	1	indexed at 0AB5:1D07; extent to the next item
+CCF6	g_CCF6	array[0..1] of byte	95-direct	0	indexed at 0AB5:245C; extent to the next item
+CCF8	g_CCF8	array[0..0] of word	95-direct	1	access at 0AB5:52DC
+CCFA	g_CCFA	array[1..4] of byte	95-direct	1	indexed at 0AB5:322B; extent to the next item
+CCFE	g_CCFE	array[0..0] of word	95-direct	1	access at 0AB5:023C
+CD00	g_CD00	array[0..1] of byte	95-direct	0	indexed at 0AB5:25F7; extent to the next item
+CD02	g_CD02	array[0..1] of byte	95-direct	0	indexed at 0AB5:1C93; extent to the next item
+CD04	g_CD04	array[0..1] of word	95-direct	1	indexed at 0AB5:10D8; extent to the next item
+CD08	MatchPlayers	array[1..22] of TMatchPlayer	95-direct	25	size and stride in the code
+CF2E	g_CF2E	array[0..1] of raw[7]	95-direct	0	size and stride in the code
+CF3C	g_CF3C	byte	95-direct	0	byte access at 0AB5:0391
+CF3D	g_CF3D	byte	95-direct	0	byte access at 0AB5:75F4
+CF3E	g_CF3E	word	95-direct	0	word access at 0AB5:0395
+CF40	g_CF40	word	95-direct	0	word access at 0AB5:03B6
+CF42	raw_CF42	raw[1]	95-direct	0	no reference found
+CF43	g_CF43	byte	95-direct	0	byte access at 0AB5:7607
+CF44	raw_CF44	raw[2]	95-direct	0	no reference found
+CF46	g_CF46	byte	95-direct	0	byte access at 0AB5:1FC0
+CF47	g_CF47	byte	95-direct	0	byte access at 0AB5:0B80
+CF48	raw_CF48	raw[5]	95-direct	0	no reference found
+CF4D	g_CF4D	byte	95-direct	0	byte access at 0AB5:2651
+CF4E	raw_CF4E	raw[1]	95-direct	0	no reference found
+CF4F	g_CF4F	byte	95-direct	0	byte access at 0AB5:2656
+CF50	raw_CF50	raw[1]	95-direct	0	no reference found
+CF51	g_CF51	byte	95-direct	0	byte access at 0AB5:268E
+CF52	raw_CF52	raw[1]	95-direct	0	no reference found
+CF53	g_CF53	byte	95-direct	0	byte access at 0AB5:1F1C
+CF54	g_CF54	byte	95-direct	0	byte access at 0AB5:2997
+CF55	pad_CF55	raw[1]	95-direct	0	alignment
+CF56	g_CF56	array[0..3] of byte	95-direct	0	indexed at 0AB5:1A3B; extent to the next item
+CF5A	g_CF5A	word	95-direct	0	word access at 0AB5:1A21
+CF5C	g_CF5C	array[0..1] of raw[10]	95-direct	0	size and stride in the code
+CF70	raw_CF70	raw[2]	95-direct	0	no reference found
+CF72	g_CF72	array[1..256] of byte	95-direct	1	size and stride in the code
+D072	g_D072	word	95-direct	0	word access at 0AB5:19A4
+D074	g_D074	byte	95-direct	0	byte access at 0AB5:4E03
+D075	g_D075	byte	95-direct	0	byte access at 0AB5:8591
+D076	g_D076	array[0..13] of byte	95-direct	0	indexed at 06E4:2E52; extent to the next item
+D084	g_D084	byte	95-direct	0	byte access at 0AB5:E443
+D085	pad_D085	raw[1]	95-direct	0	alignment
+D086	g_D086	byte	95-direct	0	byte access at 0AB5:DD40
+D087	g_D087	byte	95-direct	0	byte access at 0AB5:E53A
+D088	MatchDelay	word	95-direct	0	counted down by TimerTick 1994:0017, waited for at 1994:00EC
+D08A	MatchView	^TScreenPage	95-direct	0	page the players and the ball are drawn on, 1994:0894
+D08E	g_D08E	^TScreenPage	95-direct	0	LES at 0AB5:D691
+D092	PitchView	^TScreenPage	95-direct	0	page without players, the source of restored cells, 1994:08FC
+D096	g_D096	^TScreenPage	95-direct	0	LES at 0AB5:0B67
+D09A	g_D09A	pointer	95-direct	0	LES at 0AB5:0FF5
+D09E	g_D09E	byte	95-direct	0	byte access at 0AB5:2573
+D09F	g_D09F	byte	95-direct	0	byte access at 0AB5:1882
+D0A0	g_D0A0	byte	95-direct	0	byte access at 0AB5:18DC
+D0A1	g_D0A1	byte	95-direct	0	byte access at 0AB5:2561
+D0A2	g_D0A2	array[0..1] of byte	95-direct	0	indexed at 0AB5:2203; extent to the next item
+D0A4	g_D0A4	array[0..1] of byte	95-direct	0	indexed at 0AB5:21F9; extent to the next item
+D0A6	g_D0A6	byte	95-direct	0	byte access at 0AB5:28FA
+D0A7	g_D0A7	byte	95-direct	0	byte access at 0AB5:290F
+D0A8	g_D0A8	byte	95-direct	0	byte access at 0AB5:5821
+D0A9	g_D0A9	byte	95-direct	0	byte access at 0AB5:5830
+D0AA	g_D0AA	word	95-direct	0	word access at 0AB5:260C
+D0AC	g_D0AC	byte	95-direct	0	byte access at 0AB5:025E
+D0AD	g_D0AD	byte	95-direct	0	byte access at 0AB5:7D8A
+D0AE	g_D0AE	word	95-direct	0	word access at 0AB5:0267
+D0B0	g_D0B0	word	95-direct	0	word access at 0AB5:7B8D
+D0B2	g_D0B2	word	95-direct	0	word access at 0AB5:54B2
+D0B4	g_D0B4	word	95-direct	0	word access at 0AB5:644F
+D0B6	g_D0B6	byte	95-direct	0	byte access at 0AB5:2856
+D0B7	g_D0B7	byte	95-direct	0	byte access at 0AB5:2D0C
+D0B8	g_D0B8	byte	95-direct	0	byte access at 0AB5:2509
+D0B9	g_D0B9	byte	95-direct	0	byte access at 0AB5:2CB7
+D0BA	g_D0BA	byte	95-direct	0	byte access at 0AB5:6347
+D0BB	g_D0BB	byte	95-direct	0	byte access at 0AB5:2593
+D0BC	g_D0BC	byte	95-direct	0	byte access at 0AB5:1A2F
+D0BD	g_D0BD	byte	95-direct	0	byte access at 0AB5:260F
+D0BE	g_D0BE	word	95-direct	0	word access at 0AB5:53AA
+D0C0	g_D0C0	pointer	95-direct	0	LES at 0AB5:020B
+D0C4	MatchGoals	array[0..1] of byte	95-direct	0	score of each side, printed at 1994:02F4 and 0318
+D0C6	HalfTimeGoals	array[0..1] of byte	95-direct	0	printed in the "(half time" screen 1B10; FFh before half time
+D0C8	SideColours	array[0..1] of byte	95-direct	0	colour of each club name, 1994:060A
+D0CA	g_D0CA	byte	95-direct	0	byte access at 0AB5:0301
+D0CB	g_D0CB	byte	95-direct	0	byte access at 0AB5:88FC
+D0CC	g_D0CC	word	95-direct	0	word access at 0AB5:A339
+D0CE	g_D0CE	word	95-direct	0	word access at 0AB5:A344
+D0D0	g_D0D0	word	95-direct	0	word access at 0AB5:EDDC
+D0D2	MatchCounts	array[0..1, 0..9] of byte	95-direct	0	rows of the match statistics, 1994:05AC: corners, free kicks, penalties, shots, on target, saves, fouls, bookings, red cards
+D0E6	MatchScorers	array[0..1, 1..11] of TScorer	95-direct	3	eleven rows of player and minute of each side, 1994:064B
+D128	g_D128	array[0..1] of byte	95-direct	0	indexed at 0AB5:51D0; extent to the next item
+D12A	g_D12A	word	95-direct	0	access at 0AB5:16FC
+D12C	g_D12C	array[1..11] of word	95-direct	2	size and stride in the code
+D142	ManOfTheMatch	word	95-direct	0	player drawn in the MAN OF THE MATCH screen 1B30 at 1994:050B
+D144	g_D144	word	95-direct	0	word access at 0AB5:EABB
+D146	g_D146	word	95-direct	0	word access at 0AB5:0F8C
+D148	g_D148	array[0..1, 1..20] of word	95-direct	2	size and stride in the code
+D198	g_D198	array[0..1, 1..20] of byte	95-direct	1	size and stride in the code
+D1C0	Possession	array[0..1] of word	95-direct	0	the Possession bar of the match statistics, 1994:05E5
+D1C4	Territory	array[0..1] of word	95-direct	0	the Territory bar of the match statistics, 1994:05F0
+D1C8	g_D1C8	byte	95-direct	0	byte access at 0AB5:29EF
+D1C9	g_D1C9	byte	95-direct	0	byte access at 0AB5:1D2C
+D1CA	g_D1CA	byte	95-direct	0	byte access at 0AB5:4E67
+D1CB	g_D1CB	byte	95-direct	0	byte access at 0AB5:7E43
+D1CC	g_D1CC	byte	95-direct	0	byte access at 0AB5:79D5
+D1CD	pad_D1CD	raw[1]	95-direct	0	alignment
+D1CE	g_D1CE	array[0..1] of byte	95-direct	0	indexed at 0AB5:1B2D; extent to the next item
+D1D0	OldTimerVector	pointer	95-direct	0	INT 1Ch vector saved at 1994:0088 and restored at 1994:0072
+D1D4	g_D1D4	word	95-direct	0	word access at 1B51:3098
+D1D6	g_D1D6	word	95-direct	0	word access at 1B51:309D
+D1D8	g_D1D8	word	95-direct	0	word access at 1B51:30A7
+D1DA	g_D1DA	word	95-direct	0	word access at 01EE:03D9
+D1DC	g_D1DC	array[1..400] of word	95-direct	2	size and stride in the code
+D4FC	g_D4FC	TClubBytes	95-direct	1	size and stride in the code
+D5AC	TopScorers	array[0..4, 1..20] of word	95-direct	2	five divisions of twenty words; stride 40
+D674	g_D674	array[0..3, 0..1] of word	95-direct	0	size and stride in the code
+D684	g_D684	word	95-direct	0	word access at 0AB5:95D5
+D686	g_D686	word	95-direct	0	word access at 01EE:01E0
+D688	raw_D688	raw[4]	95-direct	0	no reference found
+D68C	g_D68C	string[80]	95-direct	0	text and stride
+D6DD	Competitive	byte	95-direct	0	0 in the friendly of the test week; then games and goals are not counted, 1994:1880, 1A78
+D6DE	g_D6DE	array[0..1] of byte	95-direct	0	indexed at 0AB5:8805; extent to the next item
+D6E0	g_D6E0	array[0..1] of byte	95-direct	0	indexed at 0AB5:6925; extent to the next item
+D6E2	g_D6E2	byte	95-direct	0	byte access at 0AB5:67C7
+D6E3	pad_D6E3	raw[1]	95-direct	0	alignment
+D6E4	MatchClubs	array[0..1] of word	95-direct	0	the two club numbers of the match
+D6E8	g_D6E8	word	95-direct	0	word access at 0AB5:DB2C
+D6EA	g_D6EA	word	95-direct	0	word access at 0AB5:DB28
+D6EC	GamePath	TPathRecord	95-direct	0	82-byte record of the path splitter
+D73E	g_D73E	TPathRecord	95-direct	0	82-byte record of the path splitter
+D790	PlayerNamePoolLast	word	95-direct	0	block 4 of the league file: size of the pool less one
+D792	GameName	string[15]	95-direct	0	stride 16 and text
+D7A2	PlayerNamePool	pointer	95-direct	0	surnames without lengths, read by the league loader 1B51:0730
+D7A6	PlayerNameOffsets	^TPlayerNameOffsets	95-direct	0	surname k is pool[w[k]..w[k+1]-1]; 95 save and ENGL-94.DAT
+D7AA	PlayerInitials	^TPlayerBytes	95-direct	0	P for Schmeichel on screen and in the save
+D7AE	PlayerNations	^TPlayerBytes	95-direct	0	indexes NationNames (Giggs WALES, Cantona FRANCE)
+D7B2	ClubNames	^TClubNames	95-direct	0	176 names read by the league loader
+D7B6	ClubNations	^TClubBytes	95-direct	0	indexes NationNames (Real Madrid SPAIN)
+D7BA	Players	^TPlayers	95-direct	0	allocated at 2307:0044; the size is also written by the save routine 1B51:091D
+D7BE	PlayerRecords	^TPlayerRecords	95-direct	0	allocated at 2307:0051; the size is also written by the save routine 1B51:091D
+D7C2	Clubs	^TClubs	95-direct	0	allocated at 2307:005E; the size is also written by the save routine 1B51:091D
+D7C6	LeagueTable	^TLeagueTable	95-direct	0	allocated at 2307:006B; the size is also written by the save routine 1B51:091D
+D7CA	Fixtures	^TFixtures	95-direct	0	allocated at 2307:0078; the size is also written by the save routine 1B51:091D
+D7CE	Results	^TResults	95-direct	0	allocated at 2307:0085; the size is also written by the save routine 1B51:091D
+D7D2	GameState	^TGameState	95-direct	0	allocated at 2307:0092; the size is also written by the save routine 1B51:091D
+D7D6	ClubOrder	TClubBytes	95-direct	1	a permutation of 1..176 in the 95 save
+D886	ClubFormations	TClubBytes	95-direct	1	row of FormationPositions for each club, 1994:0D3E
+D936	g_D936	TClubBytes	95-direct	1	size and stride in the code
+D9E6	g_D9E6	TClubBytes	95-direct	1	size and stride in the code
+DA96	g_DA96	array[1..176, 0..2] of byte	95-direct	4	size and stride in the code
+DCA6	g_DCA6	array[1..8] of byte	95-direct	1	size and stride in the code
+DCAE	g_DCAE	array[1..8] of byte	95-direct	1	size and stride in the code
+DCB6	GroupTables	^TGroupTables	95-direct	0	allocated at 2307:009F; the size is also written by the save routine 1B51:091D
+DCBA	ManagerClubs	array[1..2] of byte	95-direct	1	11 (Manchester Utd) in the 95 save
+DCBC	SeasonRecords	^TSeasonRecords	95-direct	0	allocated at 2307:00AB; the size is also written by the save routine 1B51:091D
+DCC0	ClubForms	^TClubForms	95-direct	0	allocated at 2307:00B8; the size is also written by the save routine 1B51:091D
+DCC4	Managers	^TManagers	95-direct	0	allocated at 2307:00C5; the size is also written by the save routine 1B51:091D
+DCC8	Staff	^TStaffTable	95-direct	0	allocated at 2307:00D2; the size is also written by the save routine 1B51:091D
+DCCC	StaffNames	^TStaffNames	95-direct	0	allocated at 2307:00DF; the size is also written by the save routine 1B51:091D
+DCD0	StaffNations	^TStaffBytes	95-direct	0	league file block of 1,001 nation numbers
+DCD4	StaffInitials	^TStaffBytes	95-direct	0	with StaffNames: A Ferguson
+DCD8	LeagueNation	byte	95-direct	0	indexes NationNames: 9 ENGLAND in ENGL-9x.DAT, 25 SCOTLAND in SCOT-94.DAT
+DCD9	pad_DCD9	raw[1]	95-direct	0	alignment
+DCDA	LeagueYear	word	95-direct	0	1994 and 1995 in the league files
+DCDC	ManagerLogs	^TManagerLogs	95-direct	0	allocated at 2307:0106; the size is also written by the save routine 1B51:091D
+DCE0	g_DCE0	byte	95-direct	0	size and stride in the code
+DCE1	pad_DCE1	raw[1]	95-direct	0	alignment
+DCE2	ManagerBlocks	^TManagerBlocks	95-direct	0	allocated at 2307:0113; the size is also written by the save routine 1B51:091D
+DCE6	DivisionNames	array[0..6] of string[15]	95-direct	0	112 bytes read by the league loader
+DD56	g_DD56	byte	95-direct	0	byte access at 0AB5:87B5
+DD57	pad_DD57	raw[1]	95-direct	0	alignment
+DD58	VisiblePage	^TScreenPage	95-direct	0	receives WorkPage when a screen is complete, 1994:07F3
+DD5C	WorkPage	^TScreenPage	95-direct	0	page the screens are composed on, passed by reference to the text routines
+DD60	g_DD60	pointer	95-direct	0	LES at 06E4:3716
+DD64	TextColour	word	95-direct	0	colour the text routines of 231A use when none is passed
+DD66	raw_DD66	raw[160]	95-direct	0	no reference found
+DE06	g_DE06	byte	95-direct	0	byte access at 244A:006E
+DE07	g_DE07	byte	95-direct	0	byte access at 244A:0064
+DE08	g_DE08	byte	95-direct	0	byte access at 244A:0129
+DE09	g_DE09	byte	95-direct	0	byte access at 244A:0125
+DE0A	g_DE0A	word	95-direct	0	word access at 244A:011E
+DE0C	g_DE0C	byte	95-direct	0	byte access at 244A:005F
+DE0D	pad_DE0D	raw[1]	95-direct	0	alignment
+DE0E	g_DE0E	byte	95-direct	0	byte access at 244A:0130
+DE0F	g_DE0F	byte	95-direct	0	byte access at 244A:0239
+DE10	g_DE10	byte	95-direct	0	byte access at 244A:0133
+DE11	g_DE11	byte	95-direct	0	byte access at 244A:023F
+DE12	g_DE12	word	95-direct	0	word access at 244A:0093
+DE14	g_DE14	byte	95-direct	0	byte access at 244A:0121
+DE15	g_DE15	byte	95-direct	0	byte access at 244A:01B8
+DE16	g_DE16	byte	95-direct	0	byte access at 244A:005C
+DE17	g_DE17	byte	95-direct	0	byte access at 244A:0067
+DE18	g_DE18	byte	95-direct	0	byte access at 244A:006A
+DE19	pad_DE19	raw[1]	95-direct	0	alignment
+DE1A	g_DE1A	word	95-direct	0	word access at 24AC:1A08
+DE1C	g_DE1C	word	95-direct	0	word access at 24AC:1A0B
+DE1E	DisplayPage	pointer	95-direct	0	B800:0000 or its like; VisiblePage is set to it at 231A:12C3
+DE22	SparePage	pointer	95-direct	0	reserved at 24AC:1EFB; WorkPage is set to it at 231A:12D1
+DE26	BiosTicks	pointer	95-direct	0	set to Seg0040:006C at 24AC:1F0B; the BIOS clock
+DE2A	raw_DE2A	raw[6]	95-direct	0	no reference found
+DE30	g_DE30	byte	95-direct	0	byte access at 24AC:1E66
+DE31	raw_DE31	raw[81]	95-direct	0	no reference found
+DE82	g_DE82	word	95-direct	0	word access at 24AC:0579
+DE84	StudioSeedPtr	pointer	95-revalid	0	F02 item 4; set to RandSeed at 24AC:1F1F and loaded by Studio_Random
+DE88	LastKey	word	95-direct	0	set by the key readers of 24AC and compared with key codes, 231A:09A3; cleared at 1994:0812
+DE8A	g_DE8A	word	95-direct	0	word access at 0005:1695
+DE8C	g_DE8C	word	95-direct	0	word access at 24AC:0A31
+DE8E	g_DE8E	word	95-direct	0	word access at 24AC:0C1A
+DE90	g_DE90	word	95-direct	0	word access at 24AC:0C21
+DE92	g_DE92	array[0..17] of byte	95-direct	0	indexed at 24AC:0C27; extent to the next item
+DEA4	g_DEA4	array[1..28] of byte	95-direct	1	indexed at 24AC:0CB2; extent to the next item
+DEC0	g_DEC0	byte	95-direct	0	byte access at 24AC:0BED
+DEC1	raw_DEC1	raw[12]	95-direct	0	no reference found
+DECD	g_DECD	byte	95-direct	0	byte access at 24AC:0B74
+DECE	raw_DECE	raw[11]	95-direct	0	no reference found
+DED9	g_DED9	byte	95-direct	0	byte access at 24AC:0B7B
+DEDA	raw_DEDA	raw[1]	95-direct	0	no reference found
+DEDB	g_DEDB	byte	95-direct	0	byte access at 24AC:0BE0
+DEDC	raw_DEDC	raw[30]	95-direct	0	no reference found
+DEFA	g_DEFA	word	95-direct	0	word access at 24AC:0CC1
+DEFC	g_DEFC	word	95-direct	0	word access at 24AC:1E9B
+DEFE	g_DEFE	word	95-direct	0	word access at 24AC:0B00
+DF00	g_DF00	word	95-direct	0	word access at 24AC:121E
+DF02	DiskError	word	95-direct	0	DOS error code; 0 is success, 231A:11F4
+DF04	FileHandle	word	95-direct	0	handle of the open file, 24AC:117D; 4 while printing, 231A:089E
+DF06	raw_DF06	raw[2]	95-direct	0	no reference found
+DF08	g_DF08	array[0..211] of byte	95-direct	0	indexed at 24AC:10FC; extent to the next item
+DFDC	g_DFDC	array[0..163] of byte	95-direct	0	indexed at 24AC:1F5C; extent to the next item
+E080	g_E080	string[68]	95-direct	0	text and stride
+E0C5	g_E0C5	string[14]	95-direct	0	text and stride
+E0D4	g_E0D4	word	95-direct	0	word access at 24AC:196F
+E0D6	g_E0D6	word	95-direct	0	word access at 24AC:196B
+E0D8	g_E0D8	word	95-direct	0	word access at 24AC:1907
+E0DA	g_E0DA	byte	95-direct	0	byte access at 24AC:09BF
+E0DB	pad_E0DB	raw[1]	95-direct	0	alignment
+E0DC	g_E0DC	word	95-direct	0	word access at 24AC:02F4
+E0DE	g_E0DE	byte	95-direct	0	byte access at 24AC:05E8
+E0DF	pad_E0DF	raw[1]	95-direct	0	alignment
+E0E0	g_E0E0	pointer	95-direct	0	LES at 24AC:1B3F
+E0E4	raw_E0E4	raw[4]	95-direct	0	no reference found
+E0E8	g_E0E8	byte	95-direct	0	byte access at 24AC:02E8
+E0E9	pad_E0E9	raw[1]	95-direct	0	alignment
+E0EA	g_E0EA	pointer	95-direct	0	LES at 24AC:1D3F
+E0EE	g_E0EE	pointer	95-direct	0	LES at 24AC:1CB6
+E0F2	raw_E0F2	raw[5251]	95-direct	0	no reference found
+F575	g_F575	array[0..764] of byte	95-direct	0	indexed at 24AC:1AA1; extent to the next item
+F872	g_F872	word	95-direct	0	word access at 231A:086D
+F874	g_F874	word	95-direct	0	word access at 24AC:1A37
+F876	g_F876	word	95-direct	0	word access at 24AC:1A3D
+F878	g_F878	array[0..159] of byte	95-direct	0	indexed at 24AC:058A; extent to the next item
+F918	g_F918	array[0..7] of byte	95-direct	0	indexed at 24AC:0C5C; extent to the next item
+F920	g_F920	word	95-direct	0	word access at 24AC:1EC5
+F922	g_F922	word	95-direct	0	word access at 24AC:1EC8
+F924	g_F924	word	95-direct	0	word access at 1B51:02DE
+F926	InputFile	raw[256]	95-direct	0	opened at 26B9:0088 with 26B9:0263
+FA26	OutputFile	raw[256]	95-direct	0	opened at 26B9:009C with 26B9:0263
+FB26	SavedVectors	array[0..18] of pointer	95-direct	0	19 interrupt vectors saved at 26B9:0049
+FB72	g_FB72	word	95-direct	0	word access at 26B9:0357
+FB74	raw_FB74	raw[12]	95-direct	0	no reference found
