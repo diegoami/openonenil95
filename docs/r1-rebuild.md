@@ -40,8 +40,9 @@ bytes: is either club managed), which adds one far pointer and one record field.
 ## Comparisons
 
 - `make differential`: 9,867 calls, original machine code against the compiled Pascal: result, SP, BP, DS, SS,
-  direction flag and every write outside the stack. For one-byte results only AL is compared: the original leaves
-  the draw's high byte in AH, which no caller was found to use *(inherited, F530, not rechecked on 95)*.
+  direction flag and every write outside the stack. For one-byte results only AL
+  is compared: the original leaves the draw's high byte in AH. On 95, 70 of the 75 far calls to these five routines
+  are followed by an instruction that tests, widens or stores AL alone; the other five were not followed further.
 - `make run-compare`: load the owner's save, switch Watch match off, play a week, refuse a transfer, save. Original,
   rebuilt and mixed show the same 28 screens and write the same 194,426-byte save.
 - Controls: changing the Pascal increment from 1B0Fh to 1B11h fails the first differential call, and in DOSBox
