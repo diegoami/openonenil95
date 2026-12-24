@@ -124,7 +124,7 @@ extern PositionColours
 extern PositionNames
 extern DivisionColours
 extern VenueNames
-extern g_A26A
+extern WeekKinds
 extern SwitchMarks
 extern GamePath
 extern ClubNames
@@ -143,7 +143,7 @@ extern StaffInitials
 extern LeagueNation
 extern LeagueYear
 extern ManagerLogs
-extern g_DCE0
+extern PointsForWin
 extern ManagerBlocks
 extern DivisionNames
 extern VisiblePage
@@ -302,12 +302,12 @@ CAREER_010E:
 SwitchDisplay:
     push bp                                     ; 0112
     mov bp, sp                                  ; 0113
-    cmp byte [g_DCE0], 0x3                      ; 0115
+    cmp byte [PointsForWin], 0x3                ; 0115
     jne short CAREER_0123                       ; 011A
-    mov byte [g_DCE0], 0x2                      ; 011C
+    mov byte [PointsForWin], 0x2                ; 011C
     jmp short CAREER_0128                       ; 0121
 CAREER_0123:
-    mov byte [g_DCE0], 0x3                      ; 0123
+    mov byte [PointsForWin], 0x3                ; 0123
 CAREER_0128:
     leave                                       ; 0128
     ret                                         ; 0129
@@ -611,7 +611,7 @@ CAREER_03EB:
     mov word [byte bp-0xC], ax                  ; 043C
     mov word [byte bp-0xA], dx                  ; 043F
     mov di, word [byte bp-0x2]                  ; 0442
-    cmp byte [word di+g_A26A], 0x0              ; 0445
+    cmp byte [word di+WeekKinds], 0x0           ; 0445
     mov al, 0x0                                 ; 044A
     jne short CAREER_044F                       ; 044C
     inc ax                                      ; 044E

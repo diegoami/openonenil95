@@ -11,28 +11,28 @@
     "code_segment_strings_bytes": 2981,
     "code_segment_padding_bytes": 86,
     "data_segment": {
-      "stored_screens_bytes": 29386,
-      "typed_bytes": 10597,
-      "typed_with_inferred_extent_bytes": 1951,
-      "alignment_bytes": 112,
-      "items_declared": 840,
-      "items_named": 187,
+      "stored_screens_bytes": 29474,
+      "typed_bytes": 11219,
+      "typed_with_inferred_extent_bytes": 1156,
+      "alignment_bytes": 116,
+      "items_declared": 844,
+      "items_named": 269,
       "uninitialised_bytes": 22096,
-      "uninitialised_not_understood_bytes": 6111
+      "uninitialised_not_understood_bytes": 6112
     },
     "record_field_operands_named": 1491,
-    "record_fields_understood": "136 of 155"
+    "record_fields_understood": "150 of 159"
   },
   "unknown": {
     "code_segment_constants_unclassified_bytes": 421,
-    "initialised_data_not_understood_bytes": 242
+    "initialised_data_not_understood_bytes": 323
   },
   "routines_identified": {
     "game": 744,
     "runtime": 116,
     "studio": 85
   },
-  "routines_named": 400,
+  "routines_named": 496,
   "reassembly": {
     "instructions": 62335,
     "reassembled_as_plain_nasm_text": 57757,
@@ -47,22 +47,23 @@
     "routines_from_high_level_source": 0
   },
   "high_level": {
-    "routines_recovered": 296,
-    "routines_compiled_into_mixed_build": 296,
-    "routines_differentially_verified": 296,
-    "differential_calls": 19199,
+    "routines_recovered": 477,
+    "routines_compiled_into_mixed_build": 477,
+    "routines_differentially_verified": 477,
+    "differential_calls": 33689,
     "original_instructions_reached_by_unit": {
       "MAIN": "20 of 20",
       "CAREER": "2877 of 2901",
       "SEASON": "7194 of 7203",
       "FINANCE": "5679 of 5684",
       "MATCHAUX": "2660 of 2660",
+      "COMPET": "11528 of 11541",
       "EMPTYU": "4 of 4",
       "SMALLU": "114 of 114",
       "HELPERS": "1947 of 1952"
     },
-    "original_code_bytes_replaced_in_mixed_build": 56291,
-    "original_code_bytes_replaced_percent_of_code": 34.81
+    "original_code_bytes_replaced_in_mixed_build": 87859,
+    "original_code_bytes_replaced_percent_of_code": 54.34
   },
   "source": {
     "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",

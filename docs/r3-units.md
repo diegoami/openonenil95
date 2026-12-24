@@ -20,6 +20,7 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 | 0005 `career.pas` | 7,824 | 25 | 924 each | 2,877 of 2,901 | see below | desk 57 of 57, new game 40 of 40 screens |
 | 06E4 `finance.pas` | 15,632 | 77 | 1,542 each | 5,679 of 5,684 | see below | match week 28 of 28 screens and the save |
 | 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | see below | match week, and 48 of 48 screens of its own |
+| 1B51 `compet.pas` | 31,568 | 181 | 14,488 each | 11,528 of 11,541 | see below | all four scripts: 173 of 173 screens and the save |
 | 0000, 2306, 2307 `start.pas` | 400 | 3 | 14 each | 138 of 138 | | every run above starts here |
 
 ## CAREER, unit 0005
@@ -61,6 +62,28 @@ Quirks kept as they are, each marked in the source:
 - The table of a nation's clubs has room for 100, of a foreign nation's for 20. A league file with more would overrun it (01EE:2B18).
 
 `PlayWeek` was compared with the match itself replaced by a stand-in. The played week in DOSBox runs everything.
+
+## COMPET, unit 1B51
+
+What the other units stand on: league files and saved games, names, money and results on the screen, the views of a club, grounds
+and crowds, the fixtures of a season, prices, a team's strength, squads, new players, contracts, honours. It calls no other game
+unit, so nothing had to be replaced by a stand-in; DOS files and the directory are scripted (`tools/devices.py`).
+
+`MATCH` is still machine code and calls 47 of its routines. String functions keep the original's form for it: `src/asm/tp_glue.asm`
+wraps the Pascal procedures, the other way round than before.
+
+The details screen of a player (0AB5:8D6F) names more fields: energy, leadership, height, foot, and the flags international,
+suspended, injured, substituted, booked, sent off.
+
+Quirks kept as they are:
+
+- A final has a name only for competition 7. Congratulations for the other cups end after the cup's name (1B51:11F3).
+- A win in the group stage gives two points, whatever the league gives (1B51:2535).
+- A player's height differs by a letter from the pool of surnames, taken at his own number (1B51:4D3B).
+- Leadership is a signed remainder. With a peak skill below `Nature` it is a very large number (1B51:4E1F).
+- An over-confident outfield player gains nothing from his confidence, a goalkeeper gains or loses (1B51:4B12).
+- Before the first table a club's place is taken from its first player's `Nature` (1B51:25D5).
+- A player without a club takes his division from memory behind the clubs (1B51:4863). The comparison found this one.
 
 ## The start, segments 0000, 2306 and 2307
 

@@ -43,7 +43,7 @@ def cases(world, rng, rounds):
                poke(rng.randrange(1, 9), "GameState", "Season"),
                poke(rng.choice((0, 14, 15, 16, 31, 32, 47, 48, 57)) if week is None else week, "GameState", "Week"),
                poke(rng.choice((0, order[3])), "GameState", "JobOffers", 1), poke(rng.choice((0, order[5])), "GameState", "JobOffers", 2),
-               poke(rng.choice((0, 0, 0, 1)), "ArchiveOpen"), poke(rng.choice((2, 3, 9)), "g_DCE0"), poke(rng.randrange(1, 4), "ClubView")]
+               poke(rng.choice((0, 0, 0, 1)), "ArchiveOpen"), poke(rng.choice((2, 3, 9)), "PointsForWin"), poke(rng.randrange(1, 4), "ClubView")]
         for m in (1, 2):
             out += [poke(rng.randrange(1, 1000), "GameState", "ManagerStaff", m), poke(rng.randrange(-10 ** 7, 10 ** 7), "Managers", m, "Funds")]
         out += [poke(rng.randrange(2), "GameState", "Options", i) for i in range(1, 5)] + [poke(rng.randrange(2), "GameState", "WatchMatch")]
@@ -80,7 +80,7 @@ def cases(world, rng, rounds):
         out = []
         for w in range(1, 59):
             out += [poke(rng.choice((0x00, 0x01, 0x10, 0x11, 0x20, 0x21, 0x40, 0x41, 0x41, 0x40)), "Fixtures", club, w, "Venue"),
-                    poke(rng.choice((0, 99, 176)), "Fixtures", club, w, "Opponent"), poke(rng.choice((0, 1)), "g_A26A", w)]
+                    poke(rng.choice((0, 99, 176)), "Fixtures", club, w, "Opponent"), poke(rng.choice((0, 1)), "WeekKinds", w)]
             for m in (1, 2):
                 out.append(poke(rng.choice((0, 0, club)), "ManagerLogs", m, w, "Club"))
         return out + [poke(rng.choice((0, 1)), "Clubs", club, "Marked")]

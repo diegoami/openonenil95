@@ -49,4 +49,5 @@ original wherever Free Pascal is present.
 - `PlayTone(0)` divides by zero and ends the program in both; it is not run.
 - `FirstLegWeek` returns whatever the stack held for a week that is no second leg. The caller here and
   the one at 0AB5:553D ask `IsSecondLeg` first; the one at 0AB5:D965 was not followed.
-- Names describe what the code does. What `Unknown06` to `Unknown0E` of a player mean in the game is still to be shown.
+- Names describe what the code does. A player's fields were named later, from the scout and details screens of 95: confidence,
+  fitness, energy, injury, orders and flags.

@@ -4,7 +4,7 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern g_F924
+extern DosError
 segment DOSUNIT align=16 class=RUNTIME use16
 global DOSUNIT_BASE
 DOSUNIT_BASE:
@@ -88,7 +88,7 @@ DOSUNIT_0058:
     pop ds                                      ; 0075
     RR xor, ax, ax                              ; 0076
 DOSUNIT_0078:
-    mov word [g_F924], ax                       ; 0078
+    mov word [DosError], ax                     ; 0078
     ret                                         ; 007B
 
 DOSUNIT_007C:

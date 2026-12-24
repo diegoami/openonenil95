@@ -63,7 +63,7 @@ differential: $(ORIGINAL)
 
 mutate:
 	for unit in helpers matchaux start; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas || exit 1; done
-	for unit in career finance season; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 150 || exit 1; done
+	for unit in career finance season compet; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 150 || exit 1; done
 
 run-compare: $(ORIGINAL)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \

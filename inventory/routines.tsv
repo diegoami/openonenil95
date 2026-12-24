@@ -511,187 +511,187 @@
 1994:186C	43	MATCHAUX	game	far+near	pascal	CountGame	95-direct	identical
 1994:1897	770	MATCHAUX	game	far	pascal	StepSquad	95-direct	identical
 1994:1B99	54	MATCHAUX	game	far+near	pascal	EitherManaged	95-direct	identical
-1B51:0000	40	COMPET	game	far	generated	NationRating	95-direct	identical
-1B51:0055	106	COMPET	game	near	generated			identical
-1B51:00C1	107	COMPET	game	far+near	generated	ShortYear	95-direct	identical
-1B51:013C	282	COMPET	game	near	generated			identical
-1B51:0258	81	COMPET	game	near	generated			identical
-1B51:02A9	94	COMPET	game	near	generated			identical
-1B51:030C	92	COMPET	game	near	generated			identical
-1B51:03A5	278	COMPET	game	near	generated			identical
-1B51:04BB	80	COMPET	game	near	generated			identical
-1B51:050B	54	COMPET	game	near	generated			identical
-1B51:0541	94	COMPET	game	near	generated			identical
-1B51:05D8	344	COMPET	game	near	generated			identical
-1B51:0730	425	COMPET	game	near	generated			identical
-1B51:08D9	62	COMPET	game	near	generated			identical
-1B51:091D	449	COMPET	game	near	generated			identical
-1B51:0AE5	188	COMPET	game	near	generated			identical
-1B51:0BA1	153	COMPET	game	near	generated			identical
-1B51:0C3A	95	COMPET	game	near	generated			identical
-1B51:0CBB	141	COMPET	game	far	generated	OpenGame	95-direct	unmatched
-1B51:0D48	28	COMPET	game	far+near	generated	SaveGame	95-direct	unmatched
-1B51:0DA0	58	COMPET	game	far	generated	QuitGame	95-direct	operands
-1B51:0DDA	40	COMPET	game	far+near	generated	IsManaged	95-direct	identical
-1B51:0E02	65	COMPET	game	far+near	generated	ClubColour	95-direct	identical
-1B51:0E43	88	COMPET	game	far+near	generated	DrawClubName	95-direct	identical
-1B51:0E9B	88	COMPET	game	far+near	generated	DrawClubRight	95-direct	identical
-1B51:0EF5	137	COMPET	game	far+near	generated	MoneyText	95-direct	operands
-1B51:0F7E	143	COMPET	game	far+near	generated	DrawMoney	95-direct	identical
-1B51:100F	218	COMPET	game	near	generated			operands
-1B51:1122	237	COMPET	game	near	generated			operands
-1B51:1211	71	COMPET	game	far+near	generated	CupTitle	95-direct	operands
-1B51:1294	245	COMPET	game	near	generated			operands
-1B51:138B	279	COMPET	game	far+near	generated	CompetitionText	95-direct	operands
-1B51:14A2	139	COMPET	game	far+near	generated	DrawResult	95-direct	identical
-1B51:152F	172	COMPET	game	near	generated			operands
-1B51:15DD	184	COMPET	game	far+near	generated	DrawGame	95-direct	operands
-1B51:1695	99	COMPET	game	far+near	generated	IsWinner	95-direct	identical
-1B51:16F8	42	COMPET	game	far	generated	IsGroupWeek	95-direct	identical
-1B51:1722	55	COMPET	game	far	generated			identical
-1B51:1759	100	COMPET	game	far+near	generated			identical
-1B51:17BD	70	COMPET	game	near	generated			identical
-1B51:181B	274	COMPET	game	far	generated	DrawTwoLegs	95-direct	operands
-1B51:192D	79	COMPET	game	near	generated			identical
-1B51:197C	111	COMPET	game	far+near	generated			identical
-1B51:19EB	79	COMPET	game	near	generated			identical
-1B51:1A3A	180	COMPET	game	far+near	generated	IsAggregateWinner	95-direct	identical
-1B51:1AEE	36	COMPET	game	far+near	generated	InLeagueNation	95-direct	identical
-1B51:1B12	73	COMPET	game	near	generated			identical
-1B51:1B5B	158	COMPET	game	near	generated			identical
-1B51:1BF9	218	COMPET	game	far	generated	ChooseNation	95-direct	identical
-1B51:1CDE	274	COMPET	game	far+near	generated	DrawStaffRating	95-direct	operands
-1B51:1DF0	100	COMPET	game	far+near	generated	DrawStaffRight	95-direct	identical
-1B51:1E54	82	COMPET	game	far+near	generated	DrawStaffName	95-direct	identical
-1B51:1EA6	171	COMPET	game	near	generated			identical
-1B51:1F51	192	COMPET	game	far	generated	DrawListedPlayer	95-direct	identical
-1B51:2011	94	COMPET	game	near	generated			identical
-1B51:206F	304	COMPET	game	near	generated			identical
-1B51:219F	194	COMPET	game	near	generated			identical
-1B51:2261	450	COMPET	game	far	generated			identical
-1B51:2423	408	COMPET	game	far	generated			identical
-1B51:25BB	98	COMPET	game	far+near	generated	Strength	95-direct	identical
-1B51:261D	67	COMPET	game	far	generated	ClubTarget	95-direct	identical
-1B51:2660	53	COMPET	game	far+near	generated	GroundCosts	95-direct	identical
-1B51:2695	281	COMPET	game	near	generated			identical
-1B51:27AE	558	COMPET	game	far	generated			identical
-1B51:29DC	83	COMPET	game	far	generated	GrowGrounds	95-direct	identical
-1B51:2A2F	75	COMPET	game	near	generated			identical
-1B51:2AA3	518	COMPET	game	near	generated			operands
-1B51:2D19	319	COMPET	game	near	generated			operands
-1B51:2E5A	526	COMPET	game	near	generated			operands
-1B51:3068	22	COMPET	game	far	generated	NextClubView	95-direct	identical
-1B51:307E	257	COMPET	game	near	generated			identical
-1B51:317F	260	COMPET	game	near	generated			identical
-1B51:3283	311	COMPET	game	far+near	generated			identical
-1B51:33BA	87	COMPET	game	far	generated	DrawClubView	95-direct	identical
-1B51:3411	202	COMPET	game	far+near	generated	PayCupPrize	95-direct	identical
-1B51:34DB	122	COMPET	game	far+near	generated	StartingFunds	95-direct	identical
-1B51:3555	89	COMPET	game	near	generated			identical
-1B51:35AE	37	COMPET	game	far+near	generated	OverdraftLimit	95-direct	identical
-1B51:35D3	66	COMPET	game	near	generated			identical
-1B51:3615	95	COMPET	game	far	generated	IsOverdrawn	95-direct	identical
-1B51:3674	118	COMPET	game	near	generated			identical
-1B51:36EA	197	COMPET	game	far	generated	SettleDebt	95-direct	identical
-1B51:37D5	85	COMPET	game	far	generated	IsMoneyRefused	95-direct	operands
-1B51:382A	37	COMPET	game	far	generated	DirectorsGift	95-direct	identical
-1B51:384F	531	COMPET	game	far	generated	ShowCashflow	95-direct	identical
-1B51:3A62	151	COMPET	game	far+near	generated	DrawWeekDate	95-direct	identical
-1B51:3AF9	233	COMPET	game	far+near	generated	SetGame	95-direct	identical
-1B51:3BE2	99	COMPET	game	near	generated			identical
-1B51:3C45	136	COMPET	game	near	generated			identical
-1B51:3CCD	418	COMPET	game	far	generated	ArrangeFriendlies	95-direct	identical
-1B51:3E6F	266	COMPET	game	near	generated			identical
-1B51:3F79	198	COMPET	game	far	generated	SetUpLeague	95-direct	identical
-1B51:403F	58	COMPET	game	far+near	generated	IsFreeWeek	95-direct	identical
-1B51:4079	257	COMPET	game	far+near	generated	ToggleMarked	95-direct	identical
-1B51:417A	187	COMPET	game	far+near	generated			identical
-1B51:4237	517	COMPET	game	far	generated	ShowWeekFixtures	95-direct	operands
-1B51:443C	97	COMPET	game	far+near	generated	PlayerName	95-direct	identical
-1B51:449D	32	COMPET	game	far+near	generated	AddToList	95-direct	identical
-1B51:44BD	222	COMPET	game	near	generated			identical
-1B51:459B	89	COMPET	game	near	generated			identical
-1B51:45F4	197	COMPET	game	far	generated	FindTopScorers	95-direct	identical
-1B51:46B9	51	COMPET	game	far	generated			identical
-1B51:46EC	176	COMPET	game	far	generated	DrawPlayerRecord	95-direct	identical
-1B51:479C	33	COMPET	game	far	generated	WageOf	95-direct	identical
-1B51:47BD	378	COMPET	game	far+near	generated	PriceOf	95-direct	identical
-1B51:4937	96	COMPET	game	far	generated	SkillGuess	95-direct	identical
-1B51:4997	88	COMPET	game	far+near	generated			identical
-1B51:49EF	141	COMPET	game	far+near	generated	ChangeStaffRatings	95-direct	identical
-1B51:4A7C	46	COMPET	game	far+near	generated	RaiseRating	95-direct	identical
-1B51:4AAA	227	COMPET	game	far+near	generated			identical
-1B51:4BAA	194	COMPET	game	far	generated			operands
-1B51:4C6C	182	COMPET	game	far	generated			identical
-1B51:4D22	74	COMPET	game	far	generated			identical
-1B51:4D6C	117	COMPET	game	far+near	generated	Hardness	95-direct	identical
-1B51:4DE1	62	COMPET	game	far+near	generated			identical
-1B51:4E1F	70	COMPET	game	far	generated			identical
-1B51:4E65	132	COMPET	game	far+near	generated			identical
-1B51:4EE9	130	COMPET	game	far+near	generated			identical
-1B51:4F6B	224	COMPET	game	far	generated			identical
-1B51:504B	409	COMPET	game	far+near	generated			identical
-1B51:51E4	215	COMPET	game	far+near	generated	MoveSkill	95-direct	identical
-1B51:52BB	107	COMPET	game	near	generated			identical
-1B51:5326	53	COMPET	game	far+near	generated			identical
-1B51:535B	171	COMPET	game	far+near	generated	SetPlayerInstructions	95-direct	identical
-1B51:5406	112	COMPET	game	far+near	generated	RestPlayer	95-direct	identical
-1B51:5476	284	COMPET	game	near	generated			identical
-1B51:5594	179	COMPET	game	far	generated	PercentString	95-direct	operands
-1B51:5647	623	COMPET	game	near	generated			unmatched
-1B51:58B6	76	COMPET	game	near	generated			identical
-1B51:5902	112	COMPET	game	near	generated			identical
-1B51:59A1	220	COMPET	game	near	generated			operands
-1B51:5A7D	66	COMPET	game	near	generated			identical
-1B51:5ABF	177	COMPET	game	near	generated			identical
-1B51:5B70	63	COMPET	game	near	generated			identical
-1B51:5BAF	59	COMPET	game	far	generated	SquadSlot	95-direct	identical
-1B51:5BEA	60	COMPET	game	far+near	generated	FreeSlot	95-direct	identical
-1B51:5C3C	98	COMPET	game	far+near	generated	IsSquadFull	95-direct	operands
-1B51:5C9E	106	COMPET	game	near	generated			identical
-1B51:5D08	149	COMPET	game	far	generated	HasEnoughPlayers	95-direct	identical
-1B51:5D9D	29	COMPET	game	near	generated			identical
-1B51:5DBA	759	COMPET	game	far	generated			identical
-1B51:60B1	276	COMPET	game	far+near	generated	CreatePlayer	95-direct	identical
-1B51:61C5	132	COMPET	game	far	generated	SetUpPlayers	95-direct	identical
-1B51:6249	72	COMPET	game	near	generated			identical
-1B51:6291	247	COMPET	game	far+near	generated	AddTransfer	95-direct	identical
-1B51:6388	192	COMPET	game	far	generated	CheckRecords	95-direct	identical
-1B51:6448	80	COMPET	game	far+near	generated			identical
-1B51:6498	332	COMPET	game	far+near	generated	SetContract	95-direct	identical
-1B51:662F	156	COMPET	game	far	generated			operands
-1B51:66CB	51	COMPET	game	far+near	generated	ErasePlayer	95-direct	identical
-1B51:66FE	41	COMPET	game	far+near	generated	DropPlayer	95-direct	identical
-1B51:6727	37	COMPET	game	near	generated			identical
-1B51:674C	42	COMPET	game	near	generated			identical
-1B51:6776	182	COMPET	game	near	generated			identical
-1B51:682C	896	COMPET	game	far	generated	LeaveSquad	95-direct	identical
-1B51:6BAC	153	COMPET	game	far	generated	WouldEmploy	95-direct	identical
-1B51:6C45	224	COMPET	game	near	generated			identical
-1B51:6D25	92	COMPET	game	near	generated			identical
-1B51:6D81	52	COMPET	game	near	generated			identical
-1B51:6DB5	107	COMPET	game	far	generated	EverySixthWeek	95-direct	identical
-1B51:6E20	134	COMPET	game	near	generated			identical
-1B51:6EC0	273	COMPET	game	far+near	generated	ShowHonours	95-direct	operands
-1B51:6FD1	212	COMPET	game	near	generated			identical
-1B51:70A5	230	COMPET	game	far	generated	EveryNinthWeek	95-direct	identical
-1B51:718B	140	COMPET	game	far+near	generated	NameColour	95-direct	identical
-1B51:7217	255	COMPET	game	near	generated			identical
-1B51:7316	93	COMPET	game	far	generated			identical
-1B51:7373	70	COMPET	game	near	generated			identical
-1B51:73B9	55	COMPET	game	near	generated			identical
-1B51:73F0	146	COMPET	game	far	generated	MarkEuropeanClubs	95-direct	identical
-1B51:7482	327	COMPET	game	near	generated			identical
-1B51:75C9	239	COMPET	game	near	generated			identical
-1B51:76B8	175	COMPET	game	far+near	generated	PickTeam	95-direct	identical
-1B51:7767	248	COMPET	game	near	generated			identical
-1B51:785F	58	COMPET	game	far+near	generated	PrepareResults	95-direct	identical
-1B51:789B	53	COMPET	game	far+near	generated	BaseName	95-direct	operands
-1B51:78D2	204	COMPET	game	far	generated	SaveSeason	95-direct	operands
-1B51:799E	188	COMPET	game	far	generated	LoadSeason	95-direct	identical
-1B51:7A5A	74	COMPET	game	far	generated			identical
-1B51:7AA4	76	COMPET	game	far	generated	IsTooGood	95-direct	identical
-1B51:7B1F	48	COMPET	game	far	generated	InitGameFiles	95-direct	operands
+1B51:0000	40	COMPET	game	far	pascal	NationRating	95-direct	identical
+1B51:0055	106	COMPET	game	near	pascal	OpenLeagueFile	95-direct	identical
+1B51:00C1	107	COMPET	game	far+near	pascal	ShortYear	95-direct	identical
+1B51:013C	282	COMPET	game	near	pascal	NameLeagueFile	95-direct	identical
+1B51:0258	81	COMPET	game	near	pascal	AddSavedName	95-direct	identical
+1B51:02A9	94	COMPET	game	near	pascal	FindSavedGames	95-direct	identical
+1B51:030C	92	COMPET	game	near	pascal	SetSavePath	95-direct	identical
+1B51:03A5	278	COMPET	game	near	pascal	ChooseSavedGame	95-direct	identical
+1B51:04BB	80	COMPET	game	near	pascal	AddLeague	95-direct	identical
+1B51:050B	54	COMPET	game	near	pascal	SetLeague	95-direct	identical
+1B51:0541	94	COMPET	game	near	pascal	FindLeagues	95-direct	identical
+1B51:05D8	344	COMPET	game	near	pascal	ChooseLeague	95-direct	identical
+1B51:0730	425	COMPET	game	near	pascal	LoadLeague	95-direct	identical
+1B51:08D9	62	COMPET	game	near	pascal	TransferBlock	95-direct	identical
+1B51:091D	449	COMPET	game	near	pascal	TransferGame	95-direct	identical
+1B51:0AE5	188	COMPET	game	near	pascal	AskGameName	95-direct	identical
+1B51:0BA1	153	COMPET	game	near	pascal	AskPlayerCount	95-direct	identical
+1B51:0C3A	95	COMPET	game	near	pascal	OpenAndTransfer	95-direct	identical
+1B51:0CBB	141	COMPET	game	far	pascal	OpenGame	95-direct	unmatched
+1B51:0D48	28	COMPET	game	far+near	pascal	SaveGame	95-direct	unmatched
+1B51:0DA0	58	COMPET	game	far	pascal	QuitGame	95-direct	operands
+1B51:0DDA	40	COMPET	game	far+near	pascal	IsManaged	95-direct	identical
+1B51:0E02	65	COMPET	game	far+near	pascal	ClubColour	95-direct	identical
+1B51:0E43	88	COMPET	game	far+near	pascal	DrawClubName	95-direct	identical
+1B51:0E9B	88	COMPET	game	far+near	pascal	DrawClubRight	95-direct	identical
+1B51:0EF5	137	COMPET	game	far+near	pascal	MoneyText	95-direct	operands
+1B51:0F7E	143	COMPET	game	far+near	pascal	DrawMoney	95-direct	identical
+1B51:100F	218	COMPET	game	near	pascal	FormationText	95-direct	operands
+1B51:1122	237	COMPET	game	near	pascal	CupRound	95-direct	operands
+1B51:1211	71	COMPET	game	far+near	pascal	CupTitle	95-direct	operands
+1B51:1294	245	COMPET	game	near	pascal	EuropeanRound	95-direct	operands
+1B51:138B	279	COMPET	game	far+near	pascal	CompetitionText	95-direct	operands
+1B51:14A2	139	COMPET	game	far+near	pascal	DrawResult	95-direct	identical
+1B51:152F	172	COMPET	game	near	pascal	DrawWinnerMark	95-direct	operands
+1B51:15DD	184	COMPET	game	far+near	pascal	DrawGame	95-direct	operands
+1B51:1695	99	COMPET	game	far+near	pascal	IsWinner	95-direct	identical
+1B51:16F8	42	COMPET	game	far	pascal	IsGroupWeek	95-direct	identical
+1B51:1722	55	COMPET	game	far	pascal	IsDraw	95-direct	identical
+1B51:1759	100	COMPET	game	far+near	pascal	AddLegs	95-direct	identical
+1B51:17BD	70	COMPET	game	near	pascal	DrawAggregate	95-direct	identical
+1B51:181B	274	COMPET	game	far	pascal	DrawTwoLegs	95-direct	operands
+1B51:192D	79	COMPET	game	near	pascal	LegAt_197C	95-direct	identical
+1B51:197C	111	COMPET	game	far+near	pascal	IsLevelOnAwayGoals	95-direct	identical
+1B51:19EB	79	COMPET	game	near	pascal	LegAt_1A3A	95-direct	identical
+1B51:1A3A	180	COMPET	game	far+near	pascal	IsAggregateWinner	95-direct	identical
+1B51:1AEE	36	COMPET	game	far+near	pascal	InLeagueNation	95-direct	identical
+1B51:1B12	73	COMPET	game	near	pascal	FindNationPage	95-direct	identical
+1B51:1B5B	158	COMPET	game	near	pascal	DrawNationPage	95-direct	identical
+1B51:1BF9	218	COMPET	game	far	pascal	ChooseNation	95-direct	identical
+1B51:1CDE	274	COMPET	game	far+near	pascal	DrawStaffRating	95-direct	operands
+1B51:1DF0	100	COMPET	game	far+near	pascal	DrawStaffRight	95-direct	identical
+1B51:1E54	82	COMPET	game	far+near	pascal	DrawStaffName	95-direct	identical
+1B51:1EA6	171	COMPET	game	near	pascal	ShowClubStaff	95-direct	identical
+1B51:1F51	192	COMPET	game	far	pascal	DrawListedPlayer	95-direct	identical
+1B51:2011	94	COMPET	game	near	pascal	KeepRun	95-direct	identical
+1B51:206F	304	COMPET	game	near	pascal	KeepRuns	95-direct	identical
+1B51:219F	194	COMPET	game	near	pascal	CountWin	95-direct	identical
+1B51:2261	450	COMPET	game	far	pascal	CountLeagueGame	95-direct	identical
+1B51:2423	408	COMPET	game	far	pascal	CountGroupGame	95-direct	identical
+1B51:25BB	98	COMPET	game	far+near	pascal	Strength	95-direct	identical
+1B51:261D	67	COMPET	game	far	pascal	ClubTarget	95-direct	identical
+1B51:2660	53	COMPET	game	far+near	pascal	GroundCosts	95-direct	identical
+1B51:2695	281	COMPET	game	near	pascal	FollowersOf	95-direct	identical
+1B51:27AE	558	COMPET	game	far	pascal	CountCrowd	95-direct	identical
+1B51:29DC	83	COMPET	game	far	pascal	GrowGrounds	95-direct	identical
+1B51:2A2F	75	COMPET	game	near	pascal	ShowGroundNotice	95-direct	identical
+1B51:2AA3	518	COMPET	game	near	pascal	OrderGround	95-direct	operands
+1B51:2D19	319	COMPET	game	near	pascal	StepGroundWork	95-direct	operands
+1B51:2E5A	526	COMPET	game	near	pascal	ShowClubDetails	95-direct	operands
+1B51:3068	22	COMPET	game	far	pascal	NextClubView	95-direct	identical
+1B51:307E	257	COMPET	game	near	pascal	AverageTeam	95-direct	identical
+1B51:317F	260	COMPET	game	near	pascal	ShowTeamStrength	95-direct	identical
+1B51:3283	311	COMPET	game	far+near	pascal	ShowTeamView	95-direct	identical
+1B51:33BA	87	COMPET	game	far	pascal	DrawClubView	95-direct	identical
+1B51:3411	202	COMPET	game	far+near	pascal	PayCupPrize	95-direct	identical
+1B51:34DB	122	COMPET	game	far+near	pascal	StartingFunds	95-direct	identical
+1B51:3555	89	COMPET	game	near	pascal	ClubValue	95-direct	identical
+1B51:35AE	37	COMPET	game	far+near	pascal	OverdraftLimit	95-direct	identical
+1B51:35D3	66	COMPET	game	near	pascal	AvailableMoney	95-direct	identical
+1B51:3615	95	COMPET	game	far	pascal	IsOverdrawn	95-direct	identical
+1B51:3674	118	COMPET	game	near	pascal	ListAllForSale	95-direct	identical
+1B51:36EA	197	COMPET	game	far	pascal	SettleDebt	95-direct	identical
+1B51:37D5	85	COMPET	game	far	pascal	IsMoneyRefused	95-direct	operands
+1B51:382A	37	COMPET	game	far	pascal	DirectorsGift	95-direct	identical
+1B51:384F	531	COMPET	game	far	pascal	ShowCashflow	95-direct	identical
+1B51:3A62	151	COMPET	game	far+near	pascal	DrawWeekDate	95-direct	identical
+1B51:3AF9	233	COMPET	game	far+near	pascal	SetGame	95-direct	identical
+1B51:3BE2	99	COMPET	game	near	pascal	ShuffleGroups	95-direct	identical
+1B51:3C45	136	COMPET	game	near	pascal	AcceptsFriendly	95-direct	identical
+1B51:3CCD	418	COMPET	game	far	pascal	ArrangeFriendlies	95-direct	identical
+1B51:3E6F	266	COMPET	game	near	pascal	SetUpFriendlies	95-direct	identical
+1B51:3F79	198	COMPET	game	far	pascal	SetUpLeague	95-direct	identical
+1B51:403F	58	COMPET	game	far+near	pascal	IsFreeWeek	95-direct	identical
+1B51:4079	257	COMPET	game	far+near	pascal	ToggleMarked	95-direct	identical
+1B51:417A	187	COMPET	game	far+near	pascal	ListGames	95-direct	identical
+1B51:4237	517	COMPET	game	far	pascal	ShowWeekFixtures	95-direct	operands
+1B51:443C	97	COMPET	game	far+near	pascal	PlayerName	95-direct	identical
+1B51:449D	32	COMPET	game	far+near	pascal	AddToList	95-direct	identical
+1B51:44BD	222	COMPET	game	near	pascal	SortByGoals	95-direct	identical
+1B51:459B	89	COMPET	game	near	pascal	ListOutfield	95-direct	identical
+1B51:45F4	197	COMPET	game	far	pascal	FindTopScorers	95-direct	identical
+1B51:46B9	51	COMPET	game	far	pascal	ReplacementsLeft	95-direct	identical
+1B51:46EC	176	COMPET	game	far	pascal	DrawPlayerRecord	95-direct	identical
+1B51:479C	33	COMPET	game	far	pascal	WageOf	95-direct	identical
+1B51:47BD	378	COMPET	game	far+near	pascal	PriceOf	95-direct	identical
+1B51:4937	96	COMPET	game	far	pascal	SkillGuess	95-direct	identical
+1B51:4997	88	COMPET	game	far+near	pascal	CoachingBonus	95-direct	identical
+1B51:49EF	141	COMPET	game	far+near	pascal	ChangeStaffRatings	95-direct	identical
+1B51:4A7C	46	COMPET	game	far+near	pascal	RaiseRating	95-direct	identical
+1B51:4AAA	227	COMPET	game	far+near	pascal	PlayerStrength	95-direct	identical
+1B51:4BAA	194	COMPET	game	far	pascal	DrawStrength	95-direct	operands
+1B51:4C6C	182	COMPET	game	far	pascal	DrawPerformance	95-direct	identical
+1B51:4D22	74	COMPET	game	far	pascal	HeightOf	95-direct	identical
+1B51:4D6C	117	COMPET	game	far+near	pascal	Hardness	95-direct	identical
+1B51:4DE1	62	COMPET	game	far+near	pascal	IsRightFooted	95-direct	identical
+1B51:4E1F	70	COMPET	game	far	pascal	Leadership	95-direct	identical
+1B51:4E65	132	COMPET	game	far+near	pascal	IsOutOfPosition	95-direct	identical
+1B51:4EE9	130	COMPET	game	far+near	pascal	CannotPlay	95-direct	identical
+1B51:4F6B	224	COMPET	game	far	pascal	BestReserve	95-direct	identical
+1B51:504B	409	COMPET	game	far+near	pascal	AddUpTeam	95-direct	identical
+1B51:51E4	215	COMPET	game	far+near	pascal	MoveSkill	95-direct	identical
+1B51:52BB	107	COMPET	game	near	pascal	SetPeakAge	95-direct	identical
+1B51:5326	53	COMPET	game	far+near	pascal	GiveSafeOrders	95-direct	identical
+1B51:535B	171	COMPET	game	far+near	pascal	SetPlayerInstructions	95-direct	identical
+1B51:5406	112	COMPET	game	far+near	pascal	RestPlayer	95-direct	identical
+1B51:5476	284	COMPET	game	near	pascal	MakeUpCareer	95-direct	identical
+1B51:5594	179	COMPET	game	far	pascal	PercentString	95-direct	operands
+1B51:5647	623	COMPET	game	near	pascal	SetUpSquad	95-direct	unmatched
+1B51:58B6	76	COMPET	game	near	pascal	CountTrialists	95-direct	identical
+1B51:5902	112	COMPET	game	near	pascal	HasEnoughTrialists	95-direct	identical
+1B51:59A1	220	COMPET	game	near	pascal	ChoosePosition	95-direct	operands
+1B51:5A7D	66	COMPET	game	near	pascal	FreeTrialist	95-direct	identical
+1B51:5ABF	177	COMPET	game	near	pascal	FreePlayer	95-direct	identical
+1B51:5B70	63	COMPET	game	near	pascal	SetNewForm	95-direct	identical
+1B51:5BAF	59	COMPET	game	far	pascal	SquadSlot	95-direct	identical
+1B51:5BEA	60	COMPET	game	far+near	pascal	FreeSlot	95-direct	identical
+1B51:5C3C	98	COMPET	game	far+near	pascal	IsSquadFull	95-direct	operands
+1B51:5C9E	106	COMPET	game	near	pascal	CountPlayers	95-direct	identical
+1B51:5D08	149	COMPET	game	far	pascal	HasEnoughPlayers	95-direct	identical
+1B51:5D9D	29	COMPET	game	near	pascal	NewInitial	95-direct	identical
+1B51:5DBA	759	COMPET	game	far	pascal	TakeTrialist	95-direct	identical
+1B51:60B1	276	COMPET	game	far+near	pascal	CreatePlayer	95-direct	identical
+1B51:61C5	132	COMPET	game	far	pascal	SetUpPlayers	95-direct	identical
+1B51:6249	72	COMPET	game	near	pascal	KeepRecordPlayer	95-direct	identical
+1B51:6291	247	COMPET	game	far+near	pascal	AddTransfer	95-direct	identical
+1B51:6388	192	COMPET	game	far	pascal	CheckRecords	95-direct	identical
+1B51:6448	80	COMPET	game	far+near	pascal	GiveContract	95-direct	identical
+1B51:6498	332	COMPET	game	far+near	pascal	SetContract	95-direct	identical
+1B51:662F	156	COMPET	game	far	pascal	OfferForSale	95-direct	operands
+1B51:66CB	51	COMPET	game	far+near	pascal	ErasePlayer	95-direct	identical
+1B51:66FE	41	COMPET	game	far+near	pascal	DropPlayer	95-direct	identical
+1B51:6727	37	COMPET	game	near	pascal	DropOne	95-direct	identical
+1B51:674C	42	COMPET	game	near	pascal	AddOne	95-direct	identical
+1B51:6776	182	COMPET	game	near	pascal	ThinSquad	95-direct	identical
+1B51:682C	896	COMPET	game	far	pascal	LeaveSquad	95-direct	identical
+1B51:6BAC	153	COMPET	game	far	pascal	WouldEmploy	95-direct	identical
+1B51:6C45	224	COMPET	game	near	pascal	CallUp	95-direct	identical
+1B51:6D25	92	COMPET	game	near	pascal	ShuffleSquad	95-direct	identical
+1B51:6D81	52	COMPET	game	near	pascal	CallUpAtRandom	95-direct	identical
+1B51:6DB5	107	COMPET	game	far	pascal	EverySixthWeek	95-direct	identical
+1B51:6E20	134	COMPET	game	near	pascal	Congratulate	95-direct	identical
+1B51:6EC0	273	COMPET	game	far+near	pascal	ShowHonours	95-direct	operands
+1B51:6FD1	212	COMPET	game	near	pascal	ShowMonthManagers	95-direct	identical
+1B51:70A5	230	COMPET	game	far	pascal	EveryNinthWeek	95-direct	identical
+1B51:718B	140	COMPET	game	far+near	pascal	NameColour	95-direct	identical
+1B51:7217	255	COMPET	game	near	pascal	AwardWinner	95-direct	identical
+1B51:7316	93	COMPET	game	far	pascal	AwardCup	95-direct	identical
+1B51:7373	70	COMPET	game	near	pascal	MarkNextClub	95-direct	identical
+1B51:73B9	55	COMPET	game	near	pascal	MarkFinalist	95-direct	identical
+1B51:73F0	146	COMPET	game	far	pascal	MarkEuropeanClubs	95-direct	identical
+1B51:7482	327	COMPET	game	near	pascal	SortTeam	95-direct	identical
+1B51:75C9	239	COMPET	game	near	pascal	SortTeamInOrder	95-direct	identical
+1B51:76B8	175	COMPET	game	far+near	pascal	PickTeam	95-direct	identical
+1B51:7767	248	COMPET	game	near	pascal	SortEntrants	95-direct	identical
+1B51:785F	58	COMPET	game	far+near	pascal	PrepareResults	95-direct	identical
+1B51:789B	53	COMPET	game	far+near	pascal	BaseName	95-direct	operands
+1B51:78D2	204	COMPET	game	far	pascal	SaveSeason	95-direct	operands
+1B51:799E	188	COMPET	game	far	pascal	LoadSeason	95-direct	identical
+1B51:7A5A	74	COMPET	game	far	pascal	IsAboveClub	95-direct	identical
+1B51:7AA4	76	COMPET	game	far	pascal	IsTooGood	95-direct	identical
+1B51:7B1F	48	COMPET	game	far	pascal	InitGameFiles	95-direct	operands
 2306:0000	5	EMPTYU	game	far	pascal	EmptyUnit	95-direct	identical
 2307:0000	290	SMALLU	game	far	pascal	ReserveRecords	95-direct	identical
 231A:0008	78	HELPERS	game	near	pascal	LoadFont	95-direct	identical

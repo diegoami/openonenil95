@@ -24,14 +24,14 @@ def cases(world, rng, rounds):
             n = 1 + (c * 20 + i) % 3920
             out += [poke(rng.choice((n, n, n, 0)), "Clubs", c, "Squad", i), poke(rng.choice((15, 19, 20, 33)), "Players", n, "Age"),
                     poke(rng.choice((0x50, 0x51, 0x52, 0x53, 200)), "Players", n, "Skill"),
-                    poke(rng.randrange(8), "PlayerRecords", n, "Unknown0B"),
+                    poke(rng.randrange(8), "PlayerRecords", n, "Flags"),
                     poke(rng.choice((0, 1, 2)), "PlayerRecords", n, "ContractWeeks")]
         for i in range(1, 12):
             n = 1 + (c * 20 + i) % 3920
             out += [poke(n, "Clubs", c, "Squad", i), poke(0 if i == 1 and rng.random() < 0.7 else rng.randrange(1, 14), "Players", n, "OwnPosition"),
                     poke(rng.randrange(1, 14), "Players", n, "Position"), poke(rng.choice((90, 200, 255, rng.randrange(1, 256))), "Players", n, "Skill"),
                     poke(rng.choice((15, 17, 18, 19, 20, 33)), "Players", n, "Age"),
-                    poke(rng.choice((0, 254, 255)), "Players", n, "Unknown03")]
+                    poke(rng.choice((0, 254, 255)), "Players", n, "PeakSkill")]
         return out
 
     def place(rows=9, columns=39):
@@ -136,7 +136,7 @@ def cases(world, rng, rounds):
             yield "SetTeamInstructions", (c, rng.randrange(256)), \
                 [seed(), poke(1, "Clubs", c, "Squad", 1), poke(0, "Clubs", c, "Squad", 2),
                  *(poke(rng.choice(v), "Players", n, f) for n in (0, 1)
-                   for f, v in (("Age", (16, 22, 34)), ("Unknown05", range(1, 21)), ("Position", range(14)), ("OwnPosition", range(14))))], {}
+                   for f, v in (("Age", (16, 22, 34)), ("Nature", range(1, 21)), ("Position", range(14)), ("OwnPosition", range(14))))], {}
         a, b = club(), club()
         yield "PrepareComputerTeams", (), [seed(), poke(a, "MatchClubs", 0), poke(b, "MatchClubs", 1), *squad(a), *squad(b),
                                            poke(rng.choice((0, a)), "ManagerClubs", 1), poke(rng.choice((0, b)), "ManagerClubs", 2)], {}
@@ -150,18 +150,18 @@ def cases(world, rng, rounds):
             yield "AfterMatchForm", (a, b), [seed(), *squad(a), *squad(b), *marks, poke(a, "MatchClubs", 0), poke(b, "MatchClubs", 1),
                                          poke(rng.choice((0, 0, 1, 5)), "g_D086"), poke(rng.choice((0, 0, 2, 5)), "g_D087"),
                 poke(rng.choice((0, 3)), "Clubs", a, "Place"), poke(rng.choice((0, 3)), "Clubs", b, "Place"),
-                *([poke(rng.choice((1, a)), "Clubs", a, "Squad", 1)] if rng.random() < 0.3 else []), poke(rng.randbytes(1), "Players", 1, "Unknown05"),
+                *([poke(rng.choice((1, a)), "Clubs", a, "Squad", 1)] if rng.random() < 0.3 else []), poke(rng.randbytes(1), "Players", 1, "Nature"),
                                          *goals, poke(rng.choice((0, 1)), "Competitive"), poke(rng.choice((0, 0, 0, 1)), "g_D075"),
                                          poke(rng.choice((0, 1)), "Clubs", a, "Marked"), poke(0, "Clubs", b, "Marked"),
                                          *(poke(a if i % 2 else b, "Players", 1 + ((a if i % 2 else b) * 20 + 1 + i % 11) % 3920, "Club")
                                            for i in range(22))], {}
         n = rng.randrange(1, 3921)
-        yield "StepPlayerFlags", (n,), [poke(rng.randrange(256), "PlayerRecords", n, "Unknown0B")], {}
+        yield "StepPlayerFlags", (n,), [poke(rng.randrange(256), "PlayerRecords", n, "Flags")], {}
         yield "Injure", (n,), [seed()], {}
         week = rng.randrange(1, 58)
         yield "RecoverIdleClubs", (), [seed(), poke(week, "GameState", "Week"), poke(rng.choice((0, 5)), "Fixtures", 1, week, "Opponent"),
                                        poke(0, "Fixtures", 176, week, "Opponent"), poke(1, "Clubs", 1, "Squad", 3),
-                                       poke(0, "PlayerRecords", 1, "Unknown08"), poke(0, "PlayerRecords", 1, "Unknown0E")], {}
+                                       poke(0, "PlayerRecords", 1, "Energy"), poke(0, "PlayerRecords", 1, "Injury")], {}
         c = club()
         m = rng.choice((1, 2))
         yield "StepSecondSquad", (m,), [seed(), poke(rng.choice((0, c, c, c)), "ManagerClubs", m),

@@ -69,7 +69,7 @@ def cases(world, rng, rounds):
                 out += [poke(n if there else 0, "Clubs", c, "Squad", i), poke(c, "Players", n, "Club"), poke(rng.randrange(14), "Players", n, "OwnPosition"),
                         poke(rng.randrange(14), "Players", n, "Position"), poke(rng.choice((16, 17, 18, 21, 24, 27, 30, 33, 38)), "Players", n, "Age"),
                         poke(rng.choice((0, 1, 2)) if rng.random() < listed else 1, "PlayerRecords", n, "ContractStatus"),
-                        poke(rng.choice((0, 0, 1, 1, 2, 10, 11, 11, 40)), "PlayerRecords", n, "ContractWeeks"), poke(rng.choice((-1, 0, 1, 9)), "PlayerRecords", n, "Unknown08"),
+                        poke(rng.choice((0, 0, 1, 1, 2, 10, 11, 11, 40)), "PlayerRecords", n, "ContractWeeks"), poke(rng.choice((-1, 0, 1, 9)), "PlayerRecords", n, "Energy"),
                         poke(rng.randrange(1, 33), "PlayerRecords", n, "Confidence"), poke(rng.choice((8, 9, 10, 32)), "PlayerRecords", n, "Fitness"),
                         poke(rng.choice((1, 1, 5)), "PlayerNations", n), poke(rng.randrange(80, 200), "Players", n, "Skill")]
             out.append(poke(rng.choice((11, 14, 15, 18, 19, 20)), "Clubs", c, "SquadCount"))
@@ -154,7 +154,7 @@ def cases(world, rng, rounds):
             for clubs in ((17, 33), (0, 0)):
                 yield case("ShowLeagueTables", (browse,), state(clubs) + table(), *keys, ESC)
                 for kind in (0, 0, 3):
-                    s = state(clubs) + [poke(kind, "g_A26A", 7)]
+                    s = state(clubs) + [poke(kind, "WeekKinds", 7)]
                     s += [("data", data["Entrants"], bytes(order_of(s)))]
                     for c in range(1, 177):
                         s += [poke(rng.choice((0, 0, 1)), "Fixtures", c, 7, "Kind"), poke(rng.choice((0x41, 0x40, 0x01)), "Fixtures", c, 7, "Venue"), poke(rng.randrange(1, 177), "Fixtures", c, 7, "Opponent")]

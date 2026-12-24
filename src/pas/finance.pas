@@ -39,7 +39,7 @@ function OfferTrialContract(Player: Word): Boolean;
 implementation
 
 uses
-  GameVars, StudioLib, Helpers, MatchAux, GameUnits;
+  GameVars, StudioLib, Helpers, MatchAux, Compet, GameUnits;
 
 const
   LastWeek = 58;
@@ -495,7 +495,7 @@ begin
   FillBytes(LeagueTable^, SizeOf(TLeagueTable), 0);
   for I := 1 to ClubCount do
     for J := 1 to WeekCount do
-      Fixtures^[I, J].Kind := g_A26A[J];
+      Fixtures^[I, J].Kind := WeekKinds[J];
   Count := 0;
   FillBytes(Entered, SizeOf(Entered), 0);
   MoveBytes(ClubOrder[81], Entrants[81], 96);

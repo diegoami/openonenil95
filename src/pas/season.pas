@@ -29,7 +29,7 @@ procedure PlayWeek;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Compet, GameUnits;
 
 const
   Listed = 2;                        { TPlayerRecord.ContractStatus }
@@ -104,7 +104,7 @@ var
   { The player's week: odd and even ones take turns. }
   function HasTurn(Player: Word): Boolean;
   begin
-    HasTurn := Odd(Players^[Player].Unknown05) = Odd(GameState^.Week);
+    HasTurn := Odd(Players^[Player].Nature) = Odd(GameState^.Week);
   end;
 
   { 0000 }
@@ -126,7 +126,7 @@ var
         begin
           Best := MenOfTheMatch[Ord(P^.Club <> ManagerClubs[1]) + 1];
           if Player <> Best then
-            if R^.Unknown08 > 0 then
+            if R^.Energy > 0 then
               AddToList(Player);
         end;
       if R^.ContractWeeks > 0 then
@@ -181,7 +181,7 @@ begin
         Continue;
       R := @PlayerRecords^[Player];
       if R^.ContractStatus = Listed then
-        if R^.Unknown08 > 0 then
+        if R^.Energy > 0 then
           if HasTurn(Player) then
             AddToList(Player);
       if R^.ContractWeeks > 0 then
@@ -613,7 +613,7 @@ var
     { 1207 }
     function FitsFitness: Boolean;
     begin
-      FitsFitness := ((Lines^[34] <> 0) and ((R^.Unknown08 = 0) or (R^.Fitness < 9)))
+      FitsFitness := ((Lines^[34] <> 0) and ((R^.Energy = 0) or (R^.Fitness < 9)))
         or ((Lines^[35] <> 0) and (R^.Fitness >= 9));
     end;
 
@@ -774,7 +774,7 @@ var
     begin
       Player := TopScorers[ShortInt(Division), I];
       S[0] := #1;
-      S[1] := Chr(g_8716[Players^[Player].Position]);
+      S[1] := Chr(PositionLetters[Players^[Player].Position]);
       DrawTextIn(PositionColours[Players^[Player].Position], S, Byte(I + 3), 4, WorkPage);
       Surname(S, Player);
       DrawText(S, Byte(I + 3), 6, WorkPage);
@@ -1738,7 +1738,7 @@ begin
   for I := 1 to ClubCount do
   begin
     C := ClubAt(I);
-    C^.Unknown39 := g_93F8[ClubFormations[ClubOrder[I]]];
+    C^.Tactics := FormationTactics[ClubFormations[ClubOrder[I]]];
   end;
   Lines := @GameState^.ScoutSearch[1];
   FillBytes(Lines^[30], 8, 1);
@@ -1987,7 +1987,7 @@ var
   end;
 
 begin
-  if ReportIf(g_A26A[Week] <> 0, 'No league results to see') then
+  if ReportIf(WeekKinds[Week] <> 0, 'No league results to see') then
     Exit;
   PrepareResults(Week);
   Page := StartDivision;
@@ -2112,7 +2112,7 @@ var
     Cup, Kind: Byte;
   begin
     Week := GameState^.Week;
-    Kind := g_A26A[Week];
+    Kind := WeekKinds[Week];
     if Kind = 0 then
     begin
       SortTables;
@@ -2166,14 +2166,14 @@ begin
   ShowHangOn;
   GameState^.ActiveManager := 1;
   Inc(GameState^.Week);
-  if g_A26A[GameState^.Week] = 0 then
+  if WeekKinds[GameState^.Week] = 0 then
   begin
     FillBytes(GameState^.FormClubs, 20, 0);
     FillBytes(GameState^.FormGames, 20, 0);
   end;
   PlayGames(GameState^.Week);
   ShowWeekResults;
-  Kind := g_A26A[GameState^.Week];
+  Kind := WeekKinds[GameState^.Week];
   if (Kind >= 3) and (Kind <= 4) and (GameState^.Week <> 37) and (GameState^.Week <> 51) then
     DrawDomesticCup(Byte(NextCupWeek(GameState^.Week)), Kind)
   else

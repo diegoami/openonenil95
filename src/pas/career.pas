@@ -16,7 +16,7 @@ procedure MainMenu;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Season, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Season, Compet, GameUnits;
 
 type
   string12 = string[12];
@@ -72,10 +72,10 @@ end;
 { 0112 }
 procedure SwitchDisplay;
 begin
-  if g_DCE0 = 3 then
-    g_DCE0 := 2
+  if PointsForWin = 3 then
+    PointsForWin := 2
   else
-    g_DCE0 := 3;
+    PointsForWin := 3;
 end;
 
 { 0149 }
@@ -182,7 +182,7 @@ begin
         Amount := Log^.Thousands;
         Amount := Amount * 1000 + Log^.Rest;
         GetMoneyText(S, Amount);
-        DrawRightIn(g_0DA2[Ord(g_A26A[Week] = 0)], S, Byte(Row), 30, WorkPage);
+        DrawRightIn(g_0DA2[Ord(WeekKinds[Week] = 0)], S, Byte(Row), 30, WorkPage);
       end;
     if not Played then
       DrawWeekDate(Week, Byte(Row), 29);
@@ -624,7 +624,7 @@ begin
   SetKeyCode(0);
   TNibbles(g_DE8A)[0] := 0;
   CloseFile;
-  LoadSeason(PShortString(@GamePath[69])^);
+  LoadSeason(GamePath.Name);
   CloseFile;
   ArchiveOpen := 0;
 end;
