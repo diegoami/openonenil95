@@ -1,0 +1,8 @@
+{
+  "size": 106784,
+  "sha256": "f659fb2d334500d6901fc8d6a0f06c85c0ccda2eb4a3035ae3bb0a0004d79192",
+  "image_size": 207472,
+  "image_sha256": "aaa8e0dcb46ac1d3ec934d4c2a57185f14247cecaa063497a12a85aaad780a55",
+  "entry": "0000:0000",
+  "stack": "380C:4000"
+}
