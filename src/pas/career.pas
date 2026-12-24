@@ -36,6 +36,10 @@ const
   KeySave = $CF;
   KeyQuit = $D2;
 
+{ A long text in src/gen/TEXTS.asm, see config/texts.tsv: nothing to see before a season is over. It stands in a code
+  segment, so it is declared like code. }
+procedure NoHistoryText; external name 'NoHistoryText';
+
 procedure ShowWorkPage;
 begin
   VisiblePage^ := WorkPage^;
@@ -716,7 +720,7 @@ begin
   for I := 1 to 30 do
     if SeasonRecords^[I].TopThree[0, 1] <> 0 then
       Inc(Count);
-  if ReportIf(Count = 0, 'No history available until a full season is completed') then
+  if ReportIf(Count = 0, PShortString(@NoHistoryText)^) then
     Exit;
   Index := 1;
   repeat
