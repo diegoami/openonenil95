@@ -1,0 +1,155 @@
+"""Measure the reconstruction: inventory/progress.json and inventory/routines.tsv.
+
+    python3 tools/progress.py 1-095.EXE [--check]
+
+Counts are measured from the executable, the generated source and the builds now on disk;
+verification entries come from running the comparison, not from a list. --check fails when the
+committed files are out of date. Both files hold addresses, sizes and counts, no game bytes.
+"""
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+import analyze  # noqa: E402
+import differential  # noqa: E402
+import emu  # noqa: E402
+import mz  # noqa: E402
+import unpack  # noqa: E402
+import verify  # noqa: E402
+
+
+def classify_gap(raw):
+    """Constants between routines: 'strings', 'padding' or 'unclassified'."""
+    if not any(raw):
+        return "padding"
+    rest = raw.rstrip(b"\0")
+    while rest:
+        n = rest[0]
+        if n == 0:
+            rest = rest[1:]
+        elif len(rest) > n and all(c >= 0x10 or c in (1, 2, 7) for c in rest[1:n + 1]):
+            rest = rest[n + 1:]
+        else:
+            return "unclassified"
+    return "strings"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("exe", type=Path)
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    p = analyze.load_program(a.exe)
+    units = {int(r[0], 16): r[1:] for r in analyze.rows(ROOT / "config/units.tsv")}
+    names = {analyze.address(r[0]): (r[1], r[2]) for r in analyze.rows(ROOT / "config/symbols.tsv")}
+    delta = {analyze.address(r[0]): r[3] if len(r) > 3 else r[-1]
+             for r in analyze.rows(ROOT / "inventory/edition-delta.tsv")}
+    recovered, pascal, files = {}, {}, set()
+    for start, end, file, method, symbols in analyze.rows(ROOT / "config/recovered.tsv"):
+        s, o = analyze.address(start)
+        files.add((s, o, int(end, 16)))
+        (recovered if method == "asm" else pascal).update(dict.fromkeys(symbols.split(), file))
+
+    generated = json.loads((ROOT / "build/gen/generate.json").read_text())["counts"]
+    built = mz.parse((ROOT / "build/1-095.EXE").read_bytes())
+    wrong, _ = verify.compare(built, json.loads((ROOT / "target.json").read_text()))
+    compiled = differential_ok = None
+    calls = 0
+    mixed = ROOT / "build/1-095-mixed.EXE"
+    if mixed.exists():
+        at = emu.symbols(mixed.with_suffix(".map"))
+        home = differential.ORIGINAL
+        compiled = [n for n in pascal if at.get(n, (0, 0)) != home[n]]
+        calls, bad = differential.compare(
+            emu.Machine(p.mz, p.ds), emu.Machine(mz.parse(mixed.read_bytes()), at["DATA_BASE"][0]), home, at)
+        differential_ok = 0 if bad else len(compiled)
+
+    lines, routines, code_bytes, gaps = [], Counter(), Counter(), Counter()
+    for (s, o), ins in p.ins.items():
+        code_bytes[units[s][1]] += ins.size
+    for s, o, end in p.routines():
+        name, provenance = names.get((s, o), ("", ""))
+        kind = units[s][1]
+        routines[kind] += 1
+        status = "generated"
+        if name in recovered:
+            status = "asm+pascal" if name in pascal else "asm"
+        lines.append(f"{s:04X}:{o:04X}\t{end - o}\t{units[s][0]}\t{kind}\t{'+'.join(sorted(p.roots[s, o]))}"
+                     f"\t{status}\t{name}\t{provenance}\t{delta.get((s, o), '')}")
+    for s, x, y in p.gaps():
+        gaps[classify_gap(p.image[16 * s + x:16 * s + y])] += y - x
+    data = len(p.image) - 16 * p.ds
+    source_bytes = sum(e - o for _, o, e in files)
+    provenance = Counter(r[1] for r in analyze.rows(ROOT / "inventory/findings.tsv"))
+    total = len(p.image)
+    assert sum(code_bytes.values()) + sum(gaps.values()) + data == total
+    report = {
+        "target": "1-095.EXE, unpacked load image",
+        "load_image_bytes": total,
+        "relocations": len(p.relocs),
+        "classified": {
+            "code_bytes": dict(sorted(code_bytes.items())),
+            "code_segment_strings_bytes": gaps["strings"],
+            "code_segment_padding_bytes": gaps["padding"],
+        },
+        "unknown": {
+            "code_segment_constants_unclassified_bytes": gaps["unclassified"],
+            "initialised_data_without_recovered_types_bytes": data,
+        },
+        "routines_identified": dict(sorted(routines.items())),
+        "routines_named": sum(1 for a_ in names if a_[0] != p.ds),
+        "reassembly": {
+            "instructions": len(p.ins),
+            "reassembled_as_plain_nasm_text": generated["native"],
+            "reassembled_through_the_RR_encoding_macro": generated["macro"],
+            "instructions_from_db_fallback": generated.get("fallback", 0),
+            "instructions_in_hand_written_source": len(p.ins) - generated["native"] - generated["macro"]
+            - generated.get("fallback", 0),
+            "load_image_relocations_and_header_identical": not wrong,
+        },
+        "byte_matching": {
+            "routines_from_generated_disassembly": 0 if wrong else sum(routines.values()) - len(recovered),
+            "routines_from_hand_written_assembly": 0 if wrong else len(recovered),
+            "routines_from_high_level_source": 0,
+        },
+        "high_level": {
+            "routines_recovered": len(pascal),
+            "routines_compiled_into_mixed_build": None if compiled is None else len(compiled),
+            "routines_differentially_verified": differential_ok,
+            "differential_calls": calls,
+        },
+        "opaque_binary_dependency": {
+            "note": "bytes whose source is generated from the private original at `make analyze`; "
+                    "building without the original needs them recovered as committed source",
+            "generated_disassembly_and_code_constants_bytes": total - data - source_bytes,
+            "generated_data_directives_bytes": data,
+            "committed_source_bytes": source_bytes,
+            "committed_source_percent": round(100 * source_bytes / total, 3),
+            "raw_binary_inclusions": 0,
+        },
+        "packed_distribution_file": "not reproduced: no LZEXE 0.91 compressor yet",
+        "inherited_findings": dict(sorted(provenance.items())),
+        "edition_delta_routines": dict(sorted(Counter(delta.values()).items())),
+    }
+    outputs = {
+        ROOT / "inventory/progress.json": json.dumps(report, indent=2) + "\n",
+        ROOT / "inventory/routines.tsv":
+            "# Generated by tools/progress.py. address\tcode_bytes\tunit\tkind\tfound_by\tsource\tname\tprovenance\t96_code\n"
+            + "\n".join(lines) + "\n"}
+    stale = [str(f.relative_to(ROOT)) for f, text in outputs.items() if not f.exists() or f.read_text() != text]
+    if a.check:
+        if stale:
+            raise SystemExit(f"Out of date: {stale}. Run `make progress`.")
+        print("inventory is up to date")
+        return
+    for f, text in outputs.items():
+        f.write_text(text)
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()
