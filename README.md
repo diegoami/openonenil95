@@ -58,6 +58,7 @@ sudo apt install fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-so
     dosbox xvfb xdotool imagemagick
 make bootstrap-pascal build-mixed
 make differential     # original machine code against compiled Pascal, under Unicorn; ten minutes
+make season           # whole seasons by a scripted manager, both programs in the emulator; three minutes
 make mutate           # would the comparison notice a mistake? takes hours
 make run-compare      # matches, a new game and all screens in DOSBox: original, rebuilt, mixed
 ```

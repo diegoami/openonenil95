@@ -54,13 +54,13 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] The last game unit: `MATCH` (60,912 bytes, 271 routines), in two Pascal units.
 - [x] The studio library (24AC, 7,646 bytes, 85 routines).
 - [x] Borland's run-time (8,086 bytes) replaced by our own code in the mixed build ([docs/r3-units.md](docs/r3-units.md)).
-- [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing.
+- [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing. *It matters: two of three played seasons go another way without it.*
 - [x] Every unit matches the original's bytes under Turbo Pascal 7.0: the whole program does, 207,472 bytes ([docs/r3-turbo.md](docs/r3-turbo.md)).
 
 ## R4 Match, player and management routines
 
 - [x] `MATCH`, `MATCHAUX`: quick match and watched match, with the ordered random draws equal to the original's from fixed seeds on 95. *One uninitialised variable excepted, see [docs/r3-units.md](docs/r3-units.md).*
-- [ ] `SEASON`, `CAREER`, `FINANCE`, `COMPET`: a season's weeks give the same save files as the original.
+- [x] `SEASON`, `CAREER`, `FINANCE`, `COMPET`: a season's weeks give the same save files as the original: eight scripted managers for 60 weeks each ([docs/r3-units.md](docs/r3-units.md)). *With the variable of 0AB5:1B34 set to 0 in the original too.*
 - [ ] First divergence reported for every comparison; truncated traces rejected.
 
 ## R5 Complete source-based executable reconstruction
