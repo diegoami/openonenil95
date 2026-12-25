@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
 
-UNITS = {"start.pas": "0", "career.pas": "0005", "finance.pas": "6E4", "season.pas": "1EE", "compet.pas": "1B51", "matchaux.pas": "1994", "helpers.pas": "231A"}
+UNITS = {"start.pas": "0", "career.pas": "0005", "finance.pas": "6E4", "season.pas": "1EE", "compet.pas": "1B51", "match.pas": "AB5", "matchday.pas": "AB5", "matchaux.pas": "1994", "helpers.pas": "231A"}
 SWAP = {"<": "<=", "<=": "<", ">": ">=", ">=": ">", "<>": "=", "+": "-", "-": "+", "and": "or", "or": "and",
         "True": "False", "False": "True", "Inc": "Dec", "Dec": "Inc", "Gain": "Loss", "Loss": "Gain"}
 TOKEN = re.compile(r"\$[0-9A-Fa-f]+|\b\d+\b|<=|>=|<>|(?<!:)[<>]|(?<![(,=] )[+-](?= )|\b(?:and|or|True|False|Inc|Dec|Gain|Loss)\b")
@@ -71,7 +71,7 @@ def trial(args, name, mutant):
             return "does not link", number, what
         try:
             run = subprocess.run([sys.executable, ROOT / "tools/differential.py", args.original, "--built", folder / "m.exe",
-                                  "--rounds", str(args.rounds), "--unit", UNITS[name], "--quick"], capture_output=True, text=True, timeout=90)
+                                  "--rounds", str(args.rounds), "--unit", UNITS[name], "--quick"], capture_output=True, text=True, timeout=1800 if UNITS[name] == "AB5" else 90)
         except subprocess.TimeoutExpired:
             return "noticed", number, what       # it never returned
         return ("SURVIVED" if run.returncode == 0 else "noticed"), number, what

@@ -32,6 +32,7 @@ import emu  # noqa: E402
 import finance_cases  # noqa: E402
 import helper_cases  # noqa: E402
 import match_cases  # noqa: E402
+import matchday_cases  # noqa: E402
 import mz  # noqa: E402
 import savefile  # noqa: E402
 import start_cases  # noqa: E402
@@ -41,7 +42,7 @@ import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
+UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x0AB5: (0xEDF0, matchday_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
 UNREACHABLE = {0x0005: {
     0x0018: "a new name longer than 12; the one caller passes an empty one",
@@ -54,7 +55,18 @@ UNREACHABLE = {0x0005: {
     0x010B: "the high word of a counter up to 20", 0x069D: "no managers", 0x260A: "no managers",
     0x33AB: "the squad he just joined is empty", 0x3A3E: "a count of 0, tested before"}, 0x01EE: {
     0x1851: "behind the jump out of the loop", **dict.fromkeys((0x1A03, 0x1EC1, 0x3B76, 0x40B4, 0x40CD, 0x4318, 0x4331), "an empty range between constants"),
-    0x3A85: "no managers"}, 0x1B51: {
+    0x3A85: "no managers"}, 0x0AB5: {
+    **dict.fromkeys((0x041E, 0x0A03), "a comment without a text"), **dict.fromkeys((0x06EA, 0x0B5E), "no comment yet; the kick-off is one"),
+    **dict.fromkeys((0x070C, 0x0711), "the end mark before the last comment"), 0x09DE: "the end mark; the callers look first",
+    **dict.fromkeys((0x1487, 0x1782, 0x239E, 0x253E, 0x3196, 0x82A8), "an empty range between constants"), 0x2A32: "he passes to himself, but not along the pitch",
+    0x40D3: "his opponent is a goalkeeper; the one caller has tested it", **dict.fromkeys((0x382A, 0x498F, 0xC297), "follows a jump"),
+    **dict.fromkeys((0x43A5, 0x43A8, 0x43AA, 0x43AD, 0x43B1, 0x43B2, 0x43B3, 0x43B4, 0x43B7, 0x43B9, 0x43BB, 0x43BC, 0x43BF, 0x43C0, 0x43C3, 0x43C4, 0x43C6), "a high ball; OwnerClears has dealt with it"),
+    0x4A02: "a sum of two words is negative", **dict.fromkeys((0x4DC4, 0x4DC6, 0x4DC7, 0x4DC8, 0x4DC9, 0x4DCC), "his own ball; the one caller has tested it"),
+    **dict.fromkeys((0x5979, 0x597C, 0x597D, 0x597F, 0x5983, 0x5985, 0xB86A, 0xB86C, 0xB86F), "ten men who cannot play; the match would hang at 1D3A"),
+    0x6146: "a twelfth player", 0x6322: "he left the pitch before; nobody does twice",
+    **dict.fromkeys((0x8E55, 0x8E58, 0x8E5C, 0x8E5E), "behind a constant False"), **dict.fromkeys((0x9D2C, 0x9E0E), "14 players or fewer; tested before"),
+    0xA8B4: "no bench; it ends at 14 or 20", **dict.fromkeys((0xB13D, 0xB13F, 0xB142, 0xB146, 0xB147, 0xB148, 0xB14D), "a goalkeeper or sweeper; the line is not offered to them"),
+    0xD98F: "no chances; the callers pass 3 to 11", 0xDE4C: "more than 15 goals; there are at most 11 chances"}, 0x1B51: {
     0x006B: "a file name longer than 20; it has 11 characters", 0x02BF: "a pattern longer than 12; it is a constant", 0x0557: "a pattern longer than 12; it is a constant",
     0x03DF: "follows Halt", 0x061F: "follows Halt", 0x0649: "the first line behind the last one of its page", 0x42D6: "the first line behind the last one of its page",
     0x2D3F: "no club; the one caller has tested it", 0x4BC3: "a sixteenth of at most 256 above 16", 0x5670: "a squad of none; SquadLimits has no zero",
@@ -92,8 +104,8 @@ def stage(module, symbols):
     def tick(machine):
         if s.devices is not None:
             s.devices.key_pressed(machine, PAGE)
-            return
-        s.polls += 1
+        else:
+            s.polls += 1
         delay = machine.peek(DELAY)
         if delay:
             machine.poke(DELAY, delay - 1)
@@ -123,7 +135,7 @@ def run(s, world, case):
     s.uc.mem_write(16 * s.machine.ss, NOISE)            # no routine may lean on what an earlier call left there
     try:
         r = s.machine.call(*s.at[name], *words, interrupt=interrupt,
-                           flags=0x602 if options.get("df") else 0x202)
+                           flags=0x602 if options.get("df") else 0x202, limit=options.get("limit", emu.LIMIT))
     except (RuntimeError, emu.UcError) as error:
         s.damaged()
         return dict(crashed=str(error))
@@ -210,7 +222,10 @@ def load(path):
     return unpack.recover(data) if data[28:32] == b"LZ91" else mz.parse(data)
 
 
-PARTS = {0x1B51: 4, 0x01EE: 3, 0x06E4: 2, 0x1994: 2, 0x231A: 2}         # processes a large unit's calls are shared out to
+PARTS = {0x0AB5: 8, 0x1B51: 4, 0x01EE: 3, 0x06E4: 2, 0x1994: 2, 0x231A: 2}         # processes a large unit's calls are shared out to
+
+
+ROUNDS_ON_THE_SAVE = {0x0AB5: 5}           # whole matches take long; the random world has them all
 
 
 def compare_part(job):
@@ -223,6 +238,7 @@ def compare_part(job):
     if source != "random world":
         world = worlds.World(0x2854, seed=1)
         world.load(savefile.blocks(analyze.load_program(a.original)), a.save.read_bytes(), a.league.read_bytes())
+        a.rounds = min(a.rounds, ROUNDS_ON_THE_SAVE.get(unit, a.rounds))
     try:
         calls, bad = compare_unit(unit, old, new, world, a.rounds, part=part, parts=parts)
     except SystemExit as error:

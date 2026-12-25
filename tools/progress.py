@@ -72,6 +72,8 @@ def main():
         table = mixed.with_suffix(".map").read_text()
         compiled = [n for n, file in pascal.items() if f" {Path(file).stem}.o\n" in table]
         run = subprocess.run([sys.executable, ROOT / "tools/differential.py", a.exe], capture_output=True, text=True)
+        if run.returncode and "COVERAGE" not in run.stdout:
+            raise SystemExit(f"The comparison did not run:\n{run.stderr[-2000:]}")
         calls = sum(int(n) for n in re.findall(r"^EQUAL: (\d+) calls", run.stdout, re.M))
         reached = {units[int(m[3], 16)][0]: f"{m[1]} of {m[2]}" for m in
                    re.finditer(r"^COVERAGE: (\d+) of (\d+) instructions of the original unit (\w+) ran", run.stdout, re.M)}

@@ -6,7 +6,7 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 
 1. `tools/read_unit.py` prints a unit as typed pseudo-Pascal: folded expressions, record fields, call arguments, blocks. It is a
    reading aid; its output is not source. Names, types and structure are chosen while reading.
-2. The routines are written in `src/pas/UNIT.pas`. Units that are still machine code are declared in `src/pas/gameunits.pas`.
+2. The routines are written in `src/pas/UNIT.pas`.
 3. `tools/differential.py` runs original and compiled code in the same world with the same scripted keys. Screens of other units are
    replaced by stand-ins (`tools/stubs.py`): each logs its arguments and a digest of all data and heap at that moment, so what was
    done before the call is compared too, and returns a scripted result.
@@ -17,11 +17,15 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 
 | Unit | Bytes | Routines | Calls equal, random world and save | Instructions run | Mutants noticed | In DOSBox |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0005 `career.pas` | 7,824 | 25 | 924 each | 2,877 of 2,901 | see below | desk 57 of 57, new game 40 of 40 screens |
-| 06E4 `finance.pas` | 15,632 | 77 | 1,542 each | 5,679 of 5,684 | see below | match week 28 of 28 screens and the save |
-| 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | see below | match week, and 48 of 48 screens of its own |
-| 1B51 `compet.pas` | 31,568 | 181 | 14,488 each | 11,528 of 11,541 | see below | all four scripts: 173 of 173 screens and the save |
+| 0005 `career.pas` | 7,824 | 25 | 924 each | 2,877 of 2,901 | 414 of 439, with an older case set | desk 57 of 57, new game 40 of 40 screens |
+| 06E4 `finance.pas` | 15,632 | 77 | 1,545 each | 5,679 of 5,684 | 142 of 148 | match week 28 of 28 screens and the save |
+| 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | 141 of 150 | match week, and 48 of 48 screens of its own |
+| 1B51 `compet.pas` | 31,568 | 181 | 14,488 each | 11,528 of 11,541 | not measured | all five scripts: 209 of 209 screens and the saves |
+| 0AB5 `match.pas`, `matchday.pas` | 60,912 | 271 | 2,969 random world, 667 save | 23,240 of 23,309 | 101 of 117 | a watched match: 36 of 36 screens and the save |
 | 0000, 2306, 2307 `start.pas` | 400 | 3 | 14 each | 138 of 138 | | every run above starts here |
+
+Mutants are samples (`make mutate`). Those of 0AB5 ran on an eighth of its cases, for time; the 16 that survived stand on lines
+read again against the instructions, or change nothing: a comparison with 0 that cannot be 0, a table row that is never used.
 
 ## CAREER, unit 0005
 
@@ -69,9 +73,6 @@ What the other units stand on: league files and saved games, names, money and re
 and crowds, the fixtures of a season, prices, a team's strength, squads, new players, contracts, honours. It calls no other game
 unit, so nothing had to be replaced by a stand-in; DOS files and the directory are scripted (`tools/devices.py`).
 
-`MATCH` is still machine code and calls 47 of its routines. String functions keep the original's form for it: `src/asm/tp_glue.asm`
-wraps the Pascal procedures, the other way round than before.
-
 The details screen of a player (0AB5:8D6F) names more fields: energy, leadership, height, foot, and the flags international,
 suspended, injured, substituted, booked, sent off.
 
@@ -84,6 +85,46 @@ Quirks kept as they are:
 - An over-confident outfield player gains nothing from his confidence, a goalkeeper gains or loses (1B51:4B12).
 - Before the first table a club's place is taken from its first player's `Nature` (1B51:25D5).
 - A player without a club takes his division from memory behind the clubs (1B51:4863). The comparison found this one.
+
+## MATCH, unit 0AB5
+
+The match itself and the day around it, 60,912 bytes. Compiled it is larger than a segment, so it is two Pascal units:
+`match.pas` has the play on the pitch (0000..8972), `matchday.pas` the rest: a player's details, the squad screen with contracts,
+the team dialog, the computer's teams and tactics, substitutions, results without a pitch, and the games of a week.
+
+How a match runs: 22 players take turns; everyone has a task and a target and moves one cell of the text page. The ball flies in between, more
+often the faster it is. A skill on the day is one of 22 numbers for position and `Nature`, scaled by the player's strength, his
+confidence and energy (`SkillOf`, 1AE2). An attempt succeeds when it beats a random number up to the other side's strength
+(`Succeeds`, 1BD6). A match without a pitch draws a whole result anew each minute and takes a goal from it when the goal's
+minute is now (`PlayHiddenMinute`, DCFC). Other clubs' games are eight chances for each side (`DrawResultOnly`, E8ED).
+
+No unit of the game is replaced for this comparison. It has two kinds of cases. Whole matches are played by both programs from the same seed with the same
+keys: league, cup, extra time, penalties, half time, orders, substitutions, refused teams. Equal are all random draws, the display at every
+fifth poll for a key, all data and all records at the end. And single moves of a player, the ball or the referee start from
+random situations with 22 men, because some events are too rare for whole matches: while looking for cases that reach
+them, 800,000 such moves were compared and none differed; a few dozen that never ended in either program were left out.
+
+A watched match also ran in DOSBox. Frames of a running match are not compared, two runs of the original do not show the
+same ones; the statistics, the commentary, every screen before and after and the save are.
+
+**Not reproduced: one uninitialised variable.** For a player whose confidence is 32 or more, in a side that is not "boastful", the
+original adds 32 to a variable it never set (1B34). A side is not boastful when the computer runs it, it plays outside the leagues,
+and a manager's club is the opponent. The value is what an earlier call left on the stack; in one place it is a segment
+address, which depends on where DOS loaded the program. The Pascal takes it as 0. The matches with such sides are compared with players whose
+skill is 0, where the value has no effect.
+
+Quirks kept as they are:
+
+- The captain is the first with the highest leadership, but a leadership below 0 is compared as a large number and stored as a small one, so
+  the next player always replaces him (13B8).
+- Every match starts by setting the random seed from season and week (19CA). A week played again from the same save, with the same
+  teams and keys, gives the same match.
+- The match screen's label style is kept in a spare byte of the first club's history, and so in the saved game (86E9).
+- A computer's substitute is compared with the first club's player of that slot, for either side (A8A0).
+- A free kick is judged with the taker's position set to sweeper for a moment, so that he may shoot from further away (5FAB).
+- The shoot-out changes `PeriodEnd` to turn both sides towards one goal (8354).
+- `FindOwner` (1D3A) never ends when nobody of a side but the goalkeeper can play. Clubs that short of men stay out of the cases.
+- `MakeContract` returns an unset result for an empty place in the squad (C0A3). Its callers ignore it.
 
 ## The start, segments 0000, 2306 and 2307
 

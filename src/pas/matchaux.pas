@@ -4,7 +4,7 @@
   random draws and order of writes that others can see. The bytes differ. Names describe what the code
   does; the original names are unknown. Addresses in the comments are the original's.
 
-  Other units are still the original's code. They are declared in gameunits.pas by their label. Every procedure uses
+  Every procedure uses
   the pascal convention: it is the only one under which Free Pascal does not expect SI and DI to survive.
   Free Pascal 3.2.2 stops with an internal error when the index of a far array is itself read through a
   far pointer in some larger expressions; such an index is a local variable here. }
@@ -15,7 +15,7 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers, Compet, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, Compet;
 
 type
   PWord = ^Word;
@@ -140,7 +140,7 @@ end;
 { 00D6 }
 procedure WaitTicks(Ticks: Word); [public, alias: 'WaitTicks'];
 begin
-  if GameState^.Unknown02 = 0 then
+  if GameState^.MatchDelay = 0 then
     Exit;
   MatchDelay := Ticks;
   repeat
@@ -159,7 +159,7 @@ end;
 { 0134 }
 procedure Beep(Frequency, Ticks: Word); [public, alias: 'Beep'];
 begin
-  if GameState^.Unknown02 = 0 then
+  if GameState^.MatchDelay = 0 then
     Exit;
   PlayTone(Frequency);
   WaitTicks(Ticks);
@@ -183,7 +183,7 @@ end;
 { 01E0 }
 procedure PlayWhistle(Units: Word); [public, alias: 'PlayWhistle'];
 begin
-  if GameState^.Unknown02 = 0 then
+  if GameState^.MatchDelay = 0 then
     Exit;
   SpeakerOn;
   MatchDelay := Word(Units * NoteTicks);
@@ -276,17 +276,17 @@ var
   Row: Word;
   Scorer: ^TScorer;
 begin
-  if g_0D18 <> 0 then
-    g_D08E^ := g_D096^
+  if MatchStarted <> 0 then
+    StatisticsPage^ := KeptView^
   else
-    g_D08E^ := PitchView^;
+    StatisticsPage^ := PitchView^;
   if Keys then
     DrawScreen(Screen_66B4, WorkPage)
   else
     DrawScreen(Screen_4EDA, WorkPage);
   DrawScreen(Screen_35AC, WorkPage);
   ShowScore(WorkPage);
-  if g_D075 <> 0 then
+  if IsQuickResult <> 0 then
     DrawScreen(Screen_6188, WorkPage)
   else
   begin
@@ -375,23 +375,23 @@ begin
   CellAt(MatchView, Marker.Place)^ := Marker.Cell;
 end;
 
-{ 093F. The parking place g_0D32 is used with its row only. }
+{ 093F. The parking place BenchPlace is used with its row only. }
 procedure HideMarker(var Marker: TMarker); [public, alias: 'HideMarker'];
 var
   Row: Integer;
 begin
-  Marker.Place := TPlace(g_0D32);
-  if g_D074 <> 0 then
+  Marker.Place := BenchPlace;
+  if IsHidden <> 0 then
     Exit;
   MoveMarker(Marker);
-  Row := 15 + TPlace(g_0D32).Across;
+  Row := 15 + BenchPlace.Across;
   MatchView^[Row, 40] := PitchView^[Row, 40];
 end;
 
 { 0987 }
 procedure ResetMarker(var Marker: TMarker); [public, alias: 'ResetMarker'];
 begin
-  Marker.Place := TPlace(g_0D32);
+  Marker.Place := BenchPlace;
   Marker.Shown := Marker.Place;
   Marker.Unknown06 := 0;
 end;
@@ -402,36 +402,36 @@ begin
   Marker.Cell := Cell;
   Marker.Place.Along := ShortInt(Place.Along + DownUp[Ord(Marker.Cell <> $0EAE)]);
   Marker.Place.Across := Place.Across;
-  if g_D074 = 0 then
+  if IsHidden = 0 then
     MoveMarker(Marker);
 end;
 
 { 09E9 }
 procedure ResetBall(var Ball: TMarker); [public, alias: 'ResetBall'];
 begin
-  Ball.Unknown0B := 0;
+  Ball.Steps := 0;
   Ball.Cell := $0F07;
-  Ball.Unknown0D := 0;
-  Ball.Unknown0E := 0;
-  Ball.Place := TPlace(g_0D2E);
+  Ball.IsMoving := 0;
+  Ball.IsHigh := 0;
+  Ball.Place := OffPitch;
   Ball.Shown := Ball.Place;
 end;
 
 { 0B3F }
 function WeightedDistance(var Marker: TMarker): Word; [public, alias: 'WeightedDistance'];
 begin
-  WeightedDistance := Word(Word(Word(Abs(Marker.Unknown07)) + Word(Abs(Marker.Unknown09))) * Marker.Unknown0B);
+  WeightedDistance := Word(Word(Word(Abs(Marker.AcrossStep)) + Word(Abs(Marker.AlongStep))) * Marker.Steps);
 end;
 
 { 0A16. Shapes 7 and 9 are the ball; it is drawn only on an empty cell. }
 procedure MoveBall(var Ball: TMarker); [public, alias: 'MoveBall'];
 begin
-  if (Word(Ball.Shown) <> g_0D2E) and (Word(Ball.Shown) <> Word(Ball.Place)) then
+  if (Word(Ball.Shown) <> Word(OffPitch)) and (Word(Ball.Shown) <> Word(Ball.Place)) then
     if Lo(CellAt(MatchView, Ball.Shown)^) in [7, 9] then
       CellAt(MatchView, Ball.Shown)^ := CellAt(PitchView, Ball.Shown)^;
   Ball.Shown := Ball.Place;
-  TCell(Ball.Cell).Shape := g_0D70[Ord((Ball.Unknown0E <> 0) and (WeightedDistance(Ball) > 2))];
-  if Word(Ball.Place) <> g_0D2E then
+  TCell(Ball.Cell).Shape := g_0D70[Ord((Ball.IsHigh <> 0) and (WeightedDistance(Ball) > 2))];
+  if Word(Ball.Place) <> Word(OffPitch) then
     if CellAt(MatchView, Ball.Place)^ = CellAt(PitchView, Ball.Place)^ then
       CellAt(MatchView, Ball.Place)^ := Ball.Cell;
 end;
@@ -441,7 +441,7 @@ end;
 { 0B76 }
 function LastUsableSlot: Word; [public, alias: 'LastUsableSlot'];
 begin
-  LastUsableSlot := g_0D58[ShortInt(Competitive)] + 11 + Competitive;
+  LastUsableSlot := SubstitutesAllowed[ShortInt(Competitive)] + 11 + Competitive;
 end;
 
 { 0B9E }
@@ -567,7 +567,7 @@ begin
     (MatchGoals[Ord(Players^[Player].Club = MatchClubs[0])] = 0) then
     Mark := 400
   else
-    Mark := Integer(g_D148[Ord(Players^[Player].Club = MatchClubs[1]), Slot] - 55);
+    Mark := Integer(Marks[Ord(Players^[Player].Club = MatchClubs[1]), Slot] - 55);
   if Mark > 5000 then
     Dec(Mark, 10000);
   if Mark < -50 then
@@ -620,16 +620,16 @@ var
   end;
 
 begin
-  Margin := Abs(Integer(g_D086 - g_D087));
+  Margin := Abs(Integer(Score[0] - Score[1]));
   Own := Strength(ClubA);
   ChangeA := Integer(Strength(ClubB) - Own) div 32;
-  if g_D086 > g_D087 then
+  if Score[0] > Score[1] then
     ChangeA := Integer(ChangeA + Margin)
   else
     ChangeA := Integer(ChangeA - Margin * 2);
   Own := Strength(ClubB);
   ChangeB := Integer(Strength(ClubA) - Own) div 32;
-  if g_D087 > g_D086 then
+  if Score[1] > Score[0] then
     ChangeB := Integer(ChangeB + Margin * 2)
   else
     ChangeB := Integer(ChangeB - Margin);
@@ -638,7 +638,7 @@ begin
     ChangeStaffRatings(ClubA, ChangeA);
     ChangeStaffRatings(ClubB, ChangeB);
   end;
-  if EitherManaged(ClubA, ClubB) and (g_D075 = 0) then
+  if EitherManaged(ClubA, ClubB) and (IsQuickResult = 0) then
     RateTeams
   else
     AdjustTeams;
@@ -916,7 +916,7 @@ begin
         R := @PlayerRecords^[Player];
         Inc(R^.SeasonGoals);
         Inc(R^.CareerGoals);
-        R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + g_0D1A[P^.Position]));
+        R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + ScorerGains[P^.Position]));
         Dec(Scored);
       end;
     end;

@@ -59,7 +59,7 @@ def cases(world, rng, rounds):
         reach = rng.choice((1, 2, 500))
         body += b"".join((rng.randint(-reach, reach) & 0xFFFF).to_bytes(2, "little") for _ in range(2))
         body += rng.choice((0, 1, 2, 300)).to_bytes(2, "little") + bytes([rng.randrange(256), rng.choice((0, 1))])
-        out = [("data", marker, body), poke(rng.choice((0, 0, 1)), "g_D074")]
+        out = [("data", marker, body), poke(rng.choice((0, 0, 1)), "IsHidden")]
         for page, value in (("MatchView", cell), ("PitchView", 0x0720)):
             out.append(poke(value.to_bytes(2, "little"), *cell_at(page, shown)))
         for page, value in (("MatchView", same), ("PitchView", rng.choice((same, 0x0720)))):
@@ -67,7 +67,7 @@ def cases(world, rng, rounds):
                 out.append(poke(value.to_bytes(2, "little"), *cell_at(page, now)))
         return out
 
-    sound = lambda: [poke(rng.choice((0, 1, 1, 1)), "GameState", "Unknown02"), poke(rng.choice((0, 0, 1)), "SoundOff"),
+    sound = lambda: [poke(rng.choice((0, 1, 1, 1)), "GameState", "MatchDelay"), poke(rng.choice((0, 0, 1)), "SoundOff"),
                      poke(rng.choice((0, 0, 0, 1)), "g_DE8C")]
     here = ("ds", marker)
     # every limit of the pure routines, once
@@ -80,7 +80,7 @@ def cases(world, rng, rounds):
                 yield name, (along << 8 | across,), [], dict(result="byte")
     for shift in (2, 3, 4, 5, 14, 16):           # notes 9 and 7 plus this: 11 and 12, an octave on or not
         yield "PlayWhistle", (1,), \
-            [poke(1, "GameState", "Unknown02"), poke(0, "SoundOff"), poke(1, "NoteTicks"), poke(shift, "NoteShift")], {}
+            [poke(1, "GameState", "MatchDelay"), poke(0, "SoundOff"), poke(1, "NoteTicks"), poke(shift, "NoteShift")], {}
     for value in (0, 1, 2, 31, 32, 33, 0x7F, 0x80, 0xFF):
         yield "Clamp1To32", (value,), [], dict(result="byte")
     for _ in range(rounds):
@@ -103,8 +103,8 @@ def cases(world, rng, rounds):
         week = rng.choice(FIRST_LEG_WEEKS)
         stats = [*goals, poke(a, "MatchClubs", 0), poke(b, "MatchClubs", 1), poke(week, "GameState", "Week"),
                  poke(rng.choice((6, 7, 1)), "Fixtures", b, week, "Kind"),
-                 poke(rng.choice((0, rng.randrange(1, 3921))), "ManOfTheMatch"), poke(rng.choice((0, 0, 1)), "g_D075"),
-                 poke(rng.choice((0, 1)), "g_0D18"), poke(rng.randrange(1, 16), "SideColours", 0), poke(9, "SideColours", 1),
+                 poke(rng.choice((0, rng.randrange(1, 3921))), "ManOfTheMatch"), poke(rng.choice((0, 0, 1)), "IsQuickResult"),
+                 poke(rng.choice((0, 1)), "MatchStarted"), poke(rng.randrange(1, 16), "SideColours", 0), poke(9, "SideColours", 1),
                  poke(rng.choice((0, rng.randrange(1, 2000))), "Possession", 0), poke(rng.choice((0, rng.randrange(1, 700))), "Possession", 1),
                  poke(rng.randrange(65536), "Territory", 0), poke(rng.randrange(1, 65536), "Territory", 1),
                  poke(rng.randbytes(20), "MatchCounts")]
@@ -146,12 +146,12 @@ def cases(world, rng, rounds):
         for equal in (0, 0, 0, 1):
             a, b = club(), club()
             b = a if equal else b
-            marks = [poke(rng.choice(limits), "g_D148", s, i) for s in (0, 1) for i in range(1, 21)]
+            marks = [poke(rng.choice(limits), "Marks", s, i) for s in (0, 1) for i in range(1, 21)]
             yield "AfterMatchForm", (a, b), [seed(), *squad(a), *squad(b), *marks, poke(a, "MatchClubs", 0), poke(b, "MatchClubs", 1),
-                                         poke(rng.choice((0, 0, 1, 5)), "g_D086"), poke(rng.choice((0, 0, 2, 5)), "g_D087"),
+                                         poke(rng.choice((0, 0, 1, 5)), "Score", 0), poke(rng.choice((0, 0, 2, 5)), "Score", 1),
                 poke(rng.choice((0, 3)), "Clubs", a, "Place"), poke(rng.choice((0, 3)), "Clubs", b, "Place"),
                 *([poke(rng.choice((1, a)), "Clubs", a, "Squad", 1)] if rng.random() < 0.3 else []), poke(rng.randbytes(1), "Players", 1, "Nature"),
-                                         *goals, poke(rng.choice((0, 1)), "Competitive"), poke(rng.choice((0, 0, 0, 1)), "g_D075"),
+                                         *goals, poke(rng.choice((0, 1)), "Competitive"), poke(rng.choice((0, 0, 0, 1)), "IsQuickResult"),
                                          poke(rng.choice((0, 1)), "Clubs", a, "Marked"), poke(0, "Clubs", b, "Marked"),
                                          *(poke(a if i % 2 else b, "Players", 1 + ((a if i % 2 else b) * 20 + 1 + i % 11) % 3920, "Club")
                                            for i in range(22))], {}

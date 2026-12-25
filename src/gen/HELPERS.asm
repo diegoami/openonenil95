@@ -54,7 +54,7 @@ extern g_A330
 extern InsertMode
 extern VisiblePage
 extern WorkPage
-extern g_DD60
+extern KeptScreen
 extern TextColour
 extern DisplayPage
 extern SparePage
@@ -2305,7 +2305,7 @@ InitHelpers:
     mov dx, word [SparePage+2]                  ; 12D4
     mov word [WorkPage], ax                     ; 12D8
     mov word [WorkPage+2], dx                   ; 12DB
-    mov di, g_DD60                              ; 12DF
+    mov di, KeptScreen                          ; 12DF
     push ds                                     ; 12E2
     push di                                     ; 12E3
     push strict word 0xFA0                      ; 12E4

@@ -92,113 +92,120 @@
 037A	OfferFactors	array[1..4] of byte	95-direct	1	tenths of the price, 06E4:363F; extent to the next item
 037E	SkillsLine	byte	95-direct	0	line of the skills screen, 01EE:1006
 037F	pad_037F	raw[1]	95-direct	0	alignment
-0380	g_0380	word	95-direct	0	word access at 0AB5:06DA
+0380	CommentaryLast	word	95-direct	0	the entry of Commentary written last, 0AB5:0EA7
 0382	CommentaryTexts	array[0..67] of string[20]	95-direct	0	text and stride
-0916	CommentaryFlags	array[0..67] of byte	95-direct	0	one byte per commentary text, directly after them
-095A	g_095A	array[0..7] of word	95-direct	0	indexed at 0AB5:008E; extent to the next item
-096A	g_096A	byte	95-direct	0	access at 0AB5:0160
-096B	g_096B	byte	95-direct	0	byte access at 0AB5:01C2
-096C	g_096C	array[0..1] of byte	95-direct	0	indexed at 0AB5:02AD; extent to the next item
-096E	g_096E	array[0..1] of byte	95-direct	0	indexed at 0AB5:0290; extent to the next item
-0970	g_0970	array[0..1] of byte	95-direct	0	indexed at 0AB5:05B7; extent to the next item
-0972	g_0972	array[0..1] of byte	95-direct	0	indexed at 0AB5:098A; extent to the next item
-0974	g_0974	array[0..1] of byte	95-direct	0	indexed at 0AB5:0C6C; extent to the next item
-0976	g_0976	array[0..1] of word	95-direct	0	indexed at 0AB5:0B8F; extent to the next item
-097A	g_097A	array[0..53] of shortint	95-direct	0	indexed at 0AB5:0F70; extent to the next item
-09B0	g_09B0	array[0..69] of byte	95-direct	0	indexed at 0AB5:1058; extent to the next item
-09F6	g_09F6	array[0..5] of byte	95-direct	0	indexed at 0AB5:147B; extent to the next item
-09FC	g_09FC	array[1..22] of byte	95-direct	1	indexed at 0AB5:1B91; extent to the next item
-0A12	g_0A12	array[0..1] of byte	95-direct	0	indexed at 0AB5:21AF; extent to the next item
-0A14	g_0A14	array[0..1] of byte	95-direct	0	indexed at 0AB5:236C; extent to the next item
-0A16	g_0A16	array[1..12] of byte	95-direct	1	indexed at 0AB5:27BE; extent to the next item
-0A22	g_0A22	array[0..1] of byte	95-direct	0	indexed at 0AB5:2B6B; extent to the next item
-0A24	g_0A24	array[0..1] of byte	95-direct	0	indexed at 0AB5:2B89; extent to the next item
-0A26	g_0A26	array[0..1] of byte	95-direct	0	indexed at 0AB5:2C2C; extent to the next item
-0A28	g_0A28	array[0..1] of byte	95-direct	0	indexed at 0AB5:2C5A; extent to the next item
-0A2A	g_0A2A	array[0..5] of byte	95-direct	0	indexed at 0AB5:2D1F; extent to the next item
-0A30	g_0A30	array[0..1] of byte	95-direct	0	indexed at 0AB5:2EA9; extent to the next item
-0A32	g_0A32	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F3C; extent to the next item
-0A34	g_0A34	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F2F; extent to the next item
-0A36	g_0A36	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F7F; extent to the next item
-0A38	g_0A38	array[0..1] of byte	95-direct	0	indexed at 0AB5:2F1F; extent to the next item
-0A3A	g_0A3A	array[0..13] of integer	95-direct	0	indexed at 0AB5:31C8; extent to the next item
-0A56	g_0A56	array[0..3] of byte	95-direct	0	indexed at 0AB5:32CA; extent to the next item
-0A5A	g_0A5A	array[0..13] of byte	95-direct	0	indexed at 0AB5:33BC; extent to the next item
-0A68	g_0A68	array[1..16] of byte	95-direct	1	indexed at 0AB5:3551; extent to the next item
-0A78	g_0A78	array[1..8] of byte	95-direct	1	indexed at 0AB5:343B; extent to the next item
-0A80	g_0A80	array[0..1] of byte	95-direct	0	indexed at 0AB5:3CF1; extent to the next item
-0A82	g_0A82	array[1..14] of byte	95-direct	1	indexed at 0AB5:3EF2; extent to the next item
-0A90	g_0A90	array[0..1] of byte	95-direct	0	indexed at 0AB5:41E0; extent to the next item
-0A92	g_0A92	array[0..1] of byte	95-direct	0	indexed at 0AB5:418E; extent to the next item
-0A94	g_0A94	array[0..1] of byte	95-direct	0	indexed at 0AB5:41D3; extent to the next item
-0A96	g_0A96	array[0..1] of byte	95-direct	0	indexed at 0AB5:473D; extent to the next item
-0A98	g_0A98	array[0..1] of byte	95-direct	0	indexed at 0AB5:466E; extent to the next item
-0A9A	g_0A9A	array[0..1] of byte	95-direct	0	indexed at 0AB5:4948; extent to the next item
-0A9C	g_0A9C	array[0..1] of byte	95-direct	0	indexed at 0AB5:4ACE; extent to the next item
-0A9E	g_0A9E	array[0..1] of byte	95-direct	0	indexed at 0AB5:4D8B; extent to the next item
-0AA0	g_0AA0	array[0..1] of byte	95-direct	0	indexed at 0AB5:4D5F; extent to the next item
-0AA2	g_0AA2	array[0..1] of byte	95-direct	0	indexed at 0AB5:4BD1; extent to the next item
-0AA4	g_0AA4	array[0..5] of byte	95-direct	0	indexed at 0AB5:55B5; extent to the next item
-0AAA	g_0AAA	array[0..13] of byte	95-direct	0	indexed at 0AB5:5641; extent to the next item
-0AB8	g_0AB8	word	95-direct	0	word access at 0AB5:56A0
-0ABA	g_0ABA	word	95-direct	0	word access at 0AB5:5683
-0ABC	g_0ABC	word	95-direct	0	word access at 0AB5:56FF
-0ABE	raw_0ABE	raw[40]	95-direct	0	no reference found
-0AE6	g_0AE6	word	95-direct	0	word access at 0AB5:5EE2
-0AE8	g_0AE8	array[1..22] of integer	95-direct	2	indexed at 0AB5:5EE2; extent to the next item
-0B14	g_0B14	array[0..1] of word	95-direct	0	indexed at 0AB5:6AF5; extent to the next item
-0B18	g_0B18	array[1..22] of byte	95-direct	1	indexed at 0AB5:7B13; extent to the next item
-0B2E	g_0B2E	array[0..1, 1..22] of byte	95-direct	1	size and stride in the code
+0916	DigitSegments	array[1..7, 0..9] of byte	95-direct	58	which strokes a large digit has, by the digit's character, 0AB5:0076
+095C	SegmentPlaces	array[1..7] of word	95-direct	2	cells from the digit's corner, 0AB5:008E
+096A	PoseBases	array[0..1] of byte	95-direct	0	characters of a player by the way he faces, 0AB5:0160
+096C	TeamLetters	array[0..1] of byte	95-direct	0	A and H, 0AB5:02AD
+096E	TeamArrows	array[0..1] of byte	95-direct	0	0AB5:0290
+0970	LineEnd	array[0..1] of byte	95-direct	0	for the printer, 0AB5:05B7
+0972	FormFeed	array[0..1] of byte	95-direct	0	0AB5:098A
+0974	CommentarySteps	array[0..1] of byte	95-direct	0	lines a key moves, 0AB5:0C6C
+0976	CommentaryPlaces	array[0..1] of word	95-direct	0	where the list opens, by the ball's half, 0AB5:0B8F
+097A	MarkChanges	array[0..67] of shortint	95-direct	0	a comment's effect on the player's mark, 0AB5:0F70
+09BE	Markers	array[1..4, 0..13] of byte	95-direct	14	first to fourth choice to mark a position, 0AB5:1058
+09F6	FirstTakers	array[0..1] of byte	95-direct	0	0AB5:147B
+09F8	TakerSkills	array[2..5] of byte	95-direct	2	skill for corner, penalty, free kick and goal kick, 0AB5:15A5
+09FC	BonusSkills	array[1..22] of byte	95-direct	1	skills that experience helps, 0AB5:1B91
+0A12	ShotWidths	array[0..1] of byte	95-direct	0	0AB5:21AF
+0A14	PassBiases	array[0..1] of byte	95-direct	0	0AB5:236C
+0A16	KickSkills	array[1..11] of byte	95-direct	1	the skill for each kind of kick, 0AB5:27BE
+0A21	pad_0A21	raw[1]	95-direct	0	alignment
+0A22	AimlessTexts	array[0..1] of byte	95-direct	0	0AB5:2B6B
+0A24	RunTexts	array[0..1] of byte	95-direct	0	0AB5:2B89
+0A26	LongTexts	array[0..1] of byte	95-direct	0	0AB5:2C2C
+0A28	ThrowKinds	array[0..1] of byte	95-direct	0	0AB5:2C5A
+0A2A	ShotSkills	array[0..1] of byte	95-direct	0	0AB5:2D1F
+0A2C	raw_0A2C	raw[4]	95-direct	0	no reference found
+0A30	CrossTexts	array[0..1] of byte	95-direct	0	0AB5:2EA9
+0A32	ClearSkills	array[0..1] of byte	95-direct	0	0AB5:2F3C
+0A34	ClearDivisors	array[0..1] of byte	95-direct	0	0AB5:2F2F
+0A36	ClearKinds	array[0..1] of byte	95-direct	0	0AB5:2F7F
+0A38	ClearLeast	array[0..1] of byte	95-direct	0	0AB5:2F1F
+0A3A	HomePlaces	array[0..13] of TPlace	95-direct	0	by position, 0AB5:31C8
+0A56	LineOfPosition	array[0..1, 0..1] of byte	95-direct	0	0AB5:32CA
+0A5A	MarkingDepths	array[0..13] of byte	95-direct	0	0AB5:33BC
+0A68	DefenceDepths	array[0..1, 0..1, 1..4] of byte	95-direct	1	by two tactics and the line, 0AB5:3551
+0A78	AttackDepths	array[0..1, 1..4] of byte	95-direct	1	by a tactic and the line, 0AB5:343B
+0A80	ForwardOdds	array[0..1] of byte	95-direct	0	0AB5:3CF1
+0A82	ShotOdds	array[1..14] of byte	95-direct	1	by position, 0AB5:3EF2
+0A90	TackleSkills	array[0..1] of byte	95-direct	0	0AB5:41E0
+0A92	DodgeSkills	array[0..1] of byte	95-direct	0	0AB5:418E
+0A94	TackleFactors	array[0..1] of byte	95-direct	0	0AB5:41D3
+0A96	FrameTexts	array[0..1] of byte	95-direct	0	post and bar, 0AB5:473D
+0A98	FrameOdds	array[0..1] of byte	95-direct	0	0AB5:466E
+0A9A	SaveSkills	array[0..1] of byte	95-direct	0	0AB5:4948
+0A9C	TouchSteps	array[0..1] of byte	95-direct	0	0AB5:4ACE
+0A9E	ControlSkills	array[0..1] of byte	95-direct	0	0AB5:4D8B
+0AA0	SnapTexts	array[0..1] of byte	95-direct	0	0AB5:4D5F
+0AA2	KnockTexts	array[0..1] of byte	95-direct	0	0AB5:4BD1
+0AA4	GoalSkills	array[0..5] of byte	95-direct	0	0AB5:55B5
+0AAA	StartDepths	array[0..13] of byte	95-direct	0	0AB5:5641
+0AB8	KickOffPlace	TPlace	95-direct	0	0AB5:56A0
+0ABA	PartnerPlace	TPlace	95-direct	0	0AB5:5683
+0ABC	FirstPassPlace	TPlace	95-direct	0	0AB5:56FF
+0ABE	CornerPlaces	array[0..1, 2..11] of TPlace	95-direct	4	defenders and attackers at a corner, 0AB5:5EF9
+0AE6	KeeperPlace	TPlace	95-direct	0	while others wait for a penalty, 0AB5:5EE2
+0AE8	CirclePlaces	array[1..22] of TPlace	95-direct	2	at a penalty shoot-out, 0AB5:5F81
+0B14	MessageSeconds	array[0..1] of word	95-direct	0	0AB5:6AF5
+0B18	TurnOrder	array[1..22] of byte	95-direct	1	the order in which the players move, 0AB5:7B13
+0B2E	BallTurns	array[0..1, 1..22] of byte	95-direct	1	steps needed for the ball to move at a turn, 0AB5:7A3E
 0B5A	MarkingWords	array[0..1] of string[10]	95-direct	0	text and stride
 0B70	KeeperRangeWords	array[0..1] of string[15]	95-direct	0	text and stride
 0B90	KeeperReleaseWords	array[0..1] of string[15]	95-direct	0	text and stride
 0BB0	FootWords	array[0..1] of string[5]	95-direct	0	text and stride
 0BBC	ContractStatusNames	array[0..3] of string[10]	95-direct	0	text and stride
-0BE8	g_0BE8	byte	95-direct	0	byte access at 0AB5:9618
+0BE8	TrialLine	byte	95-direct	0	seasons for a trialist, 0AB5:9618
 0BE9	pad_0BE9	raw[1]	95-direct	0	alignment
-0BEA	g_0BEA	array[1..4] of byte	95-direct	1	indexed at 0AB5:961F; extent to the next item
-0BEE	g_0BEE	byte	95-direct	0	byte access at 0AB5:96AD
+0BEA	TrialColumns	array[1..4] of byte	95-direct	1	0AB5:961F
+0BEE	TacticsLine	byte	95-direct	0	0AB5:96AD
 0BEF	pad_0BEF	raw[1]	95-direct	0	alignment
-0BF0	g_0BF0	array[1..118] of byte	95-direct	1	indexed at 0AB5:975B; extent to the next item
-0C66	g_0C66	array[0..1] of byte	95-direct	0	indexed at 0AB5:A2D4; extent to the next item
-0C68	g_0C68	array[1..4] of byte	95-direct	1	indexed at 0AB5:A697; extent to the next item
-0C6C	g_0C6C	array[1..2] of byte	95-direct	1	indexed at 0AB5:B927; extent to the next item
-0C6E	g_0C6E	array[1..6] of byte	95-direct	1	indexed at 0AB5:A6A5; extent to the next item
-0C74	g_0C74	byte	95-direct	0	byte access at 0AB5:B2DE
+0BF0	LeagueParts	array[1..5] of byte	95-direct	1	places before each division, 0AB5:975B
+0BF5	pad_0BF5	raw[1]	95-direct	0	alignment
+0BF6	ReservePositions	array[0..13] of string[7]	95-direct	0	positions that can stand in for one, 0AB5:98A0
+0C66	StrengthMargins	array[0..1] of byte	95-direct	0	0AB5:A2D4
+0C68	SpareLines	array[1..5] of byte	95-direct	1	positions that give up a player, 0AB5:A697
+0C6D	pad_0C6D	raw[1]	95-direct	0	alignment
+0C6E	SpareLimits	array[1..5] of byte	95-direct	1	0AB5:A6A5
+0C73	pad_0C73	raw[1]	95-direct	0	alignment
+0C74	OrdersLine	byte	95-direct	0	0AB5:B2DE
 0C75	pad_0C75	raw[1]	95-direct	0	alignment
 0C76	SetPieceNames	array[1..5] of string[10]	95-direct	11	text and stride
 0CAD	pad_0CAD	raw[1]	95-direct	0	alignment
-0CAE	g_0CAE	array[1..4] of byte	95-direct	1	indexed at 0AB5:BB87; extent to the next item
-0CB2	g_0CB2	word	95-direct	0	access at 0AB5:BC9B
-0CB4	g_0CB4	array[0..1] of byte	95-direct	0	indexed at 0AB5:BBB5; extent to the next item
-0CB6	g_0CB6	array[1..22] of byte	95-direct	1	indexed at 0AB5:BD15; extent to the next item
-0CCC	g_0CCC	array[1..8] of byte	95-direct	1	indexed at 0AB5:C608; extent to the next item
-0CD4	g_0CD4	byte	95-direct	0	byte access at 0AB5:C4BF
+0CAE	YearColumns	array[1..4] of byte	95-direct	1	0AB5:BB87
+0CB2	ChosenColours	array[0..1] of byte	95-direct	0	0AB5:BC9B
+0CB4	ClassColumns	array[0..1] of byte	95-direct	0	0AB5:BBB5
+0CB6	OfferRows	array[1..5] of byte	95-direct	1	0AB5:BD15
+0CBB	pad_0CBB	raw[1]	95-direct	0	alignment
+0CBC	ContractSteps	array[5..12] of integer	95-direct	10	what a key adds to the money offered, 0AB5:BDEB
+0CCC	MenuRows	array[1..8] of byte	95-direct	1	0AB5:C608
+0CD4	PlayerMenuLine	byte	95-direct	0	0AB5:C4BF
 0CD5	raw_0CD5	raw[3]	95-direct	0	no reference found
-0CD8	g_0CD8	byte	95-direct	0	byte access at 0AB5:D79D
-0CD9	raw_0CD9	raw[2]	95-direct	0	no reference found
-0CDB	g_0CDB	byte	95-direct	0	byte access at 0AB5:D7B9
-0CDC	g_0CDC	array[0..1] of byte	95-direct	0	indexed at 0AB5:D6FA; extent to the next item
-0CDE	g_0CDE	array[0..1] of byte	95-direct	0	indexed at 0AB5:DAAC; extent to the next item
-0CE0	g_0CE0	array[1..30] of byte	95-direct	1	indexed at 0AB5:DE58; extent to the next item
-0CFE	g_0CFE	array[0..1] of byte	95-direct	0	indexed at 0AB5:DD6C; extent to the next item
-0D00	g_0D00	array[0..11] of byte	95-direct	0	indexed at 0AB5:DBD2; extent to the next item
-0D0C	g_0D0C	array[0..11] of byte	95-direct	0	indexed at 0AB5:E8BC; extent to the next item
-0D18	g_0D18	byte	95-direct	0	byte access at 0AB5:1577
+0CD8	DialogRows	array[1..4] of byte	95-direct	1	0AB5:D79D
+0CDC	DialogClubRows	array[0..1] of byte	95-direct	0	0AB5:D6FA
+0CDE	PitchClubRows	array[0..1] of byte	95-direct	0	0AB5:DAAC
+0CE0	ScorerSlots	array[1..30] of byte	95-direct	1	who scores in a quick result, 0AB5:DE58
+0CFE	ChanceCounts	array[0..1] of byte	95-direct	0	0AB5:DD6C
+0D00	LastMinutes	array[0..1] of byte	95-direct	0	0AB5:DDB6
+0D02	Opposites	array[2..11] of byte	95-direct	2	the opponent a player meets, 0AB5:DBD2
+0D0C	FinalWeeks	array[0..10] of byte	95-direct	0	by competition, 0AB5:E8BC
+0D17	pad_0D17	raw[1]	95-direct	0	alignment
+0D18	MatchStarted	byte	95-direct	0	0AB5:1577
 0D19	pad_0D19	raw[1]	95-direct	0	alignment
-0D1A	g_0D1A	array[0..13] of shortint	95-direct	0	indexed at 0AB5:511A; extent to the next item
-0D28	g_0D28	byte	95-direct	0	byte access at 0AB5:73F2
-0D29	g_0D29	byte	95-direct	0	byte access at 0AB5:1BAE
-0D2A	g_0D2A	byte	95-direct	0	byte access at 0AB5:E08E
+0D1A	ScorerGains	array[0..13] of shortint	95-direct	0	confidence for a goal, 0AB5:511A
+0D28	MinuteLength	byte	95-direct	0	rounds of a minute, 0AB5:7BD9
+0D29	HomeAdvantage	byte	95-direct	0	0AB5:1BAE
+0D2A	IsTie	byte	95-direct	0	a winner is needed, 0AB5:E08E
 0D2B	pad_0D2B	raw[1]	95-direct	0	alignment
-0D2C	g_0D2C	word	95-direct	0	word access at 0AB5:86C0
-0D2E	g_0D2E	word	95-direct	0	word access at 0AB5:573A
-0D30	g_0D30	word	95-direct	0	word access at 0AB5:5740
-0D32	g_0D32	word	95-direct	0	word access at 0AB5:5731
-0D34	g_0D34	word	95-direct	0	word access at 0AB5:2D4E
-0D36	g_0D36	array[0..31] of byte	95-direct	0	indexed at 0AB5:70BF; extent to the next item
-0D56	g_0D56	array[0..1] of byte	95-direct	0	indexed at 0AB5:0367; extent to the next item
-0D58	g_0D58	array[0..1] of byte	95-direct	0	indexed at 0AB5:87F1; extent to the next item
+0D2C	NoPlace	TPlace	95-direct	0	0AB5:86C0
+0D2E	OffPitch	TPlace	95-direct	0	a player who is not there, 0AB5:573A
+0D30	TunnelPlace	TPlace	95-direct	0	0AB5:5740
+0D32	BenchPlace	TPlace	95-direct	0	0AB5:5731
+0D34	GoalPlace	TPlace	95-direct	0	0AB5:2D4E
+0D36	FigureCells	set	95-direct	0	characters that stand for a man on the pitch, 0AB5:7067
+0D56	SideStarts	array[0..1] of byte	95-direct	0	numbers before a side's first player, 0AB5:0367
+0D58	SubstitutesAllowed	array[0..1] of byte	95-direct	0	0AB5:87F1
 0D5A	TimerDivider	word	95-direct	0	1..64 in TimerTick 1994:001B
 0D5C	NoteTicks	word	95-direct	0	ticks per unit of 1994:01E0
 0D5E	NoteShift	byte	95-direct	0	added to the note at 1994:0165
@@ -212,7 +219,7 @@
 0D74	g_0D74	array[0..1] of byte	95-direct	0	indexed at 1994:179D
 0D76	g_0D76	array[1..13] of word	95-direct	2	indexed by Position at 1994:1B31; extent to the next item
 0D90	ClubView	byte	95-direct	0	1..3, stepped at 1B51:3068
-0D91	g_0D91	byte	95-direct	0	byte access at 0AB5:8A12
+0D91	IsMatchOn	byte	95-direct	0	0AB5:8AF1
 0D92	BenchPlaces	array[14..20] of byte	95-direct	14	the formation place whose position a player beyond the first 13 gets, 1B51:56E1 and 6A26
 0D99	pad_0D99	raw[1]	95-direct	0	alignment
 0D9A	SidedPositions	string[7]	95-direct	0	positions of the left (first three) and the right side, searched at 1B51:4F92
@@ -593,108 +600,80 @@ A526	g_A526	word	95-direct	0	word access at 244A:05DE
 A528	g_A528	word	95-direct	0	word access at 244A:05D9
 A52A	Test8086	byte	95-direct	0	processor test result stored at 26B9:00D2
 A52B	raw_A52B	raw[5]	95-direct	0	no reference found
-A530	g_A530	array[0..10175] of byte	95-direct	0	indexed at 0AB5:8703; extent to the next item
-CCF0	g_CCF0	array[1..6] of shortint	95-direct	1	indexed at 0AB5:1D07; extent to the next item
-CCF6	g_CCF6	array[0..1] of byte	95-direct	0	indexed at 0AB5:245C; extent to the next item
-CCF8	g_CCF8	array[0..0] of word	95-direct	1	access at 0AB5:52DC
-CCFA	g_CCFA	array[1..4] of byte	95-direct	1	indexed at 0AB5:322B; extent to the next item
-CCFE	g_CCFE	array[0..0] of word	95-direct	1	access at 0AB5:023C
-CD00	g_CD00	array[0..1] of byte	95-direct	0	indexed at 0AB5:25F7; extent to the next item
-CD02	g_CD02	array[0..1] of byte	95-direct	0	indexed at 0AB5:1C93; extent to the next item
-CD04	g_CD04	array[0..1] of word	95-direct	1	indexed at 0AB5:10D8; extent to the next item
+A530	Commentary	array[1..1700] of TComment	95-direct	6	0AB5:0EA7; filled with FFh at 0AB5:8703
 CD08	MatchPlayers	array[1..22] of TMatchPlayer	95-direct	25	size and stride in the code
-CF2E	g_CF2E	array[0..1] of raw[7]	95-direct	0	size and stride in the code
-CF3C	g_CF3C	byte	95-direct	0	byte access at 0AB5:0391
-CF3D	g_CF3D	byte	95-direct	0	byte access at 0AB5:75F4
-CF3E	g_CF3E	word	95-direct	0	word access at 0AB5:0395
-CF40	g_CF40	word	95-direct	0	word access at 0AB5:03B6
-CF42	raw_CF42	raw[1]	95-direct	0	no reference found
-CF43	g_CF43	byte	95-direct	0	byte access at 0AB5:7607
-CF44	raw_CF44	raw[2]	95-direct	0	no reference found
-CF46	g_CF46	byte	95-direct	0	byte access at 0AB5:1FC0
-CF47	g_CF47	byte	95-direct	0	byte access at 0AB5:0B80
-CF48	raw_CF48	raw[5]	95-direct	0	no reference found
-CF4D	g_CF4D	byte	95-direct	0	byte access at 0AB5:2651
-CF4E	raw_CF4E	raw[1]	95-direct	0	no reference found
-CF4F	g_CF4F	byte	95-direct	0	byte access at 0AB5:2656
-CF50	raw_CF50	raw[1]	95-direct	0	no reference found
-CF51	g_CF51	byte	95-direct	0	byte access at 0AB5:268E
-CF52	raw_CF52	raw[1]	95-direct	0	no reference found
-CF53	g_CF53	byte	95-direct	0	byte access at 0AB5:1F1C
-CF54	g_CF54	byte	95-direct	0	byte access at 0AB5:2997
+CF2E	Linesmen	array[0..1] of TSign	95-direct	0	0AB5:7600
+CF3C	Referee	TReferee	95-direct	0	0AB5:0391
+CF45	pad_CF45	raw[1]	95-direct	0	alignment
+CF46	Ball	TMarker	95-direct	0	0AB5:1FC0
 CF55	pad_CF55	raw[1]	95-direct	0	alignment
-CF56	g_CF56	array[0..3] of byte	95-direct	0	indexed at 0AB5:1A3B; extent to the next item
-CF5A	g_CF5A	word	95-direct	0	word access at 0AB5:1A21
-CF5C	g_CF5C	array[0..1] of raw[10]	95-direct	0	size and stride in the code
-CF70	raw_CF70	raw[2]	95-direct	0	no reference found
-CF72	g_CF72	array[1..256] of byte	95-direct	1	size and stride in the code
-D072	g_D072	word	95-direct	0	word access at 0AB5:19A4
-D074	g_D074	byte	95-direct	0	byte access at 0AB5:4E03
-D075	g_D075	byte	95-direct	0	byte access at 0AB5:8591
+CF56	SignalFlag	TSign	95-direct	0	a linesman's flag, or a card, 0AB5:1A3B
+CF5D	pad_CF5D	raw[1]	95-direct	0	alignment
+CF5E	SetPieceTakers	array[0..1, 1..5] of word	95-direct	2	captain, corner, penalty, free kick, goal kick, 0AB5:1455
+CF72	Dice	array[1..256] of byte	95-direct	1	0..15, drawn before the match, 0AB5:19CA
+D072	DiceNext	word	95-direct	0	0AB5:19A4
+D074	IsHidden	byte	95-direct	0	the match is not shown, 0AB5:4E03
+D075	IsQuickResult	byte	95-direct	0	0AB5:8591
 D076	ReserveByPosition	array[0..13] of byte	95-direct	0	slot in a squad, 06E4:2E7E; extent to the next item
-D084	g_D084	byte	95-direct	0	byte access at 0AB5:E443
+D084	WatchedClub	byte	95-direct	0	the last club with a manager's match in the week, 0AB5:E443
 D085	pad_D085	raw[1]	95-direct	0	alignment
-D086	g_D086	byte	95-direct	0	byte access at 0AB5:DD40
-D087	g_D087	byte	95-direct	0	byte access at 0AB5:E53A
+D086	Score	array[0..1] of byte	95-direct	1	of the match just played, the first club's first, 0AB5:DD40
 D088	MatchDelay	word	95-direct	0	counted down by TimerTick 1994:0017, waited for at 1994:00EC
 D08A	MatchView	^TScreenPage	95-direct	0	page the players and the ball are drawn on, 1994:0894
-D08E	g_D08E	^TScreenPage	95-direct	0	LES at 0AB5:D691
+D08E	StatisticsPage	^TScreenPage	95-direct	0	0AB5:D691
 D092	PitchView	^TScreenPage	95-direct	0	page without players, the source of restored cells, 1994:08FC
-D096	g_D096	^TScreenPage	95-direct	0	LES at 0AB5:0B67
-D09A	g_D09A	pointer	95-direct	0	LES at 0AB5:0FF5
-D09E	g_D09E	byte	95-direct	0	byte access at 0AB5:2573
-D09F	g_D09F	byte	95-direct	0	byte access at 0AB5:1882
-D0A0	g_D0A0	byte	95-direct	0	byte access at 0AB5:18DC
-D0A1	g_D0A1	byte	95-direct	0	byte access at 0AB5:2561
-D0A2	g_D0A2	array[0..1] of byte	95-direct	0	indexed at 0AB5:2203; extent to the next item
-D0A4	g_D0A4	array[0..1] of byte	95-direct	0	indexed at 0AB5:21F9; extent to the next item
-D0A6	g_D0A6	byte	95-direct	0	byte access at 0AB5:28FA
-D0A7	g_D0A7	byte	95-direct	0	byte access at 0AB5:290F
-D0A8	g_D0A8	byte	95-direct	0	byte access at 0AB5:5821
-D0A9	g_D0A9	byte	95-direct	0	byte access at 0AB5:5830
-D0AA	g_D0AA	word	95-direct	0	word access at 0AB5:260C
-D0AC	g_D0AC	byte	95-direct	0	byte access at 0AB5:025E
-D0AD	g_D0AD	byte	95-direct	0	byte access at 0AB5:7D8A
-D0AE	g_D0AE	word	95-direct	0	word access at 0AB5:0267
-D0B0	g_D0B0	word	95-direct	0	word access at 0AB5:7B8D
-D0B2	g_D0B2	word	95-direct	0	word access at 0AB5:54B2
-D0B4	g_D0B4	word	95-direct	0	word access at 0AB5:644F
-D0B6	g_D0B6	byte	95-direct	0	byte access at 0AB5:2856
-D0B7	g_D0B7	byte	95-direct	0	byte access at 0AB5:2D0C
-D0B8	g_D0B8	byte	95-direct	0	byte access at 0AB5:2509
-D0B9	g_D0B9	byte	95-direct	0	byte access at 0AB5:2CB7
-D0BA	g_D0BA	byte	95-direct	0	byte access at 0AB5:6347
-D0BB	g_D0BB	byte	95-direct	0	byte access at 0AB5:2593
-D0BC	g_D0BC	byte	95-direct	0	byte access at 0AB5:1A2F
-D0BD	g_D0BD	byte	95-direct	0	byte access at 0AB5:260F
-D0BE	g_D0BE	word	95-direct	0	word access at 0AB5:53AA
-D0C0	g_D0C0	pointer	95-direct	0	LES at 0AB5:020B
+D096	KeptView	^TScreenPage	95-direct	0	the pitch while something else is shown, 0AB5:0B67
+D09A	CommentaryView	pointer	95-direct	0	0AB5:0FF5
+D09E	ThrowInTaker	byte	95-direct	0	cannot be offside, 0AB5:2573
+D09F	Owner	byte	95-direct	0	number of the player on the ball, 0AB5:1882
+D0A0	Receiver	byte	95-direct	0	number of the player the ball goes to; 0 = none, 0AB5:18DC
+D0A1	OffsidePlayer	byte	95-direct	0	0AB5:2561
+D0A2	NearestBehind	array[0..1] of byte	95-direct	0	by side, the nearest between ball and own goal, 0AB5:2203
+D0A4	Nearest	array[0..1] of byte	95-direct	0	by side, the nearest to the ball, 0AB5:21F9
+D0A6	BallTarget	TPlace	95-direct	0	0AB5:28FA
+D0A8	SpotPlace	TPlace	95-direct	0	where play goes on, 0AB5:5821
+D0AA	OffsidePlace	TPlace	95-direct	0	0AB5:260C
+D0AC	PeriodEnd	shortint	95-direct	0	minutes left at the end of a period, 0AB5:025E
+D0AD	FirstSide	byte	95-direct	0	kicks off, 0AB5:7D8A
+D0AE	MinutesLeft	word	95-direct	0	0AB5:0267
+D0B0	MinuteRounds	word	95-direct	0	0AB5:7B8D
+D0B2	Minute	word	95-direct	0	0AB5:54B2
+D0B4	InjuryTime	word	95-direct	0	0AB5:644F
+D0B6	IsReady	byte	95-direct	0	the taker of a set piece, 0AB5:2856
+D0B7	IsPenalty	byte	95-direct	0	0AB5:2D0C
+D0B8	IsInPlay	byte	95-direct	0	0AB5:2509
+D0B9	IsTimeUp	byte	95-direct	0	0AB5:2CB7
+D0BA	IsStopped	byte	95-direct	0	substitutes may come on, 0AB5:6347
+D0BB	KickKind	byte	95-direct	0	0AB5:2593
+D0BC	IsFlagUp	byte	95-direct	0	0AB5:1A2F
+D0BD	IsFlagTold	byte	95-direct	0	0AB5:260F
+D0BE	g_D0BE	word	95-direct	0	counts down after a goal and a near miss, 0AB5:53AA
+D0C0	LabelStyle	pointer	95-direct	0	a byte 0..4: what is drawn for a player, 0AB5:020B
 D0C4	MatchGoals	array[0..1] of byte	95-direct	0	score of each side, printed at 1994:02F4 and 0318
 D0C6	HalfTimeGoals	array[0..1] of byte	95-direct	0	printed in the "(half time" screen 1B10; FFh before half time
 D0C8	SideColours	array[0..1] of byte	95-direct	0	colour of each club name, 1994:060A
-D0CA	g_D0CA	byte	95-direct	0	byte access at 0AB5:0301
-D0CB	g_D0CB	byte	95-direct	0	byte access at 0AB5:88FC
-D0CC	g_D0CC	word	95-direct	0	word access at 0AB5:A339
-D0CE	g_D0CE	word	95-direct	0	word access at 0AB5:A344
-D0D0	g_D0D0	word	95-direct	0	word access at 0AB5:EDDC
+D0CA	KeeperColours	array[0..1] of byte	95-direct	0	0AB5:0301
+D0CC	HasAttacked	array[0..1] of byte	95-direct	0	0AB5:A339
+D0CE	HasDefended	array[0..1] of byte	95-direct	0	0AB5:A344
+D0D0	StartClock	word	95-direct	0	0AB5:EDDC
 D0D2	MatchCounts	array[0..1, 0..9] of byte	95-direct	0	rows of the match statistics, 1994:05AC: corners, free kicks, penalties, shots, on target, saves, fouls, bookings, red cards
 D0E6	MatchScorers	array[0..1, 1..11] of TScorer	95-direct	3	eleven rows of player and minute of each side, 1994:064B
-D128	g_D128	array[0..1] of byte	95-direct	0	indexed at 0AB5:51D0; extent to the next item
-D12A	g_D12A	word	95-direct	0	access at 0AB5:16FC
-D12C	g_D12C	array[1..11] of word	95-direct	2	size and stride in the code
+D128	GoalsListed	array[0..1] of byte	95-direct	0	0AB5:51D0
+D12A	SideStrengths	array[0..1] of word	95-direct	0	of the opponents, 0AB5:16FC
+D12E	raw_D12E	raw[20]	95-direct	0	no reference found
 D142	ManOfTheMatch	word	95-direct	0	player drawn in the MAN OF THE MATCH screen 1B30 at 1994:050B
 D144	MenOfTheMatch	array[1..2] of word	95-direct	2	by manager, 01EE:0092
-D148	g_D148	array[0..1, 1..20] of word	95-direct	2	size and stride in the code
-D198	g_D198	array[0..1, 1..20] of byte	95-direct	1	size and stride in the code
+D148	Marks	array[0..1, 1..20] of integer	95-direct	2	from 55 on; 10000 more: did not start, 0AB5:0F42
+D198	KeptConfidence	array[0..1, 1..20] of byte	95-direct	1	0AB5:67D0
 D1C0	Possession	array[0..1] of word	95-direct	0	the Possession bar of the match statistics, 1994:05E5
 D1C4	Territory	array[0..1] of word	95-direct	0	the Territory bar of the match statistics, 1994:05F0
-D1C8	g_D1C8	byte	95-direct	0	byte access at 0AB5:29EF
-D1C9	g_D1C9	byte	95-direct	0	byte access at 0AB5:1D2C
-D1CA	g_D1CA	byte	95-direct	0	byte access at 0AB5:4E67
-D1CB	g_D1CB	byte	95-direct	0	byte access at 0AB5:7E43
-D1CC	g_D1CC	byte	95-direct	0	byte access at 0AB5:79D5
+D1C8	IsHeader	byte	95-direct	0	0AB5:29EF
+D1C9	IsOnTarget	byte	95-direct	0	0AB5:1D2C
+D1CA	IsOwnGoal	byte	95-direct	0	0AB5:4E67
+D1CB	HasManager	byte	95-direct	0	0AB5:7E43
+D1CC	IsResultAsked	byte	95-direct	0	0AB5:79D5
 D1CD	pad_D1CD	raw[1]	95-direct	0	alignment
-D1CE	g_D1CE	array[0..1] of byte	95-direct	0	indexed at 0AB5:1B2D; extent to the next item
+D1CE	IsBoastful	array[0..1] of byte	95-direct	0	an over-confident player of the side keeps some of it, 0AB5:1B2D
 D1D0	OldTimerVector	pointer	95-direct	0	INT 1Ch vector saved at 1994:0088 and restored at 1994:0072
 D1D4	TeamConfidence	word	95-direct	0	averages of the eleven, 1B51:307E
 D1D6	TeamFitness	word	95-direct	0	1B51:307E
@@ -711,7 +690,7 @@ D68C	LeaguePath	string[80]	95-direct	0	name of the league file, 1B51:013C
 D6DD	Competitive	byte	95-direct	0	0 in the friendly of the test week; then games and goals are not counted, 1994:1880, 1A78
 D6DE	KeeperReplaced	array[0..1] of byte	95-direct	0	by side, 0AB5:B041
 D6E0	SubstitutesLeft	array[0..1] of byte	95-direct	0	by side, 0AB5:B053
-D6E2	g_D6E2	byte	95-direct	0	byte access at 0AB5:67C7
+D6E2	IsSubstitutionAsked	byte	95-direct	0	0AB5:67C7
 D6E3	pad_D6E3	raw[1]	95-direct	0	alignment
 D6E4	MatchClubs	array[0..1] of word	95-direct	0	the two club numbers of the match
 D6E8	Crowd	longint	95-direct	0	1B51:27AE
@@ -757,11 +736,11 @@ DCE0	PointsForWin	byte	95-direct	0	2 or 3, 0005:00A6
 DCE1	pad_DCE1	raw[1]	95-direct	0	alignment
 DCE2	ManagerBlocks	^TManagerBlocks	95-direct	0	allocated at 2307:0113; the size is also written by the save routine 1B51:091D
 DCE6	DivisionNames	array[0..6] of string[15]	95-direct	0	112 bytes read by the league loader
-DD56	g_DD56	byte	95-direct	0	byte access at 0AB5:87B5
+DD56	IsMatchOver	byte	95-direct	0	0AB5:87B5
 DD57	pad_DD57	raw[1]	95-direct	0	alignment
 DD58	VisiblePage	^TScreenPage	95-direct	0	receives WorkPage when a screen is complete, 1994:07F3
 DD5C	WorkPage	^TScreenPage	95-direct	0	page the screens are composed on, passed by reference to the text routines
-DD60	g_DD60	pointer	95-direct	0	LES at 06E4:3716
+DD60	KeptScreen	^TScreenPage	95-direct	0	06E4:3716
 DD64	TextColour	word	95-direct	0	colour the text routines of 231A use when none is passed
 DD66	raw_DD66	raw[160]	95-direct	0	no reference found
 DE06	g_DE06	byte	95-direct	0	byte access at 244A:006E

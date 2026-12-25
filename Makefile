@@ -64,8 +64,11 @@ differential: $(ORIGINAL)
 mutate:
 	for unit in helpers matchaux start; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas || exit 1; done
 	for unit in career finance season compet; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 150 || exit 1; done
+	for unit in match matchday; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 60 --rounds 3 || exit 1; done
 
 run-compare: $(ORIGINAL)
+	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
+	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/match --keys $$(cat config/match.keys)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \
 	    mixed=build/1-095-mixed.EXE --step 0.5 --out build/dosbox/week --keys $$(cat config/week.keys)
 	$(PYTHON) tools/run_dosbox.py $(GAMEDIR) original=$(ORIGINAL) built=build/1-095.EXE \

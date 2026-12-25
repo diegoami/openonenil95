@@ -98,7 +98,7 @@ type
   TGameState = packed record         { 247 bytes }
     Week: Byte;                      { weeks played }
     Season: Byte;                    { the year shown is LeagueYear + Season - 2, 0005:1267 }
-    Unknown02: Byte;
+    MatchDelay: Byte;                { ticks between two steps of a match, 0..30; 0 = as fast as possible, 0AB5:78B7 }
     ManagerCount: Byte;              { 1 or 2 human managers }
     ActiveManager: Byte;             { 1 or 2 }
     ManagerStaff: array[1..2] of Word;            { staff numbers }
@@ -217,7 +217,6 @@ type
   TClubName = string[15];
   TStaffName = string[10];
 
-  TMatchPlayer = array[0..24] of Byte;            { one of the 22 on the pitch }
   TScorer = packed record            { a row of the match statistics }
     Player: Word;                    { 0 = none }
     Minute: Byte;                    { above 128: penalty or own goal, minute + 128 }
@@ -227,19 +226,52 @@ type
   TPlace = packed record
     Across, Along: ShortInt;
   end;
+  { One of the 22 on the pitch: 1..11 for the first club, 12..22 for the second. }
+  TMatchPlayer = packed record       { 25 bytes }
+    Place, Shown: TPlace;
+    Cell: Word;                      { character and colour }
+    Pose: Byte;
+    Number: Byte;
+    Target: TPlace;                  { where he goes }
+    Home, Offset: TPlace;            { his place in the formation, seen from his own goal, and the way from it }
+    Player: Word;
+    Step: Byte;                      { across - and +, along - and +, 5 = stays }
+    Wait: Byte;
+    Bonus: Byte;                     { experience, coaching and the captain }
+    Task: Byte;
+    Marked: Word;                    { the opponent he marks; 0 = none }
+    IsMisplaced: Boolean;
+    Steps: Word;                     { until he tires }
+  end;
+  { A linesman, or the flag: the first part of TMarker. }
+  TSign = packed record              { 7 bytes }
+    Place, Shown: TPlace;
+    Cell: Word;
+    Unknown06: Byte;
+  end;
+  TReferee = packed record           { 9 bytes }
+    Sign: TSign;
+    Target: TPlace;
+  end;
+  TComment = packed record           { 6 bytes }
+    Text: Byte;                      { index of CommentaryTexts; 255 = the end }
+    Player, Other: Word;
+    Side: ShortInt;
+  end;
   { A character cell that moves over the pitch: a player of the display, or the ball. }
   TMarker = packed record            { 15 bytes }
     Place: TPlace;
     Shown: TPlace;                   { where it was drawn last }
     Cell: Word;                      { character and colour }
     Unknown06: Byte;
-    Unknown07: Integer;
-    Unknown09: Integer;
-    Unknown0B: Word;
-    Unknown0D: Byte;
-    Unknown0E: Byte;
+    AcrossStep: Integer;             { -2..2 }
+    AlongStep: Integer;
+    Steps: Word;                     { left to go }
+    IsMoving: Byte;
+    IsHigh: Byte;
   end;
 
+  PMarker = ^TMarker;
   TCell = packed record
     Shape, Colour: Byte;
   end;
@@ -279,6 +311,8 @@ implementation
 {$if SizeOf(TClubFixtures) <> 174} {$fatal TClubFixtures} {$endif}
 {$if SizeOf(TGameState) <> 247} {$fatal TGameState} {$endif}
 {$if SizeOf(TManager) <> 94} {$fatal TManager} {$endif}
+{$if SizeOf(TMatchPlayer) <> 25} {$fatal TMatchPlayer} {$endif}
+{$if SizeOf(TComment) <> 6} {$fatal TComment} {$endif}
 {$if SizeOf(TScorer) <> 3} {$fatal TScorer} {$endif}
 {$if SizeOf(TMarker) <> 15} {$fatal TMarker} {$endif}
 {$if SizeOf(TScreenPage) <> 4000} {$fatal TScreenPage} {$endif}

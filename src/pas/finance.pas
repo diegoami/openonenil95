@@ -39,7 +39,7 @@ function OfferTrialContract(Player: Word): Boolean;
 implementation
 
 uses
-  GameVars, StudioLib, Helpers, MatchAux, Compet, GameUnits;
+  GameVars, StudioLib, Helpers, MatchAux, Compet, MatchDay;
 
 const
   LastWeek = 58;
@@ -1688,7 +1688,7 @@ var
 
   begin
     P := @Players^[Player];
-    PScreenPage(g_DD60)^ := WorkPage^;
+    PScreenPage(KeptScreen)^ := WorkPage^;
     Manager := Ord(P^.Club <> ManagerClubs[1]) + 1;
     HasContract := PlayerRecords^[Player].ContractWeeks > 0;
     Sold := not HasContract;
@@ -1730,7 +1730,7 @@ var
         if HasContract then
           Sold := ReportIf(IsOverdrawn(Manager), 'Your chairman overrules you');
     until Done;
-    WorkPage^ := PScreenPage(g_DD60)^;
+    WorkPage^ := PScreenPage(KeptScreen)^;
     if not Sold then
       Exit;
     CheckRecords(Player, P^.Club, 1, Manager, Buyer);

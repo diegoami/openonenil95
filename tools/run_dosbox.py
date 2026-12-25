@@ -5,7 +5,8 @@
 Each build gets a fresh private copy of GAMEDIR (the owner's data files) with its EXE as
 1-095.EXE, its own X display and DOSBox. After start-up and after every key the frames of
 one blink period are recorded (the game blinks some prompts); `wait:SECONDS` waits instead of
-pressing. A screen is equal when the two builds showed at least one identical complete frame.
+pressing, and `moving:KEY` presses while a match runs, where two runs never show the same frame: nothing is
+recorded. A screen is equal when the two builds showed at least one identical complete frame.
 Reported per build: screens equal to the first build's, and digests of files the game changed.
 Exit status 1 when anything differs. Screenshots show the game: keep them private.
 Needs dosbox, Xvfb, xdotool and ImageMagick's import.
@@ -77,10 +78,13 @@ def play(name, exe, display, a):
                 if key.startswith("wait:"):
                     time.sleep(float(key[5:]))
                 elif key != "start":
+                    key, moving = key.removeprefix("moving:"), key.startswith("moving:")
                     subprocess.run(["xdotool", "keydown", key], env=env, **quiet)
                     time.sleep(0.08)
                     subprocess.run(["xdotool", "keyup", key], env=env, **quiet)
                     time.sleep(a.step)
+                    if moving:
+                        continue
                 shots.append(look(a.out / f"{name}-{i:02}.png", env))
         finally:
             box.terminate()

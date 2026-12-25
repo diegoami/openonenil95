@@ -16,9 +16,9 @@ import datatypes  # noqa: E402
 import emu  # noqa: E402
 import records  # noqa: E402
 
-HEAP = 0x5200               # above both programs and their stacks
+HEAP = 0x5400               # above both programs and their stacks
 POOL = 30000                # bytes for the players' surnames
-PAGES = ("VisiblePage", "WorkPage", "MatchView", "PitchView", "g_D08E", "g_D096")
+PAGES = ("VisiblePage", "WorkPage", "MatchView", "PitchView", "StatisticsPage", "KeptView")
 
 
 class World:
@@ -149,7 +149,7 @@ class World:
                 s(rng.choice((0, rng.randrange(1, 3921))), "GameState", "SecondSquad", m, i)
         s(1, "GameState", "ActiveManager")
         s(rng.randrange(1, 58), "GameState", "Week")
-        s(1, "GameState", "Unknown02")
+        s(1, "GameState", "MatchDelay")
         s(17, "ManagerClubs", 1)
         s(0, "ManagerClubs", 2)
 

@@ -81,105 +81,106 @@ global KeeperNeeds
 global BuyerTries
 global OfferFactors
 global SkillsLine
-global g_0380
+global CommentaryLast
 global CommentaryTexts
-global CommentaryFlags
-global g_095A
-global g_096A
-global g_096B
-global g_096C
-global g_096E
-global g_0970
-global g_0972
-global g_0974
-global g_0976
-global g_097A
-global g_09B0
-global g_09F6
-global g_09FC
-global g_0A12
-global g_0A14
-global g_0A16
-global g_0A22
-global g_0A24
-global g_0A26
-global g_0A28
-global g_0A2A
-global g_0A30
-global g_0A32
-global g_0A34
-global g_0A36
-global g_0A38
-global g_0A3A
-global g_0A56
-global g_0A5A
-global g_0A68
-global g_0A78
-global g_0A80
-global g_0A82
-global g_0A90
-global g_0A92
-global g_0A94
-global g_0A96
-global g_0A98
-global g_0A9A
-global g_0A9C
-global g_0A9E
-global g_0AA0
-global g_0AA2
-global g_0AA4
-global g_0AAA
-global g_0AB8
-global g_0ABA
-global g_0ABC
-global g_0AE6
-global g_0AE8
-global g_0B14
-global g_0B18
-global g_0B2E
+global DigitSegments
+global SegmentPlaces
+global PoseBases
+global TeamLetters
+global TeamArrows
+global LineEnd
+global FormFeed
+global CommentarySteps
+global CommentaryPlaces
+global MarkChanges
+global Markers
+global FirstTakers
+global TakerSkills
+global BonusSkills
+global ShotWidths
+global PassBiases
+global KickSkills
+global AimlessTexts
+global RunTexts
+global LongTexts
+global ThrowKinds
+global ShotSkills
+global CrossTexts
+global ClearSkills
+global ClearDivisors
+global ClearKinds
+global ClearLeast
+global HomePlaces
+global LineOfPosition
+global MarkingDepths
+global DefenceDepths
+global AttackDepths
+global ForwardOdds
+global ShotOdds
+global TackleSkills
+global DodgeSkills
+global TackleFactors
+global FrameTexts
+global FrameOdds
+global SaveSkills
+global TouchSteps
+global ControlSkills
+global SnapTexts
+global KnockTexts
+global GoalSkills
+global StartDepths
+global KickOffPlace
+global PartnerPlace
+global FirstPassPlace
+global CornerPlaces
+global KeeperPlace
+global CirclePlaces
+global MessageSeconds
+global TurnOrder
+global BallTurns
 global MarkingWords
 global KeeperRangeWords
 global KeeperReleaseWords
 global FootWords
 global ContractStatusNames
-global g_0BE8
-global g_0BEA
-global g_0BEE
-global g_0BF0
-global g_0C66
-global g_0C68
-global g_0C6C
-global g_0C6E
-global g_0C74
+global TrialLine
+global TrialColumns
+global TacticsLine
+global LeagueParts
+global ReservePositions
+global StrengthMargins
+global SpareLines
+global SpareLimits
+global OrdersLine
 global SetPieceNames
-global g_0CAE
-global g_0CB2
-global g_0CB4
-global g_0CB6
-global g_0CCC
-global g_0CD4
-global raw_0CD5
-global g_0CD8
-global g_0CDB
-global g_0CDC
-global g_0CDE
-global g_0CE0
-global g_0CFE
-global g_0D00
-global g_0D0C
-global g_0D18
-global g_0D1A
-global g_0D28
-global g_0D29
-global g_0D2A
-global g_0D2C
-global g_0D2E
-global g_0D30
-global g_0D32
-global g_0D34
-global g_0D36
-global g_0D56
-global g_0D58
+global YearColumns
+global ChosenColours
+global ClassColumns
+global OfferRows
+global ContractSteps
+global MenuRows
+global PlayerMenuLine
+global DialogRows
+global DialogClubRows
+global PitchClubRows
+global ScorerSlots
+global ChanceCounts
+global LastMinutes
+global Opposites
+global FinalWeeks
+global MatchStarted
+global ScorerGains
+global MinuteLength
+global HomeAdvantage
+global IsTie
+global NoPlace
+global OffPitch
+global TunnelPlace
+global BenchPlace
+global GoalPlace
+global FigureCells
+global SideStarts
+global SubstitutesAllowed
 global TimerDivider
 global NoteTicks
 global NoteShift
@@ -192,7 +193,7 @@ global g_0D72
 global g_0D74
 global g_0D76
 global ClubView
-global g_0D91
+global IsMatchOn
 global BenchPlaces
 global SidedPositions
 global g_0DA2
@@ -463,99 +464,74 @@ global g_A524
 global g_A526
 global g_A528
 global Test8086
-global g_A530
-global g_CCF0
-global g_CCF6
-global g_CCF8
-global g_CCFA
-global g_CCFE
-global g_CD00
-global g_CD02
-global g_CD04
+global Commentary
 global MatchPlayers
-global g_CF2E
-global g_CF3C
-global g_CF3D
-global g_CF3E
-global g_CF40
-global g_CF43
-global g_CF46
-global g_CF47
-global g_CF4D
-global g_CF4F
-global g_CF51
-global g_CF53
-global g_CF54
-global g_CF56
-global g_CF5A
-global g_CF5C
-global g_CF72
-global g_D072
-global g_D074
-global g_D075
+global Linesmen
+global Referee
+global Ball
+global SignalFlag
+global SetPieceTakers
+global Dice
+global DiceNext
+global IsHidden
+global IsQuickResult
 global ReserveByPosition
-global g_D084
-global pad_D085
-global g_D086
-global g_D087
+global WatchedClub
+global Score
 global MatchDelay
 global MatchView
-global g_D08E
+global StatisticsPage
 global PitchView
-global g_D096
-global g_D09A
-global g_D09E
-global g_D09F
-global g_D0A0
-global g_D0A1
-global g_D0A2
-global g_D0A4
-global g_D0A6
-global g_D0A7
-global g_D0A8
-global g_D0A9
-global g_D0AA
-global g_D0AC
-global g_D0AD
-global g_D0AE
-global g_D0B0
-global g_D0B2
-global g_D0B4
-global g_D0B6
-global g_D0B7
-global g_D0B8
-global g_D0B9
-global g_D0BA
-global g_D0BB
-global g_D0BC
-global g_D0BD
+global KeptView
+global CommentaryView
+global ThrowInTaker
+global Owner
+global Receiver
+global OffsidePlayer
+global NearestBehind
+global Nearest
+global BallTarget
+global SpotPlace
+global OffsidePlace
+global PeriodEnd
+global FirstSide
+global MinutesLeft
+global MinuteRounds
+global Minute
+global InjuryTime
+global IsReady
+global IsPenalty
+global IsInPlay
+global IsTimeUp
+global IsStopped
+global KickKind
+global IsFlagUp
+global IsFlagTold
 global g_D0BE
-global g_D0C0
+global LabelStyle
 global MatchGoals
 global HalfTimeGoals
 global SideColours
-global g_D0CA
-global g_D0CB
-global g_D0CC
-global g_D0CE
-global g_D0D0
+global KeeperColours
+global HasAttacked
+global HasDefended
+global StartClock
 global MatchCounts
 global MatchScorers
-global g_D128
-global g_D12A
-global g_D12C
+global GoalsListed
+global SideStrengths
 global ManOfTheMatch
 global MenOfTheMatch
-global g_D148
-global g_D198
+global Marks
+global KeptConfidence
 global Possession
 global Territory
-global g_D1C8
-global g_D1C9
-global g_D1CA
-global g_D1CB
-global g_D1CC
-global g_D1CE
+global IsHeader
+global IsOnTarget
+global IsOwnGoal
+global HasManager
+global IsResultAsked
+global IsBoastful
 global OldTimerVector
 global TeamConfidence
 global TeamFitness
@@ -571,7 +547,7 @@ global LeaguePath
 global Competitive
 global KeeperReplaced
 global SubstitutesLeft
-global g_D6E2
+global IsSubstitutionAsked
 global MatchClubs
 global Crowd
 global GamePath
@@ -613,10 +589,10 @@ global ManagerLogs
 global PointsForWin
 global ManagerBlocks
 global DivisionNames
-global g_DD56
+global IsMatchOver
 global VisiblePage
 global WorkPage
-global g_DD60
+global KeptScreen
 global TextColour
 global g_DE06
 global g_DE07
@@ -900,7 +876,7 @@ SkillsLine:  ; 037E byte
     db 1
 pad_037F:  ; 037F raw[1]
     db 0x00
-g_0380:  ; 0380 word
+CommentaryLast:  ; 0380 word
     dw 0
 CommentaryTexts:  ; 0382 array[0..67] of string[20]
     PSTR 20, 1,'on for',2
@@ -971,131 +947,252 @@ CommentaryTexts:  ; 0382 array[0..67] of string[20]
     PSTR 20, 'challenge by',1
     PSTR 20, '* ADVANTAGE PLAYED *'
     PSTR 20, '** LINESMAN FLAGS **'
-CommentaryFlags:  ; 0916 array[0..67] of byte
-    db 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1
-    db 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0
-    db 0, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 0
-    db 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1
-    db 1, 1, 1, 1
-g_095A:  ; 095A array[0..7] of word
-    dw 257, 0, 160, 320, 0, 160, 4, 164
-g_096A:  ; 096A byte
-    db 150
-g_096B:  ; 096B byte
-    db 140
-g_096C:  ; 096C array[0..1] of byte
+DigitSegments:  ; 0916 array[1..7, 0..9] of byte
+    db 1, 0, 1, 1, 0, 1, 0, 1, 1, 1
+    db 0, 0, 1, 1, 1, 1, 1, 0, 1, 1
+    db 1, 0, 1, 1, 0, 1, 1, 0, 1, 0
+    db 1, 0, 0, 0, 1, 1, 1, 0, 1, 1
+    db 1, 0, 1, 0, 0, 0, 1, 0, 1, 0
+    db 1, 1, 1, 1, 1, 0, 0, 1, 1, 1
+    db 1, 1, 0, 1, 1, 1, 1, 1, 1, 1
+SegmentPlaces:  ; 095C array[1..7] of word
+    dw 0, 160, 320, 0, 160, 4, 164
+PoseBases:  ; 096A array[0..1] of byte
+    db 150, 140
+TeamLetters:  ; 096C array[0..1] of byte
     db 65, 72
-g_096E:  ; 096E array[0..1] of byte
+TeamArrows:  ; 096E array[0..1] of byte
     db 17, 16
-g_0970:  ; 0970 array[0..1] of byte
+LineEnd:  ; 0970 array[0..1] of byte
     db 13, 10
-g_0972:  ; 0972 array[0..1] of byte
+FormFeed:  ; 0972 array[0..1] of byte
     db 12, 0
-g_0974:  ; 0974 array[0..1] of byte
+CommentarySteps:  ; 0974 array[0..1] of byte
     db 1, 17
-g_0976:  ; 0976 array[0..1] of word
+CommentaryPlaces:  ; 0976 array[0..1] of word
     dw 401, 444
-g_097A:  ; 097A array[0..53] of shortint
+MarkChanges:  ; 097A array[0..67] of shortint
     db 0, -10, -10, 0, 0, -1, 0, -10, 10, 10, 10, -10, 20, 0, 20, 20
     db 0, 0, 0, 0, 0, 2, 16, 2, 16, 1, 8, 8, 1, 35, 10, 0
     db 0, 0, 4, 1, 0, 0, 40, -50, -10, -10, 0, 0, 0, 0, 0, -20
-    db 0, 0, -20, -100, 0, 0
-g_09B0:  ; 09B0 array[0..69] of byte
-    db 254, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 246, 0, 0, 13, 9
-    db 12, 11, 10, 6, 5, 4, 3, 2, 4, 3, 2, 2, 13, 13, 13, 8
-    db 7, 9, 6, 8, 7, 5, 2, 2, 3, 4, 13, 12, 9, 13, 13, 7
-    db 8, 11, 10, 4, 5, 5, 4, 3, 13, 11, 10, 9, 9, 8, 7, 5
-    db 5, 3, 8, 7, 5, 5
-g_09F6:  ; 09F6 array[0..5] of byte
-    db 1, 0, 13, 21, 22, 4
-g_09FC:  ; 09FC array[1..22] of byte
+    db 0, 0, -20, -100, 0, 0, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0
+    db 0, -10, 0, 0
+Markers:  ; 09BE array[1..4, 0..13] of byte
+    db 13, 9, 12, 11, 10, 6, 5, 4, 3, 2, 4, 3, 2, 2
+    db 13, 13, 13, 8, 7, 9, 6, 8, 7, 5, 2, 2, 3, 4
+    db 13, 12, 9, 13, 13, 7, 8, 11, 10, 4, 5, 5, 4, 3
+    db 13, 11, 10, 9, 9, 8, 7, 5, 5, 3, 8, 7, 5, 5
+FirstTakers:  ; 09F6 array[0..1] of byte
+    db 1, 0
+TakerSkills:  ; 09F8 array[2..5] of byte
+    db 13, 21, 22, 4
+BonusSkills:  ; 09FC array[1..22] of byte
     db 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
     db 1, 0, 1, 0, 1, 1
-g_0A12:  ; 0A12 array[0..1] of byte
+ShotWidths:  ; 0A12 array[0..1] of byte
     db 2, 4
-g_0A14:  ; 0A14 array[0..1] of byte
+PassBiases:  ; 0A14 array[0..1] of byte
     db 2, 24
-g_0A16:  ; 0A16 array[1..12] of byte
-    db 17, 19, 21, 22, 13, 11, 12, 1, 9, 4, 19, 0
-g_0A22:  ; 0A22 array[0..1] of byte
+KickSkills:  ; 0A16 array[1..11] of byte
+    db 17, 19, 21, 22, 13, 11, 12, 1, 9, 4, 19
+pad_0A21:  ; 0A21 raw[1]
+    db 0x00
+AimlessTexts:  ; 0A22 array[0..1] of byte
     db 2, 1
-g_0A24:  ; 0A24 array[0..1] of byte
+RunTexts:  ; 0A24 array[0..1] of byte
     db 7, 6
-g_0A26:  ; 0A26 array[0..1] of byte
+LongTexts:  ; 0A26 array[0..1] of byte
     db 5, 4
-g_0A28:  ; 0A28 array[0..1] of byte
+ThrowKinds:  ; 0A28 array[0..1] of byte
     db 6, 8
-g_0A2A:  ; 0A2A array[0..5] of byte
-    db 18, 20, 253, 38, 3, 38
-g_0A30:  ; 0A30 array[0..1] of byte
+ShotSkills:  ; 0A2A array[0..1] of byte
+    db 18, 20
+raw_0A2C:  ; 0A2C raw[4]
+    db 0xFD,0x26,0x03,0x26
+CrossTexts:  ; 0A30 array[0..1] of byte
     db 15, 16
-g_0A32:  ; 0A32 array[0..1] of byte
+ClearSkills:  ; 0A32 array[0..1] of byte
     db 19, 9
-g_0A34:  ; 0A34 array[0..1] of byte
+ClearDivisors:  ; 0A34 array[0..1] of byte
     db 6, 4
-g_0A36:  ; 0A36 array[0..1] of byte
+ClearKinds:  ; 0A36 array[0..1] of byte
     db 11, 10
-g_0A38:  ; 0A38 array[0..1] of byte
+ClearLeast:  ; 0A38 array[0..1] of byte
     db 20, 30
-g_0A3A:  ; 0A3A array[0..13] of integer
-    dw -9472, -9216, -8960, -8198, -8442, -7936, -7168, -6661, -6907, -6144, -5383, -5625, -5376, -4608
-g_0A56:  ; 0A56 array[0..3] of byte
-    db 3, 2, 2, 1
-g_0A5A:  ; 0A5A array[0..13] of byte
+HomePlaces:  ; 0A3A array[0..13] of TPlace
+    db 0
+    db -37
+    db 0
+    db -36
+    db 0
+    db -35
+    db -6
+    db -33
+    db 6
+    db -33
+    db 0
+    db -31
+    db 0
+    db -28
+    db -5
+    db -27
+    db 5
+    db -27
+    db 0
+    db -24
+    db -7
+    db -22
+    db 7
+    db -22
+    db 0
+    db -21
+    db 0
+    db -18
+LineOfPosition:  ; 0A56 array[0..1, 0..1] of byte
+    db 3, 2
+    db 2, 1
+MarkingDepths:  ; 0A5A array[0..13] of byte
     db 0, 5, 7, 5, 5, 14, 16, 15, 15, 17, 18, 18, 19, 14
-g_0A68:  ; 0A68 array[1..16] of byte
-    db 0, 0, 0, 0, 15, 10, 2, 0, 10, 5, 0, 0, 45, 25, 5, 0
-g_0A78:  ; 0A78 array[1..8] of byte
-    db 60, 45, 25, 0, 60, 50, 35, 0
-g_0A80:  ; 0A80 array[0..1] of byte
+DefenceDepths:  ; 0A68 array[0..1, 0..1, 1..4] of byte
+    db 0, 0, 0, 0
+    db 15, 10, 2, 0
+    db 10, 5, 0, 0
+    db 45, 25, 5, 0
+AttackDepths:  ; 0A78 array[0..1, 1..4] of byte
+    db 60, 45, 25, 0
+    db 60, 50, 35, 0
+ForwardOdds:  ; 0A80 array[0..1] of byte
     db 4, 3
-g_0A82:  ; 0A82 array[1..14] of byte
+ShotOdds:  ; 0A82 array[1..14] of byte
     db 2, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 0
-g_0A90:  ; 0A90 array[0..1] of byte
+TackleSkills:  ; 0A90 array[0..1] of byte
     db 6, 10
-g_0A92:  ; 0A92 array[0..1] of byte
+DodgeSkills:  ; 0A92 array[0..1] of byte
     db 14, 10
-g_0A94:  ; 0A94 array[0..1] of byte
+TackleFactors:  ; 0A94 array[0..1] of byte
     db 4, 1
-g_0A96:  ; 0A96 array[0..1] of byte
+FrameTexts:  ; 0A96 array[0..1] of byte
     db 26, 27
-g_0A98:  ; 0A98 array[0..1] of byte
+FrameOdds:  ; 0A98 array[0..1] of byte
     db 12, 24
-g_0A9A:  ; 0A9A array[0..1] of byte
+SaveSkills:  ; 0A9A array[0..1] of byte
     db 1, 3
-g_0A9C:  ; 0A9C array[0..1] of byte
+TouchSteps:  ; 0A9C array[0..1] of byte
     db 4, 8
-g_0A9E:  ; 0A9E array[0..1] of byte
+ControlSkills:  ; 0A9E array[0..1] of byte
     db 7, 15
-g_0AA0:  ; 0AA0 array[0..1] of byte
+SnapTexts:  ; 0AA0 array[0..1] of byte
     db 19, 18
-g_0AA2:  ; 0AA2 array[0..1] of byte
+KnockTexts:  ; 0AA2 array[0..1] of byte
     db 31, 33
-g_0AA4:  ; 0AA4 array[0..5] of byte
+GoalSkills:  ; 0AA4 array[0..5] of byte
     db 14, 18, 20, 21, 22, 0
-g_0AAA:  ; 0AAA array[0..13] of byte
+StartDepths:  ; 0AAA array[0..13] of byte
     db 0, 5, 7, 10, 10, 14, 16, 15, 15, 17, 18, 18, 19, 14
-g_0AB8:  ; 0AB8 word
-    dw 65280
-g_0ABA:  ; 0ABA word
-    dw 65534
-g_0ABC:  ; 0ABC word
-    dw 254
-raw_0ABE:  ; 0ABE raw[40]
-    db 0xFB,0x20,0x05,0x1F,0xFB,0x1E,0x05,0x1D,0xFB,0x1D,0x05,0x1A,0xFC,0x19,0x04,0x19
-    db 0xFF,0x19,0xFE,0x19,0xFD,0x09,0x03,0x09,0xFF,0x0F,0x02,0x0E,0xFB,0x1A,0x05,0x1C
-    db 0xFD,0x19,0x03,0x19,0xFB,0x1F,0x05,0x1E
-g_0AE6:  ; 0AE6 word
-    dw 56320
-g_0AE8:  ; 0AE8 array[1..22] of integer
-    dw 258, 1, -255, -510, -766, 513, 770, 3, 515, -253, 514, 510, 255, -1, -258, -514
-    dw 767, 1022, 253, 765, -3, 766
-g_0B14:  ; 0B14 array[0..1] of word
+KickOffPlace:  ; 0AB8 TPlace
+    db 0
+    db -1
+PartnerPlace:  ; 0ABA TPlace
+    db -2
+    db -1
+FirstPassPlace:  ; 0ABC TPlace
+    db -2
+    db 0
+CornerPlaces:  ; 0ABE array[0..1, 2..11] of TPlace
+    db -5
+    db 32
+    db 5
+    db 31
+    db -5
+    db 30
+    db 5
+    db 29
+    db -5
+    db 29
+    db 5
+    db 26
+    db -4
+    db 25
+    db 4
+    db 25
+    db -1
+    db 25
+    db -2
+    db 25
+    db -3
+    db 9
+    db 3
+    db 9
+    db -1
+    db 15
+    db 2
+    db 14
+    db -5
+    db 26
+    db 5
+    db 28
+    db -3
+    db 25
+    db 3
+    db 25
+    db -5
+    db 31
+    db 5
+    db 30
+KeeperPlace:  ; 0AE6 TPlace
+    db 0
+    db -36
+CirclePlaces:  ; 0AE8 array[1..22] of TPlace
+    db 2
+    db 1
+    db 1
+    db 0
+    db 1
+    db -1
+    db 2
+    db -2
+    db 2
+    db -3
+    db 1
+    db 2
+    db 2
+    db 3
+    db 3
+    db 0
+    db 3
+    db 2
+    db 3
+    db -1
+    db 2
+    db 2
+    db -2
+    db 1
+    db -1
+    db 0
+    db -1
+    db -1
+    db -2
+    db -2
+    db -2
+    db -3
+    db -1
+    db 2
+    db -2
+    db 3
+    db -3
+    db 0
+    db -3
+    db 2
+    db -3
+    db -1
+    db -2
+    db 2
+MessageSeconds:  ; 0B14 array[0..1] of word
     dw 4, 10
-g_0B18:  ; 0B18 array[1..22] of byte
+TurnOrder:  ; 0B18 array[1..22] of byte
     db 22, 11, 1, 12, 6, 17, 2, 13, 21, 10, 18, 7, 3, 20, 9, 14
     db 5, 16, 4, 15, 8, 19
-g_0B2E:  ; 0B2E array[0..1, 1..22] of byte
+BallTurns:  ; 0B2E array[0..1, 1..22] of byte
     db 1, 90, 90, 90, 10, 90, 90, 90, 20, 90, 90, 4, 90, 90, 15, 90
     db 90, 90, 7, 90, 90, 90
     db 1, 90, 90, 90, 20, 90, 90, 90, 40, 90, 90, 6, 90, 90, 30, 90
@@ -1117,34 +1214,46 @@ ContractStatusNames:  ; 0BBC array[0..3] of string[10]
     PSTR 10, 'none'
     PSTR 10, 'listed'
     PSTR 10, 'on trial'
-g_0BE8:  ; 0BE8 byte
+TrialLine:  ; 0BE8 byte
     db 1
 pad_0BE9:  ; 0BE9 raw[1]
     db 0x00
-g_0BEA:  ; 0BEA array[1..4] of byte
+TrialColumns:  ; 0BEA array[1..4] of byte
     db 59, 61, 63, 65
-g_0BEE:  ; 0BEE byte
+TacticsLine:  ; 0BEE byte
     db 1
 pad_0BEF:  ; 0BEF raw[1]
     db 0x00
-g_0BF0:  ; 0BF0 array[1..118] of byte
-    db 0, 16, 32, 48, 64, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 5
-    db 1, 0, 0, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 2, 1
-    db 3, 0, 0, 0, 0, 0, 2, 1, 4, 0, 0, 0, 0, 0, 7, 1
-    db 3, 4, 7, 8, 6, 5, 4, 7, 8, 5, 6, 0, 0, 0, 5, 1
-    db 3, 5, 6, 7, 0, 0, 5, 1, 4, 5, 6, 8, 0, 0, 4, 13
-    db 10, 11, 9, 0, 0, 0, 5, 3, 7, 9, 13, 10, 0, 0, 5, 4
-    db 8, 9, 13, 11, 0, 0, 1, 12, 0, 0, 0, 0, 0, 0, 5, 12
-    db 10, 11, 9, 13, 0, 0
-g_0C66:  ; 0C66 array[0..1] of byte
+LeagueParts:  ; 0BF0 array[1..5] of byte
+    db 0, 16, 32, 48, 64
+pad_0BF5:  ; 0BF5 raw[1]
+    db 0x00
+ReservePositions:  ; 0BF6 array[0..13] of string[7]
+    PSTR 7, 0
+    PSTR 7, 5,1
+    PSTR 7, 2
+    PSTR 7, 1,3
+    PSTR 7, 1,4
+    PSTR 7, 1,3,4,7,8,6,5
+    PSTR 7, 7,8,5,6
+    PSTR 7, 1,3,5,6,7
+    PSTR 7, 1,4,5,6,8
+    PSTR 7, 0x0D,0x0A,0x0B,9
+    PSTR 7, 3,7,9,0x0D,0x0A
+    PSTR 7, 4,8,9,0x0D,0x0B
+    PSTR 7, 0x0C
+    PSTR 7, 0x0C,0x0A,0x0B,9,0x0D
+StrengthMargins:  ; 0C66 array[0..1] of byte
     db 6, 4
-g_0C68:  ; 0C68 array[1..4] of byte
-    db 2, 5, 6, 7
-g_0C6C:  ; 0C6C array[1..2] of byte
-    db 8, 0
-g_0C6E:  ; 0C6E array[1..6] of byte
-    db 1, 0, 0, 0, 0, 0
-g_0C74:  ; 0C74 byte
+SpareLines:  ; 0C68 array[1..5] of byte
+    db 2, 5, 6, 7, 8
+pad_0C6D:  ; 0C6D raw[1]
+    db 0x00
+SpareLimits:  ; 0C6E array[1..5] of byte
+    db 1, 0, 0, 0, 0
+pad_0C73:  ; 0C73 raw[1]
+    db 0x00
+OrdersLine:  ; 0C74 byte
     db 1
 pad_0C75:  ; 0C75 raw[1]
     db 0x00
@@ -1156,70 +1265,78 @@ SetPieceNames:  ; 0C76 array[1..5] of string[10]
     PSTR 10, 'GOAL KICK'
 pad_0CAD:  ; 0CAD raw[1]
     db 0x00
-g_0CAE:  ; 0CAE array[1..4] of byte
+YearColumns:  ; 0CAE array[1..4] of byte
     db 59, 61, 63, 65
-g_0CB2:  ; 0CB2 word
-    dw 3589
-g_0CB4:  ; 0CB4 array[0..1] of byte
+ChosenColours:  ; 0CB2 array[0..1] of byte
+    db 5, 14
+ClassColumns:  ; 0CB4 array[0..1] of byte
     db 63, 59
-g_0CB6:  ; 0CB6 array[1..22] of byte
-    db 6, 9, 12, 15, 18, 0, 10, 0, 246, 255, 10, 0, 246, 255, 232, 3
-    db 24, 252, 100, 0, 156, 255
-g_0CCC:  ; 0CCC array[1..8] of byte
+OfferRows:  ; 0CB6 array[1..5] of byte
+    db 6, 9, 12, 15, 18
+pad_0CBB:  ; 0CBB raw[1]
+    db 0x00
+ContractSteps:  ; 0CBC array[5..12] of integer
+    dw 10, -10, 10, -10, 1000, -1000, 100, -100
+MenuRows:  ; 0CCC array[1..8] of byte
     db 6, 8, 10, 12, 14, 16, 18, 20
-g_0CD4:  ; 0CD4 byte
+PlayerMenuLine:  ; 0CD4 byte
     db 1
 raw_0CD5:  ; 0CD5 raw[3]
     db 0x00,0x13,0x06
-g_0CD8:  ; 0CD8 byte
-    db 13
-raw_0CD9:  ; 0CD9 raw[2]
-    db 0x0F,0x11
-g_0CDB:  ; 0CDB byte
-    db 19
-g_0CDC:  ; 0CDC array[0..1] of byte
+DialogRows:  ; 0CD8 array[1..4] of byte
+    db 13, 15, 17, 19
+DialogClubRows:  ; 0CDC array[0..1] of byte
     db 7, 5
-g_0CDE:  ; 0CDE array[0..1] of byte
+PitchClubRows:  ; 0CDE array[0..1] of byte
     db 4, 2
-g_0CE0:  ; 0CE0 array[1..30] of byte
+ScorerSlots:  ; 0CE0 array[1..30] of byte
     db 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 9, 9
     db 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11
-g_0CFE:  ; 0CFE array[0..1] of byte
+ChanceCounts:  ; 0CFE array[0..1] of byte
     db 8, 11
-g_0D00:  ; 0D00 array[0..11] of byte
-    db 90, 120, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2
-g_0D0C:  ; 0D0C array[0..11] of byte
-    db 255, 255, 255, 37, 51, 255, 57, 48, 53, 255, 255, 0
-g_0D18:  ; 0D18 byte
+LastMinutes:  ; 0D00 array[0..1] of byte
+    db 90, 120
+Opposites:  ; 0D02 array[2..11] of byte
+    db 11, 10, 9, 8, 7, 6, 5, 4, 3, 2
+FinalWeeks:  ; 0D0C array[0..10] of byte
+    db 255, 255, 255, 37, 51, 255, 57, 48, 53, 255, 255
+pad_0D17:  ; 0D17 raw[1]
+    db 0x00
+MatchStarted:  ; 0D18 byte
     db 0
 pad_0D19:  ; 0D19 raw[1]
     db 0x00
-g_0D1A:  ; 0D1A array[0..13] of shortint
+ScorerGains:  ; 0D1A array[0..13] of shortint
     db 6, 5, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1
-g_0D28:  ; 0D28 byte
+MinuteLength:  ; 0D28 byte
     db 32
-g_0D29:  ; 0D29 byte
+HomeAdvantage:  ; 0D29 byte
     db 1
-g_0D2A:  ; 0D2A byte
+IsTie:  ; 0D2A byte
     db 1
 pad_0D2B:  ; 0D2B raw[1]
     db 0x00
-g_0D2C:  ; 0D2C word
-    dw 0
-g_0D2E:  ; 0D2E word
-    dw 11
-g_0D30:  ; 0D30 word
-    dw 248
-g_0D32:  ; 0D32 word
-    dw 247
-g_0D34:  ; 0D34 word
-    dw 9728
-g_0D36:  ; 0D36 array[0..31] of byte
-    db 6, 0, 3, 0, 16, 0, 255, 3, 254, 255, 255, 7, 0, 0, 0, 0
-    db 1, 240, 252, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-g_0D56:  ; 0D56 array[0..1] of byte
+NoPlace:  ; 0D2C TPlace
+    db 0
+    db 0
+OffPitch:  ; 0D2E TPlace
+    db 11
+    db 0
+TunnelPlace:  ; 0D30 TPlace
+    db -8
+    db 0
+BenchPlace:  ; 0D32 TPlace
+    db -9
+    db 0
+GoalPlace:  ; 0D34 TPlace
+    db 0
+    db 38
+FigureCells:  ; 0D36 set
+    db 0x06,0x00,0x03,0x00,0x10,0x00,0xFF,0x03,0xFE,0xFF,0xFF,0x07,0x00,0x00,0x00,0x00
+    db 0x01,0xF0,0xFC,0x38,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+SideStarts:  ; 0D56 array[0..1] of byte
     db 11, 0
-g_0D58:  ; 0D58 array[0..1] of byte
+SubstitutesAllowed:  ; 0D58 array[0..1] of byte
     db 9, 2
 TimerDivider:  ; 0D5A word
     dw 0
@@ -1247,7 +1364,7 @@ g_0D76:  ; 0D76 array[1..13] of word
     dw 800, 500, 600, 600, 450, 550, 550, 550, 250, 320, 320, 50, 50
 ClubView:  ; 0D90 byte
     db 3
-g_0D91:  ; 0D91 byte
+IsMatchOn:  ; 0D91 byte
     db 0
 BenchPlaces:  ; 0D92 array[14..20] of byte
     db 6, 3, 11, 5, 1, 9, 12
@@ -4003,108 +4120,80 @@ Test8086:  ; A52A byte
     db 0
 raw_A52B:  ; A52B raw[5]
     db 0x00,0x02,0x00,0x0D,0x0A
-g_A530: resb 10176  ; A530 array[0..10175] of byte
-g_CCF0: resb 6  ; CCF0 array[1..6] of shortint
-g_CCF6: resb 2  ; CCF6 array[0..1] of byte
-g_CCF8: resb 2  ; CCF8 array[0..0] of word
-g_CCFA: resb 4  ; CCFA array[1..4] of byte
-g_CCFE: resb 2  ; CCFE array[0..0] of word
-g_CD00: resb 2  ; CD00 array[0..1] of byte
-g_CD02: resb 2  ; CD02 array[0..1] of byte
-g_CD04: resb 4  ; CD04 array[0..1] of word
+Commentary: resb 10200  ; A530 array[1..1700] of TComment
 MatchPlayers: resb 550  ; CD08 array[1..22] of TMatchPlayer
-g_CF2E: resb 14  ; CF2E array[0..1] of raw[7]
-g_CF3C: resb 1  ; CF3C byte
-g_CF3D: resb 1  ; CF3D byte
-g_CF3E: resb 2  ; CF3E word
-g_CF40: resb 2  ; CF40 word
-raw_CF42: resb 1  ; CF42 raw[1]
-g_CF43: resb 1  ; CF43 byte
-raw_CF44: resb 2  ; CF44 raw[2]
-g_CF46: resb 1  ; CF46 byte
-g_CF47: resb 1  ; CF47 byte
-raw_CF48: resb 5  ; CF48 raw[5]
-g_CF4D: resb 1  ; CF4D byte
-raw_CF4E: resb 1  ; CF4E raw[1]
-g_CF4F: resb 1  ; CF4F byte
-raw_CF50: resb 1  ; CF50 raw[1]
-g_CF51: resb 1  ; CF51 byte
-raw_CF52: resb 1  ; CF52 raw[1]
-g_CF53: resb 1  ; CF53 byte
-g_CF54: resb 1  ; CF54 byte
+Linesmen: resb 14  ; CF2E array[0..1] of TSign
+Referee: resb 9  ; CF3C TReferee
+pad_CF45: resb 1  ; CF45 raw[1]
+Ball: resb 15  ; CF46 TMarker
 pad_CF55: resb 1  ; CF55 raw[1]
-g_CF56: resb 4  ; CF56 array[0..3] of byte
-g_CF5A: resb 2  ; CF5A word
-g_CF5C: resb 20  ; CF5C array[0..1] of raw[10]
-raw_CF70: resb 2  ; CF70 raw[2]
-g_CF72: resb 256  ; CF72 array[1..256] of byte
-g_D072: resb 2  ; D072 word
-g_D074: resb 1  ; D074 byte
-g_D075: resb 1  ; D075 byte
+SignalFlag: resb 7  ; CF56 TSign
+pad_CF5D: resb 1  ; CF5D raw[1]
+SetPieceTakers: resb 20  ; CF5E array[0..1, 1..5] of word
+Dice: resb 256  ; CF72 array[1..256] of byte
+DiceNext: resb 2  ; D072 word
+IsHidden: resb 1  ; D074 byte
+IsQuickResult: resb 1  ; D075 byte
 ReserveByPosition: resb 14  ; D076 array[0..13] of byte
-g_D084: resb 1  ; D084 byte
+WatchedClub: resb 1  ; D084 byte
 pad_D085: resb 1  ; D085 raw[1]
-g_D086: resb 1  ; D086 byte
-g_D087: resb 1  ; D087 byte
+Score: resb 2  ; D086 array[0..1] of byte
 MatchDelay: resb 2  ; D088 word
 MatchView: resb 4  ; D08A ^TScreenPage
-g_D08E: resb 4  ; D08E ^TScreenPage
+StatisticsPage: resb 4  ; D08E ^TScreenPage
 PitchView: resb 4  ; D092 ^TScreenPage
-g_D096: resb 4  ; D096 ^TScreenPage
-g_D09A: resb 4  ; D09A pointer
-g_D09E: resb 1  ; D09E byte
-g_D09F: resb 1  ; D09F byte
-g_D0A0: resb 1  ; D0A0 byte
-g_D0A1: resb 1  ; D0A1 byte
-g_D0A2: resb 2  ; D0A2 array[0..1] of byte
-g_D0A4: resb 2  ; D0A4 array[0..1] of byte
-g_D0A6: resb 1  ; D0A6 byte
-g_D0A7: resb 1  ; D0A7 byte
-g_D0A8: resb 1  ; D0A8 byte
-g_D0A9: resb 1  ; D0A9 byte
-g_D0AA: resb 2  ; D0AA word
-g_D0AC: resb 1  ; D0AC byte
-g_D0AD: resb 1  ; D0AD byte
-g_D0AE: resb 2  ; D0AE word
-g_D0B0: resb 2  ; D0B0 word
-g_D0B2: resb 2  ; D0B2 word
-g_D0B4: resb 2  ; D0B4 word
-g_D0B6: resb 1  ; D0B6 byte
-g_D0B7: resb 1  ; D0B7 byte
-g_D0B8: resb 1  ; D0B8 byte
-g_D0B9: resb 1  ; D0B9 byte
-g_D0BA: resb 1  ; D0BA byte
-g_D0BB: resb 1  ; D0BB byte
-g_D0BC: resb 1  ; D0BC byte
-g_D0BD: resb 1  ; D0BD byte
+KeptView: resb 4  ; D096 ^TScreenPage
+CommentaryView: resb 4  ; D09A pointer
+ThrowInTaker: resb 1  ; D09E byte
+Owner: resb 1  ; D09F byte
+Receiver: resb 1  ; D0A0 byte
+OffsidePlayer: resb 1  ; D0A1 byte
+NearestBehind: resb 2  ; D0A2 array[0..1] of byte
+Nearest: resb 2  ; D0A4 array[0..1] of byte
+BallTarget: resb 2  ; D0A6 TPlace
+SpotPlace: resb 2  ; D0A8 TPlace
+OffsidePlace: resb 2  ; D0AA TPlace
+PeriodEnd: resb 1  ; D0AC shortint
+FirstSide: resb 1  ; D0AD byte
+MinutesLeft: resb 2  ; D0AE word
+MinuteRounds: resb 2  ; D0B0 word
+Minute: resb 2  ; D0B2 word
+InjuryTime: resb 2  ; D0B4 word
+IsReady: resb 1  ; D0B6 byte
+IsPenalty: resb 1  ; D0B7 byte
+IsInPlay: resb 1  ; D0B8 byte
+IsTimeUp: resb 1  ; D0B9 byte
+IsStopped: resb 1  ; D0BA byte
+KickKind: resb 1  ; D0BB byte
+IsFlagUp: resb 1  ; D0BC byte
+IsFlagTold: resb 1  ; D0BD byte
 g_D0BE: resb 2  ; D0BE word
-g_D0C0: resb 4  ; D0C0 pointer
+LabelStyle: resb 4  ; D0C0 pointer
 MatchGoals: resb 2  ; D0C4 array[0..1] of byte
 HalfTimeGoals: resb 2  ; D0C6 array[0..1] of byte
 SideColours: resb 2  ; D0C8 array[0..1] of byte
-g_D0CA: resb 1  ; D0CA byte
-g_D0CB: resb 1  ; D0CB byte
-g_D0CC: resb 2  ; D0CC word
-g_D0CE: resb 2  ; D0CE word
-g_D0D0: resb 2  ; D0D0 word
+KeeperColours: resb 2  ; D0CA array[0..1] of byte
+HasAttacked: resb 2  ; D0CC array[0..1] of byte
+HasDefended: resb 2  ; D0CE array[0..1] of byte
+StartClock: resb 2  ; D0D0 word
 MatchCounts: resb 20  ; D0D2 array[0..1, 0..9] of byte
 MatchScorers: resb 66  ; D0E6 array[0..1, 1..11] of TScorer
-g_D128: resb 2  ; D128 array[0..1] of byte
-g_D12A: resb 2  ; D12A word
-g_D12C: resb 22  ; D12C array[1..11] of word
+GoalsListed: resb 2  ; D128 array[0..1] of byte
+SideStrengths: resb 4  ; D12A array[0..1] of word
+raw_D12E: resb 20  ; D12E raw[20]
 ManOfTheMatch: resb 2  ; D142 word
 MenOfTheMatch: resb 4  ; D144 array[1..2] of word
-g_D148: resb 80  ; D148 array[0..1, 1..20] of word
-g_D198: resb 40  ; D198 array[0..1, 1..20] of byte
+Marks: resb 80  ; D148 array[0..1, 1..20] of integer
+KeptConfidence: resb 40  ; D198 array[0..1, 1..20] of byte
 Possession: resb 4  ; D1C0 array[0..1] of word
 Territory: resb 4  ; D1C4 array[0..1] of word
-g_D1C8: resb 1  ; D1C8 byte
-g_D1C9: resb 1  ; D1C9 byte
-g_D1CA: resb 1  ; D1CA byte
-g_D1CB: resb 1  ; D1CB byte
-g_D1CC: resb 1  ; D1CC byte
+IsHeader: resb 1  ; D1C8 byte
+IsOnTarget: resb 1  ; D1C9 byte
+IsOwnGoal: resb 1  ; D1CA byte
+HasManager: resb 1  ; D1CB byte
+IsResultAsked: resb 1  ; D1CC byte
 pad_D1CD: resb 1  ; D1CD raw[1]
-g_D1CE: resb 2  ; D1CE array[0..1] of byte
+IsBoastful: resb 2  ; D1CE array[0..1] of byte
 OldTimerVector: resb 4  ; D1D0 pointer
 TeamConfidence: resb 2  ; D1D4 word
 TeamFitness: resb 2  ; D1D6 word
@@ -4121,7 +4210,7 @@ LeaguePath: resb 81  ; D68C string[80]
 Competitive: resb 1  ; D6DD byte
 KeeperReplaced: resb 2  ; D6DE array[0..1] of byte
 SubstitutesLeft: resb 2  ; D6E0 array[0..1] of byte
-g_D6E2: resb 1  ; D6E2 byte
+IsSubstitutionAsked: resb 1  ; D6E2 byte
 pad_D6E3: resb 1  ; D6E3 raw[1]
 MatchClubs: resb 4  ; D6E4 array[0..1] of word
 Crowd: resb 4  ; D6E8 longint
@@ -4167,11 +4256,11 @@ PointsForWin: resb 1  ; DCE0 byte
 pad_DCE1: resb 1  ; DCE1 raw[1]
 ManagerBlocks: resb 4  ; DCE2 ^TManagerBlocks
 DivisionNames: resb 112  ; DCE6 array[0..6] of string[15]
-g_DD56: resb 1  ; DD56 byte
+IsMatchOver: resb 1  ; DD56 byte
 pad_DD57: resb 1  ; DD57 raw[1]
 VisiblePage: resb 4  ; DD58 ^TScreenPage
 WorkPage: resb 4  ; DD5C ^TScreenPage
-g_DD60: resb 4  ; DD60 pointer
+KeptScreen: resb 4  ; DD60 ^TScreenPage
 TextColour: resb 2  ; DD64 word
 raw_DD66: resb 160  ; DD66 raw[160]
 g_DE06: resb 1  ; DE06 byte

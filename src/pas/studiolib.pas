@@ -10,6 +10,7 @@ interface
 
 type
   string20 = string[20];
+  string11 = string[11];
   string80 = string[80];
   TKeys = set of Char;
   { Registers for Intr, as Borland's Dos unit lays them out. }
@@ -35,6 +36,10 @@ procedure PutTextBack(const S: string; Cells: Pointer); external name 'STUDIO_02
 procedure FillColour(Cells: Pointer; Colour: Byte; Count: Word); external name 'STUDIO_034B';
 { Adds Step to Value and wraps inside Low..High. }
 procedure StepAround(var Value: Byte; Low, High: Byte; Step: Integer); external name 'STUDIO_048C';
+{ The same for words, one at a time; the others only limit. }
+procedure StepWord(var Value: Word; Low, High: Word; Step: Integer); external name 'STUDIO_042B';
+procedure LimitInteger(var Value: Integer; Low, High: Integer); external name 'STUDIO_03D9';
+procedure LimitByte(var Value: ShortInt; Low, High: ShortInt); external name 'STUDIO_0402';
 function Max(A, B: LongInt): LongInt; external name 'STUDIO_04C0';
 function Min(A, B: LongInt): LongInt; external name 'STUDIO_04FA';
 { The bottom line of the display, kept while a message uses it. }
@@ -50,10 +55,14 @@ procedure QueueKey(Code: Word); external name 'STUDIO_0C81';
 function StudioRandom(N: Word): Word; external name 'Studio_Random';
 function CoinFlip: Boolean; external name 'Studio_CoinFlip';
 function OneIn(N: Word): Boolean; external name 'Studio_OneIn';
+{ That long, or until there is a key. }
+procedure WaitSeconds(Seconds: Word); external name 'STUDIO_19A6';
 { Files: the result code goes to DiskError, the handle is in FileHandle. }
 procedure WriteBytes(const Source; Count: Word); external name 'STUDIO_116A';
 procedure ReadBytes(var Dest; Count: Word); external name 'STUDIO_11E1';
 function PrinterReady: Boolean; external name 'STUDIO_126D';
+{ A stored text in capitals, wrapped in src/asm/tp_glue.asm. }
+procedure GetUpperText(var S: string; const Text: string); external name 'GetUpperText';
 function CreateFile(const Name: string): Boolean; external name 'STUDIO_1304';
 procedure CloseFile; external name 'CloseFile';
 function OpenFile(const Name: string): Boolean; external name 'STUDIO_1341';

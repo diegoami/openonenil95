@@ -137,7 +137,7 @@ procedure InitHelpers; [public, alias: 'InitHelpers'];
 begin
   VisiblePage := PScreenPage(DisplayPage);
   WorkPage := PScreenPage(SparePage);
-  Reserve(g_DD60, SizeOf(TScreenPage));
+  Reserve(KeptScreen, SizeOf(TScreenPage));
   LoadFont;
   LoadPalette;
 end;

@@ -63,7 +63,7 @@ TManagerTarget_size equ 3
 
 TGameState.Week equ 0
 TGameState.Season equ 1
-TGameState.Unknown02 equ 2
+TGameState.MatchDelay equ 2
 TGameState.ManagerCount equ 3
 TGameState.ActiveManager equ 4
 TGameState.ManagerStaff equ 5
@@ -182,15 +182,49 @@ TPlace.Across equ 0
 TPlace.Along equ 1
 TPlace_size equ 2
 
+TMatchPlayer.Place equ 0
+TMatchPlayer.Shown equ 2
+TMatchPlayer.Cell equ 4
+TMatchPlayer.Pose equ 6
+TMatchPlayer.Number equ 7
+TMatchPlayer.Target equ 8
+TMatchPlayer.Home equ 10
+TMatchPlayer.Offset equ 12
+TMatchPlayer.Player equ 14
+TMatchPlayer.Step equ 16
+TMatchPlayer.Wait equ 17
+TMatchPlayer.Bonus equ 18
+TMatchPlayer.Task equ 19
+TMatchPlayer.Marked equ 20
+TMatchPlayer.IsMisplaced equ 22
+TMatchPlayer.Steps equ 23
+TMatchPlayer_size equ 25
+
+TSign.Place equ 0
+TSign.Shown equ 2
+TSign.Cell equ 4
+TSign.Unknown06 equ 6
+TSign_size equ 7
+
+TReferee.Sign equ 0
+TReferee.Target equ 7
+TReferee_size equ 9
+
+TComment.Text equ 0
+TComment.Player equ 1
+TComment.Other equ 3
+TComment.Side equ 5
+TComment_size equ 6
+
 TMarker.Place equ 0
 TMarker.Shown equ 2
 TMarker.Cell equ 4
 TMarker.Unknown06 equ 6
-TMarker.Unknown07 equ 7
-TMarker.Unknown09 equ 9
-TMarker.Unknown0B equ 11
-TMarker.Unknown0D equ 13
-TMarker.Unknown0E equ 14
+TMarker.AcrossStep equ 7
+TMarker.AlongStep equ 9
+TMarker.Steps equ 11
+TMarker.IsMoving equ 13
+TMarker.IsHigh equ 14
 TMarker_size equ 15
 
 TCell.Shape equ 0
