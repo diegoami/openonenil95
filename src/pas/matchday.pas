@@ -326,7 +326,7 @@ var
   end;
 
 begin
-  DrawScreen(Screen_685E, WorkPage);
+  DrawScreen(PlayerDetailsScreen, WorkPage);
   if Player = 0 then
     Exit;
   P := @Players^[Player];
@@ -387,19 +387,19 @@ begin
   DrawTick(Booked, 20);
   DrawTick(SentOff, 21);
   if not BitSet(International, R^.Flags) then
-    DrawScreen(Screen_3EB0, WorkPage);
+    DrawScreen(NotInternationalLabel, WorkPage);
   if MatchStarted = 0 then
     Exit;
   Side := Ord(P^.Club = MatchClubs[1]);
   if SetPieceTakers[Side, 1] = Player then
-    DrawScreen(Screen_1D38, WorkPage);
+    DrawScreen(TeamCaptainBox, WorkPage);
   if IsQuickResult <> 0 then
     Exit;
   Slot := SquadSlot(Player, Clubs^[P^.Club]);
   if Slot >= 12 then
     if not BitSet(Substituted, R^.Flags) then
       Exit;
-  DrawScreen(Screen_6358, WorkPage);
+  DrawScreen(GameRatingLabel, WorkPage);
   Mark := Marks[Side, Slot] - 55;
   if Mark > 5000 then
     Dec(Mark, DidNotStart);
@@ -421,10 +421,10 @@ var
   R: ^TPlayerRecord;
 begin
   R := RecordOf(NewTrialist);
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   repeat
     DrawPlayerPanel(NewTrialist);
-    DrawScreen(Screen_2EF0, WorkPage);
+    DrawScreen(TrialPeriodScreen, WorkPage);
     FillColour(@WorkPage^[5, TrialColumns[TrialLine]], $70, 1);
     ShowAndStep(TrialLine, 4);
     if KeyCode = KeyInsert then
@@ -439,8 +439,8 @@ var
   C: PClub;
 begin
   C := @Clubs^[Club];
-  DrawScreen(Screen_176C, WorkPage);
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(InstructionsScreen, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   repeat
     ShowTeamView(Club);
     Highlight(TacticsLine + 15, 22, 33);
@@ -458,7 +458,7 @@ procedure DrawSquadList(var Squad: TSquad);
 var
   I: Word;
 begin
-  DrawScreen(Screen_3D72, WorkPage);
+  DrawScreen(SquadScreen, WorkPage);
   for I := 1 to 11 do
     DrawListedPlayer(Squad[I], I + 1, 60);
   for I := 12 to 14 do
@@ -471,7 +471,7 @@ end;
 procedure DrawTeamSheet(Club: Word; Own: Boolean); [public, alias: 'DrawTeamSheet'];
 begin
   if Own then
-    DrawScreen(Screen_4F20, WorkPage);
+    DrawScreen(SelectTeamKeys, WorkPage);
   DrawClubView(Club, Ord(Own));
   DrawSquadList(Clubs^[Club].Squad);
 end;
@@ -839,7 +839,7 @@ var
   Name: string10;
 begin
   MoveBytes(VisiblePage^[25], Line, SizeOf(Line));
-  DrawScreen(Screen_2EB8, WorkPage);
+  DrawScreen(PlayerComesOnLine, WorkPage);
   Surname(Name, Comes);
   DrawRightIn(Byte(NameColour(Comes, Players^[Comes].Position)), Name, 25, 29, WorkPage);
   Surname(Name, Goes);
@@ -959,10 +959,10 @@ var
 begin
   MoveBytes(VisiblePage^[25], Line, SizeOf(Line));
   if not IsUnable then
-    DrawScreen(Screen_2E06, WorkPage)
+    DrawScreen(SubstitutionChanceLine, WorkPage)
   else
   begin
-    DrawScreen(Screen_2E3C, WorkPage);
+    DrawScreen(NoGoalkeeperLine, WorkPage);
     DrawClubName(MatchClubs[Side], 25, 1);
   end;
   MoveBytes(WorkPage^[25], VisiblePage^[25], SizeOf(Line));
@@ -1054,15 +1054,15 @@ end;
 procedure DrawSkills(var Squad: TSquad; Mode: Byte);
 begin
   DrawSquadList(Squad);
-  DrawScreen(Screen_22AC, WorkPage);
+  DrawScreen(MoveKeysLabel, WorkPage);
   DrawPlayerPanel(Squad[SkillsLine]);
   case Mode of
-    0: DrawScreen(Screen_6322, WorkPage);
-    1: DrawScreen(Screen_4924, WorkPage);
+    0: DrawScreen(EscapeExitsLine, WorkPage);
+    1: DrawScreen(SquadKeysLine, WorkPage);
     2:
       begin
-        DrawScreen(Screen_6322, WorkPage);
-        DrawScreen(Screen_250A, WorkPage);
+        DrawScreen(EscapeExitsLine, WorkPage);
+        DrawScreen(BuyPlayerKeyLabel, WorkPage);
       end;
   end;
   Highlight(RowOf(SkillsLine), 59, 14);
@@ -1141,8 +1141,8 @@ var
 begin
   R := RecordOf(Player);
   OtherPlayerView := 0;
-  DrawScreen(Screen_176C, WorkPage);
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(InstructionsScreen, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   CanMark := 0;
   if (IsMatchOn <> 0) and (Players^[Player].Position > 1) and (SkillsLine < 12) then
     CanMark := Ord(not CannotPlay(Player));
@@ -1188,10 +1188,10 @@ var
   var
     S: string10;
   begin
-    DrawScreen(Screen_14A0, WorkPage);
-    DrawScreen(Screen_145E, WorkPage);
+    DrawScreen(ContractScreen, WorkPage);
+    DrawScreen(BlankBottomLine, WorkPage);
     if Line = 5 then
-      DrawScreen(Screen_1600, WorkPage);
+      DrawScreen(OfferContractBox, WorkPage);
     DrawTextIn(PositionColours[P^.OwnPosition], Chr(PlayerInitials^[Player]), 4, 59, WorkPage);
     Surname(Name, Player);
     DrawText(Name, 4, 61, WorkPage);
@@ -1268,7 +1268,7 @@ var
   procedure Tell(const Screen);
   begin
     DrawScreen(Screen, WorkPage);
-    DrawScreen(Screen_4EDA, WorkPage);
+    DrawScreen(PressAnyKeyLine, WorkPage);
     ShowWorkPage;
     ReadKey;
   end;
@@ -1342,10 +1342,10 @@ begin
   until IsAccepted or (Offers = MostOffers);
   MakeContract := IsAccepted;
   if not IsAccepted then
-    Tell(Screen_1660)
+    Tell(DisagreementBox)
   else
   begin
-    Tell(Screen_16C0);
+    Tell(AgreementBox);
     GiveContract(Player, Byte(Years * Season), Wage, IsStar);
     Inc(Managers^[GameState^.ActiveManager].Contracts, Fee);
   end;
@@ -1487,8 +1487,8 @@ var
             CanChoose[I] := 0;
       if R^.ContractStatus = Trialist then
         CanChoose[7] := 0;
-      DrawScreen(Screen_6322, WorkPage);
-      DrawScreen(Screen_437A, WorkPage);
+      DrawScreen(EscapeExitsLine, WorkPage);
+      DrawScreen(PlayerMenuScreen, WorkPage);
       DrawPlayerPanel(Player);
       Surname(Name, Player);
       DrawTextIn(Byte(NameColour(Player, P^.Position)), Chr(PlayerInitials^[Player]) + ' ' + Name, 3, 60, WorkPage);
@@ -1549,22 +1549,22 @@ var
       else
       begin
         DrawTextIn(3, 'CANCEL SUB REQUESTED', 25, 4, WorkPage);
-        DrawScreen(Screen_1CC0, WorkPage);
+        DrawScreen(SubstitutionRequestedLabel, WorkPage);
       end;
     if MatchStarted = 0 then
       if Shown = 1 then
-        DrawScreen(Screen_1D0E, WorkPage)
+        DrawScreen(ReservesLabel, WorkPage)
       else
-        DrawScreen(Screen_1648, WorkPage);
+        DrawScreen(FirstTeamLabel, WorkPage);
     if HasChosen then
     begin
-      DrawScreen(Screen_498C, WorkPage);
+      DrawScreen(PutHereLabel, WorkPage);
       if (Shown = From) or (MatchStarted <> 0) then
         if SkillsLine <> Chosen then
           FillColour(@WorkPage^[RowOf(Byte(Chosen)), 59], Byte(-$71), 14);
     end;
     if Shown = 2 then
-      DrawScreen(Screen_1D24, WorkPage);
+      DrawScreen(ReservesTitle, WorkPage);
   end;
 
   procedure PressEnter;
@@ -1775,11 +1775,11 @@ begin
   end;
   repeat
     SetKeyCode(0);
-    DrawScreen(Screen_22BE, WorkPage);
-    DrawScreen(Screen_6370, WorkPage);
-    DrawScreen(Screen_25B2, WorkPage);
+    DrawScreen(FirstTeamScreen, WorkPage);
+    DrawScreen(SelectTakerLine, WorkPage);
+    DrawScreen(TakerNameBox, WorkPage);
     if Kind <> 1 then
-      DrawScreen(Screen_23A4, WorkPage);
+      DrawScreen(TakerKeysLabel, WorkPage);
     DrawClubName(MatchClubs[Side], 23, 60);
     for I := 1 to 11 do
       DrawListedPlayer(C^.Squad[I], I + 1, 60);
@@ -1807,7 +1807,7 @@ begin
     else if (KeyCode = KeySpace) and (Kind <> 1) then
     begin                                        { a look at the pitch }
       VisiblePage^ := KeptScreen^;
-      DrawScreen(Screen_4EDA, VisiblePage);
+      DrawScreen(PressAnyKeyLine, VisiblePage);
       ReadKey;
       IsSkipped := True;
     end;
@@ -1841,9 +1841,9 @@ var
   S: string[20];
   Upper: string;
 begin
-  DrawScreen(Screen_63E2, WorkPage);
-  DrawScreen(Screen_66B4, WorkPage);
-  DrawScreen(Screen_19DE, WorkPage);
+  DrawScreen(PitchScreen, WorkPage);
+  DrawScreen(MatchKeysLine, WorkPage);
+  DrawScreen(ClockDigits, WorkPage);
   for Side := 0 to 1 do
   begin
     GetUpperText(Upper, NameOf(Side)^);
@@ -1957,8 +1957,8 @@ begin
     else
       StatisticsPage^ := PitchView^;
     DrawTeamSheet(Club, False);
-    DrawScreen(Screen_132E, WorkPage);
-    DrawScreen(Screen_25CC, WorkPage);
+    DrawScreen(ClubKeysLine, WorkPage);
+    DrawScreen(MatchDialogScreen, WorkPage);
     for I := 0 to 1 do
       DrawClubName(MatchClubs[I], DialogClubRows[I], 3);
     DrawClubName(Club, 1, 1);
@@ -2242,7 +2242,7 @@ var
     FindManOfTheMatch;
     IsMatchOver := 1;
     repeat
-      DrawScreen(Screen_4B12, VisiblePage);
+      DrawScreen(AfterMatchLine, VisiblePage);
       ReadKey;
       Again := True;
       case UpperKey of
@@ -2483,7 +2483,7 @@ begin
     PickComputerTeam(Fixture^.Opponent);
     DrawResultOnly;
     FinishGame;
-    DrawScreen(Screen_30E8, WorkPage);
+    DrawScreen(CalculatingResultsLine, WorkPage);
     FillColour(@WorkPage^[25], $70, I * 80 div TransferCount);
     VisiblePage^[25] := WorkPage^[25];
     if KeyPressed then
@@ -2508,7 +2508,7 @@ begin
   end;
   if WatchedClub <> 0 then
   begin
-    DrawScreen(Screen_4EDA, VisiblePage);
+    DrawScreen(PressAnyKeyLine, VisiblePage);
     ReadKey;
   end;
   if WeekKinds[Week] <> 0 then

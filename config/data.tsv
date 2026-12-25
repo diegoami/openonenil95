@@ -211,25 +211,25 @@
 0D5C	NoteTicks	word	95-direct	0	ticks per unit of 1994:01E0
 0D5E	NoteShift	byte	95-direct	0	added to the note at 1994:0165
 0D5F	pad_0D5F	raw[1]	95-direct	0	alignment
-0D60	g_0D60	array[0..1] of byte	95-direct	0	indexed at 1994:0632; extent to the next item
-0D62	g_0D62	array[0..1] of byte	95-direct	0	indexed at 1994:06D5; extent to the next item
-0D64	g_0D64	array[0..1] of byte	95-direct	0	indexed at 1994:05CA; extent to the next item
-0D66	g_0D66	array[0..9] of byte	95-direct	0	indexed at 1994:0592; extent to the next item
-0D70	g_0D70	array[0..1] of byte	95-direct	0	indexed at 1994:0ABF; extent to the next item
-0D72	g_0D72	array[0..1] of byte	95-direct	0	indexed at 1994:122A; extent to the next item
-0D74	g_0D74	array[0..1] of byte	95-direct	0	indexed at 1994:179D
-0D76	g_0D76	array[1..13] of word	95-direct	2	indexed by Position at 1994:1B31; extent to the next item
+0D60	StatisticsClubColumns	array[0..1] of byte	95-direct	0	column of each club's name over the match statistics, 1994:0632
+0D62	ScorerColumns	array[0..1] of byte	95-direct	0	column of each club's scorers, 1994:06D5
+0D64	CountColumns	array[0..1] of byte	95-direct	0	column of each club's counts, 1994:05CA
+0D66	CountColours	array[0..9] of byte	95-direct	0	by row of the match statistics, 1994:0592
+0D70	BallShapes	array[0..1] of byte	95-direct	0	characters of the ball on the ground and in the air, 1994:0ABF
+0D72	FitnessLimits	array[0..1] of byte	95-direct	0	highest fitness; 1 from four years after the peak age, 1994:122A
+0D74	ConfidenceRisks	array[0..1] of byte	95-direct	0	a player of the second squad may lose less than this in a week; 1 for youths, 1994:179D
+0D76	ScoringResistance	array[1..13] of word	95-direct	2	what a player's skill has to beat to score in a result, by position, 1994:1B31
 0D90	ClubView	byte	95-direct	0	1..3, stepped at 1B51:3068
 0D91	IsMatchOn	byte	95-direct	0	0AB5:8AF1
 0D92	BenchPlaces	array[14..20] of byte	95-direct	14	the formation place whose position a player beyond the first 13 gets, 1B51:56E1 and 6A26
 0D99	pad_0D99	raw[1]	95-direct	0	alignment
 0D9A	SidedPositions	string[7]	95-direct	0	positions of the left (first three) and the right side, searched at 1B51:4F92
-0DA2	g_0DA2	array[0..1] of byte	95-direct	0	indexed at 0005:0452; extent to the next item
+0DA2	WeekColours	array[0..1] of byte	95-direct	0	of a league week and of others, 0005:0452 and 1B51
 0DA4	ResetSkills	byte	95-direct	0	0 in the file; else new players' peak skill comes from the club's rank, 1B51:576E
 0DA5	pad_0DA5	raw[1]	95-direct	0	alignment
 0DA6	PositionSuits	array[0..13, 0..13] of byte	95-direct	0	how well a player of the second position plays the first, 1B51:4FB9
 0E6A	NationRatings	array[1..32] of byte	95-direct	1	1B51:0000
-0E8A	Screen_0E8A	screen	95-direct	0	- loading -; drawn at 1B51:0075
+0E8A	LoadingLine	screen	95-direct	0	- loading -; drawn at 1B51:0075
 0EA5	pad_0EA5	raw[1]	95-direct	0	alignment
 0EA6	SavesLine	byte	95-direct	0	line of the list of saved games, 1B51:045F
 0EA7	pad_0EA7	raw[1]	95-direct	0	alignment
@@ -240,7 +240,7 @@
 0EAE	SaveLoadWords	array[0..1] of string[10]	95-direct	0	text and stride
 0EC4	HeaderOnly	byte	95-direct	0	1 until the league of the first loaded game is known, 1B51:096D
 0EC5	pad_0EC5	raw[1]	95-direct	0	alignment
-0EC6	Screen_0EC6	screen	95-direct	0	Please enter name of new game; drawn at 1B51:0AE9
+0EC6	NewGameNameLine	screen	95-direct	0	Please enter name of new game; drawn at 1B51:0AE9
 0F03	pad_0F03	raw[1]	95-direct	0	alignment
 0F04	PlayersAsked	byte	95-direct	0	1 or 2 managers in a new game, 1B51:0BC0
 0F05	pad_0F05	raw[1]	95-direct	0	alignment
@@ -297,211 +297,211 @@
 1314	ContractLengths	array[1..4] of byte	95-direct	1	weeks, one to four seasons, 1B51:64D2
 1318	OnWinningText	string[15]	95-direct	0	text and stride
 1328	LeagueStarts	array[1..6] of byte	95-direct	1	first entry of a division in Entrants, 1B51:7877
-132E	Screen_132E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-136A	Screen_136A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+132E	ClubKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+136A	TrialPositionScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 145D	pad_145D	raw[1]	95-direct	0	alignment
-145E	Screen_145E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+145E	BlankBottomLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1467	pad_1467	raw[1]	95-direct	0	alignment
-1468	Screen_1468	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1468	JoinQuestionLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 149F	pad_149F	raw[1]	95-direct	0	alignment
-14A0	Screen_14A0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1600	Screen_1600	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1648	Screen_1648	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+14A0	ContractScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1600	OfferContractBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1648	FirstTeamLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 165F	pad_165F	raw[1]	95-direct	0	alignment
-1660	Screen_1660	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1660	DisagreementBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 16BF	pad_16BF	raw[1]	95-direct	0	alignment
-16C0	Screen_16C0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-171E	Screen_171E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1746	Screen_1746	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-176C	Screen_176C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1862	Screen_1862	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-19DE	Screen_19DE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+16C0	AgreementBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+171E	BidRefusedLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1746	GiveUpBidLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+176C	InstructionsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1862	BidScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+19DE	ClockDigits	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1A1B	pad_1A1B	raw[1]	95-direct	0	alignment
-1A1C	Screen_1A1C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1A1C	CommentaryBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1A81	pad_1A81	raw[1]	95-direct	0	alignment
-1A82	Screen_1A82	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1AD6	Screen_1AD6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1B10	Screen_1B10	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1A82	CommentaryKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1AD6	FixtureListKeys	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1B10	HalfTimeLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1B2F	pad_1B2F	raw[1]	95-direct	0	alignment
-1B30	Screen_1B30	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1B30	ManOfTheMatchBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1B5B	pad_1B5B	raw[1]	95-direct	0	alignment
-1B5C	Screen_1B5C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1B5C	PenaltyTakersScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1C6D	pad_1C6D	raw[1]	95-direct	0	alignment
-1C6E	Screen_1C6E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1CC0	Screen_1CC0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1CDC	Screen_1CDC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1C6E	PenaltyOrderLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1CC0	SubstitutionRequestedLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1CDC	FirstLegLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1CFB	pad_1CFB	raw[1]	95-direct	0	alignment
-1CFC	Screen_1CFC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1D0E	Screen_1D0E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1CFC	WatchLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D0E	ReservesLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1D23	pad_1D23	raw[1]	95-direct	0	alignment
-1D24	Screen_1D24	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D24	ReservesTitle	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 1D37	pad_1D37	raw[1]	95-direct	0	alignment
-1D38	Screen_1D38	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-1D5E	Screen_1D5E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-2004	Screen_2004	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D38	TeamCaptainBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+1D5E	PlayerSkillsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2004	TribunalFeeBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 202F	pad_202F	raw[1]	95-direct	0	alignment
-2030	Screen_2030	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2030	AgreeToSellLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 205F	pad_205F	raw[1]	95-direct	0	alignment
-2060	Screen_2060	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2060	LeavingClubLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2097	pad_2097	raw[1]	95-direct	0	alignment
-2098	Screen_2098	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-211A	Screen_211A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2098	HasRetiredScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+211A	NoLongerYouthScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 222D	pad_222D	raw[1]	95-direct	0	alignment
-222E	Screen_222E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-226C	Screen_226C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-22AC	Screen_22AC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-22BE	Screen_22BE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+222E	OfferContractLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+226C	EnterNameBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+22AC	MoveKeysLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+22BE	FirstTeamScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 23A3	pad_23A3	raw[1]	95-direct	0	alignment
-23A4	Screen_23A4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-23D8	Screen_23D8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-24C4	Screen_24C4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+23A4	TakerKeysLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+23D8	ClubDetailsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+24C4	TransferMarketKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2509	pad_2509	raw[1]	95-direct	0	alignment
-250A	Screen_250A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+250A	BuyPlayerKeyLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2521	pad_2521	raw[1]	95-direct	0	alignment
-2522	Screen_2522	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2522	CashAvailableBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 25B1	pad_25B1	raw[1]	95-direct	0	alignment
-25B2	Screen_25B2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+25B2	TakerNameBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 25CB	pad_25CB	raw[1]	95-direct	0	alignment
-25CC	Screen_25CC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-26D0	Screen_26D0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+25CC	MatchDialogScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+26D0	FriendlyArrangedLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2705	pad_2705	raw[1]	95-direct	0	alignment
-2706	Screen_2706	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2706	TransferNewsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2827	pad_2827	raw[1]	95-direct	0	alignment
-2828	Screen_2828	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2828	OfferForPlayerScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2905	pad_2905	raw[1]	95-direct	0	alignment
-2906	Screen_2906	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2906	WeekFixturesScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2B27	pad_2B27	raw[1]	95-direct	0	alignment
-2B28	Screen_2B28	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B28	JobOfferLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2B59	pad_2B59	raw[1]	95-direct	0	alignment
-2B5A	Screen_2B5A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B5A	NoLeaguesKeyLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2B63	pad_2B63	raw[1]	95-direct	0	alignment
-2B64	Screen_2B64	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B64	NoTransfersTitle	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2B6F	pad_2B6F	raw[1]	95-direct	0	alignment
-2B70	Screen_2B70	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-2E06	Screen_2E06	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-2E3C	Screen_2E3C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-2E6A	Screen_2E6A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2B70	CongratulationsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2E06	SubstitutionChanceLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2E3C	NoGoalkeeperLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2E6A	SquadListedLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2EB7	pad_2EB7	raw[1]	95-direct	0	alignment
-2EB8	Screen_2EB8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-2EF0	Screen_2EF0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2EB8	PlayerComesOnLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2EF0	TrialPeriodScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 2FA3	pad_2FA3	raw[1]	95-direct	0	alignment
-2FA4	Screen_2FA4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+2FA4	TrialOverScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 30BD	pad_30BD	raw[1]	95-direct	0	alignment
-30BE	Screen_30BE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+30BE	WageAcceptedBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 30E7	pad_30E7	raw[1]	95-direct	0	alignment
-30E8	Screen_30E8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-3138	Screen_3138	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+30E8	CalculatingResultsLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3138	SelectNationalityBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 317B	pad_317B	raw[1]	95-direct	0	alignment
-317C	Screen_317C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+317C	TransferListScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 32D9	pad_32D9	raw[1]	95-direct	0	alignment
-32DA	Screen_32DA	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-331E	Screen_331E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-3376	Screen_3376	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-35AC	Screen_35AC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+32DA	StadiumCompletedLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+331E	ExtendStadiumLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3376	StatisticsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+35AC	MatchStatisticsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 39A9	pad_39A9	raw[1]	95-direct	0	alignment
-39AA	Screen_39AA	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-3B82	Screen_3B82	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-3D72	Screen_3D72	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-3EB0	Screen_3EB0	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+39AA	ClubStaffScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3B82	TeamViewScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3D72	SquadScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3EB0	NotInternationalLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 3EBB	pad_3EBB	raw[1]	95-direct	0	alignment
-3EBC	Screen_3EBC	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+3EBC	ScoutScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4341	pad_4341	raw[1]	95-direct	0	alignment
-4342	Screen_4342	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-4366	Screen_4366	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4342	GameNameBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4366	SavedGameLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4379	pad_4379	raw[1]	95-direct	0	alignment
-437A	Screen_437A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-44E4	Screen_44E4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+437A	PlayerMenuScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+44E4	ContractEndingScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 45E5	pad_45E5	raw[1]	95-direct	0	alignment
-45E6	Screen_45E6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-4872	Screen_4872	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-4924	Screen_4924	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-498C	Screen_498C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+45E6	MainMenuScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4872	IsRetiringScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4924	SquadKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+498C	PutHereLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 49B1	pad_49B1	raw[1]	95-direct	0	alignment
-49B2	Screen_49B2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+49B2	NameHintLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 49E7	pad_49E7	raw[1]	95-direct	0	alignment
-49E8	Screen_49E8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+49E8	ConfigurationScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4B11	pad_4B11	raw[1]	95-direct	0	alignment
-4B12	Screen_4B12	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-4B7A	Screen_4B7A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4B12	AfterMatchLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4B7A	TransferHistoryScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4C49	pad_4C49	raw[1]	95-direct	0	alignment
-4C4A	Screen_4C4A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4C4A	ChangeKeyLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4C6D	pad_4C6D	raw[1]	95-direct	0	alignment
-4C6E	Screen_4C6E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4C6E	StoredSeasonScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4E11	pad_4E11	raw[1]	95-direct	0	alignment
-4E12	Screen_4E12	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4E12	ClubListScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4EAD	pad_4EAD	raw[1]	95-direct	0	alignment
-4EAE	Screen_4EAE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4EAE	CupDrawLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4ED9	pad_4ED9	raw[1]	95-direct	0	alignment
-4EDA	Screen_4EDA	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4EDA	PressAnyKeyLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4EF3	pad_4EF3	raw[1]	95-direct	0	alignment
-4EF4	Screen_4EF4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4EF4	ResultsLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 4F1F	pad_4F1F	raw[1]	95-direct	0	alignment
-4F20	Screen_4F20	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-4F5E	Screen_4F5E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-5066	Screen_5066	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4F20	SelectTeamKeys	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+4F5E	FixtureListScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5066	SackedScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 516D	pad_516D	raw[1]	95-direct	0	alignment
-516E	Screen_516E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+516E	NoInterestBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 5211	pad_5211	raw[1]	95-direct	0	alignment
-5212	Screen_5212	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5212	YouAreSackedScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 55D5	pad_55D5	raw[1]	95-direct	0	alignment
-55D6	Screen_55D6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-5666	Screen_5666	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+55D6	WantToHireBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5666	GroupTablesScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 59A5	pad_59A5	raw[1]	95-direct	0	alignment
-59A6	Screen_59A6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-59EE	Screen_59EE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+59A6	GroupTablesNextLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+59EE	NextGameOrPreviousBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 5A27	pad_5A27	raw[1]	95-direct	0	alignment
-5A28	Screen_5A28	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A28	NextGameBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 5A4D	pad_5A4D	raw[1]	95-direct	0	alignment
-5A4E	Screen_5A4E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A4E	NextPlayerBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 5A75	pad_5A75	raw[1]	95-direct	0	alignment
-5A76	Screen_5A76	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A76	PressAnyKeyLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 5A89	pad_5A89	raw[1]	95-direct	0	alignment
-5A8A	Screen_5A8A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5A8A	RelegatedScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 5E0F	pad_5E0F	raw[1]	95-direct	0	alignment
-5E10	Screen_5E10	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+5E10	PromotedScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 6187	pad_6187	raw[1]	95-direct	0	alignment
-6188	Screen_6188	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-6322	Screen_6322	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6188	QuickResultBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6322	EscapeExitsLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 6345	pad_6345	raw[1]	95-direct	0	alignment
-6346	Screen_6346	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-6358	Screen_6358	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6346	EscapeExitsLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6358	GameRatingLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 636F	pad_636F	raw[1]	95-direct	0	alignment
-6370	Screen_6370	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-63A8	Screen_63A8	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-63E2	Screen_63E2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6370	SelectTakerLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+63A8	ApplyForJobKeys	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+63E2	PitchScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 66B3	pad_66B3	raw[1]	95-direct	0	alignment
-66B4	Screen_66B4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+66B4	MatchKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 6733	pad_6733	raw[1]	95-direct	0	alignment
-6734	Screen_6734	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6734	TitleScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 685D	pad_685D	raw[1]	95-direct	0	alignment
-685E	Screen_685E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+685E	PlayerDetailsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 6AED	pad_6AED	raw[1]	95-direct	0	alignment
-6AEE	Screen_6AEE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6AEE	ManagerPanelScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 6C11	pad_6C11	raw[1]	95-direct	0	alignment
-6C12	Screen_6C12	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6C12	LeagueResultsKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 6C6B	pad_6C6B	raw[1]	95-direct	0	alignment
-6C6C	Screen_6C6C	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-6CC2	Screen_6CC2	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-7076	Screen_7076	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6C6C	LeagueTablesKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+6CC2	StaffListScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7076	NationListScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 7147	pad_7147	raw[1]	95-direct	0	alignment
-7148	Screen_7148	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-716A	Screen_716A	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7148	SelectTeamPlayerLabel	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+716A	ManagerOfTheMonthBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 7203	pad_7203	raw[1]	95-direct	0	alignment
-7204	Screen_7204	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7204	LeagueResultsScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 72DD	pad_72DD	raw[1]	95-direct	0	alignment
-72DE	Screen_72DE	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+72DE	TeamHistoryScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 76E5	pad_76E5	raw[1]	95-direct	0	alignment
-76E6	Screen_76E6	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+76E6	CupResultsKeysLine	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 7765	pad_7765	raw[1]	95-direct	0	alignment
-7766	Screen_7766	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-7B96	Screen_7B96	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7766	LeagueTableScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7B96	PlayerCountBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 7C7D	pad_7C7D	raw[1]	95-direct	0	alignment
-7C7E	Screen_7C7E	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7C7E	TransferEntryBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 7CC3	pad_7CC3	raw[1]	95-direct	0	alignment
-7CC4	Screen_7CC4	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
-8238	Screen_8238	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+7CC4	CashFlowScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+8238	ChooseGameBox	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 8323	pad_8323	raw[1]	95-direct	0	alignment
-8324	Screen_8324	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
+8324	SeasonHistoryScreen	screen	95-direct	0	decoded by 24AC:0000; ends at the next item
 8605	pad_8605	raw[1]	95-direct	0	alignment
 8606	ArchiveOpen	byte	95-direct	0	1 while a stored season is shown, 0005:154E
 8607	pad_8607	raw[1]	95-direct	0	alignment
@@ -532,17 +532,17 @@ A244	VenueNames	array[0..2] of string[7]	95-direct	0	text and stride
 A25C	GroupWeeks	array[1..6] of byte	95-direct	1	by round, 06E4:131C; extent to the next item
 A262	SquadLimits	array[0..7] of byte	95-direct	0	by division, 06E4:2C01; extent to the next item
 A26A	WeekKinds	array[0..59] of byte	95-direct	0	competition of a week; 5 = European cups, 0005:0445
-A2A6	g_A2A6	byte	95-direct	0	byte access at 231A:0633
-A2A7	g_A2A7	byte	95-direct	0	byte access at 231A:06A0
+A2A6	PromptColour	byte	95-direct	0	of a question to the player, 231A:0633
+A2A7	AnswerColour	byte	95-direct	0	of Y and N in it, 231A:06A0
 A2A8	raw_A2A8	raw[34]	95-direct	0	no reference found
 A2CA	YesNoKeys	set	95-direct	0	keys Escape, N, n, Y and y accepted at 231A:0740
 A2EA	SwitchMarks	array[0..1] of byte	95-direct	0	a cross and a tick, 0005:10A1; extent to the next item
 A2EC	SoundOff	byte	95-direct	0	nonzero skips every speaker write, 231A:0231, 0243, 1994:0103, 015E
 A2ED	pad_A2ED	raw[1]	95-direct	0	alignment
-A2EE	Screen_A2EE	screen	95-direct	0	decoded by 24AC:0000; HANG ON A TICK
+A2EE	HangOnScreen	screen	95-direct	0	decoded by 24AC:0000; HANG ON A TICK
 A32D	pad_A32D	raw[1]	95-direct	0	alignment
-A32E	g_A32E	array[0..1] of byte	95-direct	0	indexed at 231A:08A4; extent to the next item
-A330	g_A330	array[0..1] of byte	95-direct	0	indexed at 231A:0967; extent to the next item
+A32E	PrinterLineEnd	array[0..1] of byte	95-direct	0	carriage return and line feed, 231A:08A4
+A330	PrinterFormFeed	array[0..1] of byte	95-direct	0	only the first is sent, 231A:0967
 A332	InsertMode	byte	95-direct	0	toggled by Insert in the line editor, 231A:0D83
 A333	pad_A333	raw[1]	95-direct	0	alignment
 A334	MessageColour	byte	95-direct	0	of a message on the bottom line, 24AC:0657
@@ -550,7 +550,7 @@ A335	QuestionColour	byte	95-direct	0	of a question on the bottom line, 24AC:07A8
 A336	KeepsBottomLine	byte	95-direct	0	nonzero: the bottom line comes back after a message, 24AC:056B
 A337	pad_A337	raw[1]	95-direct	0	alignment
 A338	DownUp	array[0..1] of shortint	95-direct	0	to the other line of a pair, 01EE:18C5; extent to the next item
-A33A	g_A33A	word	95-direct	0	set to 1 when the display is cleared, 24AC:0395; never read
+A33A	DisplayCleared	word	95-direct	0	set to 1 when the display is cleared, 24AC:0395; never read
 A33C	raw_A33C	raw[4]	95-direct	0	no reference found
 A340	ScanCodeChars	array[0..1, 1..86] of byte	95-direct	1	plain and shifted characters by scan code
 A3EC	CapsLock	byte	95-direct	0	turned over by scan code 3Ah, 24AC:0B35
@@ -569,12 +569,12 @@ A4AC	FileNameChars	set	95-direct	0	what a path may contain, 24AC:156A
 A4CC	StudioTicks	word	95-direct	0	1..64, counts interrupts of the library's timer, 24AC:1912
 A4CE	ColourMap	array[0..16] of byte	95-direct	0	passed to INT 10h/1002h: 16 palette registers and the border
 A4DF	raw_A4DF	raw[3]	95-direct	0	no reference found
-A4E2	g_A4E2	word	95-direct	0	word access at 26B9:0024
+A4E2	OvrHeapSize	word	95-direct	0	Borland's variable by its place before HeapStart; added to the overlay heap's start, 26B9:0024
 A4E4	raw_A4E4	raw[4]	95-direct	0	no reference found
-A4E8	g_A4E8	word	95-direct	0	word access at 26B9:001E
-A4EA	g_A4EA	word	95-direct	0	word access at 26B9:0021
-A4EC	g_A4EC	word	95-direct	0	word access at 26B9:0028
-A4EE	g_A4EE	word	95-direct	0	word access at 26B9:0129
+A4E8	OvrHeapOrg	word	95-direct	0	Borland's variable; end of the program's data, 26B9:001E
+A4EA	OvrHeapPtr	word	95-direct	0	Borland's variable, 26B9:0021
+A4EC	OvrHeapEnd	word	95-direct	0	Borland's variable, 26B9:0028
+A4EE	OvrLoadList	word	95-direct	0	Borland's variable, 26B9:0129
 A4F0	raw_A4F0	raw[4]	95-direct	0	no reference found
 A4F4	HeapStart	pointer	95-direct	0	the lowest address FreeMem takes back, 26B9:0428
 A4F8	HeapPtr	pointer	95-direct	0	the end of the used memory, 26B9:03F1
@@ -643,7 +643,7 @@ D0BA	IsStopped	byte	95-direct	0	substitutes may come on, 0AB5:6347
 D0BB	KickKind	byte	95-direct	0	0AB5:2593
 D0BC	IsFlagUp	byte	95-direct	0	0AB5:1A2F
 D0BD	IsFlagTold	byte	95-direct	0	0AB5:260F
-D0BE	g_D0BE	word	95-direct	0	counts down after a goal and a near miss, 0AB5:53AA
+D0BE	UnreadCount	word	95-direct	0	set at a half, a near miss and the start, less in every round, 0AB5:7B6D; decides nothing
 D0C0	LabelStyle	pointer	95-direct	0	a byte 0..4: what is drawn for a player, 0AB5:020B
 D0C4	MatchGoals	array[0..1] of byte	95-direct	0	score of each side, printed at 1994:02F4 and 0318
 D0C6	HalfTimeGoals	array[0..1] of byte	95-direct	0	printed in the "(half time" screen 1B10; FFh before half time
@@ -739,23 +739,23 @@ DD5C	WorkPage	^TScreenPage	95-direct	0	page the screens are composed on, passed 
 DD60	KeptScreen	^TScreenPage	95-direct	0	06E4:3716
 DD64	TextColour	word	95-direct	0	colour the text routines of 231A use when none is passed
 DD66	raw_DD66	raw[160]	95-direct	0	no reference found
-DE06	g_DE06	byte	95-direct	0	byte access at 244A:006E
-DE07	g_DE07	byte	95-direct	0	byte access at 244A:0064
-DE08	g_DE08	byte	95-direct	0	byte access at 244A:0129
-DE09	g_DE09	byte	95-direct	0	byte access at 244A:0125
-DE0A	g_DE0A	word	95-direct	0	word access at 244A:011E
+DE06	CheckBreak	byte	95-direct	0	Borland's variable; Ctrl-Break ends the program, 244A:006E and 013F
+DE07	CheckEOF	byte	95-direct	0	Borland's variable, 244A:0064 and 0424
+DE08	DirectVideo	byte	95-direct	0	Borland's variable, 244A:0129 and 0460
+DE09	CheckSnow	byte	95-direct	0	Borland's variable, 244A:0125 and 05E1
+DE0A	LastMode	word	95-direct	0	Borland's variable; the text mode, 244A:011E
 DE0C	CrtColour	byte	95-direct	0	attribute of what Crt writes, 244A:05E5
 DE0D	pad_DE0D	raw[1]	95-direct	0	alignment
 DE0E	WindowLeft	byte	95-direct	0	244A:056E
 DE0F	WindowTop	byte	95-direct	0	high byte of the window's corner, 244A:0239
 DE10	WindowRight	byte	95-direct	0	244A:0535
 DE11	WindowBottom	byte	95-direct	0	244A:04E4
-DE12	g_DE12	word	95-direct	0	word access at 244A:0093
-DE14	g_DE14	byte	95-direct	0	byte access at 244A:0121
-DE15	g_DE15	byte	95-direct	0	byte access at 244A:01B8
-DE16	g_DE16	byte	95-direct	0	byte access at 244A:005C
-DE17	g_DE17	byte	95-direct	0	byte access at 244A:0067
-DE18	g_DE18	byte	95-direct	0	byte access at 244A:006A
+DE12	DelayCount	word	95-direct	0	loops of a millisecond, 244A:0093 and 02B9
+DE14	CrtColumns	byte	95-direct	0	last column of the screen, 244A:0121 and 01B0
+DE15	CrtRows	byte	95-direct	0	last row of the screen, 244A:01B8
+DE16	StartColour	byte	95-direct	0	attribute found at the start, 244A:005C
+DE17	CrtScanCode	byte	95-direct	0	second half of a key waiting for ReadKey, 244A:0067
+DE18	BreakSeen	byte	95-direct	0	set by the Ctrl-Break handler, 244A:006A and 0146
 DE19	pad_DE19	raw[1]	95-direct	0	alignment
 DE1A	TextPage	pointer	95-direct	0	B800:0000, copied to DisplayPage, 24AC:1A08
 DE1E	DisplayPage	pointer	95-direct	0	B800:0000 or its like; VisiblePage is set to it at 231A:12C3

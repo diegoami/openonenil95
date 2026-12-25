@@ -49,7 +49,7 @@
 1994:0B9E	ShowPercentage	95-direct	read at 1994:0B9E: prints a percentage, in brackets or not
 1994:0C23	SetTeamInstructions	95-direct	read at 1994:0C23: club byte 39h, then 1B51:535B for its squad
 1994:0C7A	PrepareComputerTeams	95-direct	read at 1994:0C7A: instructions and positions of sides no manager owns
-1994:0D79	PriceStep	95-direct	read at 1994:0D79: g_9828 times 100
+1994:0D79	PriceStep	95-direct	read at 1994:0D79: MoneySteps times 100
 1994:0DAE	Clamp1To32	95-revalid	F195 C2 (96: 1998:0DAE): the comparison is signed; run on 95 bytes
 1994:0DD5	FormPull	95-direct	read at 1994:0DD5: 2, 1, 0 or -1 from the form quarter
 1994:0E25	AdjustForm	95-direct	read at 1994:0E25: steps a player's form after a result
@@ -118,7 +118,7 @@
 231A:1284	LoadFile	95-direct	read at 231A:1284: reads a whole file
 231A:12C0	InitHelpers	95-direct	read at 231A:12C0: pages, font and palette at the start
 0005:0002	EditStaffName	95-direct	read at 0005:0002: edits a name, stores initial, surname and nation
-0005:0112	SwitchDisplay	95-direct	read at 0005:0112: g_DCE0 between 2 and 3
+0005:0112	SwitchDisplay	95-direct	read at 0005:0112: PointsForWin between 2 and 3
 0005:0149	ChooseClub	95-direct	read at 0005:0149: takes a club for the active manager
 0005:01D0	AcceptJob	95-direct	read at 0005:01D0: asks, clears the offer and takes the job
 0005:02CA	DrawFixtureList	95-direct	read at 0005:02CA: sixteen weeks of a club
@@ -462,7 +462,7 @@
 1B51:1E54	DrawStaffName	95-direct	read at 1B51:1E54: initial and surname
 1B51:1F51	DrawListedPlayer	95-direct	read at 1B51:1F51: a line of TransferList
 1B51:261D	ClubTarget	95-direct	read at 1B51:261D: from division and place
-1B51:29DC	GrowGrounds	95-direct	read at 1B51:29DC: g_D9E6 between seasons
+1B51:29DC	GrowGrounds	95-direct	read at 1B51:29DC: GroundSizes between seasons
 1B51:34DB	StartingFunds	95-direct	read at 1B51:34DB: of a manager
 1B51:36EA	SettleDebt	95-direct	read at 1B51:36EA: a club beyond its overdraft
 1B51:37D5	IsMoneyRefused	95-direct	read at 1B51:37D5: Your chairman won't release the money

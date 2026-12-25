@@ -44,13 +44,13 @@ extern DeleteText
 extern SYSTEM_0E1F
 extern StrLong
 extern UpperLetter
-extern g_A2A6
-extern g_A2A7
+extern PromptColour
+extern AnswerColour
 extern YesNoKeys
 extern SoundOff
-extern Screen_A2EE
-extern g_A32E
-extern g_A330
+extern HangOnScreen
+extern PrinterLineEnd
+extern PrinterFormFeed
 extern InsertMode
 extern VisiblePage
 extern WorkPage
@@ -177,7 +177,7 @@ HELPERS_0083:
 ShowHangOn:
     push bp                                     ; 0085
     mov bp, sp                                  ; 0086
-    mov di, Screen_A2EE                         ; 0088
+    mov di, HangOnScreen                        ; 0088
     push ds                                     ; 008B
     push di                                     ; 008C
     mov di, VisiblePage                         ; 008D
@@ -863,7 +863,7 @@ HELPERS_05A1:
     call far TextPos                            ; 062A
     or ax, ax                                   ; 062F
     jne short HELPERS_064D                      ; 0631
-    mov al, byte [g_A2A6]                       ; 0633
+    mov al, byte [PromptColour]                 ; 0633
     push ax                                     ; 0636
     lea di, [byte bp-0x52]                      ; 0637
     push ss                                     ; 063A
@@ -917,7 +917,7 @@ HELPERS_067D:
     add di, strict word 0xFF5E                  ; 069A
     push es                                     ; 069E
     push di                                     ; 069F
-    mov al, byte [g_A2A7]                       ; 06A0
+    mov al, byte [AnswerColour]                 ; 06A0
     push ax                                     ; 06A3
     push strict byte 0x1                        ; 06A4
     call far FillColour                         ; 06A6
@@ -935,7 +935,7 @@ HELPERS_067D:
     add di, strict word 0xFF5E                  ; 06C8
     push es                                     ; 06CC
     push di                                     ; 06CD
-    mov al, byte [g_A2A7]                       ; 06CE
+    mov al, byte [AnswerColour]                 ; 06CE
     push ax                                     ; 06D1
     push strict byte 0x1                        ; 06D2
     call far FillColour                         ; 06D4
@@ -1125,7 +1125,7 @@ HELPERS_088E:
     mov ax, word [FileHandle]                   ; 0898
     mov word [byte bp-0x2], ax                  ; 089B
     mov word [FileHandle], strict word 0x4      ; 089E
-    mov di, g_A32E                              ; 08A4
+    mov di, PrinterLineEnd                      ; 08A4
     push ds                                     ; 08A7
     push di                                     ; 08A8
     push strict byte 0x2                        ; 08A9
@@ -1190,7 +1190,7 @@ HELPERS_0935:
 HELPERS_093E:
     cmp byte [word bp+0xFF78], 0x0              ; 093E
     je short HELPERS_0954                       ; 0943
-    mov di, g_A32E                              ; 0945
+    mov di, PrinterLineEnd                      ; 0945
     push ds                                     ; 0948
     push di                                     ; 0949
     push strict byte 0x2                        ; 094A
@@ -1205,7 +1205,7 @@ HELPERS_0954:
 HELPERS_0960:
     cmp byte [word bp+0xFF78], 0x0              ; 0960
     je short HELPERS_0976                       ; 0965
-    mov di, g_A330                              ; 0967
+    mov di, PrinterFormFeed                     ; 0967
     push ds                                     ; 096A
     push di                                     ; 096B
     push strict byte 0x1                        ; 096C

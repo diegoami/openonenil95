@@ -101,7 +101,7 @@ def cases(world, rng, rounds):
               poke(5, "MinuteRounds"), poke(rng.randrange(12), "KickKind"), poke(rng.randrange(2), "IsReady"), poke(rng.randrange(2), "IsOnTarget"), poke(0, "IsHeader"), poke(0, "IsResultAsked"),
               poke(int(rng.random() < 0.2), "IsSubstitutionAsked"), poke(0, "IsStopped"), poke(0, "IsFlagUp"), poke(rng.randrange(2), "IsFlagTold"), poke(rng.choice((0, 0, rng.randrange(1, 23))), "OffsidePlayer"),
               poke(rng.choice((0, rng.randrange(1, 23))), "ThrowInTaker"), poke(int(managed != (0, 0)), "HasManager"), poke(rng.randrange(1, 256), "DiceNext"), poke(bytes(rng.randrange(16) for _ in range(256)), "Dice"),
-              poke(place(), "SpotPlace"), poke(place(), "OffsidePlace"), poke(place(), "BallTarget"), poke(rng.randrange(1, 200), "g_D0BE"), poke(bytes(rng.randrange(1, 16) for _ in range(2)), "SideColours"),
+              poke(place(), "SpotPlace"), poke(place(), "OffsidePlace"), poke(place(), "BallTarget"), poke(rng.randrange(1, 200), "UnreadCount"), poke(bytes(rng.randrange(1, 16) for _ in range(2)), "SideColours"),
               poke(bytes(rng.randrange(1, 16) for _ in range(2)), "KeeperColours"), poke(bytes((1, 1)), "IsBoastful"), poke(bytes(rng.randrange(4) for _ in range(20)), "MatchCounts"), poke(bytes(66), "MatchScorers"),
               poke(bytes(rng.randrange(12) for _ in range(2)), "GoalsListed"), poke(bytes(rng.choice((0, 1, 2, 5, 14, 15)) for _ in range(2)), "MatchGoals"), poke(bytes(rng.randrange(4) for _ in range(2)), "SubstitutesLeft"),
               poke(bytes(rng.randrange(2) for _ in range(2)), "KeeperReplaced"), poke(struct.pack("<2H", rng.randrange(1, 130), rng.randrange(1, 130)), "SideStrengths"), poke(bytes(rng.randrange(1, 33) for _ in range(40)), "KeptConfidence"),

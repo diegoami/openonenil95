@@ -184,30 +184,30 @@ global SubstitutesAllowed
 global TimerDivider
 global NoteTicks
 global NoteShift
-global g_0D60
-global g_0D62
-global g_0D64
-global g_0D66
-global g_0D70
-global g_0D72
-global g_0D74
-global g_0D76
+global StatisticsClubColumns
+global ScorerColumns
+global CountColumns
+global CountColours
+global BallShapes
+global FitnessLimits
+global ConfidenceRisks
+global ScoringResistance
 global ClubView
 global IsMatchOn
 global BenchPlaces
 global SidedPositions
-global g_0DA2
+global WeekColours
 global ResetSkills
 global PositionSuits
 global NationRatings
-global Screen_0E8A
+global LoadingLine
 global SavesLine
 global SavesTop
 global LeaguesLine
 global LeaguesTop
 global SaveLoadWords
 global HeaderOnly
-global Screen_0EC6
+global NewGameNameLine
 global PlayersAsked
 global PlayersAskedColumns
 global PlayerCountWords
@@ -255,135 +255,135 @@ global NewAges
 global ContractLengths
 global OnWinningText
 global LeagueStarts
-global Screen_132E
-global Screen_136A
-global Screen_145E
-global Screen_1468
-global Screen_14A0
-global Screen_1600
-global Screen_1648
-global Screen_1660
-global Screen_16C0
-global Screen_171E
-global Screen_1746
-global Screen_176C
-global Screen_1862
-global Screen_19DE
-global Screen_1A1C
-global Screen_1A82
-global Screen_1AD6
-global Screen_1B10
-global Screen_1B30
-global Screen_1B5C
-global Screen_1C6E
-global Screen_1CC0
-global Screen_1CDC
-global Screen_1CFC
-global Screen_1D0E
-global Screen_1D24
-global Screen_1D38
-global Screen_1D5E
-global Screen_2004
-global Screen_2030
-global Screen_2060
-global Screen_2098
-global Screen_211A
-global Screen_222E
-global Screen_226C
-global Screen_22AC
-global Screen_22BE
-global Screen_23A4
-global Screen_23D8
-global Screen_24C4
-global Screen_250A
-global Screen_2522
-global Screen_25B2
-global Screen_25CC
-global Screen_26D0
-global Screen_2706
-global Screen_2828
-global Screen_2906
-global Screen_2B28
-global Screen_2B5A
-global Screen_2B64
-global Screen_2B70
-global Screen_2E06
-global Screen_2E3C
-global Screen_2E6A
-global Screen_2EB8
-global Screen_2EF0
-global Screen_2FA4
-global Screen_30BE
-global Screen_30E8
-global Screen_3138
-global Screen_317C
-global Screen_32DA
-global Screen_331E
-global Screen_3376
-global Screen_35AC
-global Screen_39AA
-global Screen_3B82
-global Screen_3D72
-global Screen_3EB0
-global Screen_3EBC
-global Screen_4342
-global Screen_4366
-global Screen_437A
-global Screen_44E4
-global Screen_45E6
-global Screen_4872
-global Screen_4924
-global Screen_498C
-global Screen_49B2
-global Screen_49E8
-global Screen_4B12
-global Screen_4B7A
-global Screen_4C4A
-global Screen_4C6E
-global Screen_4E12
-global Screen_4EAE
-global Screen_4EDA
-global Screen_4EF4
-global Screen_4F20
-global Screen_4F5E
-global Screen_5066
-global Screen_516E
-global Screen_5212
-global Screen_55D6
-global Screen_5666
-global Screen_59A6
-global Screen_59EE
-global Screen_5A28
-global Screen_5A4E
-global Screen_5A76
-global Screen_5A8A
-global Screen_5E10
-global Screen_6188
-global Screen_6322
-global Screen_6346
-global Screen_6358
-global Screen_6370
-global Screen_63A8
-global Screen_63E2
-global Screen_66B4
-global Screen_6734
-global Screen_685E
-global Screen_6AEE
-global Screen_6C12
-global Screen_6C6C
-global Screen_6CC2
-global Screen_7076
-global Screen_7148
-global Screen_716A
-global Screen_7204
-global Screen_72DE
-global Screen_76E6
-global Screen_7766
-global Screen_7B96
-global Screen_7C7E
-global Screen_7CC4
-global Screen_8238
-global Screen_8324
+global ClubKeysLine
+global TrialPositionScreen
+global BlankBottomLine
+global JoinQuestionLine
+global ContractScreen
+global OfferContractBox
+global FirstTeamLabel
+global DisagreementBox
+global AgreementBox
+global BidRefusedLine
+global GiveUpBidLine
+global InstructionsScreen
+global BidScreen
+global ClockDigits
+global CommentaryBox
+global CommentaryKeysLine
+global FixtureListKeys
+global HalfTimeLabel
+global ManOfTheMatchBox
+global PenaltyTakersScreen
+global PenaltyOrderLine
+global SubstitutionRequestedLabel
+global FirstLegLabel
+global WatchLabel
+global ReservesLabel
+global ReservesTitle
+global TeamCaptainBox
+global PlayerSkillsScreen
+global TribunalFeeBox
+global AgreeToSellLine
+global LeavingClubLine
+global HasRetiredScreen
+global NoLongerYouthScreen
+global OfferContractLine
+global EnterNameBox
+global MoveKeysLabel
+global FirstTeamScreen
+global TakerKeysLabel
+global ClubDetailsScreen
+global TransferMarketKeysLine
+global BuyPlayerKeyLabel
+global CashAvailableBox
+global TakerNameBox
+global MatchDialogScreen
+global FriendlyArrangedLine
+global TransferNewsScreen
+global OfferForPlayerScreen
+global WeekFixturesScreen
+global JobOfferLine
+global NoLeaguesKeyLabel
+global NoTransfersTitle
+global CongratulationsScreen
+global SubstitutionChanceLine
+global NoGoalkeeperLine
+global SquadListedLine
+global PlayerComesOnLine
+global TrialPeriodScreen
+global TrialOverScreen
+global WageAcceptedBox
+global CalculatingResultsLine
+global SelectNationalityBox
+global TransferListScreen
+global StadiumCompletedLine
+global ExtendStadiumLine
+global StatisticsScreen
+global MatchStatisticsScreen
+global ClubStaffScreen
+global TeamViewScreen
+global SquadScreen
+global NotInternationalLabel
+global ScoutScreen
+global GameNameBox
+global SavedGameLabel
+global PlayerMenuScreen
+global ContractEndingScreen
+global MainMenuScreen
+global IsRetiringScreen
+global SquadKeysLine
+global PutHereLabel
+global NameHintLine
+global ConfigurationScreen
+global AfterMatchLine
+global TransferHistoryScreen
+global ChangeKeyLabel
+global StoredSeasonScreen
+global ClubListScreen
+global CupDrawLine
+global PressAnyKeyLine
+global ResultsLine
+global SelectTeamKeys
+global FixtureListScreen
+global SackedScreen
+global NoInterestBox
+global YouAreSackedScreen
+global WantToHireBox
+global GroupTablesScreen
+global GroupTablesNextLabel
+global NextGameOrPreviousBox
+global NextGameBox
+global NextPlayerBox
+global PressAnyKeyLabel
+global RelegatedScreen
+global PromotedScreen
+global QuickResultBox
+global EscapeExitsLine
+global EscapeExitsLabel
+global GameRatingLabel
+global SelectTakerLine
+global ApplyForJobKeys
+global PitchScreen
+global MatchKeysLine
+global TitleScreen
+global PlayerDetailsScreen
+global ManagerPanelScreen
+global LeagueResultsKeysLine
+global LeagueTablesKeysLine
+global StaffListScreen
+global NationListScreen
+global SelectTeamPlayerLabel
+global ManagerOfTheMonthBox
+global LeagueResultsScreen
+global TeamHistoryScreen
+global CupResultsKeysLine
+global LeagueTableScreen
+global PlayerCountBox
+global TransferEntryBox
+global CashFlowScreen
+global ChooseGameBox
+global SeasonHistoryScreen
 global ArchiveOpen
 global TacticsWords
 global PositionColours
@@ -411,20 +411,20 @@ global VenueNames
 global GroupWeeks
 global SquadLimits
 global WeekKinds
-global g_A2A6
-global g_A2A7
+global PromptColour
+global AnswerColour
 global YesNoKeys
 global SwitchMarks
 global SoundOff
-global Screen_A2EE
-global g_A32E
-global g_A330
+global HangOnScreen
+global PrinterLineEnd
+global PrinterFormFeed
 global InsertMode
 global MessageColour
 global QuestionColour
 global KeepsBottomLine
 global DownUp
-global g_A33A
+global DisplayCleared
 global ScanCodeChars
 global CapsLock
 global NumLock
@@ -438,11 +438,11 @@ global DefaultPalette
 global FileNameChars
 global StudioTicks
 global ColourMap
-global g_A4E2
-global g_A4E8
-global g_A4EA
-global g_A4EC
-global g_A4EE
+global OvrHeapSize
+global OvrHeapOrg
+global OvrHeapPtr
+global OvrHeapEnd
+global OvrLoadList
 global HeapStart
 global HeapPtr
 global HeapEnd
@@ -502,7 +502,7 @@ global IsStopped
 global KickKind
 global IsFlagUp
 global IsFlagTold
-global g_D0BE
+global UnreadCount
 global LabelStyle
 global MatchGoals
 global HalfTimeGoals
@@ -589,22 +589,22 @@ global VisiblePage
 global WorkPage
 global KeptScreen
 global TextColour
-global g_DE06
-global g_DE07
-global g_DE08
-global g_DE09
-global g_DE0A
+global CheckBreak
+global CheckEOF
+global DirectVideo
+global CheckSnow
+global LastMode
 global CrtColour
 global WindowLeft
 global WindowTop
 global WindowRight
 global WindowBottom
-global g_DE12
-global g_DE14
-global g_DE15
-global g_DE16
-global g_DE17
-global g_DE18
+global DelayCount
+global CrtColumns
+global CrtRows
+global StartColour
+global CrtScanCode
+global BreakSeen
 global TextPage
 global DisplayPage
 global SparePage
@@ -1333,21 +1333,21 @@ NoteShift:  ; 0D5E byte
     db 0
 pad_0D5F:  ; 0D5F raw[1]
     db 0x00
-g_0D60:  ; 0D60 array[0..1] of byte
+StatisticsClubColumns:  ; 0D60 array[0..1] of byte
     db 45, 22
-g_0D62:  ; 0D62 array[0..1] of byte
+ScorerColumns:  ; 0D62 array[0..1] of byte
     db 61, 2
-g_0D64:  ; 0D64 array[0..1] of byte
+CountColumns:  ; 0D64 array[0..1] of byte
     db 57, 37
-g_0D66:  ; 0D66 array[0..9] of byte
+CountColours:  ; 0D66 array[0..9] of byte
     db 2, 2, 2, 7, 7, 7, 4, 4, 4, 0
-g_0D70:  ; 0D70 array[0..1] of byte
+BallShapes:  ; 0D70 array[0..1] of byte
     db 7, 9
-g_0D72:  ; 0D72 array[0..1] of byte
+FitnessLimits:  ; 0D72 array[0..1] of byte
     db 32, 25
-g_0D74:  ; 0D74 array[0..1] of byte
+ConfidenceRisks:  ; 0D74 array[0..1] of byte
     db 4, 2
-g_0D76:  ; 0D76 array[1..13] of word
+ScoringResistance:  ; 0D76 array[1..13] of word
     dw 800, 500, 600, 600, 450, 550, 550, 550, 250, 320, 320, 50, 50
 ClubView:  ; 0D90 byte
     db 3
@@ -1359,7 +1359,7 @@ pad_0D99:  ; 0D99 raw[1]
     db 0x00
 SidedPositions:  ; 0D9A string[7]
     PSTR 7, 3,7,0x0A,4,8,0x0B
-g_0DA2:  ; 0DA2 array[0..1] of byte
+WeekColours:  ; 0DA2 array[0..1] of byte
     db 5, 7
 ResetSkills:  ; 0DA4 byte
     db 0
@@ -1383,7 +1383,7 @@ PositionSuits:  ; 0DA6 array[0..13, 0..13] of byte
 NationRatings:  ; 0E6A array[1..32] of byte
     db 50, 89, 108, 97, 50, 97, 84, 75, 100, 75, 115, 117, 89, 97, 65, 119
     db 50, 50, 65, 105, 65, 97, 106, 100, 97, 110, 97, 89, 97, 113, 60, 105
-Screen_0E8A:  ; 0E8A screen
+LoadingLine:  ; 0E8A screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'-',REP 34,ATTR 0x02,' ',ATTR 0x82,'loading ',ATTR 0x07,'-',REP 35  ; |----------------------------------- loading ------------------------------------|
 pad_0EA5:  ; 0EA5 raw[1]
@@ -1407,7 +1407,7 @@ HeaderOnly:  ; 0EC4 byte
     db 1
 pad_0EC5:  ; 0EC5 raw[1]
     db 0x00
-Screen_0EC6:  ; 0EC6 screen
+NewGameNameLine:  ; 0EC6 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x03,'Please enter name of new game ',REP 2,':',ATTR 0x02,' ',REP 10,ATTR 0x05,'.1-0',ATTR 0x02,' ',REP 3,ATTR 0x03,' ',0xFE,REP 26  ; |Please enter name of new game   :           .1-0     ■■■■■■■■■■■■■■■■■■■■■■■■■■■|
 pad_0F03:  ; 0F03 raw[1]
@@ -1576,10 +1576,10 @@ OnWinningText:  ; 1318 string[15]
     PSTR 15, 'ON WINNING '
 LeagueStarts:  ; 1328 array[1..6] of byte
     db 1, 9, 17, 25, 33, 0
-Screen_132E:  ; 132E screen
+ClubKeysLine:  ; 132E screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x05,' ',ATTR 0x0E,'INS',ATTR 0x07,'-',ATTR 0x05,'Change information  ',ATTR 0x0E,'SPACEBAR',ATTR 0x07,'-',ATTR 0x05,'Squad ',REP 40  ; | INS-Change information  SPACEBAR-Squad|
-Screen_136A:  ; 136A screen
+TrialPositionScreen:  ; 136A screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',REP 24
     db REP 2,0xDA,0xC4,REP 19,0xBF,' '  ; |  ┌────────────────────┐|
@@ -1607,17 +1607,17 @@ Screen_136A:  ; 136A screen
     db REP 25
 pad_145D:  ; 145D raw[1]
     db 0x00
-Screen_145E:  ; 145E screen
+BlankBottomLine:  ; 145E screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',REP 79
 pad_1467:  ; 1467 raw[1]
     db 0x00
-Screen_1468:  ; 1468 screen
+JoinQuestionLine:  ; 1468 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',REP 15,': Do you want to join -',REP 14,' ? (',ATTR 0x0E,'Y',ATTR 0x07,'/',ATTR 0x0E,'N',ATTR 0x07,') .',REP 16,' '  ; |                : Do you want to join --------------- ? (Y/N) .................|
 pad_149F:  ; 149F raw[1]
     db 0x00
-Screen_14A0:  ; 14A0 screen
+ContractScreen:  ; 14A0 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',0xDA,0xC4,REP 21,0xBF  ; | ┌──────────────────────┐|
     db ' ',0xB3,ATTR 0x0B,'  PLAYER CONTRACT ',REP 4,ATTR 0x07,0xB3  ; | │  PLAYER CONTRACT     │|
@@ -1643,17 +1643,17 @@ Screen_14A0:  ; 14A0 screen
     db ' ',0xC0,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'last category',ATTR 0x07,0xC4,REP 4,0xD9  ; | └Esc-last category─────┘|
     db ' ',REP 24
     db REP 25
-Screen_1600:  ; 1600 screen
+OfferContractBox:  ; 1600 screen
     SCREEN 19, 56, 3, 24
     db ATTR 0x07,0xC3,0xC4,REP 21,0xB4  ; |├──────────────────────┤|
     db 0xC3,0xC4,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x0B,'OFFER CONTRACT',ATTR 0x07,0xC4,REP 3,0xB4  ; |├─.┘-OFFER CONTRACT────┤|
     db 0xC0,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'last category',ATTR 0x07,0xC4,REP 4,0xD9  ; |└Esc-last category─────┘|
-Screen_1648:  ; 1648 screen
+FirstTeamLabel:  ; 1648 screen
     SCREEN 23, 58, 1, 13
     db ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'first team'  ; |..-first team|
 pad_165F:  ; 165F raw[1]
     db 0x00
-Screen_1660:  ; 1660 screen
+DisagreementBox:  ; 1660 screen
     SCREEN 16, 56, 6, 24
     db ATTR 0x07,0xC3,0xC4,REP 21,0xB4  ; |├──────────────────────┤|
     db 0xB3,ATTR 0x05,' CONTRACT DISCUSSIONS ',ATTR 0x07,0xB3  ; |│ CONTRACT DISCUSSIONS │|
@@ -1663,7 +1663,7 @@ Screen_1660:  ; 1660 screen
     db 0xC0,0xC4,REP 21,0xD9  ; |└──────────────────────┘|
 pad_16BF:  ; 16BF raw[1]
     db 0x00
-Screen_16C0:  ; 16C0 screen
+AgreementBox:  ; 16C0 screen
     SCREEN 16, 56, 6, 24
     db ATTR 0x07,0xC3,0xC4,REP 21,0xB4  ; |├──────────────────────┤|
     db 0xB3,ATTR 0x05,' CONTRACT DISCUSSIONS ',ATTR 0x07,0xB3  ; |│ CONTRACT DISCUSSIONS │|
@@ -1671,13 +1671,13 @@ Screen_16C0:  ; 16C0 screen
     db 0xB3,ATTR 0x8E,' AGREEMENT.',REP 3,' ',REP 7,ATTR 0x07,0xB3  ; |│ AGREEMENT....        │|
     db 0xC3,0xC4,REP 21,0xB4  ; |├──────────────────────┤|
     db 0xC0,0xC4,REP 21,0xD9  ; |└──────────────────────┘|
-Screen_171E:  ; 171E screen
+BidRefusedLine:  ; 171E screen
     SCREEN 24, 0, 1, 55
     db ATTR 0x0B,' BID REFUSED',ATTR 0x05,' : try again ',REP 3,ATTR 0x02,' ',REP 26  ; | BID REFUSED : try again|
-Screen_1746:  ; 1746 screen
+GiveUpBidLine:  ; 1746 screen
     SCREEN 24, 55, 1, 25
     db ATTR 0x0E,' ',REP 4,ATTR 0x07,' ',ATTR 0x0E,'ESC',ATTR 0x07,'-',ATTR 0x05,'GIVE UP',ATTR 0x0E,'  ',ATTR 0x05,' ',REP 5  ; |      ESC-GIVE UP|
-Screen_176C:  ; 176C screen
+InstructionsScreen:  ; 176C screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',REP 24
     db REP 25
@@ -1703,7 +1703,7 @@ Screen_176C:  ; 176C screen
     db ' ',ATTR 0x07,0xB3,ATTR 0x02,' ',REP 15,ATTR 0x07,0xB3,ATTR 0x02,' ',REP 5  ; | │                │|
     db ' ',ATTR 0x07,0xC0,0xC4,REP 15,0xD9,ATTR 0x0E,' ',REP 2,ATTR 0x03,'  ',ATTR 0x06,' '  ; | └────────────────┘|
     db ATTR 0x02,' ',REP 24
-Screen_1862:  ; 1862 screen
+BidScreen:  ; 1862 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x02,' ',ATTR 0x0B,' ',REP 23
     db ATTR 0x02,' ',ATTR 0x0B,' ',REP 23
@@ -1729,7 +1729,7 @@ Screen_1862:  ; 1862 screen
     db REP 25
     db REP 25
     db REP 25
-Screen_19DE:  ; 19DE screen
+ClockDigits:  ; 19DE screen
     SCREEN 0, 28, 5, 11
     db ATTR 0x08,0xDA,0xC4,REP 2,0xBF,' ',0xDA,0xC4,REP 2,0xBF  ; |┌───┐ ┌───┐|
     db 0xB3,' ',REP 2,0xB3,' ',0xB3,' ',REP 2,0xB3  ; |│   │ │   │|
@@ -1738,7 +1738,7 @@ Screen_19DE:  ; 19DE screen
     db 0xC0,0xC4,REP 2,0xD9,' ',0xC0,0xC4,REP 2,0xD9  ; |└───┘ └───┘|
 pad_1A1B:  ; 1A1B raw[1]
     db 0x00
-Screen_1A1C:  ; 1A1C screen
+CommentaryBox:  ; 1A1C screen
     SCREEN 0, 0, 19, 37
     db ATTR 0x03,0xDA,0xC4,REP 34,0xBF  ; |┌───────────────────────────────────┐|
     db 0xB3,' ',REP 34,0xB3  ; |│                                   │|
@@ -1761,26 +1761,26 @@ Screen_1A1C:  ; 1A1C screen
     db 0xC0,0xC4,REP 34,0xD9  ; |└───────────────────────────────────┘|
 pad_1A81:  ; 1A81 raw[1]
     db 0x00
-Screen_1A82:  ; 1A82 screen
+CommentaryKeysLine:  ; 1A82 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',ATTR 0x0E,0x18,0x19,ATTR 0x07,',',ATTR 0x0E,'Pgup',ATTR 0x07,',',ATTR 0x0E,'Pgdn',ATTR 0x07,',',ATTR 0x0E,'Home',ATTR 0x07,',',ATTR 0x0E,'End',ATTR 0x07,'-',ATTR 0x05,'view commentary ',REP 32,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'play '  ; | ..,Pgup,Pgdn,Home,End-view commentary                                 Esc-play|
-Screen_1AD6:  ; 1AD6 screen
+FixtureListKeys:  ; 1AD6 screen
     SCREEN 21, 0, 2, 19
     db ATTR 0x07,0xC3,0xC4,ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'division',ATTR 0x07,0xC4,REP 4,0xB4  ; |├─..-division─────┤|
     db 0xC0,0xC4,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'watch game',ATTR 0x07,0xC4,REP 2,0xD9  ; |└─.┘-watch game───┘|
-Screen_1B10:  ; 1B10 screen
+HalfTimeLabel:  ; 1B10 screen
     SCREEN 5, 1, 1, 17
     db ATTR 0x06,'(half time ',ATTR 0x02,'  ',ATTR 0x06,':',ATTR 0x02,'  ',ATTR 0x06,')'  ; |(half time   :  )|
 pad_1B2F:  ; 1B2F raw[1]
     db 0x00
-Screen_1B30:  ; 1B30 screen
+ManOfTheMatchBox:  ; 1B30 screen
     SCREEN 20, 22, 3, 36
     db ATTR 0x07,0xDA,0xC4,REP 33,0xBF  ; |┌──────────────────────────────────┐|
     db 0xB3,ATTR 0x05,'  MAN OF THE MATCH ',REP 15,ATTR 0x07,0xB3  ; |│  MAN OF THE MATCH                │|
     db 0xC0,0xC4,REP 33,0xD9  ; |└──────────────────────────────────┘|
 pad_1B5B:  ; 1B5B raw[1]
     db 0x00
-Screen_1B5C:  ; 1B5C screen
+PenaltyTakersScreen:  ; 1B5C screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,'  ',0xC9,0xCD,ATTR 0x0B,'FIRST TEAM',ATTR 0x07,0xCD,REP 2,0xCB,0xCD,0xBB,' ',REP 4  ; |  ╔═FIRST TEAM═══╦═╗|
     db REP 2,0xBA,' ',REP 13,0xBA,' ',0xBA,' ',REP 4  ; |  ║              ║ ║|
@@ -1808,10 +1808,10 @@ Screen_1B5C:  ; 1B5C screen
     db ' 11 ',REP 21  ; | 11|
 pad_1C6D:  ; 1C6D raw[1]
     db 0x00
-Screen_1C6E:  ; 1C6E screen
+PenaltyOrderLine:  ; 1C6E screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'-',REP 14,' ',ATTR 0x05,'select the order for the ',ATTR 0x0B,'PENALTY SHOOT OUT',ATTR 0x05,' ',ATTR 0x07,' ',REP 8,ATTR 0x0E,' ',REP 2,'Esc',ATTR 0x07,'-',ATTR 0x05,'undo '  ; |--------------- select the order for the PENALTY SHOOT OUT             Esc-undo|
-Screen_1CC0:  ; 1CC0 screen
+SubstitutionRequestedLabel:  ; 1CC0 screen
     SCREEN 0, 77, 22, 1
     db ATTR 0x0B,'s'  ; |s|
     db 'u'  ; |u|
@@ -1835,30 +1835,30 @@ Screen_1CC0:  ; 1CC0 screen
     db 't'  ; |t|
     db 'e'  ; |e|
     db 'd'  ; |d|
-Screen_1CDC:  ; 1CDC screen
+FirstLegLabel:  ; 1CDC screen
     SCREEN 5, 62, 1, 17
     db ATTR 0x06,'(first leg ',ATTR 0x02,'  ',ATTR 0x06,':',ATTR 0x02,'  ',ATTR 0x06,')'  ; |(first leg   :  )|
 pad_1CFB:  ; 1CFB raw[1]
     db 0x00
-Screen_1CFC:  ; 1CFC screen
+WatchLabel:  ; 1CFC screen
     SCREEN 22, 30, 1, 8
     db ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'watch'  ; |.┘-watch|
-Screen_1D0E:  ; 1D0E screen
+ReservesLabel:  ; 1D0E screen
     SCREEN 23, 58, 1, 11
     db ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'reserves'  ; |..-reserves|
 pad_1D23:  ; 1D23 raw[1]
     db 0x00
-Screen_1D24:  ; 1D24 screen
+ReservesTitle:  ; 1D24 screen
     SCREEN 0, 59, 1, 11
     db ATTR 0x0B,'RESERVES',ATTR 0x07,0xCD,REP 2  ; |RESERVES═══|
 pad_1D37:  ; 1D37 raw[1]
     db 0x00
-Screen_1D38:  ; 1D38 screen
+TeamCaptainBox:  ; 1D38 screen
     SCREEN 7, 36, 3, 18
     db ATTR 0x07,0xDA,0xC4,REP 15,0xB4  ; |┌────────────────┤|
     db 0xB3,ATTR 0x0F,' TEAM CAPTAIN ',REP 2,ATTR 0x07,0xB3  ; |│ TEAM CAPTAIN   │|
     db 0xC1,0xC4,REP 15,0xB4  ; |┴────────────────┤|
-Screen_1D5E:  ; 1D5E screen
+PlayerSkillsScreen:  ; 1D5E screen
     SCREEN 0, 0, 24, 55
     db ATTR 0x07,0xDA,0xC4,ATTR 0x0B,'PLAYER SKILLS',ATTR 0x07,0xC4,REP 4,0xC2,0xC4,REP 6,0xC2,0xC4,REP 6,0xC2,0xC4,REP 6,0xC2,0xC4,REP 7,0xBF,' '  ; |┌─PLAYER SKILLS─────┬───────┬───────┬───────┬────────┐|
     db 0xB3,' Shot stopping ',REP 4,0xB3,ATTR 0x05,0xFE,REP 31,ATTR 0x07,0xB3,' '  ; |│ Shot stopping     │■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■│|
@@ -1884,24 +1884,24 @@ Screen_1D5E:  ; 1D5E screen
     db 0xB3,' Penalty taking ',REP 3,0xB3,ATTR 0x05,0xFE,REP 31,ATTR 0x07,0xB3,' '  ; |│ Penalty taking    │■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■│|
     db 0xB3,' Free kick taking  ',0xB3,ATTR 0x05,0xFE,REP 31,ATTR 0x07,0xB3,' '  ; |│ Free kick taking  │■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■│|
     db 0xC0,0xC4,ATTR 0x0E,'INS',ATTR 0x07,'-',ATTR 0x05,'Details',ATTR 0x07,0xC4,REP 6,0xC1,0xC4,REP 6,0xC1,0xC4,REP 6,0xC1,0xC4,REP 6,0xC1,0xC4,REP 7,0xD9,' '  ; |└─INS-Details───────┴───────┴───────┴───────┴────────┘|
-Screen_2004:  ; 2004 screen
+TribunalFeeBox:  ; 2004 screen
     SCREEN 20, 57, 3, 23
     db ATTR 0x07,0xDA,0xC4,REP 20,0xBF  ; |┌─────────────────────┐|
     db 0xB3,ATTR 0x0B,' FEE SET BY TRIBUNAL ',ATTR 0x07,0xB3  ; |│ FEE SET BY TRIBUNAL │|
     db 0xC0,0xC4,REP 20,0xD9  ; |└─────────────────────┘|
 pad_202F:  ; 202F raw[1]
     db 0x00
-Screen_2030:  ; 2030 screen
+AgreeToSellLine:  ; 2030 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'Do you agree to sell ',REP 13,'(',ATTR 0x0E,'Y',ATTR 0x07,'/',ATTR 0x0E,'N',ATTR 0x07,') ? ',REP 38  ; |Do you agree to sell              (Y/N) ?|
 pad_205F:  ; 205F raw[1]
     db 0x00
-Screen_2060:  ; 2060 screen
+LeavingClubLine:  ; 2060 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',REP 12,'is ',ATTR 0x8B,'LEAVING',ATTR 0x07,' the club.',REP 28,ATTR 0x0D,'Press any key',ATTR 0x07,'.',REP 5  ; |             is LEAVING the club.............................Press any key......|
 pad_2097:  ; 2097 raw[1]
     db 0x00
-Screen_2098:  ; 2098 screen
+HasRetiredScreen:  ; 2098 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x05,' ',REP 24
     db REP 25
@@ -1927,7 +1927,7 @@ Screen_2098:  ; 2098 screen
     db ' ',REP 24
     db REP 25
     db REP 25
-Screen_211A:  ; 211A screen
+NoLongerYouthScreen:  ; 211A screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x05,' ',REP 24
     db REP 25
@@ -1955,19 +1955,19 @@ Screen_211A:  ; 211A screen
     db REP 25
 pad_222D:  ; 222D raw[1]
     db 0x00
-Screen_222E:  ; 222E screen
+OfferContractLine:  ; 222E screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'Do you want to offer him a contract ',REP 2,'(',ATTR 0x0E,'Y',ATTR 0x07,'/',ATTR 0x0E,'N',ATTR 0x07,') ? ',REP 34  ; |Do you want to offer him a contract   (Y/N) ?|
-Screen_226C:  ; 226C screen
+EnterNameBox:  ; 226C screen
     SCREEN 20, 0, 3, 19
     db ATTR 0x07,0xC3,0xC4,0xC4,ATTR 0x0E,'PLEASE ENTER',ATTR 0x07,0xC4,REP 2,0xB4  ; |├──PLEASE ENTER───┤|
     db 0xC3,0xC4,REP 2,ATTR 0x0E,'YOUR NAME',ATTR 0x07,0xC4,REP 4,0xB4  ; |├───YOUR NAME─────┤|
     db 0xC0,0xC4,ATTR 0x0A,0x10,' ',REP 11,0x11,ATTR 0x07,0xC4,0xC4,0xD9  ; |└─.            .──┘|
-Screen_22AC:  ; 22AC screen
+MoveKeysLabel:  ; 22AC screen
     SCREEN 22, 76, 2, 4
     db ATTR 0x0E,0x18,0x19,ATTR 0x07,'  '  ; |..|
     db ATTR 0x05,'move'  ; |move|
-Screen_22BE:  ; 22BE screen
+FirstTeamScreen:  ; 22BE screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,'  ',0xC9,0xCD,ATTR 0x0B,'FIRST TEAM',ATTR 0x07,0xCD,REP 2,0xCB,0xCD,0xBB,' ',REP 4  ; |  ╔═FIRST TEAM═══╦═╗|
     db REP 2,0xBA,' ',REP 13,0xBA,' ',0xBA,' ',REP 4  ; |  ║              ║ ║|
@@ -1995,11 +1995,11 @@ Screen_22BE:  ; 22BE screen
     db REP 25
 pad_23A3:  ; 23A3 raw[1]
     db 0x00
-Screen_23A4:  ; 23A4 screen
+TakerKeysLabel:  ; 23A4 screen
     SCREEN 13, 57, 2, 18
     db ATTR 0x07,0xC7,0xC4,ATTR 0x0E,0x18,0x19,ATTR 0x07,'-',ATTR 0x05,'move',ATTR 0x07,0xC4,REP 7,0xB6  ; |╟─..-move────────╢|
     db 0xD3,0xC4,ATTR 0x0E,'space',ATTR 0x07,'-',ATTR 0x05,'pitch',ATTR 0x07,0xC4,REP 3,0xBD  ; |╙─space-pitch────╜|
-Screen_23D8:  ; 23D8 screen
+ClubDetailsScreen:  ; 23D8 screen
     SCREEN 0, 19, 24, 37
     db ATTR 0x07,' ',REP 36
     db REP 37
@@ -2025,17 +2025,17 @@ Screen_23D8:  ; 23D8 screen
     db REP 37
     db REP 37
     db REP 37
-Screen_24C4:  ; 24C4 screen
+TransferMarketKeysLine:  ; 24C4 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x02,' ',ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'make bid',ATTR 0x02,' ',REP 40,ATTR 0x05,' ',REP 5,ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'leagues  ',ATTR 0x02,' ',ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit'  ; | .┘-make bid                                               ..-leagues   Esc-exit|
 pad_2509:  ; 2509 raw[1]
     db 0x00
-Screen_250A:  ; 250A screen
+BuyPlayerKeyLabel:  ; 250A screen
     SCREEN 24, 0, 1, 13
     db ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'buy player'  ; |.┘-buy player|
 pad_2521:  ; 2521 raw[1]
     db 0x00
-Screen_2522:  ; 2522 screen
+CashAvailableBox:  ; 2522 screen
     SCREEN 18, 21, 5, 34
     db ATTR 0x07,0xC3,0xC4,REP 13,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xC2,0xC4,0xB4  ; |├──────────────┬─┬─┬─┬─┬─┬─┬─┬─┬─┤|
     db 0xB3,'Cash available',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3  ; |│Cash available│ │ │ │ │ │ │ │ │ │|
@@ -2044,14 +2044,14 @@ Screen_2522:  ; 2522 screen
     db 0xC0,0xC4,REP 13,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xC1,0xC4,0xD9  ; |└──────────────┴─┴─┴─┴─┴─┴─┴─┴─┴─┘|
 pad_25B1:  ; 25B1 raw[1]
     db 0x00
-Screen_25B2:  ; 25B2 screen
+TakerNameBox:  ; 25B2 screen
     SCREEN 18, 57, 3, 18
     db ATTR 0x04,0xC9,0xCD,REP 15,0xBB  ; |╔════════════════╗|
     db 0xBA,ATTR 0x07,' ',REP 15,ATTR 0x04,0xBA  ; |║                ║|
     db 0xC8,0xCD,REP 15,0xBC  ; |╚════════════════╝|
 pad_25CB:  ; 25CB raw[1]
     db 0x00
-Screen_25CC:  ; 25CC screen
+MatchDialogScreen:  ; 25CC screen
     SCREEN 0, 0, 24, 20
     db ATTR 0x05,' ',REP 19
     db 0xDA,0xC4,REP 16,0xBF,' '  ; |┌─────────────────┐|
@@ -2077,12 +2077,12 @@ Screen_25CC:  ; 25CC screen
     db REP 20
     db REP 20
     db REP 20
-Screen_26D0:  ; 26D0 screen
+FriendlyArrangedLine:  ; 26D0 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' Friendly arranged for ',REP 27,ATTR 0x05,'v',ATTR 0x07,' ',REP 18,'Press ',ATTR 0x0E,'ESC',ATTR 0x07,' '  ; | Friendly arranged for                            v                   Press ESC|
 pad_2705:  ; 2705 raw[1]
     db 0x00
-Screen_2706:  ; 2706 screen
+TransferNewsScreen:  ; 2706 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,' ',REP 8,ATTR 0x05,0xDA,0xC4,ATTR 0x07,'TRANSFER',ATTR 0x05,0xC4,ATTR 0x07,'NEWS',ATTR 0x05,0xC4,REP 45,0xBF,' ',ATTR 0x07,' ',REP 7  ; |         ┌─TRANSFER─NEWS──────────────────────────────────────────────┐|
     db REP 9,ATTR 0x05,0xC3,0xC4,ATTR 0x0B,'PLAYER',ATTR 0x05,0xC4,REP 14,ATTR 0x0B,'FROM',ATTR 0x05,0xC4,REP 16,ATTR 0x0B,'TO',ATTR 0x05,0xC4,REP 14,0xB4,' ',ATTR 0x07,' ',REP 7  ; |         ├─PLAYER───────────────FROM─────────────────TO───────────────┤|
@@ -2110,7 +2110,7 @@ Screen_2706:  ; 2706 screen
     db REP 80
 pad_2827:  ; 2827 raw[1]
     db 0x00
-Screen_2828:  ; 2828 screen
+OfferForPlayerScreen:  ; 2828 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x0B,' ',REP 24
     db REP 25
@@ -2138,7 +2138,7 @@ Screen_2828:  ; 2828 screen
     db REP 25
 pad_2905:  ; 2905 raw[1]
     db 0x00
-Screen_2906:  ; 2906 screen
+WeekFixturesScreen:  ; 2906 screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x04,0xDA,0xC4,REP 23,0xBF,ATTR 0x07,' ',REP 53  ; |┌────────────────────────┐|
     db ATTR 0x04,0xB3,ATTR 0x07,' FIXTURES FOR GAME # ',REP 3,ATTR 0x04,0xB3,ATTR 0x07,' ',REP 53  ; |│ FIXTURES FOR GAME #    │|
@@ -2167,22 +2167,22 @@ Screen_2906:  ; 2906 screen
     db 0xC0,0xC4,REP 77,0xD9  ; |└──────────────────────────────────────────────────────────────────────────────┘|
 pad_2B27:  ; 2B27 raw[1]
     db 0x00
-Screen_2B28:  ; 2B28 screen
+JobOfferLine:  ; 2B28 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',REP 15,': ',REP 13,'wants you to manage ',REP 19,'Press',ATTR 0x0E,' ESC',ATTR 0x02,' '  ; |                :              wants you to manage                    Press ESC|
 pad_2B59:  ; 2B59 raw[1]
     db 0x00
-Screen_2B5A:  ; 2B5A screen
+NoLeaguesKeyLabel:  ; 2B5A screen
     SCREEN 24, 59, 1, 10
     db ATTR 0x02,' ',REP 9
 pad_2B63:  ; 2B63 raw[1]
     db 0x00
-Screen_2B64:  ; 2B64 screen
+NoTransfersTitle:  ; 2B64 screen
     SCREEN 0, 57, 1, 16
     db ATTR 0x07,0xC9,0xCD,REP 13,0xCB  ; |╔══════════════╦|
 pad_2B6F:  ; 2B6F raw[1]
     db 0x00
-Screen_2B70:  ; 2B70 screen
+CongratulationsScreen:  ; 2B70 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x03,' ',REP 79
     db REP 80
@@ -2208,21 +2208,21 @@ Screen_2B70:  ; 2B70 screen
     db 0xC0,0xC4,REP 77,0xD9  ; |└──────────────────────────────────────────────────────────────────────────────┘|
     db ' ',REP 79
     db REP 80
-Screen_2E06:  ; 2E06 screen
+SubstitutionChanceLine:  ; 2E06 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x70,' SUBSTITUTION OPPORTUNITY ',ATTR 0x0E,' ',REP 38,ATTR 0x8D,'press any key  '  ; | SUBSTITUTION OPPORTUNITY                                        press any key|
-Screen_2E3C:  ; 2E3C screen
+NoGoalkeeperLine:  ; 2E3C screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x0B,' ',REP 15,'HAS NO GOALKEEPER ',REP 31,ATTR 0x8D,'press any key  '  ; |                HAS NO GOALKEEPER                                press any key|
-Screen_2E6A:  ; 2E6A screen
+SquadListedLine:  ; 2E6A screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',REP 15,'Your chairman has transfer-listed your entire squad ',REP 2,'Press ',ATTR 0x0E,'ESC',ATTR 0x02,' '  ; |                Your chairman has transfer-listed your entire squad   Press ESC|
 pad_2EB7:  ; 2EB7 raw[1]
     db 0x00
-Screen_2EB8:  ; 2EB8 screen
+PlayerComesOnLine:  ; 2EB8 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'  ',ATTR 0x70,' SUBSTITUTION ',ATTR 0x07,' ',REP 13,'on for ',REP 26,ATTR 0x8D,'press any key ',REP 3  ; |   SUBSTITUTION               on for                           press any key|
-Screen_2EF0:  ; 2EF0 screen
+TrialPeriodScreen:  ; 2EF0 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',0xDA,0xC4,REP 21,0xBF  ; | ┌──────────────────────┐|
     db ' ',0xB3,ATTR 0x0B,' SELECT TRIAL PERIOD  ',ATTR 0x07,0xB3  ; | │ SELECT TRIAL PERIOD  │|
@@ -2250,7 +2250,7 @@ Screen_2EF0:  ; 2EF0 screen
     db REP 25
 pad_2FA3:  ; 2FA3 raw[1]
     db 0x00
-Screen_2FA4:  ; 2FA4 screen
+TrialOverScreen:  ; 2FA4 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',0xDA,0xC4,REP 21,0xBF  ; | ┌──────────────────────┐|
     db ' ',0xB3,ATTR 0x0B,' TRIAL PERIOD IS NOW  ',ATTR 0x07,0xB3  ; | │ TRIAL PERIOD IS NOW  │|
@@ -2278,24 +2278,24 @@ Screen_2FA4:  ; 2FA4 screen
     db REP 25
 pad_30BD:  ; 30BD raw[1]
     db 0x00
-Screen_30BE:  ; 30BE screen
+WageAcceptedBox:  ; 30BE screen
     SCREEN 10, 56, 3, 24
     db ATTR 0x07,0xC3,0xC4,REP 21,0xB4  ; |├──────────────────────┤|
     db 0xB3,ATTR 0x8E,' ',REP 3,'WAGE ACCEPTED ',REP 4,ATTR 0x07,0xB3  ; |│    WAGE ACCEPTED     │|
     db 0xC0,0xC4,REP 21,0xD9  ; |└──────────────────────┘|
 pad_30E7:  ; 30E7 raw[1]
     db 0x00
-Screen_30E8:  ; 30E8 screen
+CalculatingResultsLine:  ; 30E8 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x02,' ',REP 2,'C ',REP 2,'A  L ',REP 2,'C ',REP 2,'U ',REP 2,'L ',REP 2,'A ',REP 2,'T ',REP 2,'I ',REP 2,'N ',REP 2,'G ',REP 7,'R ',REP 2,'E ',REP 2,'S ',REP 2,'U ',REP 2,'L ',REP 2,'T ',REP 2,'S ',REP 3  ; |   C   A  L   C   U   L   A   T   I   N   G        R   E   S   U   L   T   S|
-Screen_3138:  ; 3138 screen
+SelectNationalityBox:  ; 3138 screen
     SCREEN 20, 0, 3, 19
     db ATTR 0x07,0xC3,0xC4,0xC4,ATTR 0x0E,'PLEASE SELECT',ATTR 0x07,0xC4,0xC4,0xB4  ; |├──PLEASE SELECT──┤|
     db 0xC3,0xC4,REP 5,ATTR 0x0E,'YOUR',ATTR 0x07,0xC4,REP 6,0xB4  ; |├──────YOUR───────┤|
     db 0xC0,0xC4,0xC4,ATTR 0x8A,'NATIONALITY',ATTR 0x07,0xC4,REP 3,0xD9  ; |└──NATIONALITY────┘|
 pad_317B:  ; 317B raw[1]
     db 0x00
-Screen_317C:  ; 317C screen
+TransferListScreen:  ; 317C screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,'  ',0xC9,0xCD,ATTR 0x0B,'TRANSFERS',ATTR 0x07,0xCD,REP 3,0xCB,0xCD,0xBB,' ',REP 4  ; |  ╔═TRANSFERS════╦═╗|
     db REP 2,0xBA,' ',REP 13,0xBA,' ',0xBA,' ',REP 4  ; |  ║              ║ ║|
@@ -2323,13 +2323,13 @@ Screen_317C:  ; 317C screen
     db REP 2,0xC8,0xCD,ATTR 0x05,0x18,0x19,ATTR 0x07,'-',ATTR 0x05,'move',ATTR 0x07,0xCD,REP 5,0xCA,0xCD,0xBC,' ',ATTR 0x05,' ',REP 3  ; |  ╚═..-move══════╩═╝|
 pad_32D9:  ; 32D9 raw[1]
     db 0x00
-Screen_32DA:  ; 32DA screen
+StadiumCompletedLine:  ; 32DA screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',REP 15,': STADIUM IMPROVEMENTS ARE NOW COMPLETED.',REP 8,'Press ',ATTR 0x0E,'ESC',ATTR 0x07,'.',REP 5  ; |                : STADIUM IMPROVEMENTS ARE NOW COMPLETED.........Press ESC......|
-Screen_331E:  ; 331E screen
+ExtendStadiumLine:  ; 331E screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'Extra capacity: ',REP 7,'(',ATTR 0x0E,0x19,0x18,ATTR 0x07,'-',ATTR 0x05,'change',ATTR 0x07,') costs: ',REP 15,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'proceed ',ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'abort ',REP 2  ; |Extra capacity:        (..-change) costs:                .┘-proceed Esc-abort|
-Screen_3376:  ; 3376 screen
+StatisticsScreen:  ; 3376 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,'  Top scorers (league and cups) ',REP 48  ; |  Top scorers (league and cups)|
     db REP 80
@@ -2355,7 +2355,7 @@ Screen_3376:  ; 3376 screen
     db ' ',0xB3,' ',REP 34,0xB3,' ',REP 2,ATTR 0x0E,0x11,0xD9,ATTR 0x07,',',ATTR 0x0E,0x19,ATTR 0x07,'-',ATTR 0x05,'next division ',REP 20  ; | │                                   │   .┘,.-next division|
     db ATTR 0x07,' ',0xB3,' ',REP 34,0xB3,'  ',ATTR 0x0E,'Del',ATTR 0x07,',',ATTR 0x0E,0x18,ATTR 0x07,'-',ATTR 0x05,'previous division ',REP 16  ; | │                                   │  Del,.-previous division|
     db ATTR 0x07,' ',0xC0,0xC4,REP 34,0xD9,' ',REP 41  ; | └───────────────────────────────────┘|
-Screen_35AC:  ; 35AC screen
+MatchStatisticsScreen:  ; 35AC screen
     SCREEN 5, 0, 19, 80
     db ATTR 0x07,' ',REP 18,0xDA,0xC4,REP 16,0xBF,ATTR 0x03,'  ',ATTR 0x08,' ',ATTR 0x03,' ',ATTR 0x07,0xDA,0xC4,REP 16,0xBF,' ',REP 18  ; |                   ┌─────────────────┐    ┌─────────────────┐|
     db ' ',ATTR 0x01,0xDA,0xC4,REP 16,ATTR 0x07,0xB3,' -',REP 14,' ',0xB3,ATTR 0x01,0xC4,0xBF,0xDA,0xC4,ATTR 0x07,0xB3,' -',REP 14,' ',0xB3,ATTR 0x01,0xC4,REP 16,0xBF,' '  ; | ┌─────────────────│ --------------- │─┐┌─│ --------------- │─────────────────┐|
@@ -2378,7 +2378,7 @@ Screen_35AC:  ; 35AC screen
     db ATTR 0x01,' ',0xC0,0xC4,REP 75,0xD9,' '  ; | └────────────────────────────────────────────────────────────────────────────┘|
 pad_39A9:  ; 39A9 raw[1]
     db 0x00
-Screen_39AA:  ; 39AA screen
+ClubStaffScreen:  ; 39AA screen
     SCREEN 0, 19, 24, 37
     db ATTR 0x07,'  ',0xDA,0xC4,REP 31,0xBF,ATTR 0x02,' '  ; |  ┌────────────────────────────────┐|
     db ATTR 0x07,'  ',0xB3,' STAFF for ',REP 17,ATTR 0x02,'  ',ATTR 0x07,' ',ATTR 0x02,' ',ATTR 0x07,0xB3,ATTR 0x02,' '  ; |  │ STAFF for                      │|
@@ -2404,7 +2404,7 @@ Screen_39AA:  ; 39AA screen
     db ATTR 0x07,'  ',0xB3,' Rating ',REP 24,0xB3,ATTR 0x02,' '  ; |  │ Rating                         │|
     db ATTR 0x07,'  ',0xC0,0xC4,REP 31,0xD9,ATTR 0x02,' '  ; |  └────────────────────────────────┘|
     db ATTR 0x07,' ',REP 29,ATTR 0x02,' ',REP 6
-Screen_3B82:  ; 3B82 screen
+TeamViewScreen:  ; 3B82 screen
     SCREEN 0, 19, 24, 37
     db ATTR 0x07,' ',0xDA,0xC4,REP 32,0xBF,' '  ; | ┌─────────────────────────────────┐|
     db ' ',0xB3,' formation ',REP 22,0xB3,' '  ; | │ formation                       │|
@@ -2430,7 +2430,7 @@ Screen_3B82:  ; 3B82 screen
     db ' ',0xB3,' offside ',REP 24,0xB3,' '  ; | │ offside                         │|
     db ' ',0xB3,' marking ',REP 24,0xB3,' '  ; | │ marking                         │|
     db ' ',0xC0,0xC4,REP 32,0xD9,' '  ; | └─────────────────────────────────┘|
-Screen_3D72:  ; 3D72 screen
+SquadScreen:  ; 3D72 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,'  ',0xC9,0xCD,ATTR 0x0B,'FIRST TEAM',ATTR 0x07,0xCD,REP 2,0xCB,0xCD,0xBB,' ',REP 4  ; |  ╔═FIRST TEAM═══╦═╗|
     db REP 2,0xBA,' ',REP 13,0xBA,' ',0xBA,' ',REP 4  ; |  ║              ║ ║|
@@ -2456,12 +2456,12 @@ Screen_3D72:  ; 3D72 screen
     db REP 2,0xBA,' ',REP 13,0xBA,' ',0xBA,' ',REP 4  ; |  ║              ║ ║|
     db REP 2,0xBA,' ',REP 13,0xBA,' ',0xBA,' ',REP 4  ; |  ║              ║ ║|
     db REP 2,0xC8,0xCD,REP 13,0xCA,0xCD,0xBC,' ',REP 4  ; |  ╚══════════════╩═╝|
-Screen_3EB0:  ; 3EB0 screen
+NotInternationalLabel:  ; 3EB0 screen
     SCREEN 15, 36, 1, 18
     db ATTR 0x07,0xC3,0xC4,REP 15,0xB4  ; |├────────────────┤|
 pad_3EBB:  ; 3EBB raw[1]
     db 0x00
-Screen_3EBC:  ; 3EBC screen
+ScoutScreen:  ; 3EBC screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,' Please select the qualities of the players you are looking for.',REP 13,' ',REP 2  ; | Please select the qualities of the players you are looking for..............|
     db ATTR 0x04,0xDA,0xC4,REP 77,0xBF  ; |┌──────────────────────────────────────────────────────────────────────────────┐|
@@ -2489,17 +2489,17 @@ Screen_3EBC:  ; 3EBC screen
     db 0xC0,0xC4,0xC4,ATTR 0x0E,0x18,0x19,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'move',ATTR 0x04,0xC4,0xC4,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'select',ATTR 0x04,0xC4,REP 21,ATTR 0x0E,'spacebar',ATTR 0x03,' to find players',ATTR 0x04,0xC4,REP 9,0xD9  ; |└──....-move──.┘-select──────────────────────spacebar to find players──────────┘|
 pad_4341:  ; 4341 raw[1]
     db 0x00
-Screen_4342:  ; 4342 screen
+GameNameBox:  ; 4342 screen
     SCREEN 0, 57, 3, 23
     db ATTR 0x07,0xDA,0xC4,REP 20,0xBF  ; |┌─────────────────────┐|
     db 0xB3,ATTR 0x04,' GAME NAME: ',REP 9,ATTR 0x07,0xB3  ; |│ GAME NAME:          │|
     db 0xC0,0xC4,REP 20,0xD9  ; |└─────────────────────┘|
-Screen_4366:  ; 4366 screen
+SavedGameLabel:  ; 4366 screen
     SCREEN 18, 47, 1, 16
     db ATTR 0x13,'saved game ',REP 5  ; |saved game|
 pad_4379:  ; 4379 raw[1]
     db 0x00
-Screen_437A:  ; 437A screen
+PlayerMenuScreen:  ; 437A screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',REP 24
     db REP 25
@@ -2525,7 +2525,7 @@ Screen_437A:  ; 437A screen
     db REP 25
     db REP 25
     db REP 4,ATTR 0x0E,0x18,0x19,ATTR 0x07,'-',ATTR 0x05,'move',ATTR 0x07,' ',ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'select  ',ATTR 0x07,'  '  ; |    ..-move .┘-select|
-Screen_44E4:  ; 44E4 screen
+ContractEndingScreen:  ; 44E4 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x05,' ',REP 24
     db REP 25
@@ -2553,7 +2553,7 @@ Screen_44E4:  ; 44E4 screen
     db REP 25
 pad_45E5:  ; 45E5 raw[1]
     db 0x00
-Screen_45E6:  ; 45E6 screen
+MainMenuScreen:  ; 45E6 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x03,' ',REP 24
     db REP 25
@@ -2579,7 +2579,7 @@ Screen_45E6:  ; 45E6 screen
     db ATTR 0x02,'  ',ATTR 0x03,0xBA,' ',ATTR 0x02,'Cashflow ',REP 10,ATTR 0x03,0xBA,ATTR 0x06,' '  ; |  ║ Cashflow           ║|
     db ATTR 0x02,' ',ATTR 0x06,' ',ATTR 0x03,0xC8,0xCD,ATTR 0x0E,0x18,0x19,ATTR 0x07,'-',ATTR 0x05,'move',ATTR 0x03,0xCD,0xCD,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'select',ATTR 0x03,0xCD,0xBC,ATTR 0x06,' '  ; |  ╚═..-move══.┘-select═╝|
     db ATTR 0x02,' ',ATTR 0x07,' ',ATTR 0x0E,'  F7',ATTR 0x07,'-',ATTR 0x04,'Save',ATTR 0x0E,'  F10',ATTR 0x07,'-',ATTR 0x04,'Quit ',ATTR 0x0E,'  ',ATTR 0x07,' '  ; |    F7-Save  F10-Quit|
-Screen_4872:  ; 4872 screen
+IsRetiringScreen:  ; 4872 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x05,' ',REP 24
     db REP 25
@@ -2605,20 +2605,20 @@ Screen_4872:  ; 4872 screen
     db ' ',REP 24
     db REP 25
     db REP 25
-Screen_4924:  ; 4924 screen
+SquadKeysLine:  ; 4924 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'move player  ',ATTR 0x0E,' ',REP 7,'spacebar',ATTR 0x07,'-',ATTR 0x05,'more options ',REP 3,ATTR 0x0E,'H',ATTR 0x07,'-',ATTR 0x05,'hire youth player ',REP 2,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit',ATTR 0x07,' '  ; |.┘-move player          spacebar-more options    H-hire youth player   Esc-exit|
-Screen_498C:  ; 498C screen
+PutHereLabel:  ; 498C screen
     SCREEN 24, 0, 1, 45
     db ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x0B,'PUT HERE ',REP 3,ATTR 0x05,' ',ATTR 0x0E,' ',REP 16,ATTR 0x05,' ',REP 11  ; |.┘-PUT HERE|
 pad_49B1:  ; 49B1 raw[1]
     db 0x00
-Screen_49B2:  ; 49B2 screen
+NameHintLine:  ; 49B2 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x0E,' Type in an initial followed by your surname ',REP 35  ; | Type in an initial followed by your surname|
 pad_49E7:  ; 49E7 raw[1]
     db 0x00
-Screen_49E8:  ; 49E8 screen
+ConfigurationScreen:  ; 49E8 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',REP 24
     db REP 25
@@ -2646,10 +2646,10 @@ Screen_49E8:  ; 49E8 screen
     db REP 4,ATTR 0x0E,' ',REP 16,ATTR 0x05,'  ',ATTR 0x07,'  '
 pad_4B11:  ; 4B11 raw[1]
     db 0x00
-Screen_4B12:  ; 4B12 screen
+AfterMatchLine:  ; 4B12 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'  ',ATTR 0x0E,'spacebar',ATTR 0x07,'-',ATTR 0x05,'view commentary  ',ATTR 0x0E,'P',ATTR 0x07,'-',ATTR 0x05,'print commentary  ',ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'bench  any other key to exit '  ; |  spacebar-view commentary  P-print commentary  .┘-bench  any other key to exit|
-Screen_4B7A:  ; 4B7A screen
+TransferHistoryScreen:  ; 4B7A screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x07,' ',REP 25,'PLAYER TRANSFER HISTORY ',REP 30  ; |                          PLAYER TRANSFER HISTORY|
     db 0xC9,0xCD,REP 77,0xBB  ; |╔══════════════════════════════════════════════════════════════════════════════╗|
@@ -2678,12 +2678,12 @@ Screen_4B7A:  ; 4B7A screen
     db ' ',ATTR 0x0E,'  ',0x18,0x19,ATTR 0x07,'-',ATTR 0x05,'more',ATTR 0x0E,' ',REP 2,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'team histories ',REP 41,ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit'  ; |   ..-more   .┘-team histories                                          Esc-exit|
 pad_4C49:  ; 4C49 raw[1]
     db 0x00
-Screen_4C4A:  ; 4C4A screen
+ChangeKeyLabel:  ; 4C4A screen
     SCREEN 24, 0, 1, 23
     db ATTR 0x05,' ',ATTR 0x0E,'INS',ATTR 0x07,'-',ATTR 0x05,'Change information'  ; | INS-Change information|
 pad_4C6D:  ; 4C6D raw[1]
     db 0x00
-Screen_4C6E:  ; 4C6E screen
+StoredSeasonScreen:  ; 4C6E screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x03,' ',REP 24
     db REP 25
@@ -2711,7 +2711,7 @@ Screen_4C6E:  ; 4C6E screen
     db ATTR 0x02,' ',ATTR 0x07,' ',ATTR 0x03,' ',REP 22
 pad_4E11:  ; 4E11 raw[1]
     db 0x00
-Screen_4E12:  ; 4E12 screen
+ClubListScreen:  ; 4E12 screen
     SCREEN 0, 0, 24, 19
     db ATTR 0x07,' ',REP 18
     db 0xDA,0xC4,REP 16,0xBF  ; |┌─────────────────┐|
@@ -2739,26 +2739,26 @@ Screen_4E12:  ; 4E12 screen
     db REP 19
 pad_4EAD:  ; 4EAD raw[1]
     db 0x00
-Screen_4EAE:  ; 4EAE screen
+CupDrawLine:  ; 4EAE screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'  ',ATTR 0x70,' CUP DRAW ',ATTR 0x07,' ',REP 50,ATTR 0x8D,'press any key ',REP 3  ; |   CUP DRAW                                                    press any key|
 pad_4ED9:  ; 4ED9 raw[1]
     db 0x00
-Screen_4EDA:  ; 4EDA screen
+PressAnyKeyLine:  ; 4EDA screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x8D,' ',REP 31,'press any key ',REP 34  ; |                                press any key|
 pad_4EF3:  ; 4EF3 raw[1]
     db 0x00
-Screen_4EF4:  ; 4EF4 screen
+ResultsLine:  ; 4EF4 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'  ',ATTR 0x70,' RESULTS  ',ATTR 0x07,' ',REP 50,ATTR 0x8D,'press any key ',REP 3  ; |   RESULTS                                                     press any key|
 pad_4F1F:  ; 4F1F raw[1]
     db 0x00
-Screen_4F20:  ; 4F20 screen
+SelectTeamKeys:  ; 4F20 screen
     SCREEN 21, 0, 2, 19
     db ATTR 0x07,0xC3,0xC4,ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'division',ATTR 0x07,0xC4,REP 4,0xB4  ; |├─..-division─────┤|
     db 0xC0,0xC4,ATTR 0x0E,0x11,0xD9,ATTR 0x07,0xC4,ATTR 0x05,'select',ATTR 0x07,0xC4,ATTR 0x05,'team',ATTR 0x07,0xC4,0xC4,0xD9  ; |└─.┘─select─team──┘|
-Screen_4F5E:  ; 4F5E screen
+FixtureListScreen:  ; 4F5E screen
     SCREEN 0, 19, 24, 61
     db ATTR 0x07,' ',REP 60
     db REP 2,0xDA,0xC4,REP 50,0xC2,0xC4,REP 4,0xBF  ; |  ┌───────────────────────────────────────────────────┬─────┐|
@@ -2784,7 +2784,7 @@ Screen_4F5E:  ; 4F5E screen
     db ' ',REP 60
     db REP 61
     db REP 61
-Screen_5066:  ; 5066 screen
+SackedScreen:  ; 5066 screen
     SCREEN 0, 19, 24, 36
     db ATTR 0x02,' ',REP 35
     db REP 7,ATTR 0x70,' ',0xDA,0xC4,REP 14,0xBF,' ',ATTR 0x02,' ',REP 9  ; |        ┌───────────────┐|
@@ -2812,7 +2812,7 @@ Screen_5066:  ; 5066 screen
     db REP 36
 pad_516D:  ; 516D raw[1]
     db 0x00
-Screen_516E:  ; 516E screen
+NoInterestBox:  ; 516E screen
     SCREEN 12, 25, 11, 21
     db ATTR 0x05,0xDA,0xC4,REP 18,0xBF  ; |┌───────────────────┐|
     db 0xB3,ATTR 0x0E,' ',REP 4,'NO TEAM ',REP 6,ATTR 0x05,0xB3  ; |│     NO TEAM       │|
@@ -2827,7 +2827,7 @@ Screen_516E:  ; 516E screen
     db 0xC0,0xC4,REP 18,0xD9  ; |└───────────────────┘|
 pad_5211:  ; 5211 raw[1]
     db 0x00
-Screen_5212:  ; 5212 screen
+YouAreSackedScreen:  ; 5212 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x03,' ',REP 11,ATTR 0x0F,0xC9,0xCD,REP 48,0xBB,ATTR 0x03,' ',REP 16  ; |            ╔═════════════════════════════════════════════════╗|
     db REP 12,ATTR 0x0F,0xBA,ATTR 0x20,' ',REP 8,0xDA,0xC4,0xBF,' ',REP 36,ATTR 0x0F,0xBA,ATTR 0x03,' ',REP 16  ; |            ║         ┌─┐                                     ║|
@@ -2855,7 +2855,7 @@ Screen_5212:  ; 5212 screen
     db ATTR 0x0C,' ',ATTR 0x0F,0xC8,0xCD,REP 76,0xBC  ; | ╚═════════════════════════════════════════════════════════════════════════════╝|
 pad_55D5:  ; 55D5 raw[1]
     db 0x00
-Screen_55D6:  ; 55D6 screen
+WantToHireBox:  ; 55D6 screen
     SCREEN 12, 25, 11, 21
     db ATTR 0x07,0xDA,0xC4,REP 18,0xBF  ; |┌───────────────────┐|
     db 0xB3,' ',REP 18,0xB3  ; |│                   │|
@@ -2868,7 +2868,7 @@ Screen_55D6:  ; 55D6 screen
     db 0xB3,ATTR 0x0E,' ',REP 18,ATTR 0x07,0xB3  ; |│                   │|
     db 0xB3,ATTR 0x0E,' ',REP 2,'NEXT WEEK ',REP 6,ATTR 0x07,0xB3  ; |│   NEXT WEEK       │|
     db 0xC0,0xC4,REP 18,0xD9  ; |└───────────────────┘|
-Screen_5666:  ; 5666 screen
+GroupTablesScreen:  ; 5666 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,' ',REP 79
     db REP 5,'EUROPEAN CUP GROUP STAGE ',REP 50  ; |     EUROPEAN CUP GROUP STAGE|
@@ -2896,35 +2896,35 @@ Screen_5666:  ; 5666 screen
     db REP 80
 pad_59A5:  ; 59A5 raw[1]
     db 0x00
-Screen_59A6:  ; 59A6 screen
+GroupTablesNextLabel:  ; 59A6 screen
     SCREEN 19, 0, 2, 40
     db ATTR 0x07,' ',REP 2,'EUROPEAN CUP GROUP STAGE TABLES',ATTR 0x05,' ',REP 5  ; |   EUROPEAN CUP GROUP STAGE TABLES|
     db REP 3,ATTR 0x07,' ',REP 10,'ON NEXT PAGE ',REP 7,ATTR 0x05,' ',REP 5  ; |              ON NEXT PAGE|
-Screen_59EE:  ; 59EE screen
+NextGameOrPreviousBox:  ; 59EE screen
     SCREEN 4, 57, 2, 22
     db ATTR 0x03,0xBA,ATTR 0x02,' ',ATTR 0x0E,'PLAY NEXT GAME ',REP 4,ATTR 0x03,0xBA  ; |║ PLAY NEXT GAME     ║|
     db 0xBA,ATTR 0x02,' Previous player ',REP 3,ATTR 0x03,0xBA  ; |║ Previous player    ║|
 pad_5A27:  ; 5A27 raw[1]
     db 0x00
-Screen_5A28:  ; 5A28 screen
+NextGameBox:  ; 5A28 screen
     SCREEN 4, 57, 2, 22
     db ATTR 0x03,0xBA,ATTR 0x02,' ',ATTR 0x0E,'PLAY NEXT GAME ',REP 4,ATTR 0x03,0xBA  ; |║ PLAY NEXT GAME     ║|
     db 0xC7,0xC4,REP 19,0xB6  ; |╟────────────────────╢|
 pad_5A4D:  ; 5A4D raw[1]
     db 0x00
-Screen_5A4E:  ; 5A4E screen
+NextPlayerBox:  ; 5A4E screen
     SCREEN 3, 57, 3, 22
     db ATTR 0x03,0xC9,0xCD,REP 19,0xBB  ; |╔════════════════════╗|
     db 0xBA,ATTR 0x02,' ',ATTR 0x0E,'NEXT PLAYER ',REP 7,ATTR 0x03,0xBA  ; |║ NEXT PLAYER        ║|
     db 0xC7,0xC4,REP 19,0xB6  ; |╟────────────────────╢|
 pad_5A75:  ; 5A75 raw[1]
     db 0x00
-Screen_5A76:  ; 5A76 screen
+PressAnyKeyLabel:  ; 5A76 screen
     SCREEN 21, 61, 1, 13
     db ATTR 0x8D,'press any key'  ; |press any key|
 pad_5A89:  ; 5A89 raw[1]
     db 0x00
-Screen_5A8A:  ; 5A8A screen
+RelegatedScreen:  ; 5A8A screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x07,' ',0xDA,0xC4,REP 74,0xBF,'  '  ; | ┌───────────────────────────────────────────────────────────────────────────┐|
     db ' ',0xB3,ATTR 0x40,0xB1,REP 74,ATTR 0x07,0xB3,'  '  ; | │▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒│|
@@ -2953,7 +2953,7 @@ Screen_5A8A:  ; 5A8A screen
     db ' ',0xC0,0xC4,REP 53,0xD9,' ',REP 22  ; | └──────────────────────────────────────────────────────┘|
 pad_5E0F:  ; 5E0F raw[1]
     db 0x00
-Screen_5E10:  ; 5E10 screen
+PromotedScreen:  ; 5E10 screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x07,' ',0xDA,0xC4,REP 74,0xBF,'  '  ; | ┌───────────────────────────────────────────────────────────────────────────┐|
     db ' ',0xB3,ATTR 0x30,0xB1,REP 74,ATTR 0x07,0xB3,'  '  ; | │▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒│|
@@ -2982,7 +2982,7 @@ Screen_5E10:  ; 5E10 screen
     db ' ',0xC0,0xC4,REP 53,0xD9,' ',REP 22  ; | └──────────────────────────────────────────────────────┘|
 pad_6187:  ; 6187 raw[1]
     db 0x00
-Screen_6188:  ; 6188 screen
+QuickResultBox:  ; 6188 screen
     SCREEN 8, 22, 15, 37
     db ATTR 0x01,0xDA,0xC4,REP 33,0xBF,' '  ; |┌──────────────────────────────────┐|
     db 0xC3,0xC4,REP 33,0xB4,' '  ; |├──────────────────────────────────┤|
@@ -2999,27 +2999,27 @@ Screen_6188:  ; 6188 screen
     db 0xB3,ATTR 0x0D,' ',0xC1,' ',REP 2,0xC1,' ',0xC0,0xC4,REP 3,' ',0xC4,REP 3,0xD9,' ',0xC0,0xC4,REP 2,0xB4,' ',0xC0,0xC4,REP 2,' ',0xC1,' ',REP 2,ATTR 0x01,0xB3,' '  ; |│ ┴   ┴ └──── ────┘ └───┤ └─── ┴   │|
     db 0xC3,0xC4,REP 33,0xB4,' '  ; |├──────────────────────────────────┤|
     db 0xC0,0xC4,REP 33,0xD9,' '  ; |└──────────────────────────────────┘|
-Screen_6322:  ; 6322 screen
+EscapeExitsLine:  ; 6322 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x0E,' ',REP 59,ATTR 0x07,' ',ATTR 0x05,' ',REP 8,ATTR 0x0E,' Esc',ATTR 0x07,'-',ATTR 0x05,'exit',ATTR 0x07,' '  ; |                                                                       Esc-exit|
 pad_6345:  ; 6345 raw[1]
     db 0x00
-Screen_6346:  ; 6346 screen
+EscapeExitsLabel:  ; 6346 screen
     SCREEN 24, 71, 1, 8
     db ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit'  ; |Esc-exit|
-Screen_6358:  ; 6358 screen
+GameRatingLabel:  ; 6358 screen
     SCREEN 22, 28, 1, 20
     db ATTR 0x07,'GAME RATING',ATTR 0x05,' ',0xFE,REP 7  ; |GAME RATING ■■■■■■■■|
 pad_636F:  ; 636F raw[1]
     db 0x00
-Screen_6370:  ; 6370 screen
+SelectTakerLine:  ; 6370 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'select ',REP 10,'taker ',REP 33,ATTR 0x0E,'C',ATTR 0x07,'-',ATTR 0x05,'computer select ',REP 3  ; |.┘-select           taker                                  C-computer select|
-Screen_63A8:  ; 63A8 screen
+ApplyForJobKeys:  ; 63A8 screen
     SCREEN 21, 0, 2, 19
     db ATTR 0x07,0xC3,0xC4,ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'division',ATTR 0x07,0xC4,REP 4,0xB4  ; |├─..-division─────┤|
     db 0xC0,0xC4,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'apply for job',ATTR 0x07,0xD9  ; |└─.┘-apply for job┘|
-Screen_63E2:  ; 63E2 screen
+PitchScreen:  ; 63E2 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x04,0xDA,0xC4,REP 14,0xC2,0xC4,0xC4,0xBF,ATTR 0x07,' ',ATTR 0x0C,' ONE  ',ATTR 0x07,' ',ATTR 0x04,' ',REP 11,0xDA,0xC4,REP 20,ATTR 0x05,'commentary',ATTR 0x04,0xC4,REP 5,0xBF,' '  ; |┌───────────────┬──┐  ONE               ┌─────────────────────commentary──────┐|
     db 0xB3,ATTR 0x07,'-',REP 14,ATTR 0x04,0xB3,'  ',0xB3,ATTR 0x07,0xDA,0xC4,REP 5,0xBF,ATTR 0x04,' ',REP 11,0xB3,' ',REP 36,0xB3,' '  ; |│---------------│  │┌──────┐            │                                     │|
@@ -3047,12 +3047,12 @@ Screen_63E2:  ; 63E2 screen
     db ATTR 0x02,0xB0,REP 78,ATTR 0x05,' '  ; |░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░|
 pad_66B3:  ; 66B3 raw[1]
     db 0x00
-Screen_66B4:  ; 66B4 screen
+MatchKeysLine:  ; 66B4 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,'  ',ATTR 0x0E,0x19,0x18,ATTR 0x07,'-',ATTR 0x05,'display ',ATTR 0x0E,0x1B,0x1A,ATTR 0x07,'-',ATTR 0x05,'speed',ATTR 0x0E,' ',REP 7,'R',ATTR 0x07,'-',ATTR 0x05,'result',ATTR 0x0E,' ',ATTR 0x07,'  ',ATTR 0x0E,'spacebar',ATTR 0x07,'-',ATTR 0x05,'commentary  ',ATTR 0x0E,'F9',ATTR 0x07,'-',ATTR 0x05,0x0E,'  ',ATTR 0x0E,'Esc',ATTR 0x07,',',ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,'bench',ATTR 0x07,' '  ; |  ..-display ..-speed        R-result   spacebar-commentary  F9-.  Esc,.┘-bench|
 pad_6733:  ; 6733 raw[1]
     db 0x00
-Screen_6734:  ; 6734 screen
+TitleScreen:  ; 6734 screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x1F,' ',REP 79
     db REP 80
@@ -3081,7 +3081,7 @@ Screen_6734:  ; 6734 screen
     db REP 80
 pad_685D:  ; 685D raw[1]
     db 0x00
-Screen_685E:  ; 685E screen
+PlayerDetailsScreen:  ; 685E screen
     SCREEN 0, 0, 24, 55
     db ATTR 0x07,0xDA,0xC4,ATTR 0x0B,'PLAYER DETAILS',ATTR 0x07,0xC4,REP 36,0xBF,' '  ; |┌─PLAYER DETAILS─────────────────────────────────────┐|
     db 0xB3,' ',REP 16,'Age ',REP 4,'Team ',REP 22,0xB3,' '  ; |│                 Age     Team                       │|
@@ -3109,7 +3109,7 @@ Screen_685E:  ; 685E screen
     db 0xC0,0xC4,ATTR 0x0E,'INS',ATTR 0x07,'-',ATTR 0x05,'Player skills',ATTR 0x07,0xC4,REP 33,0xD9,' '  ; |└─INS-Player skills──────────────────────────────────┘|
 pad_6AED:  ; 6AED raw[1]
     db 0x00
-Screen_6AEE:  ; 6AEE screen
+ManagerPanelScreen:  ; 6AEE screen
     SCREEN 0, 0, 24, 19
     db ATTR 0x05,0xDA,0xC4,REP 16,0xBF  ; |┌─────────────────┐|
     db 0xB3,ATTR 0x07,' TEAM ',REP 11,ATTR 0x05,0xB3  ; |│ TEAM            │|
@@ -3137,15 +3137,15 @@ Screen_6AEE:  ; 6AEE screen
     db ' ',REP 18
 pad_6C11:  ; 6C11 raw[1]
     db 0x00
-Screen_6C12:  ; 6C12 screen
+LeagueResultsKeysLine:  ; 6C12 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',ATTR 0x0E,0x11,0xD9,ATTR 0x07,',',ATTR 0x0E,0x19,ATTR 0x07,'-',ATTR 0x05,'next ',ATTR 0x0E,' Del',ATTR 0x07,',',ATTR 0x0E,0x18,ATTR 0x07,'-',ATTR 0x05,'previous ',REP 31,ATTR 0x0E,'F5',ATTR 0x07,'-',ATTR 0x05,'Print-out',ATTR 0x0E,' Esc',ATTR 0x07,'-',ATTR 0x05,'exit '  ; | .┘,.-next  Del,.-previous                                F5-Print-out Esc-exit|
 pad_6C6B:  ; 6C6B raw[1]
     db 0x00
-Screen_6C6C:  ; 6C6C screen
+LeagueTablesKeysLine:  ; 6C6C screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',ATTR 0x0E,0x11,0xD9,ATTR 0x07,',',ATTR 0x0E,0x19,ATTR 0x07,'-',ATTR 0x05,'next ',ATTR 0x0E,'Del',ATTR 0x07,',',ATTR 0x0E,0x18,ATTR 0x07,'-',ATTR 0x05,'last ',REP 36,ATTR 0x0E,'F5',ATTR 0x07,'-',ATTR 0x05,'Print-out ',ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit',ATTR 0x0E,' '  ; | .┘,.-next Del,.-last                                     F5-Print-out Esc-exit|
-Screen_6CC2:  ; 6CC2 screen
+StaffListScreen:  ; 6CC2 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,' ',REP 79
     db ATTR 0x03,' ',REP 2,ATTR 0x07,' ',REP 31,ATTR 0x03,' ',ATTR 0x00,' ',ATTR 0x0D,' ',REP 2,'Currently viewing :',ATTR 0x03,' ',REP 20  ; |                                        Currently viewing :|
@@ -3171,7 +3171,7 @@ Screen_6CC2:  ; 6CC2 screen
     db REP 3,ATTR 0x07,' ',REP 4,0xB3,' ',REP 13,0xB3,' ',REP 10,ATTR 0x03,' ',REP 2,ATTR 0x0E,'DEL',ATTR 0x07,'-',ATTR 0x03,' ',REP 37  ; |        │              │              DEL-|
     db REP 3,ATTR 0x07,' ',REP 4,0xB3,' ',REP 13,0xB3,' ',REP 10,ATTR 0x03,' ',REP 2,ATTR 0x0E,0x11,0xD9,ATTR 0x03,' ',ATTR 0x07,'-',ATTR 0x03,' ',ATTR 0x04,'Hire',ATTR 0x03,' ',REP 32  ; |        │              │              .┘ - Hire|
     db ATTR 0x0E,' ',REP 2,ATTR 0x07,' ',REP 4,0xC0,0xC4,ATTR 0x05,0x18,0x19,ATTR 0x07,'-',ATTR 0x05,'more',ATTR 0x07,0xC4,REP 5,0xD9,' ',REP 10,ATTR 0x06,' ',REP 43,ATTR 0x04,' '  ; |        └─..-more──────┘|
-Screen_7076:  ; 7076 screen
+NationListScreen:  ; 7076 screen
     SCREEN 0, 55, 24, 25
     db ATTR 0x07,' ',REP 24
     db REP 25
@@ -3199,10 +3199,10 @@ Screen_7076:  ; 7076 screen
     db REP 25
 pad_7147:  ; 7147 raw[1]
     db 0x00
-Screen_7148:  ; 7148 screen
+SelectTeamPlayerLabel:  ; 7148 screen
     SCREEN 24, 51, 1, 28
     db ATTR 0x40,' Select your team, player ',REP 2  ; | Select your team, player|
-Screen_716A:  ; 716A screen
+ManagerOfTheMonthBox:  ; 716A screen
     SCREEN 16, 0, 8, 80
     db ATTR 0x07,' ',REP 10,ATTR 0x05,' ',0xDA,0xC4,ATTR 0x07,'MANAGER OF THE MONTH',ATTR 0x05,0xC4,REP 31,0xBF,' ',REP 2,ATTR 0x07,' ',REP 9  ; |            ┌─MANAGER OF THE MONTH────────────────────────────────┐|
     db ATTR 0x05,' ',REP 11,0xC3,0xC4,REP 52,0xB4,' ',REP 12  ; |            ├─────────────────────────────────────────────────────┤|
@@ -3214,7 +3214,7 @@ Screen_716A:  ; 716A screen
     db REP 12,0xC0,0xC4,REP 52,0xD9,' ',REP 12  ; |            └─────────────────────────────────────────────────────┘|
 pad_7203:  ; 7203 raw[1]
     db 0x00
-Screen_7204:  ; 7204 screen
+LeagueResultsScreen:  ; 7204 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,'LEAGUE RESULTS ',REP 65  ; |LEAGUE RESULTS|
     db REP 80
@@ -3242,7 +3242,7 @@ Screen_7204:  ; 7204 screen
     db REP 80
 pad_72DD:  ; 72DD raw[1]
     db 0x00
-Screen_72DE:  ; 72DE screen
+TeamHistoryScreen:  ; 72DE screen
     SCREEN 0, 19, 24, 61
     db ATTR 0x07,'  ',0xDA,0xC4,REP 56,0xBF  ; |  ┌─────────────────────────────────────────────────────────┐|
     db '  ',0xB3,' ',REP 26,0xDA,0xC4,ATTR 0x0B,'CUP INFO',ATTR 0x07,0xC4,REP 5,0xC2,ATTR 0x0B,'WINS',ATTR 0x07,0xC2,0xC4,ATTR 0x0B,'2nd',ATTR 0x07,0xBF,' ',REP 2,0xB3  ; |  │                           ┌─CUP INFO──────┬WINS┬─2nd┐   │|
@@ -3270,12 +3270,12 @@ Screen_72DE:  ; 72DE screen
     db '  ',0xC0,0xC4,REP 56,0xD9  ; |  └─────────────────────────────────────────────────────────┘|
 pad_76E5:  ; 76E5 raw[1]
     db 0x00
-Screen_76E6:  ; 76E6 screen
+CupResultsKeysLine:  ; 76E6 screen
     SCREEN 24, 0, 1, 80
     db ATTR 0x07,' ',ATTR 0x0E,0x11,0xD9,ATTR 0x07,',',ATTR 0x0E,0x19,ATTR 0x07,'-',ATTR 0x05,'next ',ATTR 0x0E,'Del',ATTR 0x07,',',ATTR 0x0E,0x18,ATTR 0x07,'-',ATTR 0x05,'last',ATTR 0x0E,'  L',ATTR 0x05,'.C ',ATTR 0x0E,' F',ATTR 0x05,'.A  ',ATTR 0x0E,'U',ATTR 0x05,'EFA  ',ATTR 0x0E,'C',ATTR 0x05,'.W.C ',ATTR 0x0E,' E',ATTR 0x05,'.C ',REP 13,ATTR 0x0E,'F5',ATTR 0x07,'-',ATTR 0x05,'Print ',ATTR 0x0E,'Esc',ATTR 0x07,'-',ATTR 0x05,'exit'  ; | .┘,.-next Del,.-last  L.C  F.A  UEFA  C.W.C  E.C              F5-Print Esc-exit|
 pad_7765:  ; 7765 raw[1]
     db 0x00
-Screen_7766:  ; 7766 screen
+LeagueTableScreen:  ; 7766 screen
     SCREEN 0, 0, 24, 80
     db ATTR 0x07,' ',REP 79
     db REP 80
@@ -3301,7 +3301,7 @@ Screen_7766:  ; 7766 screen
     db REP 80
     db REP 80
     db REP 80
-Screen_7B96:  ; 7B96 screen
+PlayerCountBox:  ; 7B96 screen
     SCREEN 15, 22, 9, 36
     db ATTR 0x07,0xDA,0xC4,REP 33,0xBF  ; |┌──────────────────────────────────┐|
     db 0xB3,ATTR 0x44,0xB2,REP 33,ATTR 0x07,0xB3  ; |│▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓│|
@@ -3314,13 +3314,13 @@ Screen_7B96:  ; 7B96 screen
     db 0xC0,0xC4,ATTR 0x0E,0x1B,0x18,0x19,0x1A,ATTR 0x07,'-',ATTR 0x05,'move',ATTR 0x07,0xC4,0xC4,ATTR 0x0E,0x11,0xD9,ATTR 0x07,'-',ATTR 0x05,' ',REP 3,'player game',ATTR 0x07,0xC4,REP 3,0xD9  ; |└─....-move──.┘-    player game────┘|
 pad_7C7D:  ; 7C7D raw[1]
     db 0x00
-Screen_7C7E:  ; 7C7E screen
+TransferEntryBox:  ; 7C7E screen
     SCREEN 4, 1, 2, 78
     db ATTR 0x07,' ',REP 7,'match ',REP 44,'for ',REP 16  ; |        match                                             for|
     db REP 4,'age ',REP 3,'club games ',REP 5,'goals ',REP 5,'avg ',REP 7,'position ',REP 20  ; |    age    club games      goals      avg        position|
 pad_7CC3:  ; 7CC3 raw[1]
     db 0x00
-Screen_7CC4:  ; 7CC4 screen
+CashFlowScreen:  ; 7CC4 screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x07,0xDA,0xC4,REP 34,0xBF,' ',REP 42  ; |┌───────────────────────────────────┐|
     db 0xB3,ATTR 0x05,' CASH FLOW FOR ',REP 20,ATTR 0x07,0xB3,' ',0xDA,0xC4,ATTR 0x0B,'Cash out',ATTR 0x07,0xC4,REP 30,0xB7  ; |│ CASH FLOW FOR                     │ ┌─Cash out───────────────────────────────╖|
@@ -3347,7 +3347,7 @@ Screen_7CC4:  ; 7CC4 screen
     db 0xBA,ATTR 0x05,' Club funds ',REP 3,ATTR 0x07,'  ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,ATTR 0x05,' Overdraft facility ',ATTR 0x07,0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xB3,' ',0xBA  ; |║ Club funds      │ │ │ │ │ │ │ │ │ │ │ Overdraft facility │ │ │ │ │ │ │ │ │ │ ║|
     db 0xC8,0xCD,REP 16,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,REP 19,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xCF,0xCD,0xBC  ; |╚═════════════════╧═╧═╧═╧═╧═╧═╧═╧═╧═╧═╧════════════════════╧═╧═╧═╧═╧═╧═╧═╧═╧═╧═╝|
     db ATTR 0x02,' ',ATTR 0x0E,'  ',ATTR 0x07,' ',ATTR 0x05,'  Hit ',ATTR 0x0E,'INS',ATTR 0x05,' to increase your stadium capacity or any other key to continue ',REP 3  ; |      Hit INS to increase your stadium capacity or any other key to continue|
-Screen_8238:  ; 8238 screen
+ChooseGameBox:  ; 8238 screen
     SCREEN 13, 25, 12, 38
     db ATTR 0x1E,0xDA,0xC4,REP 17,0xBF,ATTR 0x13,' ',REP 17  ; |┌──────────────────┐|
     db ATTR 0x1E,0xB3,ATTR 0x13,' ',REP 17,ATTR 0x1E,0xB3,ATTR 0x13,' ',REP 17  ; |│                  │|
@@ -3363,7 +3363,7 @@ Screen_8238:  ; 8238 screen
     db ATTR 0x1E,' ',REP 19,ATTR 0x13,' ',REP 17
 pad_8323:  ; 8323 raw[1]
     db 0x00
-Screen_8324:  ; 8324 screen
+SeasonHistoryScreen:  ; 8324 screen
     SCREEN 0, 0, 25, 80
     db ATTR 0x07,' ',REP 19,'SEASONAL LEAGUE AND CUP HISTORY ',REP 14,'YEAR : ',REP 7  ; |                    SEASONAL LEAGUE AND CUP HISTORY               YEAR :|
     db 0xC9,0xCD,REP 77,0xBB  ; |╔══════════════════════════════════════════════════════════════════════════════╗|
@@ -3925,9 +3925,9 @@ WeekKinds:  ; A26A array[0..59] of byte
     db 0, 0, 3, 0, 5, 0, 5, 4, 0, 3, 0, 5, 0, 4, 0, 3
     db 0, 5, 0, 4, 0, 3, 0, 5, 0, 4, 0, 5, 0, 0, 4, 0
     db 5, 0, 0, 4, 0, 5, 0, 0, 0, 5, 10, 0
-g_A2A6:  ; A2A6 byte
+PromptColour:  ; A2A6 byte
     db 3
-g_A2A7:  ; A2A7 byte
+AnswerColour:  ; A2A7 byte
     db 135
 raw_A2A8:  ; A2A8 raw[34]
     db 0x02,0x00,0xE0,0x1F,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
@@ -3942,7 +3942,7 @@ SoundOff:  ; A2EC byte
     db 1
 pad_A2ED:  ; A2ED raw[1]
     db 0x00
-Screen_A2EE:  ; A2EE screen
+HangOnScreen:  ; A2EE screen
     SCREEN 10, 29, 5, 21
     db ATTR 0x04,0xDA,0xC4,REP 18,0xBF  ; |┌───────────────────┐|
     db 0xB3,ATTR 0x8E,' ',REP 18,ATTR 0x04,0xB3  ; |│                   │|
@@ -3951,9 +3951,9 @@ Screen_A2EE:  ; A2EE screen
     db 0xC0,0xC4,REP 18,0xD9  ; |└───────────────────┘|
 pad_A32D:  ; A32D raw[1]
     db 0x00
-g_A32E:  ; A32E array[0..1] of byte
+PrinterLineEnd:  ; A32E array[0..1] of byte
     db 13, 10
-g_A330:  ; A330 array[0..1] of byte
+PrinterFormFeed:  ; A330 array[0..1] of byte
     db 12, 0
 InsertMode:  ; A332 byte
     db 1
@@ -3969,7 +3969,7 @@ pad_A337:  ; A337 raw[1]
     db 0x00
 DownUp:  ; A338 array[0..1] of shortint
     db -1, 1
-g_A33A:  ; A33A word
+DisplayCleared:  ; A33A word
     dw 1
 raw_A33C:  ; A33C raw[4]
     db 0x50,0x00,0x02,0x0E
@@ -4042,17 +4042,17 @@ ColourMap:  ; A4CE array[0..16] of byte
     db 0
 raw_A4DF:  ; A4DF raw[3]
     db 0x00,0x00,0x00
-g_A4E2:  ; A4E2 word
+OvrHeapSize:  ; A4E2 word
     dw 0
 raw_A4E4:  ; A4E4 raw[4]
     db 0x00,0x00,0x00,0x00
-g_A4E8:  ; A4E8 word
+OvrHeapOrg:  ; A4E8 word
     dw 0
-g_A4EA:  ; A4EA word
+OvrHeapPtr:  ; A4EA word
     dw 0
-g_A4EC:  ; A4EC word
+OvrHeapEnd:  ; A4EC word
     dw 0
-g_A4EE:  ; A4EE word
+OvrLoadList:  ; A4EE word
     dw 0
 raw_A4F0:  ; A4F0 raw[4]
     db 0x00,0x00,0xFF,0xFF
@@ -4143,7 +4143,7 @@ IsStopped: resb 1  ; D0BA byte
 KickKind: resb 1  ; D0BB byte
 IsFlagUp: resb 1  ; D0BC byte
 IsFlagTold: resb 1  ; D0BD byte
-g_D0BE: resb 2  ; D0BE word
+UnreadCount: resb 2  ; D0BE word
 LabelStyle: resb 4  ; D0C0 pointer
 MatchGoals: resb 2  ; D0C4 array[0..1] of byte
 HalfTimeGoals: resb 2  ; D0C6 array[0..1] of byte
@@ -4239,23 +4239,23 @@ WorkPage: resb 4  ; DD5C ^TScreenPage
 KeptScreen: resb 4  ; DD60 ^TScreenPage
 TextColour: resb 2  ; DD64 word
 raw_DD66: resb 160  ; DD66 raw[160]
-g_DE06: resb 1  ; DE06 byte
-g_DE07: resb 1  ; DE07 byte
-g_DE08: resb 1  ; DE08 byte
-g_DE09: resb 1  ; DE09 byte
-g_DE0A: resb 2  ; DE0A word
+CheckBreak: resb 1  ; DE06 byte
+CheckEOF: resb 1  ; DE07 byte
+DirectVideo: resb 1  ; DE08 byte
+CheckSnow: resb 1  ; DE09 byte
+LastMode: resb 2  ; DE0A word
 CrtColour: resb 1  ; DE0C byte
 pad_DE0D: resb 1  ; DE0D raw[1]
 WindowLeft: resb 1  ; DE0E byte
 WindowTop: resb 1  ; DE0F byte
 WindowRight: resb 1  ; DE10 byte
 WindowBottom: resb 1  ; DE11 byte
-g_DE12: resb 2  ; DE12 word
-g_DE14: resb 1  ; DE14 byte
-g_DE15: resb 1  ; DE15 byte
-g_DE16: resb 1  ; DE16 byte
-g_DE17: resb 1  ; DE17 byte
-g_DE18: resb 1  ; DE18 byte
+DelayCount: resb 2  ; DE12 word
+CrtColumns: resb 1  ; DE14 byte
+CrtRows: resb 1  ; DE15 byte
+StartColour: resb 1  ; DE16 byte
+CrtScanCode: resb 1  ; DE17 byte
+BreakSeen: resb 1  ; DE18 byte
 pad_DE19: resb 1  ; DE19 raw[1]
 TextPage: resb 4  ; DE1A pointer
 DisplayPage: resb 4  ; DE1E pointer

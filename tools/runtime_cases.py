@@ -15,7 +15,7 @@ def output(data, poke):
     """Borland's Output as Crt leaves it in the original: a buffer behind the record, routines of 244A, the display itself."""
     record, crt = data["OutputFile"], emu.LOAD_SEGMENT + 0x244A
     return [("data", record, struct.pack("<16H", 0, 0xD7B2, 128, 0, 0, 0, record + 128, emu.LOAD_SEGMENT + 0x2854, 0x367, crt, 0x44C, crt, 0x44C, crt, 0x47D, crt)),
-            poke(1, "g_DE08"), poke(0, "g_DE09"), poke(0, "InOutRes"), poke(0, "WindowLeft"), poke(0, "WindowTop"), poke(79, "WindowRight"), poke(24, "WindowBottom")]
+            poke(1, "DirectVideo"), poke(0, "CheckSnow"), poke(0, "InOutRes"), poke(0, "WindowLeft"), poke(0, "WindowTop"), poke(79, "WindowRight"), poke(24, "WindowBottom")]
 
 
 def cases(world, rng, rounds):

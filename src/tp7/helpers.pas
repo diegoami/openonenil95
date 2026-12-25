@@ -49,8 +49,8 @@ const
       '│'#255#142' '#255#14' '#255#142'HANG ON A TICK '#0#2#255#4'│' +
       '│'#255#142' '#0#18#255#4'│' +
       '└─'#0#18'┘');
-  LineEnd: array[1..2] of Char = (#13, #10);
-  FormFeed: array[1..2] of Char = (#12, #0);
+  PrinterLineEnd: array[1..2] of Char = (#13, #10);
+  PrinterFormFeed: array[1..2] of Char = (#12, #0);
   InsertMode: Boolean = True;
 
 var
@@ -379,7 +379,7 @@ begin
   DiskError := 0;
   Handle := FileHandle;
   FileHandle := 4;
-  Good := WriteBlock(LineEnd, 2);
+  Good := WriteBlock(PrinterLineEnd, 2);
   for Row := Top to Bottom do
   begin
     for Column := Left to Right do
@@ -391,10 +391,10 @@ begin
         Good := WriteBlock(C, 1);
     end;
     if Good then
-      Good := WriteBlock(LineEnd, 2);
+      Good := WriteBlock(PrinterLineEnd, 2);
   end;
   if Good then
-    Good := WriteBlock(FormFeed, 1);
+    Good := WriteBlock(PrinterFormFeed, 1);
   if not Good then
     ShowMessage('something''s up with the printer');
   FileHandle := Handle;

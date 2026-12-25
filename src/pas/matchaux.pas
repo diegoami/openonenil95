@@ -233,7 +233,7 @@ var
 begin
   if HalfTimeGoals[1] >= Unplayed then
     Exit;
-  DrawScreen(Screen_1B10, WorkPage);
+  DrawScreen(HalfTimeLabel, WorkPage);
   NumberText(S, HalfTimeGoals[1]);
   DrawRightIn(7, S, 6, 14, WorkPage);
   NumberText(S, HalfTimeGoals[0]);
@@ -243,7 +243,7 @@ end;
 { 039A }
 procedure ShowFirstLeg;
 begin
-  DrawScreen(Screen_1CDC, WorkPage);
+  DrawScreen(FirstLegLabel, WorkPage);
   DrawResult(Results^[MatchClubs[1]][FirstLegWeek(GameState^.Week)], 6, 75);
 end;
 
@@ -276,13 +276,13 @@ begin
   else
     StatisticsPage^ := PitchView^;
   if Keys then
-    DrawScreen(Screen_66B4, WorkPage)
+    DrawScreen(MatchKeysLine, WorkPage)
   else
-    DrawScreen(Screen_4EDA, WorkPage);
-  DrawScreen(Screen_35AC, WorkPage);
+    DrawScreen(PressAnyKeyLine, WorkPage);
+  DrawScreen(MatchStatisticsScreen, WorkPage);
   ShowScore(WorkPage);
   if IsQuickResult <> 0 then
-    DrawScreen(Screen_6188, WorkPage)
+    DrawScreen(QuickResultBox, WorkPage)
   else
   begin
     ShowHalfTime;
@@ -290,7 +290,7 @@ begin
       ShowFirstLeg;
     if ManOfTheMatch <> 0 then
     begin
-      DrawScreen(Screen_1B30, WorkPage);
+      DrawScreen(ManOfTheMatchBox, WorkPage);
       DrawTextIn(Byte(NameColour(ManOfTheMatch, Players^[ManOfTheMatch].Position)),
         Char(PlayerInitials^[ManOfTheMatch]), 22, 43, WorkPage);
       Surname(Name, ManOfTheMatch);
@@ -300,14 +300,14 @@ begin
       for Line := 0 to 8 do
       begin
         NumberText(S, MatchCounts[Side, Line]);
-        DrawRightIn(g_0D66[Line], S, Line + 9, g_0D64[Side], WorkPage);
+        DrawRightIn(CountColours[Line], S, Line + 9, CountColumns[Side], WorkPage);
       end;
     ShowShare(TPair(Possession), 19);
     ShowShare(TPair(Territory), 20);
   end;
   for Side := 0 to 1 do
   begin
-    DrawTextIn(SideColours[Side], ClubNames^[MatchClubs[Side]], 7, g_0D60[Side], WorkPage);
+    DrawTextIn(SideColours[Side], ClubNames^[MatchClubs[Side]], 7, StatisticsClubColumns[Side], WorkPage);
     for Row := 1 to 11 do
     begin
       Scorer := @MatchScorers[Side, Row];
@@ -315,19 +315,19 @@ begin
       begin
         Surname(Name, Scorer^.Player);
         S := Char(PlayerInitials^[Scorer^.Player]) + ' ' + Name;
-        DrawTextIn(PositionColours[Players^[Scorer^.Player].Position], S, Row + 11, g_0D62[Side], WorkPage);
+        DrawTextIn(PositionColours[Players^[Scorer^.Player].Position], S, Row + 11, ScorerColumns[Side], WorkPage);
         TextColour := 4;
         if Scorer^.Minute <= 128 then
           NumberText(S, Scorer^.Minute)
         else
         begin
           if SquadSlot(Scorer^.Player, Clubs^[MatchClubs[Side]]) <> 0 then
-            DrawText('P', Row + 11, g_0D62[Side] + 14, WorkPage)
+            DrawText('P', Row + 11, ScorerColumns[Side] + 14, WorkPage)
           else
-            DrawText('og', Row + 11, g_0D62[Side] + 13, WorkPage);
+            DrawText('og', Row + 11, ScorerColumns[Side] + 13, WorkPage);
           NumberText(S, Scorer^.Minute - 128);
         end;
-        DrawRight(S, Row + 11, g_0D62[Side] + 18, WorkPage);
+        DrawRight(S, Row + 11, ScorerColumns[Side] + 18, WorkPage);
       end;
     end;
   end;
@@ -425,7 +425,7 @@ begin
     if Lo(CellAt(MatchView, Ball.Shown)^) in [7, 9] then
       CellAt(MatchView, Ball.Shown)^ := CellAt(PitchView, Ball.Shown)^;
   Ball.Shown := Ball.Place;
-  TCell(Ball.Cell).Shape := g_0D70[Ord((Ball.IsHigh <> 0) and (WeightedDistance(Ball) > 2))];
+  TCell(Ball.Cell).Shape := BallShapes[Ord((Ball.IsHigh <> 0) and (WeightedDistance(Ball) > 2))];
   if Word(Ball.Place) <> Word(OffPitch) then
     if CellAt(MatchView, Ball.Place)^ = CellAt(PitchView, Ball.Place)^ then
       CellAt(MatchView, Ball.Place)^ := Ball.Cell;
@@ -647,14 +647,14 @@ begin
   PhysioStep := Staff^[Clubs^[Players^[Player].Club].Staff[2]].Ability shr 5;
 end;
 
-{ 11EC. The age bound is g_0D72[1] from three years after TPlayer.PeakAge on. }
+{ 11EC. The age bound is FitnessLimits[1] from three years after TPlayer.PeakAge on. }
 function LimitFitness(Player: Word; Value: ShortInt): ShortInt;
 var
   Bound: Word;
 begin
   if Value < 1 then
     Value := 1;
-  Bound := g_0D72[Ord(Players^[Player].Age > Players^[Player].PeakAge + 3)];
+  Bound := FitnessLimits[Ord(Players^[Player].Age > Players^[Player].PeakAge + 3)];
   if Value > Integer(Bound) then
     Value := ShortInt(Bound);
   if Players^[Player].Age > 19 then
@@ -810,7 +810,7 @@ begin
         R^.Confidence := Clamp1To32(ShortInt(R^.Confidence - 1))
       else
       begin
-        Loss := RandomNumber(g_0D74[Ord(Young)]);
+        Loss := RandomNumber(ConfidenceRisks[Ord(Young)]);
         Gain := RandomNumber(2);
         R^.Confidence := Clamp1To32(ShortInt(R^.Confidence + Gain - Loss));
       end;
@@ -905,7 +905,7 @@ begin
     P := @Players^[Player];
     if P^.OwnPosition <> 0 then
     begin
-      Chance := Integer(RandomNumber(g_0D76[P^.Position]));
+      Chance := Integer(RandomNumber(ScoringResistance[P^.Position]));
       if Integer(RandomNumber(P^.Skill)) > Chance then
       begin
         R := @PlayerRecords^[Player];

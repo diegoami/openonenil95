@@ -130,7 +130,7 @@ DELAY, PAGE, LAST_KEY, PENDING_KEY = variable("MatchDelay"), variable("VisiblePa
 HANDLERS = (("TimerTick", "low", 0x70), ("StudioTick", "low", 0x70), ("KeyboardTick", "low", 0x24), ("StudioExit", "data", variable("ExitProc")))
 # Borland's units note these for themselves and nothing of the game reads them: the list of free blocks, text files,
 # Crt's variables for Delay, keyboard, snow and modes. Our own run-time has no such things.
-BORLANDS_OWN = [(variable(n), size) for n, size in (("FreeList", 4), ("HeapRequest", 2), ("InputFile", 256), ("OutputFile", 256), ("g_DE06", 6), ("g_DE12", 7))]
+BORLANDS_OWN = [(variable(n), size) for n, size in (("FreeList", 4), ("HeapRequest", 2), ("InputFile", 256), ("OutputFile", 256), ("CheckBreak", 6), ("DelayCount", 7))]
 SEED_POINTER = variable("StudioSeedPtr")      # set to the program's own RandSeed by Studio_Init
 
 

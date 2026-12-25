@@ -694,7 +694,7 @@ end;
 procedure ShowWeekGames(Week: Word; Kind: Byte; Wait: Boolean); [public, alias: 'ShowWeekGames'];
 begin
   if Wait then
-    DrawScreen(Screen_4EF4, WorkPage);
+    DrawScreen(ResultsLine, WorkPage);
   ListWeekGames(Week, 0, Kind);
   if Wait then
     ReadKey;
@@ -704,7 +704,7 @@ end;
 procedure ShowTwoWeeks(Kind: Byte; Wait: Boolean); [public, alias: 'ShowTwoWeeks'];
 begin
   if Wait then
-    DrawScreen(Screen_4EF4, WorkPage);
+    DrawScreen(ResultsLine, WorkPage);
   repeat
     ListWeekGames(10, 12, Kind);
     if not Wait then
@@ -843,7 +843,7 @@ procedure ShowCup(Cup: Byte; Wait: Boolean); [public, alias: 'ShowCup'];
     ClearBoxIn(0, 1, 80, 1, 24, WorkPage);
     if not Wait then
       if IsGroupWeek(GameState^.Week) then
-        DrawScreen(Screen_59A6, WorkPage);
+        DrawScreen(GroupTablesNextLabel, WorkPage);
     DrawRound(20, 22, CupListRows[1], CupListColumns[1]);
     ListGroup(1);
     ListGroup(5);
@@ -861,9 +861,9 @@ begin
     else
       ListEuropeanCup;
     if DrawingCup <> 0 then
-      DrawScreen(Screen_4EAE, WorkPage)
+      DrawScreen(CupDrawLine, WorkPage)
     else if Wait then
-      DrawScreen(Screen_4EF4, WorkPage);
+      DrawScreen(ResultsLine, WorkPage);
     ShowWorkPage;
     if not Wait then
       Exit;
@@ -926,8 +926,8 @@ var
 
 begin
   History := @ClubHistories^[Club];
-  DrawScreen(Screen_72DE, WorkPage);
-  DrawScreen(Screen_6322, WorkPage);
+  DrawScreen(TeamHistoryScreen, WorkPage);
+  DrawScreen(EscapeExitsLine, WorkPage);
   for I := 0 to 4 do
   begin
     DrawTextIn(DivisionColours[I], DivisionNames[I], Byte(I + 4), 26, WorkPage);
@@ -1470,7 +1470,7 @@ var
     { 30CB }
     procedure EndContract(Club, Player: Word; var Squad: TSquad; Slot: Word);
     begin
-      if AskAboutPlayer(Screen_211A, Screen_222E, Player) then
+      if AskAboutPlayer(NoLongerYouthScreen, OfferContractLine, Player) then
       begin
         if not MakeContract(Player, 0) then
           PlayerRecords^[Player].ContractStatus := 2;
@@ -1503,7 +1503,7 @@ var
           R^.Wage := P^.Skill;
         end
         else if P^.Age = P^.PeakAge + 5 then
-          ShowPlayerNotice(Screen_4872, Screen_4EDA, Player)
+          ShowPlayerNotice(IsRetiringScreen, PressAnyKeyLine, Player)
         else if P^.Age > 17 then
           if R^.ContractStatus = 1 then
             EndContract(P^.Club, Player, Squad, I);
@@ -1515,7 +1515,7 @@ var
       end
       else
       begin
-        ShowPlayerNotice(Screen_2098, Screen_4EDA, Player);
+        ShowPlayerNotice(HasRetiredScreen, PressAnyKeyLine, Player);
         DropPlayer(Squad, I);
         Dec(Clubs^[P^.Club].SquadCount);
       end;
@@ -1552,11 +1552,11 @@ begin
   Wanted := SkillGuess(Player);
   R^.Wage := 20;
   Offer := P^.Skill;
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   repeat
     repeat
       DrawPlayerPanel(Player);
-      DrawScreen(Screen_2FA4, WorkPage);
+      DrawScreen(TrialOverScreen, WorkPage);
       Surname(S, Player);
       DrawTextIn(Byte(NameColour(Player, P^.Position)), S, 6, 59, WorkPage);
       NumberText(S, WageOf(Offer));
@@ -1574,8 +1574,8 @@ begin
       StepByteRound(Offer, 255);
     until KeyCode = KeyEnter;
   until not ReportIf(Offer < Wanted, 'Not enough');
-  DrawScreen(Screen_30BE, VisiblePage);
-  DrawScreen(Screen_4EDA, VisiblePage);
+  DrawScreen(WageAcceptedBox, VisiblePage);
+  DrawScreen(PressAnyKeyLine, VisiblePage);
   ReadKey;
   R^.Wage := Offer;
   OfferTrialContract := True;
@@ -1625,8 +1625,8 @@ var
     Inc(News);
     if News = 1 then
     begin
-      DrawScreen(Screen_2706, WorkPage);
-      DrawScreen(Screen_4EDA, WorkPage);
+      DrawScreen(TransferNewsScreen, WorkPage);
+      DrawScreen(PressAnyKeyLine, WorkPage);
       for I := 3 to 14 do
       begin
         DrawClubName(0, Byte(I), 33);
@@ -1695,17 +1695,17 @@ var
     Skill := P^.Skill;
     P^.Skill := SkillGuess(Player);
     if HasContract then
-      DrawOffer(Screen_2030, 22)
+      DrawOffer(AgreeToSellLine, 22)
     else
-      DrawOffer(Screen_2060, 1);
+      DrawOffer(LeavingClubLine, 1);
     P^.Skill := Skill;
     repeat
       DrawPlayerPanel(Player);
-      DrawScreen(Screen_2828, WorkPage);
+      DrawScreen(OfferForPlayerScreen, WorkPage);
       DrawClubName(Buyer, 4, 61);
       if not HasContract then
       begin
-        DrawScreen(Screen_2004, WorkPage);
+        DrawScreen(TribunalFeeBox, WorkPage);
         DrawTextIn($B, ' PAY ', 7, 66, WorkPage);
       end;
       S[0] := #1;

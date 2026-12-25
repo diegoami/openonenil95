@@ -108,9 +108,9 @@ var
   Found: Boolean;
   Amount: LongInt;
 begin
-  DrawScreen(Screen_4F5E, WorkPage);
-  DrawScreen(Screen_1AD6, WorkPage);
-  DrawScreen(Screen_6322, WorkPage);
+  DrawScreen(FixtureListScreen, WorkPage);
+  DrawScreen(FixtureListKeys, WorkPage);
+  DrawScreen(EscapeExitsLine, WorkPage);
   if FixtureStart < 47 then
     FillColour(WorkPage^[21, 25], 14, 4);
   if FixtureStart > 1 then
@@ -129,7 +129,7 @@ begin
             Found := True;
             Amount := Thousands;
             Amount := Rest + Amount * 1000;
-            DrawRightIn(g_0DA2[Ord(WeekKinds[Week] = 0)], MoneyText(Amount), Row, 30, WorkPage);
+            DrawRightIn(WeekColours[Ord(WeekKinds[Week] = 0)], MoneyText(Amount), Row, 30, WorkPage);
           end;
       if not Found then
         DrawWeekDate(Week, Row, 29);
@@ -201,7 +201,7 @@ var
   { 0645 }
   procedure DrawManagerNumber;
   begin
-    DrawScreen(Screen_7148, WorkPage);
+    DrawScreen(SelectTeamPlayerLabel, WorkPage);
     DrawTextIn(79, NumberString(GameState^.ActiveManager), 25, 78, WorkPage);
   end;
 
@@ -270,7 +270,7 @@ begin
     if Mode = 0 then
       DrawManagerNumber
     else if CanApply then
-      DrawScreen(Screen_63A8, WorkPage);
+      DrawScreen(ApplyForJobKeys, WorkPage);
     Highlight(Line + 4, 2, 17);
     VisiblePage^ := WorkPage^;
     ReadKey;
@@ -339,12 +339,12 @@ var
   Nation: ^Byte;
   Chosen: Byte;
 begin
-  DrawScreen(Screen_226C, WorkPage);
-  DrawScreen(Screen_49B2, WorkPage);
+  DrawScreen(EnterNameBox, WorkPage);
+  DrawScreen(NameHintLine, WorkPage);
   VisiblePage^ := WorkPage^;
   EditStaffName(Number, 23, 4, '', 0);
-  DrawScreen(Screen_3138, WorkPage);
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(SelectNationalityBox, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   VisiblePage^ := WorkPage^;
   Nation := @StaffNations^[Number];
   Nation^ := LeagueNation;
@@ -387,16 +387,16 @@ var
     I, Row: Word;
     ScreenPlace: ^Word;
   begin
-    DrawScreen(Screen_4B7A, WorkPage);
+    DrawScreen(TransferHistoryScreen, WorkPage);
     Row := 3;
-    ScreenPlace := @Screen_7C7E;
+    ScreenPlace := @TransferEntryBox;
     ScreenPlace^ := (Row - 1) * 80 + 2;
     for I := First to First + 6 do
       if I <= Last then
         with ManagerBlocks^[GameState^.ActiveManager, I] do
           if AgeThen > 14 then
           begin
-            DrawScreen(Screen_7C7E, WorkPage);
+            DrawScreen(TransferEntryBox, WorkPage);
             DrawTextIn(SaleColours[Kind], NumberString(LeagueYear + Season - 2) + '/' + ShortYear(LeagueYear + Season - 1),
               Row, 2, WorkPage);
             DrawText(NumberString(Week), Row, 16, WorkPage);
@@ -470,9 +470,9 @@ begin
   with GameState^ do
   begin
     Switches := @GameState^.WatchMatch;
-    DrawScreen(Screen_145E, WorkPage);
+    DrawScreen(BlankBottomLine, WorkPage);
     repeat
-      DrawScreen(Screen_49E8, WorkPage);
+      DrawScreen(ConfigurationScreen, WorkPage);
       Highlight(SwitchRows[SwitchLine], 58, 20);
       for I := 1 to 5 do
         DrawSwitch(Switches^[I], SwitchRows[I]);
@@ -494,7 +494,7 @@ var
 begin
   with GameState^ do
   begin
-    DrawScreen(Screen_6AEE, WorkPage);
+    DrawScreen(ManagerPanelScreen, WorkPage);
     Club := ManagerClubs[ActiveManager];
     DrawTextIn(7, StaffNames^[ManagerStaff[ActiveManager]], 5, 3, WorkPage);
     if ManagerClubs[ActiveManager] = 0 then
@@ -522,12 +522,12 @@ procedure DrawUnemployed;
 begin
   with GameState^ do
   begin
-    DrawScreen(Screen_5066, WorkPage);
+    DrawScreen(SackedScreen, WorkPage);
     if JobOffers[ActiveManager] = 0 then
-      DrawScreen(Screen_516E, WorkPage)
+      DrawScreen(NoInterestBox, WorkPage)
     else
     begin
-      DrawScreen(Screen_55D6, WorkPage);
+      DrawScreen(WantToHireBox, WorkPage);
       DrawClubName(JobOffers[ActiveManager], 14, 29);
     end;
   end;
@@ -550,8 +550,8 @@ begin
   GameState^.ActiveManager := Kept;
   ArchiveOpen := 1;
   repeat
-    DrawScreen(Screen_4C6E, WorkPage);
-    DrawScreen(Screen_4342, WorkPage);
+    DrawScreen(StoredSeasonScreen, WorkPage);
+    DrawScreen(GameNameBox, WorkPage);
     DrawTextIn(11, BaseName, 2, 71, WorkPage);
     Highlight(ArchiveRows[ArchiveLine], 59, 20);
     DrawManagerPanel;
@@ -560,8 +560,8 @@ begin
       DrawUnemployed
     else
       DrawClubView(ManagerClubs[GameState^.ActiveManager], 1);
-    DrawScreen(Screen_6322, WorkPage);
-    DrawScreen(Screen_4C4A, WorkPage);
+    DrawScreen(EscapeExitsLine, WorkPage);
+    DrawScreen(ChangeKeyLabel, WorkPage);
     ShowAndStep(ArchiveLine, 7);
     if KeyCode = 1 then
       Done := True
@@ -666,7 +666,7 @@ begin
     Exit;
   Line := 1;
   repeat
-    DrawScreen(Screen_8324, WorkPage);
+    DrawScreen(SeasonHistoryScreen, WorkPage);
     DrawSeason;
     VisiblePage^ := WorkPage^;
     ReadKey;
@@ -686,14 +686,14 @@ var
 begin
   with GameState^ do
     repeat
-      DrawScreen(Screen_45E6, WorkPage);
-      DrawScreen(Screen_4342, WorkPage);
+      DrawScreen(MainMenuScreen, WorkPage);
+      DrawScreen(GameNameBox, WorkPage);
       if ManagerCount = 1 then
-        DrawScreen(Screen_5A28, WorkPage)
+        DrawScreen(NextGameBox, WorkPage)
       else if ActiveManager = 1 then
-        DrawScreen(Screen_5A4E, WorkPage)
+        DrawScreen(NextPlayerBox, WorkPage)
       else
-        DrawScreen(Screen_59EE, WorkPage);
+        DrawScreen(NextGameOrPreviousBox, WorkPage);
       DrawTextIn(11, BaseName, 2, 71, WorkPage);
       Highlight(MenuLine + 4, 59, 20);
       DrawManagerPanel;
@@ -702,9 +702,9 @@ begin
       else
         DrawClubView(ManagerClubs[ActiveManager], 1);
       if ManagerClubs[ActiveManager] = 0 then
-        DrawScreen(Screen_145E, WorkPage)
+        DrawScreen(BlankBottomLine, WorkPage)
       else
-        DrawScreen(Screen_132E, WorkPage);
+        DrawScreen(ClubKeysLine, WorkPage);
       ShowAndStep(MenuLine, 18);
       if KeyCode = 32 then
       begin

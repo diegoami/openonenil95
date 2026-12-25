@@ -168,7 +168,7 @@ const
   { the formation place whose position a player beyond the first 13 gets }
   BenchPlaces: array[14..20] of Byte = (6, 3, 11, 5, 1, 9, 12);
   SidedPositions: string[7] = #3#7#10#4#8#11;  { positions of the left (first three) and the right side, searched }
-  g_0DA2: array[0..1] of Byte = (5, 7);
+  WeekColours: array[0..1] of Byte = (5, 7);
   ResetSkills: Byte = 0;             { 0 in the file; else new players' peak skill comes from the club's rank }
   { how well a player of the second position plays the first }
   PositionSuits: array[0..13, 0..13] of Byte = (
@@ -189,7 +189,7 @@ const
   NationRatings: array[1..32] of Byte =
     (50, 89, 108, 97, 50, 97, 84, 75, 100, 75, 115, 117, 89, 97, 65, 119, 50, 50, 65, 105, 65, 97, 106, 100, 97,
     110, 97, 89, 97, 113, 60, 105);
-  Screen_0E8A: record           { row 25, columns 1..80 }
+  LoadingLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..23] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
@@ -202,7 +202,7 @@ const
   LeaguesTop: Word = 1;              { first entry shown }
   SaveLoadWords: array[0..1] of string[10] = ('Saving', 'Loading');
   HeaderOnly: Byte = 1;              { 1 until the league of the first loaded game is known }
-  Screen_0EC6: record           { row 25, columns 1..80 }
+  NewGameNameLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..57] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
@@ -387,7 +387,7 @@ end;
 { 0055 }
 procedure OpenLeagueFile(Name: String20);
 begin
-  DrawScreen(Screen_0E8A, VisiblePage);
+  DrawScreen(LoadingLine, VisiblePage);
   if not OpenNamedFile(Name) then
     StopWithMessage('Cannot load file "' + Name + '" - program terminated - ');
 end;
@@ -476,8 +476,8 @@ begin
   else
   begin
     repeat
-      DrawScreen(Screen_8238, WorkPage);
-      DrawScreen(Screen_4366, WorkPage);
+      DrawScreen(ChooseGameBox, WorkPage);
+      DrawScreen(SavedGameLabel, WorkPage);
       Row := 14;
       for I := SavesTop to SavesTop + 8 do
         if I <= Count then
@@ -557,7 +557,7 @@ var
     else
     begin
       repeat
-        DrawScreen(Screen_8238, WorkPage);
+        DrawScreen(ChooseGameBox, WorkPage);
         Row := 14;
         for I := LeaguesTop to LeaguesTop + 8 do
           if I <= Count then
@@ -678,7 +678,7 @@ end;
 { 0AE5 }
 procedure AskGameName;
 begin
-  DrawScreen(Screen_0EC6, WorkPage);
+  DrawScreen(NewGameNameLine, WorkPage);
   MoveBytes(WorkPage^[25], VisiblePage^[25], 160);
   SavePath := Copy(GamePath.Name, 1, Pos('.', GamePath.Name) - 1);
   EditLine(SavePath, 80, 36, 45, 25);
@@ -691,7 +691,7 @@ procedure AskPlayerCount;
 begin
   with GameState^ do
   repeat
-    DrawScreen(Screen_7B96, WorkPage);
+    DrawScreen(PlayerCountBox, WorkPage);
     DrawTextIn(5, PlayerCountWords[Ord(PlayersAsked = 2)], 24, 36, WorkPage);
     Highlight(21, PlayersAskedColumns[Ord(PlayersAsked = 2)], 7);
     ShowAndStep(PlayersAsked, 2);
@@ -729,7 +729,7 @@ var
 begin
   if False then                { the original keeps an empty string here that nothing uses }
     ShowMessage('');
-  DrawScreen(Screen_6734, WorkPage);
+  DrawScreen(TitleScreen, WorkPage);
   VisiblePage^ := WorkPage^;
   Load := Confirm('Do you want to load a saved game');
   if not Load then
@@ -1103,7 +1103,7 @@ var
   var
     I, Row: Word;
   begin
-    DrawScreen(Screen_7076, WorkPage);
+    DrawScreen(NationListScreen, WorkPage);
     TextColour := 2;
     Row := 4;
     for I := Top to Top + 15 do
@@ -1116,7 +1116,7 @@ var
   end;
 
 begin
-  DrawScreen(Screen_6322, WorkPage);
+  DrawScreen(EscapeExitsLine, WorkPage);
   ChooseNation := 0;
   FindPage;
   repeat
@@ -1207,7 +1207,7 @@ var
 begin
   with Clubs^[Club] do
   begin
-    DrawScreen(Screen_39AA, WorkPage);
+    DrawScreen(ClubStaffScreen, WorkPage);
     DrawClubName(Club, 2, 34);
     Row := 4;
     for Kind := Manager_ to Chairman do
@@ -1499,7 +1499,7 @@ procedure StepGroundWork(Manager: Word);
       Thousands := 1;
       repeat
         Choice := Thousands;
-        DrawScreen(Screen_331E, WorkPage);
+        DrawScreen(ExtendStadiumLine, WorkPage);
         DrawTextIn(11, MoneyText(Thousands * 1000), 25, 16, WorkPage);
         DrawText(MoneyText(Thousands * ThousandPlaces), 25, 42, WorkPage);
         VisiblePage^[25] := WorkPage^[25];
@@ -1532,7 +1532,7 @@ begin
         Dec(ExtensionWeeks);
         if ExtensionWeeks = 0 then
         begin
-          ShowNotice(Screen_32DA);
+          ShowNotice(StadiumCompletedLine);
           WaitForKey([Chr(KeyEscape)]);
           Inc(GroundSizes[ManagerClubs[Manager]], GroundExtension);
           GroundExtension := 0;
@@ -1557,7 +1557,7 @@ var
 begin
   with Clubs^[Club] do
   begin
-    DrawScreen(Screen_23D8, WorkPage);
+    DrawScreen(ClubDetailsScreen, WorkPage);
     for I := 1 to 3 do
       DrawTextIn(KitColours[Club, I], #2, 6, KitColumns[I], WorkPage);
     DrawClubRight(Club, 4, 53);
@@ -1570,7 +1570,7 @@ begin
     with GameState^ do
       if HidesMoney or ((Mode = 0) and not IsManaged(Club) and (JobOffers[1] <> Club) and (JobOffers[2] <> Club)) then
         Exit;
-    DrawScreen(Screen_2522, WorkPage);
+    DrawScreen(CashAvailableBox, WorkPage);
     TextColour := $70;
     if IsManaged(Club) then
       DrawMoney(Managers^[Byte(ManagerClubs[1] <> Club) + 1].Funds, 20, 54)
@@ -1650,7 +1650,7 @@ begin
   with Clubs^[Club] do
   begin
     ClubView := 3;
-    DrawScreen(Screen_3B82, WorkPage);
+    DrawScreen(TeamViewScreen, WorkPage);
     DrawClubName(Club, 1, 23);
     for I := 1 to 8 do
       DrawRight(TacticsWords[I, Ord(BitSet(I, Tactics))], I + 15, 53, WorkPage);
@@ -1667,8 +1667,8 @@ end;
 { 33BA }
 procedure DrawClubView(Club: Word; Mode: Byte);
 begin
-  DrawScreen(Screen_132E, WorkPage);
-  DrawScreen(Screen_6346, WorkPage);
+  DrawScreen(ClubKeysLine, WorkPage);
+  DrawScreen(EscapeExitsLabel, WorkPage);
   if ClubView = 1 then
     ShowClubDetails(Club, Mode)
   else if ClubView = 2 then
@@ -1761,7 +1761,7 @@ begin
   if Count = 0 then
     Exit;
   MoveBytes(VisiblePage^[25], Line, SizeOf(Line));
-  DrawScreen(Screen_2E6A, WorkPage);
+  DrawScreen(SquadListedLine, WorkPage);
   DrawClubName(ManagerClubs[Manager], 25, 1);
   MoveBytes(WorkPage^[25], VisiblePage^[25], 160);
   WaitForKey([Chr(KeyEscape)]);
@@ -1787,7 +1787,7 @@ begin
   with GameState^ do
   if ManagerClubs[ActiveManager] <> 0 then
   begin
-  DrawScreen(Screen_7CC4, WorkPage);
+  DrawScreen(CashFlowScreen, WorkPage);
   DrawClubName(ManagerClubs[ActiveManager], 2, 21);
   with Managers^[ActiveManager] do
   begin
@@ -1823,7 +1823,7 @@ end;
 { 3A62. The next week blinks. }
 procedure DrawWeekDate(Week, Row, Column: Word);
 begin
-  DrawTextIn(g_0DA2[Ord(WeekKinds[Week] = 0)] + Byte(GameState^.Week + 1 = Week) * 128,
+  DrawTextIn(WeekColours[Ord(WeekKinds[Week] = 0)] + Byte(GameState^.Week + 1 = Week) * 128,
     MonthNames[WeekMonths[Week]], Row, Column - 4, WorkPage);
   if WeekDays[Week] <> 0 then
     DrawText(NumberString(WeekDays[Week]), Row, Column, WorkPage);
@@ -1869,7 +1869,7 @@ begin
   if not GameState^.Options[3] then
     Exit;
   SaveLine;
-  DrawScreen(Screen_26D0, WorkPage);
+  DrawScreen(FriendlyArrangedLine, WorkPage);
   DrawClubRight(ClubA, 25, 49);
   DrawClubName(ClubB, 25, 53);
   DrawWeekDate(Week, 25, 29);
@@ -2006,8 +2006,8 @@ begin
   Top := 1;
   Line := 1;
   repeat
-    DrawScreen(Screen_2906, WorkPage);
-    DrawScreen(Screen_4342, WorkPage);
+    DrawScreen(WeekFixturesScreen, WorkPage);
+    DrawScreen(GameNameBox, WorkPage);
     DrawRightIn(11, NumberString(Week), 2, 24, WorkPage);
     Row := 6;
     Place := Line + Top - 1;
@@ -2024,7 +2024,7 @@ begin
         end;
         Inc(Row);
       end;
-    DrawScreen(Screen_1CFC, WorkPage);
+    DrawScreen(WatchLabel, WorkPage);
     Highlight(Line + 5, 19, 1);
     ShowMoreMarks(Place, 1, TransferCount, 23, 22);
     VisiblePage^ := WorkPage^;
@@ -2134,7 +2134,7 @@ procedure DrawPlayerRecord(Player: Word);
 var
   Size, Part, I: Word;
 begin
-  DrawScreen(Screen_1D5E, WorkPage);
+  DrawScreen(PlayerSkillsScreen, WorkPage);
   if Player = 0 then
     Exit;
   with Players^[Player] do
@@ -2625,9 +2625,9 @@ begin
   ChoosePosition := 255;
   if ReportIf(Limited and HasEnoughTrialists, 'Your chairman thinks you have enough trialists') then
     Exit;
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   repeat
-    DrawScreen(Screen_136A, WorkPage);
+    DrawScreen(TrialPositionScreen, WorkPage);
     for I := 0 to 13 do
       DrawTextIn(PositionColours[I], PositionNames[I], I + 5, 60, WorkPage);
     Highlight(TrialistLine + 5 - 1, 59, 20);
@@ -3155,9 +3155,9 @@ procedure ShowHonours(Manager: Word; Cup: Byte);
   { 6E20 }
   procedure Congratulate(S: String80);
   begin
-    DrawScreen(Screen_2B70, WorkPage);
+    DrawScreen(CongratulationsScreen, WorkPage);
     DrawClubName(ManagerClubs[Manager], 1, 1);
-    DrawScreen(Screen_4EDA, WorkPage);
+    DrawScreen(PressAnyKeyLine, WorkPage);
     DrawTextIn(15, S, 23, 1, WorkPage);
     VisiblePage^ := WorkPage^;
     ReadKey;
@@ -3188,8 +3188,8 @@ procedure ShowMonthManagers;
 var
   Level: ShortInt;
 begin
-  DrawScreen(Screen_716A, WorkPage);
-  DrawScreen(Screen_4EDA, WorkPage);
+  DrawScreen(ManagerOfTheMonthBox, WorkPage);
+  DrawScreen(PressAnyKeyLine, WorkPage);
   for Level := 0 to 4 do
     with GameState^ do
     begin

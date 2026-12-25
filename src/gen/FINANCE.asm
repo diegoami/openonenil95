@@ -84,24 +84,24 @@ extern PositionNeeds
 extern KeeperNeeds
 extern BuyerTries
 extern OfferFactors
-extern Screen_145E
-extern Screen_2004
-extern Screen_2030
-extern Screen_2060
-extern Screen_2098
-extern Screen_211A
-extern Screen_222E
-extern Screen_2706
-extern Screen_2828
-extern Screen_2FA4
-extern Screen_30BE
-extern Screen_4872
-extern Screen_4EAE
-extern Screen_4EDA
-extern Screen_4EF4
-extern Screen_59A6
-extern Screen_6322
-extern Screen_72DE
+extern BlankBottomLine
+extern TribunalFeeBox
+extern AgreeToSellLine
+extern LeavingClubLine
+extern HasRetiredScreen
+extern NoLongerYouthScreen
+extern OfferContractLine
+extern TransferNewsScreen
+extern OfferForPlayerScreen
+extern TrialOverScreen
+extern WageAcceptedBox
+extern IsRetiringScreen
+extern CupDrawLine
+extern PressAnyKeyLine
+extern ResultsLine
+extern GroupTablesNextLabel
+extern EscapeExitsLine
+extern TeamHistoryScreen
 extern PositionColours
 extern OtherPlayerView
 extern DivisionColours
@@ -2451,7 +2451,7 @@ ShowWeekGames:
     mov bp, sp                                  ; 15E3
     cmp byte [byte bp+0x6], 0x0                 ; 15E5
     je short FINANCE_15FA                       ; 15E9
-    mov di, Screen_4EF4                         ; 15EB
+    mov di, ResultsLine                         ; 15EB
     push ds                                     ; 15EE
     push di                                     ; 15EF
     mov di, WorkPage                            ; 15F0
@@ -2475,7 +2475,7 @@ ShowTwoWeeks:
     enter 0x6, 0                                ; 1615
     cmp byte [byte bp+0x6], 0x0                 ; 1619
     je short FINANCE_162E                       ; 161D
-    mov di, Screen_4EF4                         ; 161F
+    mov di, ResultsLine                         ; 161F
     push ds                                     ; 1622
     push di                                     ; 1623
     mov di, WorkPage                            ; 1624
@@ -2988,7 +2988,7 @@ ListGroupCup:
     call far IsGroupWeek                        ; 1AD5
     or al, al                                   ; 1ADA
     je short FINANCE_1AED                       ; 1ADC
-    mov di, Screen_59A6                         ; 1ADE
+    mov di, GroupTablesNextLabel                ; 1ADE
     push ds                                     ; 1AE1
     push di                                     ; 1AE2
     mov di, WorkPage                            ; 1AE3
@@ -3053,7 +3053,7 @@ FINANCE_1B58:
 FINANCE_1B5C:
     cmp byte [DrawingCup], 0x0                  ; 1B5C
     je short FINANCE_1B74                       ; 1B61
-    mov di, Screen_4EAE                         ; 1B63
+    mov di, CupDrawLine                         ; 1B63
     push ds                                     ; 1B66
     push di                                     ; 1B67
     mov di, WorkPage                            ; 1B68
@@ -3064,7 +3064,7 @@ FINANCE_1B5C:
 FINANCE_1B74:
     cmp byte [byte bp+0x6], 0x0                 ; 1B74
     je short FINANCE_1B89                       ; 1B78
-    mov di, Screen_4EF4                         ; 1B7A
+    mov di, ResultsLine                         ; 1B7A
     push ds                                     ; 1B7D
     push di                                     ; 1B7E
     mov di, WorkPage                            ; 1B7F
@@ -3409,14 +3409,14 @@ ShowTeamHistory:
     add di, strict word 0xFFD2                  ; 1EA6
     mov word [byte bp-0x1A], di                 ; 1EAA
     mov word [byte bp-0x18], es                 ; 1EAD
-    mov di, Screen_72DE                         ; 1EB0
+    mov di, TeamHistoryScreen                   ; 1EB0
     push ds                                     ; 1EB3
     push di                                     ; 1EB4
     mov di, WorkPage                            ; 1EB5
     push ds                                     ; 1EB8
     push di                                     ; 1EB9
     call far DrawScreen                         ; 1EBA
-    mov di, Screen_6322                         ; 1EBF
+    mov di, EscapeExitsLine                     ; 1EBF
     push ds                                     ; 1EC2
     push di                                     ; 1EC3
     mov di, WorkPage                            ; 1EC4
@@ -5295,10 +5295,10 @@ FINANCE_30C1:
 EndContract:
     push bp                                     ; 30CB
     mov bp, sp                                  ; 30CC
-    mov di, Screen_211A                         ; 30CE
+    mov di, NoLongerYouthScreen                 ; 30CE
     push ds                                     ; 30D1
     push di                                     ; 30D2
-    mov di, Screen_222E                         ; 30D3
+    mov di, OfferContractLine                   ; 30D3
     push ds                                     ; 30D6
     push di                                     ; 30D7
     push word [byte bp+0xA]                     ; 30D8
@@ -5415,10 +5415,10 @@ FINANCE_31FA:
     xor ah, ah                                  ; 320C
     RR cmp, ax, dx                              ; 320E
     jne short FINANCE_322F                      ; 3210
-    mov di, Screen_4872                         ; 3212
+    mov di, IsRetiringScreen                    ; 3212
     push ds                                     ; 3215
     push di                                     ; 3216
-    mov di, Screen_4EDA                         ; 3217
+    mov di, PressAnyKeyLine                     ; 3217
     push ds                                     ; 321A
     push di                                     ; 321B
     mov ax, word [byte bp-0x2]                  ; 321C
@@ -5474,10 +5474,10 @@ FINANCE_3267:
     call far ErasePlayer                        ; 329D
     jmp short FINANCE_32D6                      ; 32A2
 FINANCE_32A4:
-    mov di, Screen_2098                         ; 32A4
+    mov di, HasRetiredScreen                    ; 32A4
     push ds                                     ; 32A7
     push di                                     ; 32A8
-    mov di, Screen_4EDA                         ; 32A9
+    mov di, PressAnyKeyLine                     ; 32A9
     push ds                                     ; 32AC
     push di                                     ; 32AD
     push word [byte bp-0x4]                     ; 32AE
@@ -5667,14 +5667,14 @@ DrawTransferNews:
     inc word [ss:byte di-0xE]                   ; 3476
     cmp word [ss:byte di-0xE], strict byte 0x1  ; 347A
     jne short FINANCE_34D0                      ; 347F
-    mov di, Screen_2706                         ; 3481
+    mov di, TransferNewsScreen                  ; 3481
     push ds                                     ; 3484
     push di                                     ; 3485
     mov di, WorkPage                            ; 3486
     push ds                                     ; 3489
     push di                                     ; 348A
     call far DrawScreen                         ; 348B
-    mov di, Screen_4EDA                         ; 3490
+    mov di, PressAnyKeyLine                     ; 3490
     push ds                                     ; 3493
     push di                                     ; 3494
     mov di, WorkPage                            ; 3495
@@ -5943,7 +5943,7 @@ FINANCE_3752:
     mov byte [es:byte di+TPlayer.Skill], al     ; 376C
     cmp byte [byte bp-0x2], 0x0                 ; 3770
     je short FINANCE_3783                       ; 3774
-    mov di, Screen_2030                         ; 3776
+    mov di, AgreeToSellLine                     ; 3776
     push ds                                     ; 3779
     push di                                     ; 377A
     push strict byte 0x16                       ; 377B
@@ -5951,7 +5951,7 @@ FINANCE_3752:
     call near DrawOffer                         ; 377E
     jmp short FINANCE_378E                      ; 3781
 FINANCE_3783:
-    mov di, Screen_2060                         ; 3783
+    mov di, LeavingClubLine                     ; 3783
     push ds                                     ; 3786
     push di                                     ; 3787
     push strict byte 0x1                        ; 3788
@@ -5964,7 +5964,7 @@ FINANCE_378E:
 FINANCE_3798:
     push word [byte bp+0x6]                     ; 3798
     call far DrawPlayerPanel                    ; 379B
-    mov di, Screen_2828                         ; 37A0
+    mov di, OfferForPlayerScreen                ; 37A0
     push ds                                     ; 37A3
     push di                                     ; 37A4
     mov di, WorkPage                            ; 37A5
@@ -5978,7 +5978,7 @@ FINANCE_3798:
     call far DrawClubName                       ; 37BA
     cmp byte [byte bp-0x2], 0x0                 ; 37BF
     jne short FINANCE_37E9                      ; 37C3
-    mov di, Screen_2004                         ; 37C5
+    mov di, TribunalFeeBox                      ; 37C5
     push ds                                     ; 37C8
     push di                                     ; 37C9
     mov di, WorkPage                            ; 37CA
@@ -6368,7 +6368,7 @@ OfferTrialContract:
     les di, [byte bp-0x8]                       ; 3BBB
     mov al, byte [es:byte di+TPlayer.Skill]     ; 3BBE
     mov byte [byte bp-0x2], al                  ; 3BC2
-    mov di, Screen_145E                         ; 3BC5
+    mov di, BlankBottomLine                     ; 3BC5
     push ds                                     ; 3BC8
     push di                                     ; 3BC9
     mov di, WorkPage                            ; 3BCA
@@ -6378,7 +6378,7 @@ OfferTrialContract:
 FINANCE_3BD4:
     push word [byte bp+0x6]                     ; 3BD4
     call far DrawPlayerPanel                    ; 3BD7
-    mov di, Screen_2FA4                         ; 3BDC
+    mov di, TrialOverScreen                     ; 3BDC
     push ds                                     ; 3BDF
     push di                                     ; 3BE0
     mov di, WorkPage                            ; 3BE1
@@ -6479,14 +6479,14 @@ FINANCE_3CC0:
     je short FINANCE_3CD2                       ; 3CCD
     jmp near FINANCE_3BD4                       ; 3CCF
 FINANCE_3CD2:
-    mov di, Screen_30BE                         ; 3CD2
+    mov di, WageAcceptedBox                     ; 3CD2
     push ds                                     ; 3CD5
     push di                                     ; 3CD6
     mov di, VisiblePage                         ; 3CD7
     push ds                                     ; 3CDA
     push di                                     ; 3CDB
     call far DrawScreen                         ; 3CDC
-    mov di, Screen_4EDA                         ; 3CE1
+    mov di, PressAnyKeyLine                     ; 3CE1
     push ds                                     ; 3CE4
     push di                                     ; 3CE5
     mov di, VisiblePage                         ; 3CE6
