@@ -73,18 +73,18 @@ extern UpperLetter
 extern ClubView
 extern BenchPlaces
 extern SidedPositions
-extern g_0DA2
+extern WeekColours
 extern ResetSkills
 extern PositionSuits
 extern NationRatings
-extern Screen_0E8A
+extern LoadingLine
 extern SavesLine
 extern SavesTop
 extern LeaguesLine
 extern LeaguesTop
 extern SaveLoadWords
 extern HeaderOnly
-extern Screen_0EC6
+extern NewGameNameLine
 extern PlayersAsked
 extern PlayersAskedColumns
 extern PlayerCountWords
@@ -129,32 +129,32 @@ extern NewAges
 extern ContractLengths
 extern OnWinningText
 extern LeagueStarts
-extern Screen_132E
-extern Screen_136A
-extern Screen_145E
-extern Screen_1CFC
-extern Screen_1D5E
-extern Screen_23D8
-extern Screen_2522
-extern Screen_26D0
-extern Screen_2906
-extern Screen_2B70
-extern Screen_2E6A
-extern Screen_32DA
-extern Screen_331E
-extern Screen_39AA
-extern Screen_3B82
-extern Screen_4342
-extern Screen_4366
-extern Screen_4EDA
-extern Screen_6322
-extern Screen_6346
-extern Screen_6734
-extern Screen_7076
-extern Screen_716A
-extern Screen_7B96
-extern Screen_7CC4
-extern Screen_8238
+extern ClubKeysLine
+extern TrialPositionScreen
+extern BlankBottomLine
+extern WatchLabel
+extern PlayerSkillsScreen
+extern ClubDetailsScreen
+extern CashAvailableBox
+extern FriendlyArrangedLine
+extern WeekFixturesScreen
+extern CongratulationsScreen
+extern SquadListedLine
+extern StadiumCompletedLine
+extern ExtendStadiumLine
+extern ClubStaffScreen
+extern TeamViewScreen
+extern GameNameBox
+extern SavedGameLabel
+extern PressAnyKeyLine
+extern EscapeExitsLine
+extern EscapeExitsLabel
+extern TitleScreen
+extern NationListScreen
+extern ManagerOfTheMonthBox
+extern PlayerCountBox
+extern CashFlowScreen
+extern ChooseGameBox
 extern TacticsWords
 extern PositionColours
 extern PositionLetters
@@ -465,7 +465,7 @@ COMPET_006D:
     xor ch, ch                                  ; 006F
     rep movsb                                   ; 0071
     mov ds, bx                                  ; 0073
-    mov di, Screen_0E8A                         ; 0075
+    mov di, LoadingLine                         ; 0075
     push ds                                     ; 0078
     push di                                     ; 0079
     mov di, VisiblePage                         ; 007A
@@ -847,14 +847,14 @@ COMPET_03E2:
     call near SetSavePath                       ; 03EB
     jmp near COMPET_04B9                        ; 03EE
 COMPET_03F1:
-    mov di, Screen_8238                         ; 03F1
+    mov di, ChooseGameBox                       ; 03F1
     push ds                                     ; 03F4
     push di                                     ; 03F5
     mov di, WorkPage                            ; 03F6
     push ds                                     ; 03F9
     push di                                     ; 03FA
     call far DrawScreen                         ; 03FB
-    mov di, Screen_4366                         ; 0400
+    mov di, SavedGameLabel                      ; 0400
     push ds                                     ; 0403
     push di                                     ; 0404
     mov di, WorkPage                            ; 0405
@@ -1077,7 +1077,7 @@ COMPET_0608:
     call far System_Halt                        ; 061A
     jmp near COMPET_072C                        ; 061F
 COMPET_0622:
-    mov di, Screen_8238                         ; 0622
+    mov di, ChooseGameBox                       ; 0622
     push ds                                     ; 0625
     push di                                     ; 0626
     mov di, WorkPage                            ; 0627
@@ -1603,7 +1603,7 @@ COMPET_0AE0:
 
 AskGameName:
     enter 0x100, 0                              ; 0AE5
-    mov di, Screen_0EC6                         ; 0AE9
+    mov di, NewGameNameLine                     ; 0AE9
     push ds                                     ; 0AEC
     push di                                     ; 0AED
     mov di, WorkPage                            ; 0AEE
@@ -1690,7 +1690,7 @@ AskPlayerCount:
     mov word [byte bp-0x4], di                  ; 0BA9
     mov word [byte bp-0x2], es                  ; 0BAC
 COMPET_0BAF:
-    mov di, Screen_7B96                         ; 0BAF
+    mov di, PlayerCountBox                      ; 0BAF
     push ds                                     ; 0BB2
     push di                                     ; 0BB3
     mov di, WorkPage                            ; 0BB4
@@ -1799,7 +1799,7 @@ COMPET_0C9A:
 
 OpenGame:
     enter 0x4, 0                                ; 0CBB
-    mov di, Screen_6734                         ; 0CBF
+    mov di, TitleScreen                         ; 0CBF
     push ds                                     ; 0CC2
     push di                                     ; 0CC3
     mov di, WorkPage                            ; 0CC4
@@ -3426,7 +3426,7 @@ COMPET_1B57:
 
 DrawNationPage:
     enter 0x6, 0                                ; 1B5B
-    mov di, Screen_7076                         ; 1B5F
+    mov di, NationListScreen                    ; 1B5F
     push ds                                     ; 1B62
     push di                                     ; 1B63
     mov di, WorkPage                            ; 1B64
@@ -3490,7 +3490,7 @@ COMPET_1BC2:
 
 ChooseNation:
     enter 0x6, 0                                ; 1BF9
-    mov di, Screen_6322                         ; 1BFD
+    mov di, EscapeExitsLine                     ; 1BFD
     push ds                                     ; 1C00
     push di                                     ; 1C01
     mov di, WorkPage                            ; 1C02
@@ -3787,7 +3787,7 @@ ShowClubStaff:
     add di, strict word 0xFFC2                  ; 1EB4
     mov word [byte bp-0xA], di                  ; 1EB8
     mov word [byte bp-0x8], es                  ; 1EBB
-    mov di, Screen_39AA                         ; 1EBE
+    mov di, ClubStaffScreen                     ; 1EBE
     push ds                                     ; 1EC1
     push di                                     ; 1EC2
     mov di, WorkPage                            ; 1EC3
@@ -4987,7 +4987,7 @@ COMPET_2B51:
 COMPET_2B61:
     mov al, byte [byte bp-0x4]                  ; 2B61
     mov byte [byte bp-0x6], al                  ; 2B64
-    mov di, Screen_331E                         ; 2B67
+    mov di, ExtendStadiumLine                   ; 2B67
     push ds                                     ; 2B6A
     push di                                     ; 2B6B
     mov di, WorkPage                            ; 2B6C
@@ -5138,7 +5138,7 @@ COMPET_2D54:
     dec word [es:byte di+0x2]                   ; 2D54
     cmp word [es:byte di+0x2], strict byte 0x0  ; 2D58
     jne short COMPET_2D98                       ; 2D5D
-    mov di, Screen_32DA                         ; 2D5F
+    mov di, StadiumCompletedLine                ; 2D5F
     push ds                                     ; 2D62
     push di                                     ; 2D63
     push bp                                     ; 2D64
@@ -5260,7 +5260,7 @@ ShowClubDetails:
     add di, strict word 0xFFC2                  ; 2E68
     mov word [byte bp-0x6], di                  ; 2E6C
     mov word [byte bp-0x4], es                  ; 2E6F
-    mov di, Screen_23D8                         ; 2E72
+    mov di, ClubDetailsScreen                   ; 2E72
     push ds                                     ; 2E75
     push di                                     ; 2E76
     mov di, WorkPage                            ; 2E77
@@ -5426,7 +5426,7 @@ COMPET_2E8B:
 COMPET_2FF5:
     jmp short COMPET_3064                       ; 2FF5
 COMPET_2FF7:
-    mov di, Screen_2522                         ; 2FF7
+    mov di, CashAvailableBox                    ; 2FF7
     push ds                                     ; 2FFA
     push di                                     ; 2FFB
     mov di, WorkPage                            ; 2FFC
@@ -5701,7 +5701,7 @@ ShowTeamView:
     mov word [byte bp-0x6], di                  ; 3295
     mov word [byte bp-0x4], es                  ; 3298
     mov byte [ClubView], 0x3                    ; 329B
-    mov di, Screen_3B82                         ; 32A0
+    mov di, TeamViewScreen                      ; 32A0
     push ds                                     ; 32A3
     push di                                     ; 32A4
     mov di, WorkPage                            ; 32A5
@@ -5822,14 +5822,14 @@ COMPET_32C4:
 DrawClubView:
     push bp                                     ; 33BA
     mov bp, sp                                  ; 33BB
-    mov di, Screen_132E                         ; 33BD
+    mov di, ClubKeysLine                        ; 33BD
     push ds                                     ; 33C0
     push di                                     ; 33C1
     mov di, WorkPage                            ; 33C2
     push ds                                     ; 33C5
     push di                                     ; 33C6
     call far DrawScreen                         ; 33C7
-    mov di, Screen_6346                         ; 33CC
+    mov di, EscapeExitsLabel                    ; 33CC
     push ds                                     ; 33CF
     push di                                     ; 33D0
     mov di, WorkPage                            ; 33D1
@@ -6178,7 +6178,7 @@ COMPET_372C:
     push di                                     ; 373B
     push strict word 0xA0                       ; 373C
     call far MoveBytes                          ; 373F
-    mov di, Screen_2E6A                         ; 3744
+    mov di, SquadListedLine                     ; 3744
     push ds                                     ; 3747
     push di                                     ; 3748
     mov di, WorkPage                            ; 3749
@@ -6294,7 +6294,7 @@ ShowCashflow:
     jne short COMPET_386F                       ; 386A
     jmp near COMPET_3A60                        ; 386C
 COMPET_386F:
-    mov di, Screen_7CC4                         ; 386F
+    mov di, CashFlowScreen                      ; 386F
     push ds                                     ; 3872
     push di                                     ; 3873
     mov di, WorkPage                            ; 3874
@@ -6507,7 +6507,7 @@ COMPET_3A78:
 COMPET_3A8C:
     cbw                                         ; 3A8C
     RR mov, di, ax                              ; 3A8D
-    mov al, byte [word di+g_0DA2]               ; 3A8F
+    mov al, byte [word di+WeekColours]          ; 3A8F
     xor ah, ah                                  ; 3A93
     RR add, ax, dx                              ; 3A95
     push ax                                     ; 3A97
@@ -6698,7 +6698,7 @@ AcceptsFriendly:
     jmp short COMPET_3CC6                       ; 3C59
 COMPET_3C5B:
     call far SaveLine                           ; 3C5B
-    mov di, Screen_26D0                         ; 3C60
+    mov di, FriendlyArrangedLine                ; 3C60
     push ds                                     ; 3C63
     push di                                     ; 3C64
     mov di, WorkPage                            ; 3C65
@@ -7329,14 +7329,14 @@ COMPET_426B:
     mov word [byte bp-0x8], strict word 0x1     ; 426B
     mov byte [byte bp-0x1], 0x1                 ; 4270
 COMPET_4274:
-    mov di, Screen_2906                         ; 4274
+    mov di, WeekFixturesScreen                  ; 4274
     push ds                                     ; 4277
     push di                                     ; 4278
     mov di, WorkPage                            ; 4279
     push ds                                     ; 427C
     push di                                     ; 427D
     call far DrawScreen                         ; 427E
-    mov di, Screen_4342                         ; 4283
+    mov di, GameNameBox                         ; 4283
     push ds                                     ; 4286
     push di                                     ; 4287
     mov di, WorkPage                            ; 4288
@@ -7467,7 +7467,7 @@ COMPET_43AB:
     je short COMPET_43B6                        ; 43B1
     jmp near COMPET_42DE                        ; 43B3
 COMPET_43B6:
-    mov di, Screen_1CFC                         ; 43B6
+    mov di, WatchLabel                          ; 43B6
     push ds                                     ; 43B9
     push di                                     ; 43BA
     mov di, WorkPage                            ; 43BB
@@ -7807,7 +7807,7 @@ ReplacementsLeft:
 
 DrawPlayerRecord:
     enter 0xA, 0                                ; 46EC
-    mov di, Screen_1D5E                         ; 46F0
+    mov di, PlayerSkillsScreen                  ; 46F0
     push ds                                     ; 46F3
     push di                                     ; 46F4
     mov di, WorkPage                            ; 46F5
@@ -9714,7 +9714,7 @@ COMPET_59BD:
     je short COMPET_59CF                        ; 59CA
     jmp near COMPET_5A76                        ; 59CC
 COMPET_59CF:
-    mov di, Screen_145E                         ; 59CF
+    mov di, BlankBottomLine                     ; 59CF
     push ds                                     ; 59D2
     push di                                     ; 59D3
     mov di, WorkPage                            ; 59D4
@@ -9722,7 +9722,7 @@ COMPET_59CF:
     push di                                     ; 59D8
     call far DrawScreen                         ; 59D9
 COMPET_59DE:
-    mov di, Screen_136A                         ; 59DE
+    mov di, TrialPositionScreen                 ; 59DE
     push ds                                     ; 59E1
     push di                                     ; 59E2
     mov di, WorkPage                            ; 59E3
@@ -11780,7 +11780,7 @@ COMPET_6E38:
     xor ch, ch                                  ; 6E3A
     rep movsb                                   ; 6E3C
     mov ds, bx                                  ; 6E3E
-    mov di, Screen_2B70                         ; 6E40
+    mov di, CongratulationsScreen               ; 6E40
     push ds                                     ; 6E43
     push di                                     ; 6E44
     mov di, WorkPage                            ; 6E45
@@ -11796,7 +11796,7 @@ COMPET_6E38:
     push strict byte 0x1                        ; 6E5F
     push cs                                     ; 6E61
     call near DrawClubName                      ; 6E62
-    mov di, Screen_4EDA                         ; 6E65
+    mov di, PressAnyKeyLine                     ; 6E65
     push ds                                     ; 6E68
     push di                                     ; 6E69
     mov di, WorkPage                            ; 6E6A
@@ -11942,14 +11942,14 @@ COMPET_6FCD:
 
 ShowMonthManagers:
     enter 0x6, 0                                ; 6FD1
-    mov di, Screen_716A                         ; 6FD5
+    mov di, ManagerOfTheMonthBox                ; 6FD5
     push ds                                     ; 6FD8
     push di                                     ; 6FD9
     mov di, WorkPage                            ; 6FDA
     push ds                                     ; 6FDD
     push di                                     ; 6FDE
     call far DrawScreen                         ; 6FDF
-    mov di, Screen_4EDA                         ; 6FE4
+    mov di, PressAnyKeyLine                     ; 6FE4
     push ds                                     ; 6FE7
     push di                                     ; 6FE8
     mov di, WorkPage                            ; 6FE9

@@ -170,7 +170,7 @@ def cases(world, rng, rounds):
                   poke(rng.choice((0, 0, 1, 5, 13)), "Players", n, "OwnPosition"), poke(rng.choice((0, 1, 5, 13)), "Players", n, "Position")]
         yield case("RemovePlayer", (100 * slot + 7, club), s)
     for answer in ("y", "n", "Y", "N", ESC):
-        yield case("AskAboutPlayer", (("ds", data["Screen_211A"]), ("ds", data["Screen_222E"]), 77), state(), "a", INSERT, INSERT, "q", answer, result="byte")
+        yield case("AskAboutPlayer", (("ds", data["NoLongerYouthScreen"]), ("ds", data["OfferContractLine"]), 77), state(), "a", INSERT, INSERT, "q", answer, result="byte")
     for turn in range(4):
         managers = ((17, 33), (17, 0), (0, 0), (0, 99))[turn]
         s = state(managers)

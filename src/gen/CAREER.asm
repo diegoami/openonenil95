@@ -93,32 +93,32 @@ extern TopThreeColumns
 extern MenuLine
 extern FixtureStart
 extern ClubView
-extern g_0DA2
-extern Screen_132E
-extern Screen_145E
-extern Screen_1AD6
-extern Screen_226C
-extern Screen_3138
-extern Screen_4342
-extern Screen_45E6
-extern Screen_49B2
-extern Screen_49E8
-extern Screen_4B7A
-extern Screen_4C4A
-extern Screen_4C6E
-extern Screen_4F5E
-extern Screen_5066
-extern Screen_516E
-extern Screen_55D6
-extern Screen_59EE
-extern Screen_5A28
-extern Screen_5A4E
-extern Screen_6322
-extern Screen_63A8
-extern Screen_6AEE
-extern Screen_7148
-extern Screen_7C7E
-extern Screen_8324
+extern WeekColours
+extern ClubKeysLine
+extern BlankBottomLine
+extern FixtureListKeys
+extern EnterNameBox
+extern SelectNationalityBox
+extern GameNameBox
+extern MainMenuScreen
+extern NameHintLine
+extern ConfigurationScreen
+extern TransferHistoryScreen
+extern ChangeKeyLabel
+extern StoredSeasonScreen
+extern FixtureListScreen
+extern SackedScreen
+extern NoInterestBox
+extern WantToHireBox
+extern NextGameOrPreviousBox
+extern NextGameBox
+extern NextPlayerBox
+extern EscapeExitsLine
+extern ApplyForJobKeys
+extern ManagerPanelScreen
+extern SelectTeamPlayerLabel
+extern TransferEntryBox
+extern SeasonHistoryScreen
 extern ArchiveOpen
 extern PositionColours
 extern PositionNames
@@ -463,21 +463,21 @@ CAREER_02C8:
 
 DrawFixtureList:
     enter 0x116, 0                              ; 02CA
-    mov di, Screen_4F5E                         ; 02CE
+    mov di, FixtureListScreen                   ; 02CE
     push ds                                     ; 02D1
     push di                                     ; 02D2
     mov di, WorkPage                            ; 02D3
     push ds                                     ; 02D6
     push di                                     ; 02D7
     call far DrawScreen                         ; 02D8
-    mov di, Screen_1AD6                         ; 02DD
+    mov di, FixtureListKeys                     ; 02DD
     push ds                                     ; 02E0
     push di                                     ; 02E1
     mov di, WorkPage                            ; 02E2
     push ds                                     ; 02E5
     push di                                     ; 02E6
     call far DrawScreen                         ; 02E7
-    mov di, Screen_6322                         ; 02EC
+    mov di, EscapeExitsLine                     ; 02EC
     push ds                                     ; 02EF
     push di                                     ; 02F0
     mov di, WorkPage                            ; 02F1
@@ -618,7 +618,7 @@ CAREER_03EB:
 CAREER_044F:
     cbw                                         ; 044F
     RR mov, di, ax                              ; 0450
-    mov al, byte [word di+g_0DA2]               ; 0452
+    mov al, byte [word di+WeekColours]          ; 0452
     push ax                                     ; 0456
     lea di, [word bp+0xFEEA]                    ; 0457
     push ss                                     ; 045B
@@ -823,7 +823,7 @@ CAREER_0643:
 
 DrawManagerNumber:
     enter 0x100, 0                              ; 0645
-    mov di, Screen_7148                         ; 0649
+    mov di, SelectTeamPlayerLabel               ; 0649
     push ds                                     ; 064C
     push di                                     ; 064D
     mov di, WorkPage                            ; 064E
@@ -1084,7 +1084,7 @@ CAREER_0895:
 CAREER_08A1:
     cmp byte [byte bp-0x5], 0x0                 ; 08A1
     je short CAREER_08B6                        ; 08A5
-    mov di, Screen_63A8                         ; 08A7
+    mov di, ApplyForJobKeys                     ; 08A7
     push ds                                     ; 08AA
     push di                                     ; 08AB
     mov di, WorkPage                            ; 08AC
@@ -1320,14 +1320,14 @@ CAREER_0A9F:
 
 EnterManager:
     enter 0x6, 0                                ; 0AA0
-    mov di, Screen_226C                         ; 0AA4
+    mov di, EnterNameBox                        ; 0AA4
     push ds                                     ; 0AA7
     push di                                     ; 0AA8
     mov di, WorkPage                            ; 0AA9
     push ds                                     ; 0AAC
     push di                                     ; 0AAD
     call far DrawScreen                         ; 0AAE
-    mov di, Screen_49B2                         ; 0AB3
+    mov di, NameHintLine                        ; 0AB3
     push ds                                     ; 0AB6
     push di                                     ; 0AB7
     mov di, WorkPage                            ; 0AB8
@@ -1350,14 +1350,14 @@ EnterManager:
     push di                                     ; 0AE1
     push strict byte 0x0                        ; 0AE2
     call near EditStaffName                     ; 0AE4
-    mov di, Screen_3138                         ; 0AE7
+    mov di, SelectNationalityBox                ; 0AE7
     push ds                                     ; 0AEA
     push di                                     ; 0AEB
     mov di, WorkPage                            ; 0AEC
     push ds                                     ; 0AEF
     push di                                     ; 0AF0
     call far DrawScreen                         ; 0AF1
-    mov di, Screen_145E                         ; 0AF6
+    mov di, BlankBottomLine                     ; 0AF6
     push ds                                     ; 0AF9
     push di                                     ; 0AFA
     mov di, WorkPage                            ; 0AFB
@@ -1473,7 +1473,7 @@ CAREER_0C1C:
 
 DrawTransfers:
     enter 0x20E, 0                              ; 0C1E
-    mov di, Screen_4B7A                         ; 0C22
+    mov di, TransferHistoryScreen               ; 0C22
     push ds                                     ; 0C25
     push di                                     ; 0C26
     mov di, WorkPage                            ; 0C27
@@ -1538,7 +1538,7 @@ CAREER_0C92:
     ja short CAREER_0CC2                        ; 0CBD
     jmp near CAREER_0F6C                        ; 0CBF
 CAREER_0CC2:
-    mov di, Screen_7C7E                         ; 0CC2
+    mov di, TransferEntryBox                    ; 0CC2
     push ds                                     ; 0CC5
     push di                                     ; 0CC6
     mov di, WorkPage                            ; 0CC7
@@ -1981,7 +1981,7 @@ Configure:
     mov dx, es                                  ; 10D0
     mov word [byte bp-0x4], ax                  ; 10D2
     mov word [byte bp-0x2], dx                  ; 10D5
-    mov di, Screen_145E                         ; 10D8
+    mov di, BlankBottomLine                     ; 10D8
     push ds                                     ; 10DB
     push di                                     ; 10DC
     mov di, WorkPage                            ; 10DD
@@ -1989,7 +1989,7 @@ Configure:
     push di                                     ; 10E1
     call far DrawScreen                         ; 10E2
 CAREER_10E7:
-    mov di, Screen_49E8                         ; 10E7
+    mov di, ConfigurationScreen                 ; 10E7
     push ds                                     ; 10EA
     push di                                     ; 10EB
     mov di, WorkPage                            ; 10EC
@@ -2071,7 +2071,7 @@ DrawManagerPanel:
     les di, [GameState]                         ; 119B
     mov word [byte bp-0x6], di                  ; 119F
     mov word [byte bp-0x4], es                  ; 11A2
-    mov di, Screen_6AEE                         ; 11A5
+    mov di, ManagerPanelScreen                  ; 11A5
     push ds                                     ; 11A8
     push di                                     ; 11A9
     mov di, WorkPage                            ; 11AA
@@ -2344,7 +2344,7 @@ DrawUnemployed:
     les di, [GameState]                         ; 144F
     mov word [byte bp-0x4], di                  ; 1453
     mov word [byte bp-0x2], es                  ; 1456
-    mov di, Screen_5066                         ; 1459
+    mov di, SackedScreen                        ; 1459
     push ds                                     ; 145C
     push di                                     ; 145D
     mov di, WorkPage                            ; 145E
@@ -2357,7 +2357,7 @@ DrawUnemployed:
     RR add, di, ax                              ; 1471
     cmp byte [es:byte di+TGameState.ExtraPlaces+5], 0x0; 1473
     jne short CAREER_148B                       ; 1478
-    mov di, Screen_516E                         ; 147A
+    mov di, NoInterestBox                       ; 147A
     push ds                                     ; 147D
     push di                                     ; 147E
     mov di, WorkPage                            ; 147F
@@ -2366,7 +2366,7 @@ DrawUnemployed:
     call far DrawScreen                         ; 1484
     jmp short CAREER_14B5                       ; 1489
 CAREER_148B:
-    mov di, Screen_55D6                         ; 148B
+    mov di, WantToHireBox                       ; 148B
     push ds                                     ; 148E
     push di                                     ; 148F
     mov di, WorkPage                            ; 1490
@@ -2439,14 +2439,14 @@ CAREER_1525:
     mov byte [es:byte di+TGameState.ActiveManager], al; 154A
     mov byte [ArchiveOpen], 0x1                 ; 154E
 CAREER_1553:
-    mov di, Screen_4C6E                         ; 1553
+    mov di, StoredSeasonScreen                  ; 1553
     push ds                                     ; 1556
     push di                                     ; 1557
     mov di, WorkPage                            ; 1558
     push ds                                     ; 155B
     push di                                     ; 155C
     call far DrawScreen                         ; 155D
-    mov di, Screen_4342                         ; 1562
+    mov di, GameNameBox                         ; 1562
     push ds                                     ; 1565
     push di                                     ; 1566
     mov di, WorkPage                            ; 1567
@@ -2502,14 +2502,14 @@ CAREER_15D2:
     push strict byte 0x1                        ; 15E5
     call far DrawClubView                       ; 15E7
 CAREER_15EC:
-    mov di, Screen_6322                         ; 15EC
+    mov di, EscapeExitsLine                     ; 15EC
     push ds                                     ; 15EF
     push di                                     ; 15F0
     mov di, WorkPage                            ; 15F1
     push ds                                     ; 15F4
     push di                                     ; 15F5
     call far DrawScreen                         ; 15F6
-    mov di, Screen_4C4A                         ; 15FB
+    mov di, ChangeKeyLabel                      ; 15FB
     push ds                                     ; 15FE
     push di                                     ; 15FF
     mov di, WorkPage                            ; 1600
@@ -3002,7 +3002,7 @@ CAREER_1A9C:
 CAREER_1AAE:
     mov byte [byte bp-0x1], 0x1                 ; 1AAE
 CAREER_1AB2:
-    mov di, Screen_8324                         ; 1AB2
+    mov di, SeasonHistoryScreen                 ; 1AB2
     push ds                                     ; 1AB5
     push di                                     ; 1AB6
     mov di, WorkPage                            ; 1AB7
@@ -3070,14 +3070,14 @@ MainMenu:
     mov word [byte bp-0x6], di                  ; 1B5A
     mov word [byte bp-0x4], es                  ; 1B5D
 CAREER_1B60:
-    mov di, Screen_45E6                         ; 1B60
+    mov di, MainMenuScreen                      ; 1B60
     push ds                                     ; 1B63
     push di                                     ; 1B64
     mov di, WorkPage                            ; 1B65
     push ds                                     ; 1B68
     push di                                     ; 1B69
     call far DrawScreen                         ; 1B6A
-    mov di, Screen_4342                         ; 1B6F
+    mov di, GameNameBox                         ; 1B6F
     push ds                                     ; 1B72
     push di                                     ; 1B73
     mov di, WorkPage                            ; 1B74
@@ -3087,7 +3087,7 @@ CAREER_1B60:
     les di, [byte bp-0x6]                       ; 1B7E
     cmp byte [es:byte di+TGameState.ManagerCount], 0x1; 1B81
     jne short CAREER_1B99                       ; 1B86
-    mov di, Screen_5A28                         ; 1B88
+    mov di, NextGameBox                         ; 1B88
     push ds                                     ; 1B8B
     push di                                     ; 1B8C
     mov di, WorkPage                            ; 1B8D
@@ -3099,7 +3099,7 @@ CAREER_1B99:
     les di, [byte bp-0x6]                       ; 1B99
     cmp byte [es:byte di+TGameState.ActiveManager], 0x1; 1B9C
     jne short CAREER_1BB4                       ; 1BA1
-    mov di, Screen_5A4E                         ; 1BA3
+    mov di, NextPlayerBox                       ; 1BA3
     push ds                                     ; 1BA6
     push di                                     ; 1BA7
     mov di, WorkPage                            ; 1BA8
@@ -3108,7 +3108,7 @@ CAREER_1B99:
     call far DrawScreen                         ; 1BAD
     jmp short CAREER_1BC3                       ; 1BB2
 CAREER_1BB4:
-    mov di, Screen_59EE                         ; 1BB4
+    mov di, NextGameOrPreviousBox               ; 1BB4
     push ds                                     ; 1BB7
     push di                                     ; 1BB8
     mov di, WorkPage                            ; 1BB9
@@ -3160,7 +3160,7 @@ CAREER_1C23:
     RR mov, di, ax                              ; 1C2C
     cmp byte [word di+ManagerClubs-1], 0x0      ; 1C2E
     jne short CAREER_1C46                       ; 1C33
-    mov di, Screen_145E                         ; 1C35
+    mov di, BlankBottomLine                     ; 1C35
     push ds                                     ; 1C38
     push di                                     ; 1C39
     mov di, WorkPage                            ; 1C3A
@@ -3169,7 +3169,7 @@ CAREER_1C23:
     call far DrawScreen                         ; 1C3F
     jmp short CAREER_1C55                       ; 1C44
 CAREER_1C46:
-    mov di, Screen_132E                         ; 1C46
+    mov di, ClubKeysLine                        ; 1C46
     push ds                                     ; 1C49
     push di                                     ; 1C4A
     mov di, WorkPage                            ; 1C4B

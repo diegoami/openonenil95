@@ -2,19 +2,19 @@
 
   A screen is a part of the 80x25 text page: the number of its first cell from 1, its size, then its characters row by row,
   one source line for each. #255 is followed by the colour from there on, #0 by a number of spaces. DrawScreen shows it.
-  The names are addresses in the data segment. }
+  The names are ours: a Line is the bottom line, a Label or Title a few words, a Box or Digits a part of the page. }
 unit Screens;
 {$G+,S-,R-,I-,B-,V-}
 interface
 
 const
-  Screen_132E: record           { row 25, columns 1..80 }
+  ClubKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..56] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#5' '#255#14'INS'#255#7'-'#255#5'Change information  '#255#14'SPACEBAR'#255#7'-'#255#5'Squad '#0#40);
-  Screen_136A: record           { 24 rows 1, columns 56..80 }
+  TrialPositionScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..239] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -43,19 +43,19 @@ const
       #0#15#255#14'Esc'#255#7'-'#255#5'exit'#255#14' '#255#7' ' +
       #0#25 +
       #0#25);
-  Screen_145E: record           { row 25, columns 1..80 }
+  BlankBottomLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..5] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#0#79);
-  Screen_1468: record           { row 25, columns 1..80 }
+  JoinQuestionLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..51] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#0#15': Do you want to join -'#0#14' ? ('#255#14'Y'#255#7'/'#255#14'N'#255#7') .'#0#16' ');
-  Screen_14A0: record           { 24 rows 1, columns 56..80 }
+  ContractScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..249] of Char;
     B: array[1..99] of Char;
@@ -86,7 +86,7 @@ const
       ' └'#255#14'Esc'#255#7'-'#255#5'last category'#255#7'─'#0#4'┘' +
       ' '#0#24 +
       #0#25);
-  Screen_1600: record           { 3 rows 20, columns 57..80 }
+  OfferContractBox: record           { 3 rows 20, columns 57..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..68] of Char;
   end = (Cell: 1577; Rows: 3; Columns: 24;
@@ -94,13 +94,13 @@ const
       #255#7'├─'#0#21'┤' +
       '├─'#255#14#17'┘'#255#7'-'#255#11'OFFER CONTRACT'#255#7'─'#0#3'┤' +
       '└'#255#14'Esc'#255#7'-'#255#5'last category'#255#7'─'#0#4'┘');
-  Screen_1648: record           { row 24, columns 59..71 }
+  FirstTeamLabel: record           { row 24, columns 59..71 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..19] of Char;
   end = (Cell: 1899; Rows: 1; Columns: 13;
     A:
       #255#14#27#26#255#7'-'#255#5'first team');
-  Screen_1660: record           { 6 rows 17, columns 57..80 }
+  DisagreementBox: record           { 6 rows 17, columns 57..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..91] of Char;
   end = (Cell: 1337; Rows: 6; Columns: 24;
@@ -111,7 +111,7 @@ const
       '│'#255#142' DISAGREEMENT. '#0#7#255#7'│' +
       '├─'#0#21'┤' +
       '└─'#0#21'┘');
-  Screen_16C0: record           { 6 rows 17, columns 57..80 }
+  AgreementBox: record           { 6 rows 17, columns 57..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..90] of Char;
   end = (Cell: 1337; Rows: 6; Columns: 24;
@@ -122,19 +122,19 @@ const
       '│'#255#142' AGREEMENT.'#0#3' '#0#7#255#7'│' +
       '├─'#0#21'┤' +
       '└─'#0#21'┘');
-  Screen_171E: record           { row 25, columns 1..55 }
+  BidRefusedLine: record           { row 25, columns 1..55 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..36] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 55;
     A:
       #255#11' BID REFUSED'#255#5' : try again '#0#3#255#2' '#0#26);
-  Screen_1746: record           { row 25, columns 56..80 }
+  GiveUpBidLine: record           { row 25, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..34] of Char;
   end = (Cell: 1976; Rows: 1; Columns: 25;
     A:
       #255#14' '#0#4#255#7' '#255#14'ESC'#255#7'-'#255#5'GIVE UP'#255#14'  '#255#5' '#0#5);
-  Screen_176C: record           { 24 rows 1, columns 56..80 }
+  InstructionsScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..242] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -163,7 +163,7 @@ const
       ' '#255#7'│'#255#2' '#0#15#255#7'│'#255#2' '#0#5 +
       ' '#255#7'└─'#0#15'┘'#255#14' '#0#2#255#3'  '#255#6' ' +
       #255#2' '#0#24);
-  Screen_1862: record           { 24 rows 1, columns 56..80 }
+  BidScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..231] of Char;
     B: array[1..145] of Char;
@@ -194,7 +194,7 @@ const
       #0#25 +
       #0#25 +
       #0#25);
-  Screen_19DE: record           { 5 rows 1, columns 29..39 }
+  ClockDigits: record           { 5 rows 1, columns 29..39 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..57] of Char;
   end = (Cell: 29; Rows: 5; Columns: 11;
@@ -204,7 +204,7 @@ const
       '├─'#0#2'┤ ├─'#0#2'┤' +
       '│ '#0#2'│ │ '#0#2'│' +
       '└─'#0#2'┘ └─'#0#2'┘');
-  Screen_1A1C: record           { 19 rows 1, columns 1..37 }
+  CommentaryBox: record           { 19 rows 1, columns 1..37 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..97] of Char;
   end = (Cell: 1; Rows: 19; Columns: 37;
@@ -228,27 +228,27 @@ const
       '│ '#0#34'│' +
       '│ '#0#34'│' +
       '└─'#0#34'┘');
-  Screen_1A82: record           { row 25, columns 1..80 }
+  CommentaryKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..80] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#255#14#24#25#255#7','#255#14'Pgup'#255#7','#255#14'Pgdn'#255#7','#255#14'Home'#255#7','#255#14 +
       'End'#255#7'-'#255#5'view commentary '#0#32#255#14'Esc'#255#7'-'#255#5'play ');
-  Screen_1AD6: record           { 2 rows 22, columns 1..19 }
+  FixtureListKeys: record           { 2 rows 22, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..54] of Char;
   end = (Cell: 1681; Rows: 2; Columns: 19;
     A:
       #255#7'├─'#255#14#27#26#255#7'-'#255#5'division'#255#7'─'#0#4'┤' +
       '└─'#255#14#17'┘'#255#7'-'#255#5'watch game'#255#7'─'#0#2'┘');
-  Screen_1B10: record           { row 6, columns 2..18 }
+  HalfTimeLabel: record           { row 6, columns 2..18 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..27] of Char;
   end = (Cell: 402; Rows: 1; Columns: 17;
     A:
       #255#6'(half time '#255#2'  '#255#6':'#255#2'  '#255#6')');
-  Screen_1B30: record           { 3 rows 21, columns 23..58 }
+  ManOfTheMatchBox: record           { 3 rows 21, columns 23..58 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..39] of Char;
   end = (Cell: 1623; Rows: 3; Columns: 36;
@@ -256,7 +256,7 @@ const
       #255#7'┌─'#0#33'┐' +
       '│'#255#5'  MAN OF THE MATCH '#0#15#255#7'│' +
       '└─'#0#33'┘');
-  Screen_1B5C: record           { 24 rows 1, columns 56..80 }
+  PenaltyTakersScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..245] of Char;
     B: array[1..24] of Char;
@@ -287,14 +287,14 @@ const
       #0#2'9 '#0#21 +
       ' 10 '#0#21 +
       ' 11 '#0#21);
-  Screen_1C6E: record           { row 25, columns 1..80 }
+  PenaltyOrderLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..78] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'-'#0#14' '#255#5'select the order for the '#255#11'PENALTY SHOOT OUT'#255#5' '#255#7' '#0#8#255#14' ' +
       #0#2'Esc'#255#7'-'#255#5'undo ');
-  Screen_1CC0: record           { 22 rows 1, column 78..78 }
+  SubstitutionRequestedLabel: record           { 22 rows 1, column 78..78 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..24] of Char;
   end = (Cell: 78; Rows: 22; Columns: 1;
@@ -321,31 +321,31 @@ const
       't' +
       'e' +
       'd');
-  Screen_1CDC: record           { row 6, columns 63..79 }
+  FirstLegLabel: record           { row 6, columns 63..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..27] of Char;
   end = (Cell: 463; Rows: 1; Columns: 17;
     A:
       #255#6'(first leg '#255#2'  '#255#6':'#255#2'  '#255#6')');
-  Screen_1CFC: record           { row 23, columns 31..38 }
+  WatchLabel: record           { row 23, columns 31..38 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..14] of Char;
   end = (Cell: 1791; Rows: 1; Columns: 8;
     A:
       #255#14#17'┘'#255#7'-'#255#5'watch');
-  Screen_1D0E: record           { row 24, columns 59..69 }
+  ReservesLabel: record           { row 24, columns 59..69 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..17] of Char;
   end = (Cell: 1899; Rows: 1; Columns: 11;
     A:
       #255#14#27#26#255#7'-'#255#5'reserves');
-  Screen_1D24: record           { row 1, columns 60..70 }
+  ReservesTitle: record           { row 1, columns 60..70 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..15] of Char;
   end = (Cell: 60; Rows: 1; Columns: 11;
     A:
       #255#11'RESERVES'#255#7'═'#0#2);
-  Screen_1D38: record           { 3 rows 8, columns 37..54 }
+  TeamCaptainBox: record           { 3 rows 8, columns 37..54 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..34] of Char;
   end = (Cell: 597; Rows: 3; Columns: 18;
@@ -353,7 +353,7 @@ const
       #255#7'┌─'#0#15'┤' +
       '│'#255#15' TEAM CAPTAIN '#0#2#255#7'│' +
       '┴─'#0#15'┤');
-  Screen_1D5E: record           { 24 rows 1, columns 1..55 }
+  PlayerSkillsScreen: record           { 24 rows 1, columns 1..55 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..233] of Char;
     B: array[1..223] of Char;
@@ -386,7 +386,7 @@ const
       '│ Penalty taking '#0#3'│'#255#5'■'#0#31#255#7'│ ' +
       '│ Free kick taking  │'#255#5'■'#0#31#255#7'│ ' +
       '└─'#255#14'INS'#255#7'-'#255#5'Details'#255#7'─'#0#6'┴─'#0#6'┴─'#0#6'┴─'#0#6'┴─'#0#7'┘ ');
-  Screen_2004: record           { 3 rows 21, columns 58..80 }
+  TribunalFeeBox: record           { 3 rows 21, columns 58..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..39] of Char;
   end = (Cell: 1658; Rows: 3; Columns: 23;
@@ -394,19 +394,19 @@ const
       #255#7'┌─'#0#20'┐' +
       '│'#255#11' FEE SET BY TRIBUNAL '#255#7'│' +
       '└─'#0#20'┘');
-  Screen_2030: record           { row 25, columns 1..80 }
+  AgreeToSellLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..43] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'Do you agree to sell '#0#13'('#255#14'Y'#255#7'/'#255#14'N'#255#7') ? '#0#38);
-  Screen_2060: record           { row 25, columns 1..80 }
+  LeavingClubLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..51] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#0#12'is '#255#139'LEAVING'#255#7' the club.'#0#28#255#13'Press any key'#255#7'.'#0#5);
-  Screen_2098: record           { 24 rows 1, columns 56..80 }
+  HasRetiredScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..126] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -435,7 +435,7 @@ const
       ' '#0#24 +
       #0#25 +
       #0#25);
-  Screen_211A: record           { 24 rows 1, columns 56..80 }
+  NoLongerYouthScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..248] of Char;
     B: array[1..23] of Char;
@@ -466,13 +466,13 @@ const
       #0#25 +
       #0#25 +
       #0#25);
-  Screen_222E: record           { row 25, columns 1..80 }
+  OfferContractLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..58] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'Do you want to offer him a contract '#0#2'('#255#14'Y'#255#7'/'#255#14'N'#255#7') ? '#0#34);
-  Screen_226C: record           { 3 rows 21, columns 1..19 }
+  EnterNameBox: record           { 3 rows 21, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..60] of Char;
   end = (Cell: 1601; Rows: 3; Columns: 19;
@@ -480,14 +480,14 @@ const
       #255#7'├──'#255#14'PLEASE ENTER'#255#7'─'#0#2'┤' +
       '├─'#0#2#255#14'YOUR NAME'#255#7'─'#0#4'┤' +
       '└─'#255#10#16' '#0#11#17#255#7'──┘');
-  Screen_22AC: record           { 2 rows 23, columns 77..80 }
+  MoveKeysLabel: record           { 2 rows 23, columns 77..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..14] of Char;
   end = (Cell: 1837; Rows: 2; Columns: 4;
     A:
       #255#14#24#25#255#7'  ' +
       #255#5'move');
-  Screen_22BE: record           { 24 rows 1, columns 56..80 }
+  FirstTeamScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..225] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -516,14 +516,14 @@ const
       #0#25 +
       #0#25 +
       #0#25);
-  Screen_23A4: record           { 2 rows 14, columns 58..75 }
+  TakerKeysLabel: record           { 2 rows 14, columns 58..75 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..48] of Char;
   end = (Cell: 1098; Rows: 2; Columns: 18;
     A:
       #255#7'╟─'#255#14#24#25#255#7'-'#255#5'move'#255#7'─'#0#7'╢' +
       '╙─'#255#14'space'#255#7'-'#255#5'pitch'#255#7'─'#0#3'╜');
-  Screen_23D8: record           { 24 rows 1, columns 20..56 }
+  ClubDetailsScreen: record           { 24 rows 1, columns 20..56 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..232] of Char;
   end = (Cell: 20; Rows: 24; Columns: 37;
@@ -552,20 +552,20 @@ const
       #0#37 +
       #0#37 +
       #0#37);
-  Screen_24C4: record           { row 25, columns 1..80 }
+  TransferMarketKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..65] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#2' '#255#14#17'┘'#255#7'-'#255#5'make bid'#255#2' '#0#40#255#5' '#0#5#255#14#27#26#255#7'-'#255#5 +
       'leagues  '#255#2' '#255#14'Esc'#255#7'-'#255#5'exit');
-  Screen_250A: record           { row 25, columns 1..13 }
+  BuyPlayerKeyLabel: record           { row 25, columns 1..13 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..19] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 13;
     A:
       #255#14#17'┘'#255#7'-'#255#5'buy player');
-  Screen_2522: record           { 5 rows 19, columns 22..55 }
+  CashAvailableBox: record           { 5 rows 19, columns 22..55 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..139] of Char;
   end = (Cell: 1462; Rows: 5; Columns: 34;
@@ -575,7 +575,7 @@ const
       '├─'#0#13'┼─┼─┼─┼─┼─┼─┼─┼─┼─┤' +
       '│Max. overdraft│ │ │ │ │ │ │ │ │ │' +
       '└─'#0#13'┴─┴─┴─┴─┴─┴─┴─┴─┴─┘');
-  Screen_25B2: record           { 3 rows 19, columns 58..75 }
+  TakerNameBox: record           { 3 rows 19, columns 58..75 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..21] of Char;
   end = (Cell: 1498; Rows: 3; Columns: 18;
@@ -583,7 +583,7 @@ const
       #255#4'╔═'#0#15'╗' +
       '║'#255#7' '#0#15#255#4'║' +
       '╚═'#0#15'╝');
-  Screen_25CC: record           { 24 rows 1, columns 1..20 }
+  MatchDialogScreen: record           { 24 rows 1, columns 1..20 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..250] of Char;
     B: array[1..6] of Char;
@@ -614,13 +614,13 @@ const
       #0#20 +
       #0#20 +
       #0#20);
-  Screen_26D0: record           { row 25, columns 1..80 }
+  FriendlyArrangedLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..49] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' Friendly arranged for '#0#27#255#5'v'#255#7' '#0#18'Press '#255#14'ESC'#255#7' ');
-  Screen_2706: record           { 24 rows 1, columns 1..80 }
+  TransferNewsScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..243] of Char;
     B: array[1..42] of Char;
@@ -652,7 +652,7 @@ const
       #0#80 +
       #0#80 +
       #0#80);
-  Screen_2828: record           { 24 rows 1, columns 56..80 }
+  OfferForPlayerScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..217] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -681,7 +681,7 @@ const
       #0#25 +
       #0#25 +
       #0#25);
-  Screen_2906: record           { 25 rows 1, columns 1..80 }
+  WeekFixturesScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..243] of Char;
     B: array[1..220] of Char;
@@ -715,25 +715,25 @@ const
       '│'#255#7' '#0#12#255#8' '#0#4#255#7'└─'#255#5#24#25#255#7'-'#255#5'move'#255#7'─'#0#30'┘ '#0#18#255#8'│' +
       '│ '#0#12#255#7' '#0#45#255#8' '#0#8#255#14'Esc'#255#7'-'#255#5'exit  '#255#8'│' +
       '└─'#0#77'┘');
-  Screen_2B28: record           { row 25, columns 1..80 }
+  JobOfferLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..45] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#0#15': '#0#13'wants you to manage '#0#19'Press'#255#14' ESC'#255#2' ');
-  Screen_2B5A: record           { row 25, columns 60..69 }
+  NoLeaguesKeyLabel: record           { row 25, columns 60..69 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..5] of Char;
   end = (Cell: 1980; Rows: 1; Columns: 10;
     A:
       #255#2' '#0#9);
-  Screen_2B64: record           { row 1, columns 58..73 }
+  NoTransfersTitle: record           { row 1, columns 58..73 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..7] of Char;
   end = (Cell: 58; Rows: 1; Columns: 16;
     A:
       #255#7'╔═'#0#13'╦');
-  Screen_2B70: record           { 24 rows 1, columns 1..80 }
+  CongratulationsScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..235] of Char;
     B: array[1..193] of Char;
@@ -766,31 +766,31 @@ const
       '└─'#0#77'┘' +
       ' '#0#79 +
       #0#80);
-  Screen_2E06: record           { row 25, columns 1..80 }
+  SubstitutionChanceLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..50] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#112' SUBSTITUTION OPPORTUNITY '#255#14' '#0#38#255#141'press any key  ');
-  Screen_2E3C: record           { row 25, columns 1..80 }
+  NoGoalkeeperLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..42] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#11' '#0#15'HAS NO GOALKEEPER '#0#31#255#141'press any key  ');
-  Screen_2E6A: record           { row 25, columns 1..80 }
+  SquadListedLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..73] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#0#15'Your chairman has transfer-listed your entire squad '#0#2'Press '#255#14'ESC'#255#2' ');
-  Screen_2EB8: record           { row 25, columns 1..80 }
+  PlayerComesOnLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..52] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'  '#255#112' SUBSTITUTION '#255#7' '#0#13'on for '#0#26#255#141'press any key '#0#3);
-  Screen_2EF0: record           { 24 rows 1, columns 56..80 }
+  TrialPeriodScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..175] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -819,7 +819,7 @@ const
       #0#25 +
       #0#25 +
       #0#25);
-  Screen_2FA4: record           { 24 rows 1, columns 56..80 }
+  TrialOverScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..225] of Char;
     B: array[1..52] of Char;
@@ -850,7 +850,7 @@ const
       #0#25 +
       #0#25 +
       #0#25);
-  Screen_30BE: record           { 3 rows 11, columns 57..80 }
+  WageAcceptedBox: record           { 3 rows 11, columns 57..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..37] of Char;
   end = (Cell: 857; Rows: 3; Columns: 24;
@@ -858,14 +858,14 @@ const
       #255#7'├─'#0#21'┤' +
       '│'#255#142' '#0#3'WAGE ACCEPTED '#0#4#255#7'│' +
       '└─'#0#21'┘');
-  Screen_30E8: record           { row 25, columns 1..80 }
+  CalculatingResultsLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..76] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#2' '#0#2'C '#0#2'A  L '#0#2'C '#0#2'U '#0#2'L '#0#2'A '#0#2'T '#0#2'I '#0#2'N '#0#2'G '#0#7'R '#0#2'E ' +
       #0#2'S '#0#2'U '#0#2'L '#0#2'T '#0#2'S '#0#3);
-  Screen_3138: record           { 3 rows 21, columns 1..19 }
+  SelectNationalityBox: record           { 3 rows 21, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..63] of Char;
   end = (Cell: 1601; Rows: 3; Columns: 19;
@@ -873,7 +873,7 @@ const
       #255#7'├──'#255#14'PLEASE SELECT'#255#7'──┤' +
       '├─'#0#5#255#14'YOUR'#255#7'─'#0#6'┤' +
       '└──'#255#138'NATIONALITY'#255#7'─'#0#3'┘');
-  Screen_317C: record           { 24 rows 1, columns 56..80 }
+  TransferListScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..248] of Char;
     B: array[1..97] of Char;
@@ -904,20 +904,20 @@ const
       #0#2'║ '#0#13'║ ║ '#0#4 +
       #0#2'║ '#0#13'║ ║ '#255#14'  '#255#7'  ' +
       #0#2'╚═'#255#5#24#25#255#7'-'#255#5'move'#255#7'═'#0#5'╩═╝ '#255#5' '#0#3);
-  Screen_32DA: record           { row 25, columns 1..80 }
+  StadiumCompletedLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..64] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#0#15': STADIUM IMPROVEMENTS ARE NOW COMPLETED.'#0#8'Press '#255#14'ESC'#255#7'.'#0#5);
-  Screen_331E: record           { row 25, columns 1..80 }
+  ExtendStadiumLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..84] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'Extra capacity: '#0#7'('#255#14#25#24#255#7'-'#255#5'change'#255#7') costs: '#0#15#255#14#17'┘'#255#7 +
       '-'#255#5'proceed '#255#14'Esc'#255#7'-'#255#5'abort '#0#2);
-  Screen_3376: record           { 24 rows 1, columns 1..80 }
+  StatisticsScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..239] of Char;
     B: array[1..226] of Char;
@@ -950,7 +950,7 @@ const
       ' │ '#0#34'│ '#0#2#255#14#17'┘'#255#7','#255#14#25#255#7'-'#255#5'next division '#0#20 +
       #255#7' │ '#0#34'│  '#255#14'Del'#255#7','#255#14#24#255#7'-'#255#5'previous division '#0#16 +
       #255#7' └─'#0#34'┘ '#0#41);
-  Screen_35AC: record           { 19 rows 6, columns 1..80 }
+  MatchStatisticsScreen: record           { 19 rows 6, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..197] of Char;
     B: array[1..240] of Char;
@@ -988,7 +988,7 @@ const
       '│ '#0#14'│ '#0#2'│'#255#6' MATCH └──┐ │ ├──┤ │ │└──┐ │ ││  └──┐ '#255#3'│ '#0#14'│ '#0#2'│' +
       '└─'#0#14'┴─'#0#2'┘ '#0#3#255#6' '#0#2'└──┘ │ │  │ │ │└──┘ │ │└──└──┘ '#255#3'└─'#0#14'┴─'#0#2'┘' +
       #255#1' └─'#0#75'┘ ');
-  Screen_39AA: record           { 24 rows 1, columns 20..56 }
+  ClubStaffScreen: record           { 24 rows 1, columns 20..56 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..248] of Char;
     B: array[1..220] of Char;
@@ -1019,7 +1019,7 @@ const
       #255#7'  │ Rating '#0#24'│'#255#2' ' +
       #255#7'  └─'#0#31'┘'#255#2' ' +
       #255#7' '#0#29#255#2' '#0#6);
-  Screen_3B82: record           { 24 rows 1, columns 20..56 }
+  TeamViewScreen: record           { 24 rows 1, columns 20..56 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..250] of Char;
     B: array[1..242] of Char;
@@ -1050,7 +1050,7 @@ const
       ' │ offside '#0#24'│ ' +
       ' │ marking '#0#24'│ ' +
       ' └─'#0#32'┘ ');
-  Screen_3D72: record           { 24 rows 1, columns 56..80 }
+  SquadScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..242] of Char;
     B: array[1..72] of Char;
@@ -1081,13 +1081,13 @@ const
       #0#2'║ '#0#13'║ ║ '#0#4 +
       #0#2'║ '#0#13'║ ║ '#0#4 +
       #0#2'╚═'#0#13'╩═╝ '#0#4);
-  Screen_3EB0: record           { row 16, columns 37..54 }
+  NotInternationalLabel: record           { row 16, columns 37..54 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..7] of Char;
   end = (Cell: 1237; Rows: 1; Columns: 18;
     A:
       #255#7'├─'#0#15'┤');
-  Screen_3EBC: record           { 24 rows 1, columns 1..80 }
+  ScoutScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..205] of Char;
     B: array[1..248] of Char;
@@ -1130,7 +1130,7 @@ const
     F:
       '└──'#255#14#24#25#27#26#255#7'-'#255#5'move'#255#4'──'#255#14#17'┘'#255#7'-'#255#5'select'#255#4'─'#0#21 +
       #255#14'spacebar'#255#3' to find players'#255#4'─'#0#9'┘');
-  Screen_4342: record           { 3 rows 1, columns 58..80 }
+  GameNameBox: record           { 3 rows 1, columns 58..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..32] of Char;
   end = (Cell: 58; Rows: 3; Columns: 23;
@@ -1138,13 +1138,13 @@ const
       #255#7'┌─'#0#20'┐' +
       '│'#255#4' GAME NAME: '#0#9#255#7'│' +
       '└─'#0#20'┘');
-  Screen_4366: record           { row 19, columns 48..63 }
+  SavedGameLabel: record           { row 19, columns 48..63 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..15] of Char;
   end = (Cell: 1488; Rows: 1; Columns: 16;
     A:
       #255#19'saved game '#0#5);
-  Screen_437A: record           { 24 rows 1, columns 56..80 }
+  PlayerMenuScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..249] of Char;
     B: array[1..109] of Char;
@@ -1175,7 +1175,7 @@ const
       #0#25 +
       #0#25 +
       #0#4#255#14#24#25#255#7'-'#255#5'move'#255#7' '#255#14#17'┘'#255#7'-'#255#5'select  '#255#7'  ');
-  Screen_44E4: record           { 24 rows 1, columns 56..80 }
+  ContractEndingScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..249] of Char;
     B: array[1..4] of Char;
@@ -1206,7 +1206,7 @@ const
     B:
       #0#25 +
       #0#25);
-  Screen_45E6: record           { 24 rows 1, columns 56..80 }
+  MainMenuScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..219] of Char;
     B: array[1..241] of Char;
@@ -1240,7 +1240,7 @@ const
       #255#2' '#255#6' '#255#3'╚═'#255#14#24#25#255#7'-'#255#5'move'#255#3'══'#255#14#17'┘'#255#7'-'#255#5'select' +
       #255#3'═╝'#255#6' ' +
       #255#2' '#255#7' '#255#14'  F7'#255#7'-'#255#4'Save'#255#14'  F10'#255#7'-'#255#4'Quit '#255#14'  '#255#7' ');
-  Screen_4872: record           { 24 rows 1, columns 56..80 }
+  IsRetiringScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..174] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -1269,26 +1269,26 @@ const
       ' '#0#24 +
       #0#25 +
       #0#25);
-  Screen_4924: record           { row 25, columns 1..80 }
+  SquadKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..100] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#14#17'┘'#255#7'-'#255#5'move player  '#255#14' '#0#7'spacebar'#255#7'-'#255#5'more options '#0#3#255#14 +
       'H'#255#7'-'#255#5'hire youth player '#0#2#255#14'Esc'#255#7'-'#255#5'exit'#255#7' ');
-  Screen_498C: record           { row 25, columns 1..45 }
+  PutHereLabel: record           { row 25, columns 1..45 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..33] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 45;
     A:
       #255#14#17'┘'#255#7'-'#255#11'PUT HERE '#0#3#255#5' '#255#14' '#0#16#255#5' '#0#11);
-  Screen_49B2: record           { row 25, columns 1..80 }
+  NameHintLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..49] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#14' Type in an initial followed by your surname '#0#35);
-  Screen_49E8: record           { 24 rows 1, columns 56..80 }
+  ConfigurationScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..240] of Char;
     B: array[1..53] of Char;
@@ -1319,14 +1319,14 @@ const
     B:
       #0#4#255#14#24#25#255#7'-'#255#5'move'#255#7' '#255#14#17'┘'#255#7'-'#255#5'select'#255#7' '#0#3 +
       #0#4#255#14' '#0#16#255#5'  '#255#7'  ');
-  Screen_4B12: record           { row 25, columns 1..80 }
+  AfterMatchLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..100] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'  '#255#14'spacebar'#255#7'-'#255#5'view commentary  '#255#14'P'#255#7'-'#255#5'print commentary  ' +
       #255#14#17'┘'#255#7'-'#255#5'bench  any other key to exit ');
-  Screen_4B7A: record           { 25 rows 1, columns 1..80 }
+  TransferHistoryScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..203] of Char;
   end = (Cell: 1; Rows: 25; Columns: 80;
@@ -1357,13 +1357,13 @@ const
       ' '#0#79 +
       ' '#255#14'  '#24#25#255#7'-'#255#5'more'#255#14' '#0#2#17'┘'#255#7'-'#255#5'team histories '#0#41#255#14 +
       'Esc'#255#7'-'#255#5'exit');
-  Screen_4C4A: record           { row 25, columns 1..23 }
+  ChangeKeyLabel: record           { row 25, columns 1..23 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..31] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 23;
     A:
       #255#5' '#255#14'INS'#255#7'-'#255#5'Change information');
-  Screen_4C6E: record           { 24 rows 1, columns 56..80 }
+  StoredSeasonScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..236] of Char;
     B: array[1..179] of Char;
@@ -1395,7 +1395,7 @@ const
       #255#2'  '#255#3' '#0#22 +
       #255#2' '#255#6' '#255#3' '#0#22 +
       #255#2' '#255#7' '#255#3' '#0#22);
-  Screen_4E12: record           { 24 rows 1, columns 1..19 }
+  ClubListScreen: record           { 24 rows 1, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..151] of Char;
   end = (Cell: 1; Rows: 24; Columns: 19;
@@ -1424,32 +1424,32 @@ const
       '└─'#255#14#27#26#255#7'-'#255#5'division'#255#7'─'#0#4'┘' +
       ' '#0#18 +
       #0#19);
-  Screen_4EAE: record           { row 25, columns 1..80 }
+  CupDrawLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..39] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'  '#255#112' CUP DRAW '#255#7' '#0#50#255#141'press any key '#0#3);
-  Screen_4EDA: record           { row 25, columns 1..80 }
+  PressAnyKeyLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..21] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#141' '#0#31'press any key '#0#34);
-  Screen_4EF4: record           { row 25, columns 1..80 }
+  ResultsLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..39] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7'  '#255#112' RESULTS  '#255#7' '#0#50#255#141'press any key '#0#3);
-  Screen_4F20: record           { 2 rows 22, columns 1..19 }
+  SelectTeamKeys: record           { 2 rows 22, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..58] of Char;
   end = (Cell: 1681; Rows: 2; Columns: 19;
     A:
       #255#7'├─'#255#14#27#26#255#7'-'#255#5'division'#255#7'─'#0#4'┤' +
       '└─'#255#14#17'┘'#255#7'─'#255#5'select'#255#7'─'#255#5'team'#255#7'──┘');
-  Screen_4F5E: record           { 24 rows 1, columns 20..80 }
+  FixtureListScreen: record           { 24 rows 1, columns 20..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..214] of Char;
     B: array[1..46] of Char;
@@ -1480,7 +1480,7 @@ const
       ' '#0#60 +
       #0#61 +
       #0#61);
-  Screen_5066: record           { 24 rows 1, columns 20..55 }
+  SackedScreen: record           { 24 rows 1, columns 20..55 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..249] of Char;
     B: array[1..10] of Char;
@@ -1511,7 +1511,7 @@ const
       #0#36 +
       #0#36 +
       #0#36);
-  Screen_516E: record           { 11 rows 13, columns 26..46 }
+  NoInterestBox: record           { 11 rows 13, columns 26..46 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..159] of Char;
   end = (Cell: 986; Rows: 11; Columns: 21;
@@ -1527,7 +1527,7 @@ const
       '│'#255#14' '#0#18#255#5'│' +
       '│'#255#14' '#0#3'AT PRESENT '#0#4#255#5'│' +
       '└─'#0#18'┘');
-  Screen_5212: record           { 24 rows 1, columns 1..80 }
+  YouAreSackedScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..223] of Char;
     B: array[1..242] of Char;
@@ -1574,7 +1574,7 @@ const
       #255#12' '#255#15'║'#255#79'  ─'#0#12'┘ '#0#3'│ '#0#5'│ '#0#4'└─'#0#5' '#0#3'│ '#0#5'│ '#0#3'└─'#0#5' '#0#3 +
       '└─'#0#5'┘  '#255#15'║' +
       #255#12' '#255#15'╚═'#0#76'╝');
-  Screen_55D6: record           { 11 rows 13, columns 26..46 }
+  WantToHireBox: record           { 11 rows 13, columns 26..46 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..140] of Char;
   end = (Cell: 986; Rows: 11; Columns: 21;
@@ -1590,7 +1590,7 @@ const
       '│'#255#14' '#0#18#255#7'│' +
       '│'#255#14' '#0#2'NEXT WEEK '#0#6#255#7'│' +
       '└─'#0#18'┘');
-  Screen_5666: record           { 24 rows 1, columns 1..80 }
+  GroupTablesScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..202] of Char;
     B: array[1..250] of Char;
@@ -1629,28 +1629,28 @@ const
       #0#80 +
       #0#80 +
       #0#80);
-  Screen_59A6: record           { 2 rows 20, columns 1..40 }
+  GroupTablesNextLabel: record           { 2 rows 20, columns 1..40 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..68] of Char;
   end = (Cell: 1521; Rows: 2; Columns: 40;
     A:
       #255#7' '#0#2'EUROPEAN CUP GROUP STAGE TABLES'#255#5' '#0#5 +
       #0#3#255#7' '#0#10'ON NEXT PAGE '#0#7#255#5' '#0#5);
-  Screen_59EE: record           { 2 rows 5, columns 58..79 }
+  NextGameOrPreviousBox: record           { 2 rows 5, columns 58..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..53] of Char;
   end = (Cell: 378; Rows: 2; Columns: 22;
     A:
       #255#3'║'#255#2' '#255#14'PLAY NEXT GAME '#0#4#255#3'║' +
       '║'#255#2' Previous player '#0#3#255#3'║');
-  Screen_5A28: record           { 2 rows 5, columns 58..79 }
+  NextGameBox: record           { 2 rows 5, columns 58..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..33] of Char;
   end = (Cell: 378; Rows: 2; Columns: 22;
     A:
       #255#3'║'#255#2' '#255#14'PLAY NEXT GAME '#0#4#255#3'║' +
       '╟─'#0#19'╢');
-  Screen_5A4E: record           { 3 rows 4, columns 58..79 }
+  NextPlayerBox: record           { 3 rows 4, columns 58..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..35] of Char;
   end = (Cell: 298; Rows: 3; Columns: 22;
@@ -1658,13 +1658,13 @@ const
       #255#3'╔═'#0#19'╗' +
       '║'#255#2' '#255#14'NEXT PLAYER '#0#7#255#3'║' +
       '╟─'#0#19'╢');
-  Screen_5A76: record           { row 22, columns 62..74 }
+  PressAnyKeyLabel: record           { row 22, columns 62..74 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..15] of Char;
   end = (Cell: 1742; Rows: 1; Columns: 13;
     A:
       #255#141'press any key');
-  Screen_5A8A: record           { 25 rows 1, columns 1..80 }
+  RelegatedScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..242] of Char;
     B: array[1..232] of Char;
@@ -1713,7 +1713,7 @@ const
       ' │'#255#64'▒'#255#7'└─'#0#16'┘'#255#64'▒'#0#7#255#7'└─'#0#16'┘'#255#64'▒'#0#6#255#7'│ '#0#22 +
       ' │'#255#64'▒'#0#53#255#7'│ '#0#22 +
       ' └─'#0#53'┘ '#0#22);
-  Screen_5E10: record           { 25 rows 1, columns 1..80 }
+  PromotedScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..242] of Char;
     B: array[1..232] of Char;
@@ -1760,7 +1760,7 @@ const
       ' │'#255#48'▒'#255#7'└─'#0#16'┘'#255#48'▒'#0#7#255#7'└─'#0#16'┘'#255#48'▒'#0#6#255#7'│ '#0#22 +
       ' │'#255#48'▒'#0#53#255#7'│ '#0#22 +
       ' └─'#0#53'┘ '#0#22);
-  Screen_6188: record           { 15 rows 9, columns 23..59 }
+  QuickResultBox: record           { 15 rows 9, columns 23..59 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..246] of Char;
     B: array[1..160] of Char;
@@ -1782,38 +1782,38 @@ const
       '│'#255#13' ┴ '#0#2'┴ └─'#0#3' ─'#0#3'┘ └─'#0#2'┤ └─'#0#2' ┴ '#0#2#255#1'│ ' +
       '├─'#0#33'┤ ' +
       '└─'#0#33'┘ ');
-  Screen_6322: record           { row 25, columns 1..80 }
+  EscapeExitsLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..31] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#14' '#0#59#255#7' '#255#5' '#0#8#255#14' Esc'#255#7'-'#255#5'exit'#255#7' ');
-  Screen_6346: record           { row 25, columns 72..79 }
+  EscapeExitsLabel: record           { row 25, columns 72..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..14] of Char;
   end = (Cell: 1992; Rows: 1; Columns: 8;
     A:
       #255#14'Esc'#255#7'-'#255#5'exit');
-  Screen_6358: record           { row 23, columns 29..48 }
+  GameRatingLabel: record           { row 23, columns 29..48 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..19] of Char;
   end = (Cell: 1789; Rows: 1; Columns: 20;
     A:
       #255#7'GAME RATING'#255#5' ■'#0#7);
-  Screen_6370: record           { row 25, columns 1..80 }
+  SelectTakerLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..52] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#14#17'┘'#255#7'-'#255#5'select '#0#10'taker '#0#33#255#14'C'#255#7'-'#255#5'computer select '#0#3);
-  Screen_63A8: record           { 2 rows 22, columns 1..19 }
+  ApplyForJobKeys: record           { 2 rows 22, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..54] of Char;
   end = (Cell: 1681; Rows: 2; Columns: 19;
     A:
       #255#7'├─'#255#14#27#26#255#7'-'#255#5'division'#255#7'─'#0#4'┤' +
       '└─'#255#14#17'┘'#255#7'-'#255#5'apply for job'#255#7'┘');
-  Screen_63E2: record           { 24 rows 1, columns 1..80 }
+  PitchScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..239] of Char;
     B: array[1..224] of Char;
@@ -1849,7 +1849,7 @@ const
       #255#2'░░'#255#7'└─'#0#35'┴─'#0#35'┘'#255#2'░░'#255#5' ';
     D:
       #255#2'░'#0#78#255#5' ');
-  Screen_66B4: record           { row 25, columns 1..80 }
+  MatchKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..123] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
@@ -1857,7 +1857,7 @@ const
       #255#7'  '#255#14#25#24#255#7'-'#255#5'display '#255#14#27#26#255#7'-'#255#5'speed'#255#14' '#0#7'R'#255#7 +
       '-'#255#5'result'#255#14' '#255#7'  '#255#14'spacebar'#255#7'-'#255#5'commentary  '#255#14'F9'#255#7'-' +
       #255#5#14'  '#255#14'Esc'#255#7','#255#14#17'┘'#255#7'-'#255#5'bench'#255#7' ');
-  Screen_6734: record           { 25 rows 1, columns 1..80 }
+  TitleScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..210] of Char;
     B: array[1..83] of Char;
@@ -1889,7 +1889,7 @@ const
       #0#80 +
       #0#80 +
       #0#80);
-  Screen_685E: record           { 24 rows 1, columns 1..55 }
+  PlayerDetailsScreen: record           { 24 rows 1, columns 1..55 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..244] of Char;
     B: array[1..217] of Char;
@@ -1923,7 +1923,7 @@ const
       '├─'#0#34'┴─'#0#15'┤ ' +
       '│ RATING '#255#5'■'#0#15#255#7' '#0#27'│ ' +
       '└─'#255#14'INS'#255#7'-'#255#5'Player skills'#255#7'─'#0#33'┘ ');
-  Screen_6AEE: record           { 24 rows 1, columns 1..19 }
+  ManagerPanelScreen: record           { 24 rows 1, columns 1..19 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..236] of Char;
     B: array[1..51] of Char;
@@ -1954,21 +1954,21 @@ const
       '│'#255#7'VENUE '#0#11#255#5'│' +
       '└─'#0#16'┘' +
       ' '#0#18);
-  Screen_6C12: record           { row 25, columns 1..80 }
+  LeagueResultsKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..85] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#255#14#17'┘'#255#7','#255#14#25#255#7'-'#255#5'next '#255#14' Del'#255#7','#255#14#24#255#7'-' +
       #255#5'previous '#0#31#255#14'F5'#255#7'-'#255#5'Print-out'#255#14' Esc'#255#7'-'#255#5'exit ');
-  Screen_6C6C: record           { row 25, columns 1..80 }
+  LeagueTablesKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..82] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
     A:
       #255#7' '#255#14#17'┘'#255#7','#255#14#25#255#7'-'#255#5'next '#255#14'Del'#255#7','#255#14#24#255#7'-' +
       #255#5'last '#0#36#255#14'F5'#255#7'-'#255#5'Print-out '#255#14'Esc'#255#7'-'#255#5'exit'#255#14' ');
-  Screen_6CC2: record           { 24 rows 1, columns 1..80 }
+  StaffListScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..246] of Char;
     B: array[1..204] of Char;
@@ -2013,7 +2013,7 @@ const
       ' '#0#32 +
       #255#14' '#0#2#255#7' '#0#4'└─'#255#5#24#25#255#7'-'#255#5'more'#255#7'─'#0#5'┘ '#0#10#255#6' '#0#43#255#4 +
       ' ');
-  Screen_7076: record           { 24 rows 1, columns 56..80 }
+  NationListScreen: record           { 24 rows 1, columns 56..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..205] of Char;
   end = (Cell: 56; Rows: 24; Columns: 25;
@@ -2042,13 +2042,13 @@ const
       '└─'#255#14#17'┘'#255#7'-'#255#5'select'#255#7'─'#0#6'┘ '#0#5 +
       #0#25 +
       #0#25);
-  Screen_7148: record           { row 25, columns 52..79 }
+  SelectTeamPlayerLabel: record           { row 25, columns 52..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..30] of Char;
   end = (Cell: 1972; Rows: 1; Columns: 28;
     A:
       #255#64' Select your team, player '#0#2);
-  Screen_716A: record           { 8 rows 17, columns 1..80 }
+  ManagerOfTheMonthBox: record           { 8 rows 17, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..149] of Char;
   end = (Cell: 1281; Rows: 8; Columns: 80;
@@ -2061,7 +2061,7 @@ const
       #0#12'│ '#0#18'-'#0#14' '#0#18'│ '#0#12 +
       #0#12'│ '#0#18'-'#0#14' '#0#18'│ '#0#12 +
       #0#12'└─'#0#52'┘ '#0#12);
-  Screen_7204: record           { 24 rows 1, columns 1..80 }
+  LeagueResultsScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..213] of Char;
   end = (Cell: 1; Rows: 24; Columns: 80;
@@ -2090,7 +2090,7 @@ const
       #0#80 +
       #0#80 +
       #0#80);
-  Screen_72DE: record           { 24 rows 1, columns 20..80 }
+  TeamHistoryScreen: record           { 24 rows 1, columns 20..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..212] of Char;
     B: array[1..215] of Char;
@@ -2128,7 +2128,7 @@ const
       '  │ └─'#0#21'┴─'#0#13'┴─'#0#4'┘ '#0#10'│' +
       '  │'#255#15'*'#255#7' domestic league clubs only '#255#4'* super+domestic league only'#255#7'│' +
       '  └─'#0#56'┘');
-  Screen_76E6: record           { row 25, columns 1..80 }
+  CupResultsKeysLine: record           { row 25, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..123] of Char;
   end = (Cell: 1921; Rows: 1; Columns: 80;
@@ -2136,7 +2136,7 @@ const
       #255#7' '#255#14#17'┘'#255#7','#255#14#25#255#7'-'#255#5'next '#255#14'Del'#255#7','#255#14#24#255#7'-' +
       #255#5'last'#255#14'  L'#255#5'.C '#255#14' F'#255#5'.A  '#255#14'U'#255#5'EFA  '#255#14'C'#255#5'.W.C ' +
       #255#14' E'#255#5'.C '#0#13#255#14'F5'#255#7'-'#255#5'Print '#255#14'Esc'#255#7'-'#255#5'exit');
-  Screen_7766: record           { 24 rows 1, columns 1..80 }
+  LeagueTableScreen: record           { 24 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..224] of Char;
     B: array[1..224] of Char;
@@ -2191,7 +2191,7 @@ const
       #0#80 +
       #0#80 +
       #0#80);
-  Screen_7B96: record           { 9 rows 16, columns 23..58 }
+  PlayerCountBox: record           { 9 rows 16, columns 23..58 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..227] of Char;
   end = (Cell: 1223; Rows: 9; Columns: 36;
@@ -2207,14 +2207,14 @@ const
       '│'#255#68' '#0#33#255#7'│' +
       '└─'#255#14#27#24#25#26#255#7'-'#255#5'move'#255#7'──'#255#14#17'┘'#255#7'-'#255#5' '#0#3'player game'#255#7 +
       '─'#0#3'┘');
-  Screen_7C7E: record           { 2 rows 5, columns 2..79 }
+  TransferEntryBox: record           { 2 rows 5, columns 2..79 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..65] of Char;
   end = (Cell: 322; Rows: 2; Columns: 78;
     A:
       #255#7' '#0#7'match '#0#44'for '#0#16 +
       #0#4'age '#0#3'club games '#0#5'goals '#0#5'avg '#0#7'position '#0#20);
-  Screen_7CC4: record           { 25 rows 1, columns 1..80 }
+  CashFlowScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..180] of Char;
     B: array[1..231] of Char;
@@ -2258,7 +2258,7 @@ const
     G:
       #255#2' '#255#14'  '#255#7' '#255#5'  Hit '#255#14'INS'#255#5' to increase your stadium capacity or any ot' +
       'her key to continue '#0#3);
-  Screen_8238: record           { 12 rows 14, columns 26..63 }
+  ChooseGameBox: record           { 12 rows 14, columns 26..63 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..231] of Char;
   end = (Cell: 1066; Rows: 12; Columns: 38;
@@ -2275,7 +2275,7 @@ const
       #255#30'│'#255#19' '#0#17#255#30'│'#255#19' '#0#17 +
       #255#30'└─'#0#17'┘'#255#19' '#0#17 +
       #255#30' '#0#19#255#19' '#0#17);
-  Screen_8324: record           { 25 rows 1, columns 1..80 }
+  SeasonHistoryScreen: record           { 25 rows 1, columns 1..80 }
     Cell: Word; Rows, Columns: Byte;
     A: array[1..250] of Char;
     B: array[1..208] of Char;

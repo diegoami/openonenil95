@@ -158,7 +158,7 @@ var
 begin
   Cells := PCells(VisiblePage);
   Colour := Colour shl 8;
-  DrawScreen(Screen_19DE, VisiblePage);
+  DrawScreen(ClockDigits, VisiblePage);
   NumberText(S, Minutes);
   if Length(S) = 2 then
     DrawDigit(S[1], 29);
@@ -226,11 +226,11 @@ begin
   if CommentaryLast = 0 then
     Exit;
   KeptView^ := MatchView^;
-  Place := PWord(@Screen_1A1C);                  { a stored screen begins with where it goes }
+  Place := PWord(@CommentaryBox);                  { a stored screen begins with where it goes }
   Place^ := CommentaryPlaces[Ord(Ball.Place.Along < 0)];
   Current := CommentaryLast;
-  DrawScreen(Screen_1A1C, VisiblePage);
-  DrawScreen(Screen_1A82, VisiblePage);
+  DrawScreen(CommentaryBox, VisiblePage);
+  DrawScreen(CommentaryKeysLine, VisiblePage);
   repeat
     I := Current;
     for Row := 17 downto 1 do
@@ -3075,7 +3075,7 @@ begin
     Say(40)
   else
     Say(41);
-  g_D0BE := 20;
+  UnreadCount := 20;
   if OffsidePlayer <> 0 then
     if not PlaysAdvantage then
     begin
@@ -3757,8 +3757,8 @@ begin
     if IsHidden <> 0 then
       Exit;
   end;
-  if g_D0BE > 0 then
-    Dec(g_D0BE, 2);
+  if UnreadCount > 0 then
+    Dec(UnreadCount, 2);
 end;
 
 { 7B7B. Counts the rounds and minutes; True at the end of the period. }
@@ -3896,7 +3896,7 @@ begin
   if HasManager <> 0 then
     ShowMatchDialog(False);
   Owner := SideStarts[Other(FirstSide)] + 10;
-  g_D0BE := 80;
+  UnreadCount := 80;
   PlayPeriod;
 end;
 
@@ -3959,10 +3959,10 @@ var
     for I := 1 to 11 do
       if CannotPlay(C^.Squad[I]) then
         Dec(Fit);
-    DrawScreen(Screen_1C6E, WorkPage);
+    DrawScreen(PenaltyOrderLine, WorkPage);
     DrawTextIn(ClubColour(MatchClubs[Side]), ClubNames^[MatchClubs[Side]], 25, 1, WorkPage);
     repeat
-      DrawScreen(Screen_1B5C, WorkPage);
+      DrawScreen(PenaltyTakersScreen, WorkPage);
       DrawPlayerPanel(C^.Squad[Line]);
       for I := 1 to 11 do
         if not HasTaker(Byte(I)) then
@@ -4125,7 +4125,7 @@ begin
   IsPenalty := 0;
   KickKind := 0;
   IsFlagUp := 0;
-  g_D0BE := 100;
+  UnreadCount := 100;
   HasManager := Ord(IsManaged(MatchClubs[1]) or IsManaged(MatchClubs[0]));
 end;
 

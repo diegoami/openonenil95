@@ -622,7 +622,7 @@ begin
     ClearRows(0, TextRows, 0)
   else
     FillWords(DisplayPage, 2000, $200);
-  g_A33A := 1;
+  DisplayCleared := 1;
 end;
 
 { ---- Messages ---- }

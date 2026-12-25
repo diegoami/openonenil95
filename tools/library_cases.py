@@ -53,7 +53,7 @@ def cases(world, rng, rounds):
         return name, list(args), [*plain, *pokes], dict(devices=dict(keys=keys, **more), result=result, df=rng.random() < 0.3, **extra)
 
     # ---- blocks and texts ----
-    screens = [n for n, i in world.by_name.items() if n.startswith("Screen_")]
+    screens = [n for n, i in world.by_name.items() if i.kind[0] == "screen"]
     for name in screens:
         yield case("UnpackScreen", (heap(base("WorkPage")), ds(name)))
     for n in range(4 * rounds):

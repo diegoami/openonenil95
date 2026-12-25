@@ -133,7 +133,7 @@ var
         Dec(R^.ContractWeeks);
         if R^.ContractWeeks = 10 then
         begin
-          if AskAboutPlayer(Screen_44E4, Screen_222E, Player) then
+          if AskAboutPlayer(ContractEndingScreen, OfferContractLine, Player) then
             MakeContract(Player, 0);
         end
         else if R^.ContractWeeks = 0 then
@@ -280,7 +280,7 @@ var
   I, Row: Word;
 begin
   Row := 4;
-  DrawScreen(Screen_317C, WorkPage);
+  DrawScreen(TransferListScreen, WorkPage);
   DrawTextIn(7, StaffScopeNames[Scope], 2, 60, WorkPage);
   if First > 0 then
     for I := First to First + 19 do
@@ -317,7 +317,7 @@ begin
   P^.Skill := Skill;
 end;
 
-{ 0B1F. The keys 5 to 12 change the offer by the steps of g_0100. }
+{ 0B1F. The keys 5 to 12 change the offer by the steps of OfferSteps. }
 procedure MakeOffer(Player: Word);
 var
   P: ^TPlayer;
@@ -347,7 +347,7 @@ var
       Other := 0;
     end;
     if not Bought then
-      DrawScreen(Screen_171E, WorkPage)
+      DrawScreen(BidRefusedLine, WorkPage)
     else
     begin
       Bought := MakeContract(Player, Offer);
@@ -410,14 +410,14 @@ begin
   Offer := PriceOf(Player);
   OtherPlayerView := 0;
   DrawPlayerPanel(Player);
-  DrawScreen(Screen_145E, WorkPage);
+  DrawScreen(BlankBottomLine, WorkPage);
   Done := False;
   repeat
     repeat
       if Done then
         Exit;
-      DrawScreen(Screen_1862, WorkPage);
-      DrawScreen(Screen_1746, WorkPage);
+      DrawScreen(BidScreen, WorkPage);
+      DrawScreen(GiveUpBidLine, WorkPage);
       TextColour := $70;
       DrawMoney(Offer, 12, 76);
       ShowWorkPage;
@@ -427,7 +427,7 @@ begin
       case KeyCode of
         KeyUp..KeyPageDown:
           begin
-            DrawScreen(Screen_145E, WorkPage);
+            DrawScreen(BlankBottomLine, WorkPage);
             Inc(Offer, OfferSteps[KeyCode]);
             if Offer > 99999999 then
               Offer := 99999999
@@ -477,11 +477,11 @@ begin
     DrawPlayerPanel(0)
   else
     DrawPlayerPanel(TransferList[Entry]);
-  DrawScreen(Screen_24C4, WorkPage);
+  DrawScreen(TransferMarketKeysLine, WorkPage);
   if Scope = 2 then
   begin
-    DrawScreen(Screen_2B5A, WorkPage);
-    DrawScreen(Screen_2B64, WorkPage);
+    DrawScreen(NoLeaguesKeyLabel, WorkPage);
+    DrawScreen(NoTransfersTitle, WorkPage);
   end;
   ShowWorkPage;
   ReadKey;
@@ -695,9 +695,9 @@ begin
   repeat
     ScoutLine := 29;
     Lines^[ScoutLine] := 0;
-    DrawScreen(Screen_6322, WorkPage);
+    DrawScreen(EscapeExitsLine, WorkPage);
     repeat
-      DrawScreen(Screen_3EBC, WorkPage);
+      DrawScreen(ScoutScreen, WorkPage);
       for I := 0 to 13 do
         DrawTextIn(PositionColours[I], PositionNames[I], ScoutRows[I + 9], Byte(ScoutColumns[I + 9] + 1), WorkPage);
       for I := 1 to 8 do
@@ -848,8 +848,8 @@ begin
     FindTopScorers(First);
   Page := StartDivision;
   repeat
-    DrawScreen(Screen_3376, WorkPage);
-    DrawScreen(Screen_6322, WorkPage);
+    DrawScreen(StatisticsScreen, WorkPage);
+    DrawScreen(EscapeExitsLine, WorkPage);
     DrawTextIn(DivisionColours[ShortInt(Page - 1)], DivisionNames[ShortInt(Page - 1)], 1, 41, WorkPage);
     DrawTopScorers(Page - 1);
     DrawLeagueStatistics;
@@ -917,7 +917,7 @@ var
   begin
     repeat
       DrawScreen(Title, WorkPage);
-      DrawScreen(Screen_5A76, WorkPage);
+      DrawScreen(PressAnyKeyLabel, WorkPage);
       for Division := 0 to 4 do
       begin
         Row := MoveRows[Ord(Division >= 3)];
@@ -955,8 +955,8 @@ begin
   SetDivision(97, ClubCount, 6);
   if GameState^.Season = 1 then
     Exit;
-  ShowMoves(Promoted, Screen_5E10);
-  ShowMoves(Relegated, Screen_5A8A);
+  ShowMoves(Promoted, PromotedScreen);
+  ShowMoves(Relegated, RelegatedScreen);
 end;
 
 { 21F0, inside 22CE: quicksort of ClubOrder[Low..High], the best rating first. }
@@ -1224,7 +1224,7 @@ var
     I, Row, Number: Word;
     S: string[1];
   begin
-    DrawScreen(Screen_6CC2, WorkPage);
+    DrawScreen(StaffListScreen, WorkPage);
     Row := 4;
     for I := StaffTop to StaffTop + 19 do
     begin
@@ -1312,7 +1312,7 @@ begin
   repeat
     DrawStaffList;
     DrawStaff(TransferList[Entry]);
-    DrawScreen(Screen_6322, WorkPage);
+    DrawScreen(EscapeExitsLine, WorkPage);
     ShowWorkPage;
     ReadKey;
     Done := KeyCode = KeyEscape;
@@ -1495,8 +1495,8 @@ procedure SackManager(Manager: Word);
 var
   Club, Number: Word;
 begin
-  DrawScreen(Screen_5212, WorkPage);
-  DrawScreen(Screen_4EDA, WorkPage);
+  DrawScreen(YouAreSackedScreen, WorkPage);
+  DrawScreen(PressAnyKeyLine, WorkPage);
   ShowWorkPage;
   ReadKey;
   Club := ManagerClubs[Manager];
@@ -1587,7 +1587,7 @@ var
     DrawStaffName(GameState^.ManagerStaff[Manager], 25, 4);
     Club := GameState^.JobOffers[Manager];
     DrawClubName(Club, 25, Byte(Column + 4));
-    if @Screen = Pointer(@Screen_2B28) then
+    if @Screen = Pointer(@JobOfferLine) then
     begin
       TextColour := Byte(ClubColour(Club)) + $80;
       DrawStaffName(Clubs^[Club].Staff[Chairman], 25, 19);
@@ -1598,7 +1598,7 @@ var
   { 39F7 }
   procedure TellAboutJob(Manager: Word);
   begin
-    DrawJobScreen(Manager, Screen_2B28, 48);
+    DrawJobScreen(Manager, JobOfferLine, 48);
     WaitForKey([Chr(KeyEscape)]);
   end;
 
@@ -1607,7 +1607,7 @@ var
   var
     C: Char;
   begin
-    DrawJobScreen(Manager, Screen_1468, 35);
+    DrawJobScreen(Manager, JoinQuestionLine, 35);
     repeat
       ReadKey;
       C := UpperCase(Chr(KeyCode));
@@ -1925,7 +1925,7 @@ var
   Row, I: Word;
   Division: ShortInt;
 begin
-  DrawScreen(Screen_7766, WorkPage);
+  DrawScreen(LeagueTableScreen, WorkPage);
   Row := 4;
   Division := ClubAt(First)^.Division;
   DrawTextIn(DivisionColours[Division], DivisionNames[Division], Byte(Row - 2), 7, WorkPage);
@@ -1944,9 +1944,9 @@ var
 begin
   Page := StartDivision;
   if Browse then
-    DrawScreen(Screen_6C6C, WorkPage)
+    DrawScreen(LeagueTablesKeysLine, WorkPage)
   else
-    DrawScreen(Screen_4EDA, WorkPage);
+    DrawScreen(PressAnyKeyLine, WorkPage);
   repeat
     DrawTable(Page * 16 - 15);
     ReadPageKey;
@@ -1968,7 +1968,7 @@ var
     I, Row, Club: Word;
     Division: ShortInt;
   begin
-    DrawScreen(Screen_7204, WorkPage);
+    DrawScreen(LeagueResultsScreen, WorkPage);
     DrawTextIn($E, WeekLabels[Week], 3, 10, WorkPage);
     Division := Clubs^[Entrants[First]].Division;
     DrawTextIn(DivisionColours[Division], DivisionNames[Division], 5, 21, WorkPage);
@@ -1991,9 +1991,9 @@ begin
   PrepareResults(Week);
   Page := StartDivision;
   if Once then
-    DrawScreen(Screen_4EDA, WorkPage)
+    DrawScreen(PressAnyKeyLine, WorkPage)
   else
-    DrawScreen(Screen_6C12, WorkPage);
+    DrawScreen(LeagueResultsKeysLine, WorkPage);
   repeat
     DrawLeagueWeek(Week, DivisionFirst[Page]);
     ShowWorkPage;
@@ -2023,11 +2023,11 @@ procedure ShowGroupTables(Wait: Boolean);
 
 begin
   repeat
-    DrawScreen(Screen_5666, WorkPage);
+    DrawScreen(GroupTablesScreen, WorkPage);
     DrawGroupTable(1);
     DrawGroupTable(5);
     if Wait then
-      DrawScreen(Screen_4EDA, WorkPage);
+      DrawScreen(PressAnyKeyLine, WorkPage);
     ShowWorkPage;
     if not Wait then
       Exit;
@@ -2041,7 +2041,7 @@ var
   Page: Byte;
 begin
   Page := 1;
-  DrawScreen(Screen_76E6, WorkPage);
+  DrawScreen(CupResultsKeysLine, WorkPage);
   repeat
     if Page = 11 then
       ShowGroupTables(False)
@@ -2074,7 +2074,7 @@ var
   I, Row: Word;
   Division: ShortInt;
 begin
-  DrawScreen(Screen_4E12, WorkPage);
+  DrawScreen(ClubListScreen, WorkPage);
   Row := 5;
   Division := ClubAt(First)^.Division;
   DrawTextIn(DivisionColours[Division], DivisionNames[Division], Byte(Row - 2), 3, WorkPage);

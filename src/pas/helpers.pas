@@ -305,7 +305,7 @@ end;
 { 0085 }
 procedure ShowHangOn; [public, alias: 'ShowHangOn'];
 begin
-  DrawScreen(Screen_A2EE, VisiblePage);
+  DrawScreen(HangOnScreen, VisiblePage);
 end;
 
 { 07C9. The original is a function; its callers reach this through NumberString in src/asm/tp_glue.asm. }
@@ -331,14 +331,14 @@ begin
   FillBytes(S[1], Start - 1, $FE);
   S[0] := #80;
   if TextPos('..', S) = 0 then
-    DrawTextIn(g_A2A6, S, Row, 1, Page)
+    DrawTextIn(PromptColour, S, Row, 1, Page)
   else
     DrawTextIn($82, S, Row, 1, Page);
   Question := TextPos('? (Y/N)', S);
   if Question = 0 then
     Exit;
-  FillColour(CellAt(Page, Row, Question + 3), g_A2A7, 1);
-  FillColour(CellAt(Page, Row, Question + 5), g_A2A7, 1);
+  FillColour(CellAt(Page, Row, Question + 3), AnswerColour, 1);
+  FillColour(CellAt(Page, Row, Question + 5), AnswerColour, 1);
 end;
 
 { ---- Keyboard ---- }
@@ -386,7 +386,7 @@ begin
   DiskError := 0;
   Handle := FileHandle;
   FileHandle := PrinterHandle;
-  Good := WriteBlock(g_A32E, 2);
+  Good := WriteBlock(PrinterLineEnd, 2);
   for Row := Top to Bottom do
   begin
     for Column := Left to Right do
@@ -398,10 +398,10 @@ begin
         Good := WriteBlock(C, 1);
     end;
     if Good then
-      Good := WriteBlock(g_A32E, 2);
+      Good := WriteBlock(PrinterLineEnd, 2);
   end;
   if Good then
-    Good := WriteBlock(g_A330, 1);
+    Good := WriteBlock(PrinterFormFeed, 1);
   if not Good then
     ShowMessage('something''s up with the printer');
   FileHandle := Handle;

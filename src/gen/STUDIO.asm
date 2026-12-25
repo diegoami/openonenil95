@@ -33,7 +33,7 @@ extern UpperLetter
 extern MessageColour
 extern QuestionColour
 extern KeepsBottomLine
-extern g_A33A
+extern DisplayCleared
 extern ScanCodeChars
 extern CapsLock
 extern NumLock
@@ -669,7 +669,7 @@ STUDIO_0385:
     push cs                                     ; 0391
     call near FillWords                         ; 0392
 STUDIO_0395:
-    mov word [g_A33A], strict word 0x1          ; 0395
+    mov word [DisplayCleared], strict word 0x1  ; 0395
     leave                                       ; 039B
     retf                                        ; 039C
 

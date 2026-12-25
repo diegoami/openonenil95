@@ -246,48 +246,48 @@ extern SideStarts
 extern SubstitutesAllowed
 extern IsMatchOn
 extern SidedPositions
-extern Screen_132E
-extern Screen_145E
-extern Screen_14A0
-extern Screen_1600
-extern Screen_1648
-extern Screen_1660
-extern Screen_16C0
-extern Screen_176C
-extern Screen_19DE
-extern Screen_1A1C
-extern Screen_1A82
-extern Screen_1B5C
-extern Screen_1C6E
-extern Screen_1CC0
-extern Screen_1D0E
-extern Screen_1D24
-extern Screen_1D38
-extern Screen_22AC
-extern Screen_22BE
-extern Screen_23A4
-extern Screen_250A
-extern Screen_25B2
-extern Screen_25CC
-extern Screen_2E06
-extern Screen_2E3C
-extern Screen_2EB8
-extern Screen_2EF0
-extern Screen_30E8
-extern Screen_3D72
-extern Screen_3EB0
-extern Screen_437A
-extern Screen_4924
-extern Screen_498C
-extern Screen_4B12
-extern Screen_4EDA
-extern Screen_4F20
-extern Screen_6322
-extern Screen_6358
-extern Screen_6370
-extern Screen_63E2
-extern Screen_66B4
-extern Screen_685E
+extern ClubKeysLine
+extern BlankBottomLine
+extern ContractScreen
+extern OfferContractBox
+extern FirstTeamLabel
+extern DisagreementBox
+extern AgreementBox
+extern InstructionsScreen
+extern ClockDigits
+extern CommentaryBox
+extern CommentaryKeysLine
+extern PenaltyTakersScreen
+extern PenaltyOrderLine
+extern SubstitutionRequestedLabel
+extern ReservesLabel
+extern ReservesTitle
+extern TeamCaptainBox
+extern MoveKeysLabel
+extern FirstTeamScreen
+extern TakerKeysLabel
+extern BuyPlayerKeyLabel
+extern TakerNameBox
+extern MatchDialogScreen
+extern SubstitutionChanceLine
+extern NoGoalkeeperLine
+extern PlayerComesOnLine
+extern TrialPeriodScreen
+extern CalculatingResultsLine
+extern SquadScreen
+extern NotInternationalLabel
+extern PlayerMenuScreen
+extern SquadKeysLine
+extern PutHereLabel
+extern AfterMatchLine
+extern PressAnyKeyLine
+extern SelectTeamKeys
+extern EscapeExitsLine
+extern GameRatingLabel
+extern SelectTakerLine
+extern PitchScreen
+extern MatchKeysLine
+extern PlayerDetailsScreen
 extern TacticsWords
 extern PositionColours
 extern PositionLetters
@@ -348,7 +348,7 @@ extern IsStopped
 extern KickKind
 extern IsFlagUp
 extern IsFlagTold
-extern g_D0BE
+extern UnreadCount
 extern LabelStyle
 extern MatchGoals
 extern HalfTimeGoals
@@ -784,7 +784,7 @@ DrawClock:
     mov ax, word [byte bp+0x4]                  ; 00E8
     shl ax, 0x8                                 ; 00EB
     mov word [byte bp+0x4], ax                  ; 00EE
-    mov di, Screen_19DE                         ; 00F1
+    mov di, ClockDigits                         ; 00F1
     push ds                                     ; 00F4
     push di                                     ; 00F5
     mov di, VisiblePage                         ; 00F6
@@ -1923,14 +1923,14 @@ MATCH_0B8A:
     mov word [es:di], ax                        ; 0B96
     mov ax, word [CommentaryLast]               ; 0B99
     mov word [byte bp-0x2], ax                  ; 0B9C
-    mov di, Screen_1A1C                         ; 0B9F
+    mov di, CommentaryBox                       ; 0B9F
     push ds                                     ; 0BA2
     push di                                     ; 0BA3
     mov di, VisiblePage                         ; 0BA4
     push ds                                     ; 0BA7
     push di                                     ; 0BA8
     call far DrawScreen                         ; 0BA9
-    mov di, Screen_1A82                         ; 0BAE
+    mov di, CommentaryKeysLine                  ; 0BAE
     push ds                                     ; 0BB1
     push di                                     ; 0BB2
     mov di, VisiblePage                         ; 0BB3
@@ -10296,7 +10296,7 @@ MATCH_53A5:
     push strict byte 0x29                       ; 53A5
     call near Say                               ; 53A7
 MATCH_53AA:
-    mov word [g_D0BE], strict word 0x14         ; 53AA
+    mov word [UnreadCount], strict word 0x14    ; 53AA
     cmp byte [OffsidePlayer], 0x0               ; 53B0
     je short MATCH_53BE                         ; 53B5
     call near PlaysAdvantage                    ; 53B7
@@ -12918,7 +12918,7 @@ TellSubstitution:
     call far MoveBytes                          ; 6A91
     cmp byte [byte bp+0x6], 0x0                 ; 6A96
     jne short MATCH_6AAD                        ; 6A9A
-    mov di, Screen_2E06                         ; 6A9C
+    mov di, SubstitutionChanceLine              ; 6A9C
     push ds                                     ; 6A9F
     push di                                     ; 6AA0
     mov di, WorkPage                            ; 6AA1
@@ -12927,7 +12927,7 @@ TellSubstitution:
     call far DrawScreen                         ; 6AA6
     jmp short MATCH_6AD1                        ; 6AAB
 MATCH_6AAD:
-    mov di, Screen_2E3C                         ; 6AAD
+    mov di, NoGoalkeeperLine                    ; 6AAD
     push ds                                     ; 6AB0
     push di                                     ; 6AB1
     mov di, WorkPage                            ; 6AB2
@@ -14812,9 +14812,9 @@ MATCH_7B64:
     je short MATCH_7B6D                         ; 7B68
     jmp near MATCH_7A0D                         ; 7B6A
 MATCH_7B6D:
-    cmp word [g_D0BE], strict byte 0x0          ; 7B6D
+    cmp word [UnreadCount], strict byte 0x0     ; 7B6D
     jbe short MATCH_7B79                        ; 7B72
-    sub word [g_D0BE], strict byte 0x2          ; 7B74
+    sub word [UnreadCount], strict byte 0x2     ; 7B74
 MATCH_7B79:
     leave                                       ; 7B79
     ret                                         ; 7B7A
@@ -15132,7 +15132,7 @@ MATCH_7E59:
     xor ah, ah                                  ; 7E60
     add ax, strict word 0xA                     ; 7E62
     mov byte [Owner], al                        ; 7E65
-    mov word [g_D0BE], strict word 0x50         ; 7E68
+    mov word [UnreadCount], strict word 0x50    ; 7E68
     call near PlayPeriod                        ; 7E6E
     leave                                       ; 7E71
     ret                                         ; 7E72
@@ -15232,7 +15232,7 @@ MATCH_7F47:
 MATCH_7F61:
     cmp word [byte bp-0x2], strict byte 0xB     ; 7F61
     jne short MATCH_7F44                        ; 7F65
-    mov di, Screen_1C6E                         ; 7F67
+    mov di, PenaltyOrderLine                    ; 7F67
     push ds                                     ; 7F6A
     push di                                     ; 7F6B
     mov di, WorkPage                            ; 7F6C
@@ -15266,7 +15266,7 @@ MATCH_7F61:
     push di                                     ; 7FB3
     call far DrawTextIn                         ; 7FB4
 MATCH_7FB9:
-    mov di, Screen_1B5C                         ; 7FB9
+    mov di, PenaltyTakersScreen                 ; 7FB9
     push ds                                     ; 7FBC
     push di                                     ; 7FBD
     mov di, WorkPage                            ; 7FBE
@@ -16188,7 +16188,7 @@ MATCH_8884:
     mov byte [IsPenalty], 0x0                   ; 88A0
     mov byte [KickKind], 0x0                    ; 88A5
     mov byte [IsFlagUp], 0x0                    ; 88AA
-    mov word [g_D0BE], strict word 0x64         ; 88AF
+    mov word [UnreadCount], strict word 0x64    ; 88AF
     push word [MatchClubs+2]                    ; 88B5
     call far IsManaged                          ; 88B9
     or al, al                                   ; 88BE
@@ -16678,7 +16678,7 @@ MATCH_8D6D:
 
 DrawDetails:
     enter 0x20C, 0                              ; 8D6F
-    mov di, Screen_685E                         ; 8D73
+    mov di, PlayerDetailsScreen                 ; 8D73
     push ds                                     ; 8D76
     push di                                     ; 8D77
     mov di, WorkPage                            ; 8D78
@@ -17445,7 +17445,7 @@ MATCH_949C:
     call far BitSet                             ; 94A8
     or al, al                                   ; 94AD
     jne short MATCH_94C0                        ; 94AF
-    mov di, Screen_3EB0                         ; 94B1
+    mov di, NotInternationalLabel               ; 94B1
     push ds                                     ; 94B4
     push di                                     ; 94B5
     mov di, WorkPage                            ; 94B6
@@ -17473,7 +17473,7 @@ MATCH_94E4:
     mov ax, word [word di+SetPieceTakers]       ; 94E8
     cmp ax, word [byte bp+0x4]                  ; 94EC
     jne short MATCH_9500                        ; 94EF
-    mov di, Screen_1D38                         ; 94F1
+    mov di, TeamCaptainBox                      ; 94F1
     push ds                                     ; 94F4
     push di                                     ; 94F5
     mov di, WorkPage                            ; 94F6
@@ -17513,7 +17513,7 @@ MATCH_950A:
     or al, al                                   ; 9553
     je short MATCH_95AF                         ; 9555
 MATCH_9557:
-    mov di, Screen_6358                         ; 9557
+    mov di, GameRatingLabel                     ; 9557
     push ds                                     ; 955A
     push di                                     ; 955B
     mov di, WorkPage                            ; 955C
@@ -17578,7 +17578,7 @@ SetTrialLength:
     RR add, di, ax                              ; 95EA
     mov word [byte bp-0x8], di                  ; 95EC
     mov word [byte bp-0x6], es                  ; 95EF
-    mov di, Screen_145E                         ; 95F2
+    mov di, BlankBottomLine                     ; 95F2
     push ds                                     ; 95F5
     push di                                     ; 95F6
     mov di, WorkPage                            ; 95F7
@@ -17589,7 +17589,7 @@ MATCH_9601:
     push word [NewTrialist]                     ; 9601
     push cs                                     ; 9605
     call near DrawPlayerPanel                   ; 9606
-    mov di, Screen_2EF0                         ; 9609
+    mov di, TrialPeriodScreen                   ; 9609
     push ds                                     ; 960C
     push di                                     ; 960D
     mov di, WorkPage                            ; 960E
@@ -17640,14 +17640,14 @@ EditTactics:
     add di, strict word 0xFFC2                  ; 967D
     mov word [byte bp-0x4], di                  ; 9681
     mov word [byte bp-0x2], es                  ; 9684
-    mov di, Screen_176C                         ; 9687
+    mov di, InstructionsScreen                  ; 9687
     push ds                                     ; 968A
     push di                                     ; 968B
     mov di, WorkPage                            ; 968C
     push ds                                     ; 968F
     push di                                     ; 9690
     call far DrawScreen                         ; 9691
-    mov di, Screen_145E                         ; 9696
+    mov di, BlankBottomLine                     ; 9696
     push ds                                     ; 9699
     push di                                     ; 969A
     mov di, WorkPage                            ; 969B
@@ -17696,7 +17696,7 @@ DrawTeamSheet:
     mov bp, sp                                  ; 9703
     cmp byte [byte bp+0x6], 0x0                 ; 9705
     je short MATCH_971A                         ; 9709
-    mov di, Screen_4F20                         ; 970B
+    mov di, SelectTeamKeys                      ; 970B
     push ds                                     ; 970E
     push di                                     ; 970F
     mov di, WorkPage                            ; 9710
@@ -18577,7 +18577,7 @@ RawSkill:
 
 DrawSquadList:
     enter 0x6, 0                                ; 9FD0
-    mov di, Screen_3D72                         ; 9FD4
+    mov di, SquadScreen                         ; 9FD4
     push ds                                     ; 9FD7
     push di                                     ; 9FD8
     mov di, WorkPage                            ; 9FD9
@@ -19881,7 +19881,7 @@ DrawSkills:
     push di                                     ; AC8F
     push cs                                     ; AC90
     call near DrawSquadList                     ; AC91
-    mov di, Screen_22AC                         ; AC94
+    mov di, MoveKeysLabel                       ; AC94
     push ds                                     ; AC97
     push di                                     ; AC98
     mov di, WorkPage                            ; AC99
@@ -19898,7 +19898,7 @@ DrawSkills:
     call near DrawPlayerPanel                   ; ACB4
     cmp byte [byte bp+0x6], 0x0                 ; ACB7
     jne short MATCH_ACCE                        ; ACBB
-    mov di, Screen_6322                         ; ACBD
+    mov di, EscapeExitsLine                     ; ACBD
     push ds                                     ; ACC0
     push di                                     ; ACC1
     mov di, WorkPage                            ; ACC2
@@ -19909,7 +19909,7 @@ DrawSkills:
 MATCH_ACCE:
     cmp byte [byte bp+0x6], 0x1                 ; ACCE
     jne short MATCH_ACE5                        ; ACD2
-    mov di, Screen_4924                         ; ACD4
+    mov di, SquadKeysLine                       ; ACD4
     push ds                                     ; ACD7
     push di                                     ; ACD8
     mov di, WorkPage                            ; ACD9
@@ -19920,14 +19920,14 @@ MATCH_ACCE:
 MATCH_ACE5:
     cmp byte [byte bp+0x6], 0x2                 ; ACE5
     jne short MATCH_AD09                        ; ACE9
-    mov di, Screen_6322                         ; ACEB
+    mov di, EscapeExitsLine                     ; ACEB
     push ds                                     ; ACEE
     push di                                     ; ACEF
     mov di, WorkPage                            ; ACF0
     push ds                                     ; ACF3
     push di                                     ; ACF4
     call far DrawScreen                         ; ACF5
-    mov di, Screen_250A                         ; ACFA
+    mov di, BuyPlayerKeyLabel                   ; ACFA
     push ds                                     ; ACFD
     push di                                     ; ACFE
     mov di, WorkPage                            ; ACFF
@@ -20036,7 +20036,7 @@ TellComing:
     push di                                     ; ADE3
     push strict word 0xA0                       ; ADE4
     call far MoveBytes                          ; ADE7
-    mov di, Screen_2EB8                         ; ADEC
+    mov di, PlayerComesOnLine                   ; ADEC
     push ds                                     ; ADEF
     push di                                     ; ADF0
     mov di, WorkPage                            ; ADF1
@@ -20503,14 +20503,14 @@ EditOrders:
     mov word [byte bp-0x6], di                  ; B27F
     mov word [byte bp-0x4], es                  ; B282
     mov byte [OtherPlayerView], 0x0             ; B285
-    mov di, Screen_176C                         ; B28A
+    mov di, InstructionsScreen                  ; B28A
     push ds                                     ; B28D
     push di                                     ; B28E
     mov di, WorkPage                            ; B28F
     push ds                                     ; B292
     push di                                     ; B293
     call far DrawScreen                         ; B294
-    mov di, Screen_145E                         ; B299
+    mov di, BlankBottomLine                     ; B299
     push ds                                     ; B29C
     push di                                     ; B29D
     mov di, WorkPage                            ; B29E
@@ -21123,21 +21123,21 @@ MATCH_B86A:
     mov byte [byte bp-0x4], 0x1                 ; B86F
 MATCH_B873:
     mov byte [LastKey], 0x0                     ; B873
-    mov di, Screen_22BE                         ; B878
+    mov di, FirstTeamScreen                     ; B878
     push ds                                     ; B87B
     push di                                     ; B87C
     mov di, WorkPage                            ; B87D
     push ds                                     ; B880
     push di                                     ; B881
     call far DrawScreen                         ; B882
-    mov di, Screen_6370                         ; B887
+    mov di, SelectTakerLine                     ; B887
     push ds                                     ; B88A
     push di                                     ; B88B
     mov di, WorkPage                            ; B88C
     push ds                                     ; B88F
     push di                                     ; B890
     call far DrawScreen                         ; B891
-    mov di, Screen_25B2                         ; B896
+    mov di, TakerNameBox                        ; B896
     push ds                                     ; B899
     push di                                     ; B89A
     mov di, WorkPage                            ; B89B
@@ -21146,7 +21146,7 @@ MATCH_B873:
     call far DrawScreen                         ; B8A0
     cmp byte [byte bp+0x4], 0x1                 ; B8A5
     je short MATCH_B8BA                         ; B8A9
-    mov di, Screen_23A4                         ; B8AB
+    mov di, TakerKeysLabel                      ; B8AB
     push ds                                     ; B8AE
     push di                                     ; B8AF
     mov di, WorkPage                            ; B8B0
@@ -21281,7 +21281,7 @@ MATCH_B9CD:
     push di                                     ; B9E5
     push strict word 0xFA0                      ; B9E6
     call far SYSTEM_0A12                        ; B9E9
-    mov di, Screen_4EDA                         ; B9EE
+    mov di, PressAnyKeyLine                     ; B9EE
     push ds                                     ; B9F1
     push di                                     ; B9F2
     mov di, VisiblePage                         ; B9F3
@@ -21487,14 +21487,14 @@ MATCH_BBE0:
 
 DrawContractOffer:
     enter 0x100, 0                              ; BBE2
-    mov di, Screen_14A0                         ; BBE6
+    mov di, ContractScreen                      ; BBE6
     push ds                                     ; BBE9
     push di                                     ; BBEA
     mov di, WorkPage                            ; BBEB
     push ds                                     ; BBEE
     push di                                     ; BBEF
     call far DrawScreen                         ; BBF0
-    mov di, Screen_145E                         ; BBF5
+    mov di, BlankBottomLine                     ; BBF5
     push ds                                     ; BBF8
     push di                                     ; BBF9
     mov di, WorkPage                            ; BBFA
@@ -21504,7 +21504,7 @@ DrawContractOffer:
     mov di, word [byte bp+0x4]                  ; BC04
     cmp byte [ss:byte di-0xD], 0x5              ; BC07
     jne short MATCH_BC1D                        ; BC0C
-    mov di, Screen_1600                         ; BC0E
+    mov di, OfferContractBox                    ; BC0E
     push ds                                     ; BC11
     push di                                     ; BC12
     mov di, WorkPage                            ; BC13
@@ -21927,7 +21927,7 @@ ShowAnswer:
     push ds                                     ; C061
     push di                                     ; C062
     call far DrawScreen                         ; C063
-    mov di, Screen_4EDA                         ; C068
+    mov di, PressAnyKeyLine                     ; C068
     push ds                                     ; C06B
     push di                                     ; C06C
     mov di, WorkPage                            ; C06D
@@ -22181,14 +22181,14 @@ MATCH_C2D9:
     mov byte [byte bp-0x1], al                  ; C2DC
     cmp byte [byte bp-0x3], 0x0                 ; C2DF
     jne short MATCH_C2F0                        ; C2E3
-    mov di, Screen_1660                         ; C2E5
+    mov di, DisagreementBox                     ; C2E5
     push ds                                     ; C2E8
     push di                                     ; C2E9
     push bp                                     ; C2EA
     call near ShowAnswer                        ; C2EB
     jmp short MATCH_C335                        ; C2EE
 MATCH_C2F0:
-    mov di, Screen_16C0                         ; C2F0
+    mov di, AgreementBox                        ; C2F0
     push ds                                     ; C2F3
     push di                                     ; C2F4
     push bp                                     ; C2F5
@@ -22436,14 +22436,14 @@ MATCH_C562:
     jne short MATCH_C57D                        ; C577
     mov byte [byte bp-0x4], 0x0                 ; C579
 MATCH_C57D:
-    mov di, Screen_6322                         ; C57D
+    mov di, EscapeExitsLine                     ; C57D
     push ds                                     ; C580
     push di                                     ; C581
     mov di, WorkPage                            ; C582
     push ds                                     ; C585
     push di                                     ; C586
     call far DrawScreen                         ; C587
-    mov di, Screen_437A                         ; C58C
+    mov di, PlayerMenuScreen                    ; C58C
     push ds                                     ; C58F
     push di                                     ; C590
     mov di, WorkPage                            ; C591
@@ -23192,7 +23192,7 @@ MATCH_CD4F:
     push ds                                     ; CD5D
     push di                                     ; CD5E
     call far DrawTextIn                         ; CD5F
-    mov di, Screen_1CC0                         ; CD64
+    mov di, SubstitutionRequestedLabel          ; CD64
     push ds                                     ; CD67
     push di                                     ; CD68
     mov di, WorkPage                            ; CD69
@@ -23204,7 +23204,7 @@ MATCH_CD73:
     jne short MATCH_CDA0                        ; CD78
     cmp byte [byte bp-0x9], 0x1                 ; CD7A
     jne short MATCH_CD91                        ; CD7E
-    mov di, Screen_1D0E                         ; CD80
+    mov di, ReservesLabel                       ; CD80
     push ds                                     ; CD83
     push di                                     ; CD84
     mov di, WorkPage                            ; CD85
@@ -23213,7 +23213,7 @@ MATCH_CD73:
     call far DrawScreen                         ; CD8A
     jmp short MATCH_CDA0                        ; CD8F
 MATCH_CD91:
-    mov di, Screen_1648                         ; CD91
+    mov di, FirstTeamLabel                      ; CD91
     push ds                                     ; CD94
     push di                                     ; CD95
     mov di, WorkPage                            ; CD96
@@ -23223,7 +23223,7 @@ MATCH_CD91:
 MATCH_CDA0:
     cmp byte [byte bp-0xA], 0x0                 ; CDA0
     je short MATCH_CE09                         ; CDA4
-    mov di, Screen_498C                         ; CDA6
+    mov di, PutHereLabel                        ; CDA6
     push ds                                     ; CDA9
     push di                                     ; CDAA
     mov di, WorkPage                            ; CDAB
@@ -23270,7 +23270,7 @@ MATCH_CDE2:
 MATCH_CE09:
     cmp byte [byte bp-0x9], 0x2                 ; CE09
     jne short MATCH_CE1E                        ; CE0D
-    mov di, Screen_1D24                         ; CE0F
+    mov di, ReservesTitle                       ; CE0F
     push ds                                     ; CE12
     push di                                     ; CE13
     mov di, WorkPage                            ; CE14
@@ -24174,14 +24174,14 @@ MATCH_D6B5:
     push strict byte 0x0                        ; D6BB
     push cs                                     ; D6BD
     call near DrawTeamSheet                     ; D6BE
-    mov di, Screen_132E                         ; D6C1
+    mov di, ClubKeysLine                        ; D6C1
     push ds                                     ; D6C4
     push di                                     ; D6C5
     mov di, WorkPage                            ; D6C6
     push ds                                     ; D6C9
     push di                                     ; D6CA
     call far DrawScreen                         ; D6CB
-    mov di, Screen_25CC                         ; D6D0
+    mov di, MatchDialogScreen                   ; D6D0
     push ds                                     ; D6D3
     push di                                     ; D6D4
     mov di, WorkPage                            ; D6D5
@@ -24550,21 +24550,21 @@ MATCH_DA37:
 
 DrawPitch:
     enter 0x202, 0                              ; DA3B
-    mov di, Screen_63E2                         ; DA3F
+    mov di, PitchScreen                         ; DA3F
     push ds                                     ; DA42
     push di                                     ; DA43
     mov di, WorkPage                            ; DA44
     push ds                                     ; DA47
     push di                                     ; DA48
     call far DrawScreen                         ; DA49
-    mov di, Screen_66B4                         ; DA4E
+    mov di, MatchKeysLine                       ; DA4E
     push ds                                     ; DA51
     push di                                     ; DA52
     mov di, WorkPage                            ; DA53
     push ds                                     ; DA56
     push di                                     ; DA57
     call far DrawScreen                         ; DA58
-    mov di, Screen_19DE                         ; DA5D
+    mov di, ClockDigits                         ; DA5D
     push ds                                     ; DA60
     push di                                     ; DA61
     mov di, WorkPage                            ; DA62
@@ -25322,7 +25322,7 @@ MATCH_E19F:
     call near FindManOfTheMatch                 ; E1A2
     mov byte [IsMatchOver], 0x1                 ; E1A5
 MATCH_E1AA:
-    mov di, Screen_4B12                         ; E1AA
+    mov di, AfterMatchLine                      ; E1AA
     push ds                                     ; E1AD
     push di                                     ; E1AE
     mov di, VisiblePage                         ; E1AF
@@ -26387,7 +26387,7 @@ MATCH_EC45:
     call near DrawResultOnly                    ; EC66
     push bp                                     ; EC69
     call near FinishGame                        ; EC6A
-    mov di, Screen_30E8                         ; EC6D
+    mov di, CalculatingResultsLine              ; EC6D
     push ds                                     ; EC70
     push di                                     ; EC71
     mov di, WorkPage                            ; EC72
@@ -26481,7 +26481,7 @@ MATCH_ED55:
 MATCH_ED5C:
     cmp byte [WatchedClub], 0x0                 ; ED5C
     je short MATCH_ED77                         ; ED61
-    mov di, Screen_4EDA                         ; ED63
+    mov di, PressAnyKeyLine                     ; ED63
     push ds                                     ; ED66
     push di                                     ; ED67
     mov di, VisiblePage                         ; ED68

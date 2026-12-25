@@ -6,11 +6,11 @@ cpu 386
 %include "records.inc"
 extern DATA_BASE
 extern CupStageNames
-extern g_A4E2
-extern g_A4E8
-extern g_A4EA
-extern g_A4EC
-extern g_A4EE
+extern OvrHeapSize
+extern OvrHeapOrg
+extern OvrHeapPtr
+extern OvrHeapEnd
+extern OvrLoadList
 extern HeapStart
 extern HeapPtr
 extern HeapEnd
@@ -80,10 +80,10 @@ System_Init:
     shr ax, cl                                  ; 0018
     mov dx, ss                                  ; 001A
     RR add, ax, dx                              ; 001C
-    mov word [g_A4E8], ax                       ; 001E
-    mov word [g_A4EA], ax                       ; 0021
-    add ax, word [g_A4E2]                       ; 0024
-    mov word [g_A4EC], ax                       ; 0028
+    mov word [OvrHeapOrg], ax                   ; 001E
+    mov word [OvrHeapPtr], ax                   ; 0021
+    add ax, word [OvrHeapSize]                  ; 0024
+    mov word [OvrHeapEnd], ax                   ; 0028
     mov word [HeapStart+2], ax                  ; 002B
     mov word [HeapPtr+2], ax                    ; 002E
     mov word [FreeList+2], ax                   ; 0031
@@ -228,7 +228,7 @@ SYSTEM_011A:
     RR mov, ax, cx                              ; 0123
     RR or, ax, bx                               ; 0125
     je short SYSTEM_0166                        ; 0127
-    mov ax, word [g_A4EE]                       ; 0129
+    mov ax, word [OvrLoadList]                  ; 0129
 SYSTEM_012C:
     RR or, ax, ax                               ; 012C
     je short SYSTEM_015F                        ; 012E

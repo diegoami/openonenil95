@@ -137,34 +137,34 @@ extern CupPageWeeks
 extern CupPageCups
 extern FirstRoundWeeks
 extern SkillsLine
-extern Screen_145E
-extern Screen_1468
-extern Screen_171E
-extern Screen_1746
-extern Screen_1862
-extern Screen_222E
-extern Screen_24C4
-extern Screen_2B28
-extern Screen_2B5A
-extern Screen_2B64
-extern Screen_317C
-extern Screen_3376
-extern Screen_3EBC
-extern Screen_44E4
-extern Screen_4E12
-extern Screen_4EDA
-extern Screen_5212
-extern Screen_5666
-extern Screen_5A76
-extern Screen_5A8A
-extern Screen_5E10
-extern Screen_6322
-extern Screen_6C12
-extern Screen_6C6C
-extern Screen_6CC2
-extern Screen_7204
-extern Screen_76E6
-extern Screen_7766
+extern BlankBottomLine
+extern JoinQuestionLine
+extern BidRefusedLine
+extern GiveUpBidLine
+extern BidScreen
+extern OfferContractLine
+extern TransferMarketKeysLine
+extern JobOfferLine
+extern NoLeaguesKeyLabel
+extern NoTransfersTitle
+extern TransferListScreen
+extern StatisticsScreen
+extern ScoutScreen
+extern ContractEndingScreen
+extern ClubListScreen
+extern PressAnyKeyLine
+extern YouAreSackedScreen
+extern GroupTablesScreen
+extern PressAnyKeyLabel
+extern RelegatedScreen
+extern PromotedScreen
+extern EscapeExitsLine
+extern LeagueResultsKeysLine
+extern LeagueTablesKeysLine
+extern StaffListScreen
+extern LeagueResultsScreen
+extern CupResultsKeysLine
+extern LeagueTableScreen
 extern ArchiveOpen
 extern PositionColours
 extern PositionLetters
@@ -391,10 +391,10 @@ SEASON_00D9:
     dec byte [es:byte di+0xC]                   ; 00D9
     cmp byte [es:byte di+0xC], 0xA              ; 00DD
     jne short SEASON_011F                       ; 00E2
-    mov di, Screen_44E4                         ; 00E4
+    mov di, ContractEndingScreen                ; 00E4
     push ds                                     ; 00E7
     push di                                     ; 00E8
-    mov di, Screen_222E                         ; 00E9
+    mov di, OfferContractLine                   ; 00E9
     push ds                                     ; 00EC
     push di                                     ; 00ED
     mov ax, word [byte bp-0x2]                  ; 00EE
@@ -915,7 +915,7 @@ SEASON_0622:
 DrawList:
     enter 0x6, 0                                ; 0626
     mov word [byte bp-0x4], strict word 0x4     ; 062A
-    mov di, Screen_317C                         ; 062F
+    mov di, TransferListScreen                  ; 062F
     push ds                                     ; 0632
     push di                                     ; 0633
     mov di, WorkPage                            ; 0634
@@ -1137,7 +1137,7 @@ SEASON_0860:
 SEASON_0868:
     cmp byte [byte bp-0x2], 0x0                 ; 0868
     jne short SEASON_087F                       ; 086C
-    mov di, Screen_171E                         ; 086E
+    mov di, BidRefusedLine                      ; 086E
     push ds                                     ; 0871
     push di                                     ; 0872
     mov di, WorkPage                            ; 0873
@@ -1437,7 +1437,7 @@ SEASON_0BB0:
     mov byte [OtherPlayerView], 0x0             ; 0BCB
     push word [byte bp+0x4]                     ; 0BD0
     call far DrawPlayerPanel                    ; 0BD3
-    mov di, Screen_145E                         ; 0BD8
+    mov di, BlankBottomLine                     ; 0BD8
     push ds                                     ; 0BDB
     push di                                     ; 0BDC
     mov di, WorkPage                            ; 0BDD
@@ -1450,14 +1450,14 @@ SEASON_0BEB:
     je short SEASON_0BF4                        ; 0BEF
     jmp near SEASON_0CFE                        ; 0BF1
 SEASON_0BF4:
-    mov di, Screen_1862                         ; 0BF4
+    mov di, BidScreen                           ; 0BF4
     push ds                                     ; 0BF7
     push di                                     ; 0BF8
     mov di, WorkPage                            ; 0BF9
     push ds                                     ; 0BFC
     push di                                     ; 0BFD
     call far DrawScreen                         ; 0BFE
-    mov di, Screen_1746                         ; 0C03
+    mov di, GiveUpBidLine                       ; 0C03
     push ds                                     ; 0C06
     push di                                     ; 0C07
     mov di, WorkPage                            ; 0C08
@@ -1488,7 +1488,7 @@ SEASON_0C4A:
     jb short SEASON_0CB0                        ; 0C4F
     cmp al, 0xC                                 ; 0C51
     ja short SEASON_0CB0                        ; 0C53
-    mov di, Screen_145E                         ; 0C55
+    mov di, BlankBottomLine                     ; 0C55
     push ds                                     ; 0C58
     push di                                     ; 0C59
     mov di, WorkPage                            ; 0C5A
@@ -1638,7 +1638,7 @@ SEASON_0DFB:
     push word [word di+TransferList-2]          ; 0E00
     call far DrawPlayerPanel                    ; 0E04
 SEASON_0E09:
-    mov di, Screen_24C4                         ; 0E09
+    mov di, TransferMarketKeysLine              ; 0E09
     push ds                                     ; 0E0C
     push di                                     ; 0E0D
     mov di, WorkPage                            ; 0E0E
@@ -1647,14 +1647,14 @@ SEASON_0E09:
     call far DrawScreen                         ; 0E13
     cmp word [byte bp+0x8], strict byte 0x2     ; 0E18
     jne short SEASON_0E3C                       ; 0E1C
-    mov di, Screen_2B5A                         ; 0E1E
+    mov di, NoLeaguesKeyLabel                   ; 0E1E
     push ds                                     ; 0E21
     push di                                     ; 0E22
     mov di, WorkPage                            ; 0E23
     push ds                                     ; 0E26
     push di                                     ; 0E27
     call far DrawScreen                         ; 0E28
-    mov di, Screen_2B64                         ; 0E2D
+    mov di, NoTransfersTitle                    ; 0E2D
     push ds                                     ; 0E30
     push di                                     ; 0E31
     mov di, WorkPage                            ; 0E32
@@ -2420,7 +2420,7 @@ SEASON_15EB:
     les di, [byte bp-0x10]                      ; 15F5
     RR add, di, ax                              ; 15F8
     mov byte [es:byte di-0x1], 0x0              ; 15FA
-    mov di, Screen_6322                         ; 15FF
+    mov di, EscapeExitsLine                     ; 15FF
     push ds                                     ; 1602
     push di                                     ; 1603
     mov di, WorkPage                            ; 1604
@@ -2428,7 +2428,7 @@ SEASON_15EB:
     push di                                     ; 1608
     call far DrawScreen                         ; 1609
 SEASON_160E:
-    mov di, Screen_3EBC                         ; 160E
+    mov di, ScoutScreen                         ; 160E
     push ds                                     ; 1611
     push di                                     ; 1612
     mov di, WorkPage                            ; 1613
@@ -3257,14 +3257,14 @@ SEASON_1DB6:
     inc ax                                      ; 1DFC
     mov byte [byte bp-0x1], al                  ; 1DFD
 SEASON_1E00:
-    mov di, Screen_3376                         ; 1E00
+    mov di, StatisticsScreen                    ; 1E00
     push ds                                     ; 1E03
     push di                                     ; 1E04
     mov di, WorkPage                            ; 1E05
     push ds                                     ; 1E08
     push di                                     ; 1E09
     call far DrawScreen                         ; 1E0A
-    mov di, Screen_6322                         ; 1E0F
+    mov di, EscapeExitsLine                     ; 1E0F
     push ds                                     ; 1E12
     push di                                     ; 1E13
     mov di, WorkPage                            ; 1E14
@@ -3473,7 +3473,7 @@ SEASON_1FF6:
     push ds                                     ; 1FFE
     push di                                     ; 1FFF
     call far DrawScreen                         ; 2000
-    mov di, Screen_5A76                         ; 2005
+    mov di, PressAnyKeyLabel                    ; 2005
     push ds                                     ; 2008
     push di                                     ; 2009
     mov di, WorkPage                            ; 200A
@@ -3677,7 +3677,7 @@ SEASON_21D2:
     lea di, [byte bp-0x2A]                      ; 21D2
     push ss                                     ; 21D5
     push di                                     ; 21D6
-    mov di, Screen_5E10                         ; 21D7
+    mov di, PromotedScreen                      ; 21D7
     push ds                                     ; 21DA
     push di                                     ; 21DB
     push bp                                     ; 21DC
@@ -3685,7 +3685,7 @@ SEASON_21D2:
     lea di, [byte bp-0x54]                      ; 21E0
     push ss                                     ; 21E3
     push di                                     ; 21E4
-    mov di, Screen_5A8A                         ; 21E5
+    mov di, RelegatedScreen                     ; 21E5
     push ds                                     ; 21E8
     push di                                     ; 21E9
     push bp                                     ; 21EA
@@ -4419,14 +4419,14 @@ SackManager:
     les di, [GameState]                         ; 2922
     mov word [byte bp-0x6], di                  ; 2926
     mov word [byte bp-0x4], es                  ; 2929
-    mov di, Screen_5212                         ; 292C
+    mov di, YouAreSackedScreen                  ; 292C
     push ds                                     ; 292F
     push di                                     ; 2930
     mov di, WorkPage                            ; 2931
     push ds                                     ; 2934
     push di                                     ; 2935
     call far DrawScreen                         ; 2936
-    mov di, Screen_4EDA                         ; 293B
+    mov di, PressAnyKeyLine                     ; 293B
     push ds                                     ; 293E
     push di                                     ; 293F
     mov di, WorkPage                            ; 2940
@@ -5411,7 +5411,7 @@ SEASON_3372:
 
 DrawStaffList:
     enter 0x106, 0                              ; 3377
-    mov di, Screen_6CC2                         ; 337B
+    mov di, StaffListScreen                     ; 337B
     push ds                                     ; 337E
     push di                                     ; 337F
     mov di, WorkPage                            ; 3380
@@ -5598,7 +5598,7 @@ SEASON_352C:
     push word [word di+TransferList-2]          ; 3535
     push bp                                     ; 3539
     call near DrawStaff                         ; 353A
-    mov di, Screen_6322                         ; 353D
+    mov di, EscapeExitsLine                     ; 353D
     push ds                                     ; 3540
     push di                                     ; 3541
     mov di, WorkPage                            ; 3542
@@ -6076,7 +6076,7 @@ SEASON_39DF:
 TellAboutJob:
     enter 0x20, 0                               ; 39F7
     push word [byte bp+0x6]                     ; 39FB
-    mov di, Screen_2B28                         ; 39FE
+    mov di, JobOfferLine                        ; 39FE
     push ds                                     ; 3A01
     push di                                     ; 3A02
     push strict byte 0x30                       ; 3A03
@@ -6095,7 +6095,7 @@ TellAboutJob:
 AskAboutJob:
     enter 0x2, 0                                ; 3A21
     push word [byte bp+0x6]                     ; 3A25
-    mov di, Screen_1468                         ; 3A28
+    mov di, JoinQuestionLine                    ; 3A28
     push ds                                     ; 3A2B
     push di                                     ; 3A2C
     push strict byte 0x23                       ; 3A2D
@@ -6464,7 +6464,7 @@ SEASON_3D3E:
 
 DrawLeagueWeek:
     enter 0xA, 0                                ; 3DD9
-    mov di, Screen_7204                         ; 3DDD
+    mov di, LeagueResultsScreen                 ; 3DDD
     push ds                                     ; 3DE0
     push di                                     ; 3DE1
     mov di, WorkPage                            ; 3DE2
@@ -6605,7 +6605,7 @@ SEASON_3F27:
 SEASON_3F4C:
     cmp byte [byte bp+0x6], 0x0                 ; 3F4C
     je short SEASON_3F63                        ; 3F50
-    mov di, Screen_4EDA                         ; 3F52
+    mov di, PressAnyKeyLine                     ; 3F52
     push ds                                     ; 3F55
     push di                                     ; 3F56
     mov di, WorkPage                            ; 3F57
@@ -6614,7 +6614,7 @@ SEASON_3F4C:
     call far DrawScreen                         ; 3F5C
     jmp short SEASON_3F72                       ; 3F61
 SEASON_3F63:
-    mov di, Screen_6C12                         ; 3F63
+    mov di, LeagueResultsKeysLine               ; 3F63
     push ds                                     ; 3F66
     push di                                     ; 3F67
     mov di, WorkPage                            ; 3F68
@@ -7345,7 +7345,7 @@ DrawTableRow:
 
 DrawTable:
     enter 0x8, 0                                ; 467A
-    mov di, Screen_7766                         ; 467E
+    mov di, LeagueTableScreen                   ; 467E
     push ds                                     ; 4681
     push di                                     ; 4682
     mov di, WorkPage                            ; 4683
@@ -7455,7 +7455,7 @@ SEASON_4766:
 SEASON_478A:
     cmp byte [byte bp+0x6], 0x0                 ; 478A
     je short SEASON_47A1                        ; 478E
-    mov di, Screen_6C6C                         ; 4790
+    mov di, LeagueTablesKeysLine                ; 4790
     push ds                                     ; 4793
     push di                                     ; 4794
     mov di, WorkPage                            ; 4795
@@ -7464,7 +7464,7 @@ SEASON_478A:
     call far DrawScreen                         ; 479A
     jmp short SEASON_47B0                       ; 479F
 SEASON_47A1:
-    mov di, Screen_4EDA                         ; 47A1
+    mov di, PressAnyKeyLine                     ; 47A1
     push ds                                     ; 47A4
     push di                                     ; 47A5
     mov di, WorkPage                            ; 47A6
@@ -7560,7 +7560,7 @@ ShowGroupTables:
     push bp                                     ; 487C
     mov bp, sp                                  ; 487D
 SEASON_487F:
-    mov di, Screen_5666                         ; 487F
+    mov di, GroupTablesScreen                   ; 487F
     push ds                                     ; 4882
     push di                                     ; 4883
     mov di, WorkPage                            ; 4884
@@ -7575,7 +7575,7 @@ SEASON_487F:
     call near DrawGroupTable                    ; 4897
     cmp byte [byte bp+0x4], 0x0                 ; 489A
     je short SEASON_48AF                        ; 489E
-    mov di, Screen_4EDA                         ; 48A0
+    mov di, PressAnyKeyLine                     ; 48A0
     push ds                                     ; 48A3
     push di                                     ; 48A4
     mov di, WorkPage                            ; 48A5
@@ -7608,7 +7608,7 @@ ShowCupResults:
     mov word [byte bp-0x6], di                  ; 48E3
     mov word [byte bp-0x4], es                  ; 48E6
     mov byte [byte bp-0x1], 0x1                 ; 48E9
-    mov di, Screen_76E6                         ; 48ED
+    mov di, CupResultsKeysLine                  ; 48ED
     push ds                                     ; 48F0
     push di                                     ; 48F1
     mov di, WorkPage                            ; 48F2
@@ -7730,7 +7730,7 @@ SEASON_49EC:
 
 DrawClubList:
     enter 0x8, 0                                ; 49EE
-    mov di, Screen_4E12                         ; 49F2
+    mov di, ClubListScreen                      ; 49F2
     push ds                                     ; 49F5
     push di                                     ; 49F6
     mov di, WorkPage                            ; 49F7

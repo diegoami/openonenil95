@@ -104,7 +104,7 @@ def cases(world, rng, rounds):
     prompts = ["x", " x", " ", "Loading ..", "Sure? (Y/N)", "Well..? (Y/N)", "? (Y/N)", "a? (Y/N)b? (Y/N)", "." * 3, "? (y/n)",
                "k" * 77, "k" * 78, "k" * 79, "k" * 80, " " + "k" * 79, long_, "k" * 71 + "? (Y/N)", "k" * 73 + "? (Y/N)"]
     for prompt in prompts + [words(rng.randrange(1, 81)) for _ in range(rounds)]:
-        yield case("DrawPrompt", (rng.choice((1, 25, 13)), at(TEXT), page()), [text(prompt), poke(byte(), "g_A2A6"), poke(byte(), "g_A2A7")])
+        yield case("DrawPrompt", (rng.choice((1, 25, 13)), at(TEXT), page()), [text(prompt), poke(byte(), "PromptColour"), poke(byte(), "AnswerColour")])
     yes_no = ("y", "Y", "n", "N", 1, 0x1559, 0x4E, 0x1501)
     for answer in yes_no:
         for prompt in ("Really", "Really ..", "q" * 80, words(20)):

@@ -36,10 +36,11 @@ goes into the program: the comparison tests every value as it tests the code. Wh
 which come from the compiler's library, and the player's own data files, which the game reads when it runs.
 
 - A stored screen is written as it looks, one source line for each row: characters with the box characters of the DOS screen, `#255`
-  and a colour, `#0` and a number of spaces. `screens.pas` has 129, by their addresses; a few more are in the units that use them.
+  and a colour, `#0` and a number of spaces. `screens.pas` has 129; a few more are in the units that use them.
 - The sources are UTF-8. `tools/turbo.py` gives them to the compiler in code page 437 with DOS line ends; that is all it changes.
 - `gamedata.pas` repeats the records of `src/pas/gamedata.pas`. A test keeps the two equal.
-- Items called `raw_` or `Unknown` have no known use. Names like `g_0D66` are used but not understood.
+- Items called `raw_` or `Unknown` have no known use. The names of the others are ours, except in `config/data.tsv`
+  those of Borland's own variables.
 
 ## What the match shows about the original source
 
