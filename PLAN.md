@@ -84,6 +84,9 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 **Decided 2026-12-25:** the units are rewritten for Turbo Pascal 7.0, which the owner supplied privately, until they match the
 original's bytes ([docs/r3-turbo.md](docs/r3-turbo.md)). The compiler stays out of the repository.
 
+**Decided 2026-12-25:** the tables, texts and stored screens stand in the Pascal source, `src/tp7`, so that the program builds without
+the disassembly.
+
 **Decided 2026-12-25:** Borland's run-time (`CRT`, `DOSUNIT`, `SYSTEM`) is replaced by our own code. Its disassembly stays in `src/gen`
 for the exact build only.
 

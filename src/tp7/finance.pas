@@ -12,7 +12,42 @@ uses
   Dos, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match;
 
 const
-  {$CONSTANTS 02D6 037E}
+  DrawingCup: Byte = 0;              { 1 while a cup draw is shown }
+  DivisionStarts: array[1..4] of Byte = (32, 48, 64, 0);  { place before the last three of a division }
+  StaffRates: array[0..5] of Byte = (16, 8, 4, 4, 16, 0);  { by TStaff.Kind }
+  RadioChances: array[0..5] of Byte = (1, 4, 6, 12, 16, 0);  { one in so many by division }
+  TVChances: array[0..5] of Byte = (2, 8, 12, 24, 32, 0);  { one in so many by division }
+  { thousands by division and place }
+  LeaguePrizes: array[0..4, 1..3] of Byte = (
+    (100, 80, 60),
+    (70, 50, 30),
+    (50, 30, 15),
+    (30, 15, 10),
+    (20, 10, 5));
+  SponsorRates: array[0..5] of Byte = (64, 48, 32, 16, 0, 0);  { thousands by division }
+  { the week of a cup's next round by week }
+  NextCupWeeks: array[8..46] of Byte =
+    (14, 0, 0, 0, 0, 0, 18, 0, 0, 0, 25, 0, 0, 0, 0, 29, 0, 31, 0, 0, 0, 35, 0, 37, 0, 0, 0, 41, 0, 0, 0, 0, 0,
+    46, 0, 0, 0, 0, 51);
+  { round of a group game by home and away place }
+  GroupRounds: array[1..4, 1..4] of Byte = (
+    (0, 5, 1, 6),
+    (2, 0, 3, 4),
+    (4, 6, 0, 2),
+    (3, 1, 5, 0));
+  Cup3Weeks: array[1..5] of Byte = (14, 18, 25, 31, 37);  { addressed and by round }
+  Cup4Weeks: array[1..5] of Byte = (29, 35, 41, 46, 51);  { addressed and by round }
+  CupListRows: array[1..5] of Byte = (2, 2, 13, 21, 21);  { by round; single elements }
+  CupListColumns: array[1..5] of Byte = (19, 59, 59, 19, 59);  { by round }
+  GroupRows: array[0..1] of Byte = (12, 0);  { row above each group }
+  CupColumns: array[0..1] of Byte = (74, 69);  { lost finals and wins }
+  StreakColumns: array[0..1] of Byte = (51, 57);  { most and now }
+  DivisionTops: array[0..5] of Byte = (1, 17, 33, 49, 65, 0);  { first place of a division }
+  PlaceShifts: array[0..1] of Byte = (3, 253);  { down or up by three }
+  PositionNeeds: array[0..13] of Byte = (3, 3, 5, 3, 3, 4, 4, 3, 3, 4, 3, 3, 4, 4);  { players wanted by position }
+  KeeperNeeds: array[0..7] of Byte = (2, 2, 1, 1, 1, 1, 2, 0);  { by division }
+  BuyerTries: array[0..1] of Byte = (0, 2);  { after and before week 5 }
+  OfferFactors: array[1..4] of Byte = (11, 10, 9, 0);  { tenths of the price }
 
 procedure ReadPageKey;
 function StaffSalary(Number: Word): LongInt;

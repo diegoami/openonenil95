@@ -163,10 +163,177 @@ procedure AwardCup(Club, Week: Word);
 procedure MarkEuropeanClubs;
 
 const
-  {$CONSTANTS 0D90 132E}
+  ClubView: Byte = 3;                { 1..3, stepped }
+  IsMatchOn: Byte = 0;
+  { the formation place whose position a player beyond the first 13 gets }
+  BenchPlaces: array[14..20] of Byte = (6, 3, 11, 5, 1, 9, 12);
+  SidedPositions: string[7] = #3#7#10#4#8#11;  { positions of the left (first three) and the right side, searched }
+  g_0DA2: array[0..1] of Byte = (5, 7);
+  ResetSkills: Byte = 0;             { 0 in the file; else new players' peak skill comes from the club's rank }
+  { how well a player of the second position plays the first }
+  PositionSuits: array[0..13, 0..13] of Byte = (
+    (14, 11, 13, 12, 12, 9, 8, 7, 6, 5, 4, 4, 3, 2),
+    (2, 14, 13, 11, 11, 12, 10, 9, 9, 6, 5, 4, 3, 3),
+    (2, 13, 14, 11, 11, 12, 10, 9, 9, 6, 5, 4, 3, 3),
+    (2, 13, 12, 14, 7, 11, 10, 9, 4, 6, 8, 3, 3, 3),
+    (2, 13, 12, 7, 14, 11, 10, 4, 9, 6, 3, 8, 3, 3),
+    (2, 9, 8, 10, 10, 14, 13, 12, 12, 7, 4, 4, 3, 3),
+    (2, 9, 8, 10, 10, 13, 14, 12, 12, 7, 4, 4, 3, 3),
+    (2, 9, 10, 11, 6, 12, 13, 14, 7, 8, 10, 2, 4, 3),
+    (2, 9, 10, 6, 11, 12, 13, 7, 14, 8, 2, 10, 4, 3),
+    (2, 7, 3, 4, 4, 8, 9, 10, 10, 14, 13, 13, 12, 11),
+    (2, 7, 3, 10, 3, 4, 5, 11, 3, 12, 14, 6, 3, 13),
+    (2, 8, 3, 3, 10, 5, 6, 3, 11, 12, 7, 14, 4, 13),
+    (2, 8, 11, 6, 6, 3, 4, 5, 5, 13, 3, 3, 14, 13),
+    (2, 4, 3, 5, 5, 6, 7, 8, 8, 13, 12, 12, 11, 14));
+  NationRatings: array[1..32] of Byte =
+    (50, 89, 108, 97, 50, 97, 84, 75, 100, 75, 115, 117, 89, 97, 65, 119, 50, 50, 65, 105, 65, 97, 106, 100, 97,
+    110, 97, 89, 97, 113, 60, 105);
+  Screen_0E8A: record           { row 25, columns 1..80 }
+    Cell: Word; Rows, Columns: Byte;
+    A: array[1..23] of Char;
+  end = (Cell: 1921; Rows: 1; Columns: 80;
+    A:
+      #255#7'-'#0#34#255#2' '#255#130'loading '#255#7'-'#0#35);
+const
+  SavesLine: Byte = 1;               { line of the list of saved games }
+  SavesTop: Word = 1;                { first entry shown }
+  LeaguesLine: Byte = 1;             { line of the list of league files }
+  LeaguesTop: Word = 1;              { first entry shown }
+  SaveLoadWords: array[0..1] of string[10] = ('Saving', 'Loading');
+  HeaderOnly: Byte = 1;              { 1 until the league of the first loaded game is known }
+  Screen_0EC6: record           { row 25, columns 1..80 }
+    Cell: Word; Rows, Columns: Byte;
+    A: array[1..57] of Char;
+  end = (Cell: 1921; Rows: 1; Columns: 80;
+    A:
+      #255#3'Please enter name of new game '#0#2':'#255#2' '#0#10#255#5'.1-0'#255#2' '#0#3#255#3' ■'#0#26);
+const
+  PlayersAsked: Byte = 1;            { 1 or 2 managers in a new game }
+  PlayersAskedColumns: array[0..1] of Byte = (33, 41);
+  PlayerCountWords: array[0..1] of string[3] = ('ONE', 'TWO');
+  DashLine: string[15] = '---------------';
+  MoneyColours: array[0..1] of Byte = (1, 7);  { of a digit and a comma }
+  { 0 goalkeeper, 1 defence, 2 midfield, 3 attack }
+  PositionRows: array[0..13] of Byte = (0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3);
+  CompetitionNames: array[0..10] of string[15] =
+    ('League match', 'Friendly', 'Friendly', 'League Cup', 'FA Cup', 'Euro cups', 'Eurpn Cup', 'Cup Win.',
+    'UEFA Cup', 'Testimonial', 'End of season');
+  ResultColours: array[0..1] of Byte = (2, 15);  { lost and won }
+  { index of RatingWords by ability, also of managers }
+  AssistantGrades: array[1..22] of Byte =
+    (1, 48, 75, 65, 136, 61, 62, 49, 137, 51, 52, 63, 77, 102, 53, 69, 54, 55, 56, 71, 30, 64);
+  { index of RatingWords by kind and ability }
+  StaffGrades: array[2..4, 0..11] of Byte = (
+    (46, 65, 66, 67, 51, 16, 67, 69, 70, 55, 71, 72),
+    (73, 74, 75, 76, 52, 77, 78, 79, 80, 81, 82, 83),
+    (84, 51, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94));
+  TargetBases: array[0..5] of Byte = (64, 48, 32, 16, 0, 0);  { by division }
+  { by venue and the club's Support }
+  CrowdFactors: array[0..1, 0..11] of Byte = (
+    (1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4),
+    (10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20));
+  { no reference found }
+  raw_103A: array[1..58] of Byte =
+    (8, 8, 9, 9, 15, 12, 12, 13, 12, 20, 12, 20, 12, 15, 12, 12, 12, 20, 12, 25, 12, 25, 15, 12, 20, 12, 25, 12,
+    20, 12, 40, 12, 25, 12, 16, 12, 70, 12, 50, 12, 25, 12, 50, 12, 12, 50, 12, 80, 12, 12, 80, 12, 80, 12, 12,
+    12, 100, 0);
+  TicketPrices: array[0..7] of Byte = (6, 5, 5, 5, 5, 5, 6, 0);  { by division }
+  TicketExtras: array[0..9] of ShortInt = (-1, -2, -2, 0, 0, 0, 2, 1, 1, 0);  { by competition }
+  NeutralCrowds: array[0..1] of Byte = (110, 75);  { most spectators in thousands; 1 for the domestic cups }
+  GroundTargets: array[0..2] of Byte = (40, 12, 8);  { size in thousands by division }
+  KitColumns: array[1..3] of Byte = (49, 51, 53);
+  CupPrizes: array[3..8] of Word = (25, 40, 0, 100, 75, 75);  { thousands by competition }
+  MonthNames: array[1..10] of string[3] = ('Aug', 'Spt', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mch', 'Apr', 'May');
+  raw_10C4: array[1..4] of Byte = (0, 0, 0, 0);  { no reference found }
+  { index of MonthNames }
+  WeekMonths: array[1..58] of Byte =
+    (1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5,
+    5, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 11);
+  { day of the month; 0 = none }
+  WeekDays: array[1..58] of Byte =
+    (3, 7, 10, 14, 17, 21, 24, 27, 31, 4, 7, 11, 14, 18, 21, 25, 28, 30, 5, 9, 12, 16, 19, 26, 30, 2, 6, 9, 16,
+    23, 30, 7, 11, 14, 18, 21, 26, 4, 8, 11, 18, 25, 29, 1, 8, 15, 22, 26, 6, 13, 20, 27, 31, 3, 10, 17, 24, 0);
+  HomeMarks: array[0..1] of Byte = (1, 2);  { Venue of the first club; 1 on neutral ground }
+  AwayMarks: array[0..1] of Byte = (0, 2);  { Venue of the second club }
+  { places in ClubOrder that change with ShuffleTo }
+  ShuffleFrom: array[1..3, 1..6] of Byte = (
+    (1, 33, 73, 89, 121, 169),
+    (9, 41, 65, 97, 129, 161),
+    (1, 17, 49, 73, 105, 137));
+  ShuffleTo: array[1..3, 1..6] of Byte = (
+    (17, 49, 41, 105, 137, 129),
+    (25, 57, 33, 113, 145, 137),
+    (33, 41, 65, 97, 121, 153));
+  { the round in which place a is at home to place b }
+  Meetings: array[1..16, 1..16] of Byte = (
+    (0, 7, 1, 5, 9, 13, 27, 21, 30, 3, 14, 11, 17, 23, 25, 19),
+    (22, 0, 24, 28, 2, 6, 20, 14, 8, 26, 30, 4, 10, 16, 18, 12),
+    (16, 9, 0, 7, 11, 15, 29, 23, 2, 5, 18, 13, 19, 25, 27, 21),
+    (20, 13, 22, 0, 15, 4, 18, 27, 6, 24, 26, 2, 8, 29, 16, 10),
+    (24, 17, 26, 30, 0, 8, 22, 1, 10, 28, 4, 6, 12, 3, 20, 14),
+    (28, 21, 30, 19, 23, 0, 11, 5, 14, 17, 12, 25, 1, 7, 9, 3),
+    (12, 5, 14, 3, 7, 26, 0, 19, 28, 1, 10, 9, 30, 21, 23, 17),
+    (6, 29, 8, 12, 16, 20, 4, 0, 22, 10, 28, 18, 24, 15, 2, 26),
+    (15, 23, 17, 21, 25, 29, 13, 7, 0, 19, 1, 27, 3, 9, 11, 5),
+    (18, 11, 20, 9, 13, 2, 16, 25, 4, 0, 22, 15, 6, 27, 29, 23),
+    (29, 15, 3, 11, 19, 27, 25, 13, 16, 7, 0, 23, 5, 2, 21, 9),
+    (26, 19, 28, 17, 21, 10, 24, 3, 12, 30, 8, 0, 14, 5, 7, 1),
+    (2, 25, 4, 23, 27, 16, 15, 9, 18, 21, 20, 29, 0, 11, 13, 7),
+    (8, 1, 10, 14, 18, 22, 6, 30, 24, 12, 17, 20, 26, 0, 4, 28),
+    (10, 3, 12, 1, 5, 24, 8, 17, 26, 14, 6, 22, 28, 19, 0, 30),
+    (4, 27, 6, 25, 29, 18, 2, 11, 20, 8, 24, 16, 22, 13, 15, 0));
+  { places in ClubOrder before each group of sixteen }
+  GroupStarts: array[1..12] of Byte = (0, 16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 0);
+  FriendlyRounds: array[1..4] of Byte = (28, 15, 4, 12);  { rounds of Meetings played before the season }
+  DivisionValues: array[0..5] of ShortInt = (0, 0, 0, -10, -20, -30);  { added to a player's skill for his price }
+  raw_127A: array[1..10] of Byte = (0, 0, 1, 1, 2, 3, 4, 5, 1, 0);  { no reference found }
+  PriceAges: array[0..1] of Byte = (28, 31);  { age from which the price falls; 1 for goalkeepers }
+  ConfidentLosses: array[0..1] of Byte = (8, 16);  { part an over-confident player loses }
+  PerformanceGrades: array[1..8] of Byte = (48, 51, 16, 18, 53, 54, 56, 60);  { index of RatingWords }
+  Heights: array[0..13] of Byte = (71, 68, 71, 67, 67, 67, 68, 67, 67, 67, 65, 65, 71, 67);  { inches by position }
+  { 1 = right-footed, by position }
+  RightFeet: array[0..1, 0..13] of Byte = (
+    (1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1),
+    (0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0));
+  FootKinds: array[0..3] of Byte = (0, 1, 0, 0);  { row of RightFeet, by the player's number }
+  { 0..3 a line of LineStrengths; 4 and 5 half in two lines }
+  PositionLines: array[0..13] of Byte = (0, 1, 1, 4, 4, 2, 2, 2, 2, 5, 5, 5, 3, 3);
+  HomeParts: array[0..1] of Byte = (16, 64);  { the part a home side gains; 1 for the first division }
+  PeakAges: array[0..1] of Byte = (26, 29);  { 1 for goalkeepers }
+  GamesPerGoal: array[1..14] of Byte = (10, 8, 9, 9, 6, 6, 6, 6, 4, 4, 4, 3, 3, 0);  { by position }
+  TypicalAges: array[0..1] of Byte = (25, 28);  { 1 for goalkeepers }
+  TrialistLine: Byte = 1;            { line of the list of positions }
+  InitialLetters: string[21] = 'ABCDEFGHIJKLMNOPRSTVW';  { initials of new players and 5DA9 }
+  raw_12F8: array[1..18] of Byte = (0, 3, 8, 130, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);  { no reference found }
+  { by division: one in so many trialists is of any quality }
+  SurpriseOdds: array[0..7] of Byte = (255, 32, 8, 4, 3, 3, 255, 0);
+  NewAges: array[0..1] of Byte = (21, 24);  { 1 for goalkeepers }
+  ContractLengths: array[1..4] of Byte = (58, 116, 174, 232);  { weeks, one to four seasons }
+  OnWinningText: string[15] = 'ON WINNING ';
+  LeagueStarts: array[1..6] of Byte = (1, 9, 17, 25, 33, 0);  { first entry of a division in Entrants }
 
 var
-  {$VARIABLES D1D4 D790}
+  TeamConfidence: Word;              { averages of the eleven }
+  TeamFitness: Word;
+  TeamEnergy: Word;
+  TeamHardness: Word;
+  TransferList: array[1..400] of Word;  { players offered }
+  Entrants: TClubBytes;              { clubs of a cup round, or a copy of ClubOrder }
+  TopScorers: array[0..4, 1..20] of Word;  { five divisions of twenty words; stride 40 }
+  LineStrengths: array[0..3, 0..1] of Word;  { of the two sides }
+  NewTrialist: Word;                 { the trialist just taken; 0 = none }
+  TransferCount: Word;               { entries of TransferList }
+  raw_D688: array[1..4] of Byte;     { no reference found }
+  LeaguePath: string[80];            { name of the league file }
+  Competitive: Byte;                 { 0 in the friendly of the test week; then games and goals are not counted, 1A78 }
+  KeeperReplaced: array[0..1] of Byte;  { by side }
+  SubstitutesLeft: array[0..1] of Byte;  { by side }
+  IsSubstitutionAsked: Byte;
+  MatchClubs: array[0..1] of Word;   { the two club numbers of the match }
+  Crowd: LongInt;
+  GamePath: TPathRecord;             { 82-byte record of the path splitter }
+  SavePath: string[80];              { the file of the saved game }
 
 implementation
 

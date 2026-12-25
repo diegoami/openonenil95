@@ -4,8 +4,9 @@
 
 Always: no tracked path under build/, private/ or .cache, and no game file type. With the owner's
 files present: no tracked file shares WINDOW raw bytes with one of them or with the unpacked image,
-nor HEX_WINDOW bytes written in hexadecimal. src/gen/*.asm is exempt from this content scan only: the
-owner allowed the generated disassembly in the public repository on 2026-12-24. Nothing else is.
+nor HEX_WINDOW bytes written in hexadecimal. Exempt from this content scan only are src/gen/*.asm, the
+generated disassembly, and src/tp7/*.pas, the program with its tables, texts and screens: the owner allowed
+them in the public repository on 2026-12-24 and 2026-12-25. Nothing else is.
 """
 import re
 import subprocess
@@ -15,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 WINDOW, HEX_WINDOW = 48, 24
-ALLOWED = re.compile(r"src/gen/[A-Z]+\.asm")
+ALLOWED = re.compile(r"src/gen/[A-Z]+\.asm|src/tp7/[a-z0-9]+\.pas")
 NAMES = re.compile(r"(^|/)(build|private|\.cache)(/|$)|\.(exe|dat|pal|tfn|pif|obj|o|bin|sav|1-0|png)$", re.I)
 
 

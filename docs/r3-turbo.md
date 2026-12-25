@@ -29,14 +29,17 @@ those of the unpacked original. It allows no exceptions. When something differs 
 
 Bytes include the padding to the next segment.
 
-## What is not in the Pascal text
+## The data
 
-- **Tables, texts and stored screens** stand in the sources as `{$CONSTANTS 0D90 132E}`: the items of that range of
-  [config/data.tsv](../config/data.tsv), with their types. Their values come from the listing of the data segment, `src/gen/DATA.asm`,
-  through `build/1-095.EXE`. That their bytes are equal says that types, order and alignment are right; the values are the same by
-  construction. Texts inside routines are in the Pascal.
-- **Record types** come from `src/pas/gamedata.pas`.
-- **Borland's units** come from the compiler's library.
+The tables, texts and screens are in the units that own them, with their types and values. Nothing of `src/gen` or `config/data.tsv`
+goes into the program: the comparison tests every value as it tests the code. What the source does not have are Borland's three units,
+which come from the compiler's library, and the player's own data files, which the game reads when it runs.
+
+- A stored screen is written as it looks, one source line for each row: characters with the box characters of the DOS screen, `#255`
+  and a colour, `#0` and a number of spaces. `screens.pas` has 129, by their addresses; a few more are in the units that use them.
+- The sources are UTF-8. `tools/turbo.py` gives them to the compiler in code page 437 with DOS line ends; that is all it changes.
+- `gamedata.pas` repeats the records of `src/pas/gamedata.pas`. A test keeps the two equal.
+- Items called `raw_` or `Unknown` have no known use. Names like `g_0D66` are used but not understood.
 
 ## What the match shows about the original source
 
@@ -51,7 +54,8 @@ Bytes include the padding to the next segment.
 - The line editor uses its parameter for the right edge as the width of the field. Several routines have variables nothing uses.
 - The name the library sets after each write (24AC:11CC) is the field of a path record that nothing reads.
 - The initials of new players are one string of 21 letters, whose length is the range of the random number.
-- `FixtureStart`, and in the match `OrdersLine`, begin a new group of constants.
+- Before `FixtureStart`, `OrdersLine`, `SavesLine` and `PlayersAsked` is a free byte that a new `const` explains; other declarations could
+  give the same.
 
 ## What the bytes do not decide
 
@@ -61,8 +65,8 @@ size is known. Two empty strings that nothing refers to, before `OpenGame` and b
 
 ## Checks
 
-`tests/test_turbo.py` compiles the program as it is, and ten times with one mistake: another constant, variable, table, direction,
-condition, signedness, library routine or unit order. Each is found in the unit where it is. Without the compiler these tests are skipped.
+`tests/test_turbo.py` compiles the program as it is, and twelve times with one mistake: another constant, variable, table, direction,
+condition, signedness, library routine, unit order, text or screen. Each is found in the unit where it is. Without the compiler these tests are skipped.
 
 An earlier version of this page gave 75 matching routines for a draft of `compet.pas`; the true number was 41, because the tool of that
 time paired routines loosely. That tool is gone: the program is compared as a whole.

@@ -3,8 +3,8 @@
     python3 tools/turbo.py [--original build/1-095.EXE] [--compiler .cache/tp7/tp] [--show N]
 
 The compiler is Borland's and proprietary: the owner supplies TPC.EXE and TURBO.TPL privately. It runs in DOSBox with
-only build/tp7 mounted and writes build/tp7/ONENIL95.EXE. The values of tables and screens come from the listing of the
-data segment, through build/1-095.EXE, which `make build` makes from this repository.
+only build/tp7 mounted and writes build/tp7/ONENIL95.EXE. Nothing but src/tp7 goes into the program; build/1-095.EXE is
+only compared. The sources are UTF-8 here and are written for the compiler in code page 437, that of the DOS screen.
 
 Everything the original program holds is compared, without exceptions: the whole load image with Borland's units, entry
 point, stack, heap limits and the places the loader relocates. The order in which the file lists those places is not:
@@ -35,113 +35,14 @@ class CompileError(Exception):
     pass
 
 
-# ---- Data. A source may leave it to config/data.tsv and the listing of the data segment: ----
-#   Name: type = DATA($A340);          the value the original has at that address
-#   {$CONSTANTS 8606 A2A6}             all items of that range, with their values
-#   {$VARIABLES D790 DD56}             all items of that range
-
-def initialiser(types, kind, raw):
-    """`raw` as the initialiser of a typed constant."""
-    kind = types.resolve(kind)
-    char = lambda b: f"'{chr(b)}'" if 32 < b < 127 and b != 39 else f"#{b}"
-    if kind[0] == "screen" or kind[0] == "raw":
-        return "(" + ", ".join(map(str, raw)) + ")" if len(raw) > 1 else str(raw[0])
-    if kind[0] == "ordinal" and kind[1] == "char":
-        return char(raw[0])
-    if kind[0] == "ordinal" and kind[1] == "boolean":
-        return str(bool(raw[0]))
-    if kind == ("ordinal", "pointer") or kind[0] == "pointer":
-        if any(raw):
-            raise ValueError("a pointer that is not nil")
-        return "nil"
-    if kind[0] == "ordinal":
-        return str(int.from_bytes(raw, "little", signed=kind[1] in ("shortint", "integer", "longint")))
-    if kind[0] == "string":
-        text = raw[1:raw[0] + 1]
-        return "".join(char(b) if b != 32 else "#32" for b in text).replace("''", "") or "''"
-    if kind[0] == "set":
-        return "[" + ", ".join(f"#{n}" for n in range(256) if raw[n // 8] >> n % 8 & 1) + "]"
-    parts, at = [], 0
-    fields = kind[1] if kind[0] == "record" else [("", kind[3])] * (len(raw) // types.size(kind[3]))
-    for name, field in fields:
-        n = types.size(field)
-        value = initialiser(types, field, raw[at:at + n])
-        parts.append(f"{name}: {value}" if name else value)
-        at += n
-    return "(" + ("; " if kind[0] == "record" else ", ").join(parts) + ")"
-
-
-def wrap(text, width=110):
-    """Breaks after commas and semicolons: Turbo Pascal reads lines of up to 126 characters."""
-    out = []
-    while len(text) > width:
-        cut = max(text.rfind(", ", 0, width), text.rfind("; ", 0, width)) + 1
-        cut = cut or text.rfind("'", 0, width - 1)
-        out.append(text[:cut])
-        text = "    " + text[cut:].lstrip()
-    return "\n".join([*out, text])
-
-
-# Index ranges the matching code shows; config/data.tsv has another for the Free Pascal units.
-RANGES = {"StaffKind": "shortint", "CommentaryLast": "integer", "FirstSide": "shortint", "Ball": "TBall", "LabelStyle": "^Byte",
-          "KitColours": "array[1..176, 1..3] of byte", "DigitSegments": "array[1..7, '0'..'9'] of byte",
-          "LineEnd": "array[1..2] of char", "ReservePositions": "array[0..13] of string[7]",
-          **dict.fromkeys(("MatchView", "PitchView", "KeptView", "StatisticsPage"), "PPitch")}
-
-
-def fill(source, original, item_map):
-    """A source with its data put in."""
-    types = item_map.types
-    data = original.image[16 * DATA:]
-    def size(i):
-        if i.kind[0] != "screen":
-            return types.size(i.kind)
-        end = datatypes.records.screen_end(data, i.offset)
-        following = item_map.items.get(end)         # a byte is not aligned: the free one before it is the screen's
-        return end + (following is not None and following.name.startswith("pad_")) - i.offset
-
-    def name(i):
-        text = re.sub(r"raw\[(\d+)\]", lambda m: f"array[1..{m[1]}] of Byte" if m[1] != "1" else "Byte", RANGES.get(i.name, i.type_text))
-        text = f"array[1..{size(i)}] of Byte" if i.kind[0] == "screen" else text
-        return f"  {i.name}: " + re.sub(r"\bset\b", "set of Char", text)
-
-    def items(m):
-        low, high = int(m[2], 16), int(m[3], 16)
-        chosen = [i for o, i in sorted(item_map.items.items()) if low <= o < high and not i.name.startswith("pad_")]
-        if m[1] == "VARIABLES":
-            return "\n".join(name(i) + ";" for i in chosen)
-        kind = lambda i: types.parse(RANGES[i.name]) if i.name in RANGES and "'" not in RANGES[i.name] else i.kind
-        return "\n".join(wrap(f"{name(i)} = {initialiser(types, kind(i), data[i.offset:i.offset + size(i)])};") for i in chosen)
-
-    def value(m):
-        text = m[2]
-        for alias, meaning in re.findall(r"^  (\w+) = ((?:array|string|set)\b.*?);", source, re.M):
-            text = re.sub(rf"\b{alias}\b", meaning, text)
-        for pattern, plain in ((r"\bset of Char\b", "set"), (r"\bString(\d+)\b", r"string[\1]"), (r"\[Boolean\b", "[0..1")):
-            text = re.sub(pattern, plain, text, flags=re.I)
-        kind = types.parse(text)
-        at = int(m[3], 16)
-        return wrap(f"{m[1]}: {m[2]} = {initialiser(types, kind, data[at:at + types.size(kind)])};")
-    source = re.sub(r"^ *\{\$(CONSTANTS|VARIABLES) (\w+) (\w+)\}", items, source, flags=re.M)
-    return re.sub(r"^( *\w+): (.*?) = DATA\(\$(\w+)\);", value, source, flags=re.M)
-
-
-def shared_types():
-    """The record types of src/pas/gamedata.pas for Turbo Pascal: without comments and Free Pascal's directives."""
-    text = re.sub(r"\{.*?\}", "", (ROOT / "src/pas/gamedata.pas").read_text(), flags=re.S)
-    return "\n".join(line.rstrip() for line in text.splitlines() if line.strip())
-
-
-def compile_program(original, compiler, sources=ROOT / "src/tp7", work=WORK):
+def compile_program(compiler, sources=ROOT / "src/tp7", work=WORK):
     """The bytes of the program and {unit: (start, length)} in its load image."""
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     for name in ("TPC.EXE", "TURBO.TPL"):
         shutil.copy(compiler / name, work / name)
-    texts = {file.stem.upper(): fill(file.read_text(), original, datatypes.DataMap(DATA)) for file in sources.glob("*.pas")}
-    texts["GAMEDATA"] = shared_types()
-    for name, text in texts.items():
-        (work / f"{name}.PAS").write_bytes(text.replace("\n", "\r\n").encode("latin-1"))
+    for file in sources.glob("*.pas"):
+        (work / f"{file.stem.upper()}.PAS").write_bytes(file.read_text().replace("\n", "\r\n").encode("cp437"))
     (work / "GO.BAT").write_text("TPC /B /L /GS ONENIL95.PAS > OUT.TXT\r\n")        # /L: link on disk, memory is too small
     subprocess.run(["dosbox", "-c", "core dynamic", "-c", "cycles max", "-c", "mount c .", "-c", "c:", "-c", "call GO.BAT", "-c", "exit"], cwd=work, timeout=60,
                    env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -230,7 +131,7 @@ def main():
         raise SystemExit(f"Turbo Pascal 7.0 (TPC.EXE, TURBO.TPL) is not in {a.compiler}; it is not part of this repository.")
     original = mz.parse(a.original.read_bytes())
     try:
-        compiled = compile_program(original, a.compiler)
+        compiled = compile_program(a.compiler)
     except CompileError as error:
         raise SystemExit(str(error))
     raise SystemExit(bool(compare(original, compiled, a.show)))

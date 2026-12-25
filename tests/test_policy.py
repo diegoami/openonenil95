@@ -29,10 +29,11 @@ class Policy(unittest.TestCase):
             ranges.setdefault(start, set()).add((end, symbols))
         self.assertTrue(all(len(v) == 1 for v in ranges.values()))
 
-    def test_only_the_generated_modules_are_exempt(self):
-        for name in ("src/gen/DATA.asm", "src/gen/SYSTEM.asm"):
+    def test_only_the_listing_and_the_program_are_exempt(self):
+        for name in ("src/gen/DATA.asm", "src/gen/SYSTEM.asm", "src/tp7/screens.pas"):
             self.assertTrue(check_private.ALLOWED.fullmatch(name))
-        for name in ("src/gen/x/DATA.asm", "src/gen/generate.json", "src/asm/DATA.asm", "docs/src/gen/DATA.asm"):
+        for name in ("src/gen/x/DATA.asm", "src/gen/generate.json", "src/asm/DATA.asm", "docs/src/gen/DATA.asm", "src/pas/screens.pas",
+                     "src/tp7/x/screens.pas", "src/tp7/screens.txt"):
             self.assertFalse(check_private.ALLOWED.fullmatch(name))
 
     def test_private_bytes_are_found(self):

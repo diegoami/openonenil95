@@ -17,8 +17,9 @@ rebuilds One-Nil 95, `1-095.EXE`; research serves that goal.
 4. **Preserve** integer widths, overflow, record layouts, calling conventions, random-number
    consumption, event order, timing and quirks. No fixes, no speculative football rules.
 5. **Private stays private.** The repository is public. Never commit or print game files, saves,
-   screenshots, memory dumps, built executables, credentials or a proprietary compiler. The one exception
-   is the generated disassembly in `src/gen/*.asm` (owner decision, 2026-12-24).
+   screenshots, memory dumps, built executables, credentials or a proprietary compiler. The exceptions
+   are the generated disassembly in `src/gen/*.asm` (owner decision, 2026-12-24) and the program's tables, texts and
+   screens in `src/tp7/*.pas` (owner decision, 2026-12-25).
    Never change the Drive folder. Run `make check-private` before pushing; name every path in `git add`.
 6. **Tests.** Public tests need no private file. Say which private checks ran. Show that a new
    comparison can fail.

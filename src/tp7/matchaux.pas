@@ -35,10 +35,96 @@ type
   end;
 
 const
-  {$CONSTANTS 0D18 0D90}
+  MatchStarted: Byte = 0;
+  ScorerGains: array[0..13] of ShortInt = (6, 5, 4, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1);  { confidence for a goal }
+  MinuteLength: Byte = 32;           { rounds of a minute }
+  HomeAdvantage: Byte = 1;
+  IsTie: Byte = 1;                   { a winner is needed }
+  NoPlace: TPlace = (Across: 0; Along: 0);
+  OffPitch: TPlace = (Across: 11; Along: 0);  { a player who is not there }
+  TunnelPlace: TPlace = (Across: -8; Along: 0);
+  BenchPlace: TPlace = (Across: -9; Along: 0);
+  GoalPlace: TPlace = (Across: 0; Along: 38);
+  { characters that stand for a man on the pitch }
+  FigureCells: set of Char = [#1, #2, #16, #17, '$', '0'..'9', 'A'..'Z', #128, #140..#143, #146..#151, #155..#157];
+  SideStarts: array[0..1] of Byte = (11, 0);  { numbers before a side's first player }
+  SubstitutesAllowed: array[0..1] of Byte = (9, 2);
+  TimerDivider: Word = 0;            { 1..64 in TimerTick }
+  NoteTicks: Word = 100;             { ticks per unit of a whistle }
+  NoteShift: Byte = 0;               { added to the note }
+  g_0D60: array[0..1] of Byte = (45, 22);
+  g_0D62: array[0..1] of Byte = (61, 2);
+  g_0D64: array[0..1] of Byte = (57, 37);
+  g_0D66: array[0..9] of Byte = (2, 2, 2, 7, 7, 7, 4, 4, 4, 0);
+  g_0D70: array[0..1] of Byte = (7, 9);
+  g_0D72: array[0..1] of Byte = (32, 25);
+  g_0D74: array[0..1] of Byte = (4, 2);
+  { indexed by Position }
+  g_0D76: array[1..13] of Word = (800, 500, 600, 600, 450, 550, 550, 550, 250, 320, 320, 50, 50);
 
 var
-  {$VARIABLES D074 D1D4}
+  IsHidden: Byte;                    { the match is not shown }
+  IsQuickResult: Byte;
+  ReserveByPosition: array[0..13] of Byte;  { slot in a squad }
+  WatchedClub: Byte;                 { the last club with a manager's match in the week }
+  Score: array[0..1] of Byte;        { of the match just played, the first club's first }
+  MatchDelay: Word;                  { counted down by TimerTick, waited for }
+  MatchView: PPitch;                 { page the players and the ball are drawn on }
+  StatisticsPage: PPitch;
+  PitchView: PPitch;                 { page without players, the source of restored cells }
+  KeptView: PPitch;                  { the pitch while something else is shown }
+  CommentaryView: Pointer;
+  ThrowInTaker: Byte;                { cannot be offside }
+  Owner: Byte;                       { number of the player on the ball }
+  Receiver: Byte;                    { number of the player the ball goes to; 0 = none }
+  OffsidePlayer: Byte;
+  NearestBehind: array[0..1] of Byte;  { by side, the nearest between ball and own goal }
+  Nearest: array[0..1] of Byte;      { by side, the nearest to the ball }
+  BallTarget: TPlace;
+  SpotPlace: TPlace;                 { where play goes on }
+  OffsidePlace: TPlace;
+  PeriodEnd: ShortInt;               { minutes left at the end of a period }
+  FirstSide: ShortInt;               { kicks off }
+  MinutesLeft: Word;
+  MinuteRounds: Word;
+  Minute: Word;
+  InjuryTime: Word;
+  IsReady: Byte;                     { the taker of a set piece }
+  IsPenalty: Byte;
+  IsInPlay: Byte;
+  IsTimeUp: Byte;
+  IsStopped: Byte;                   { substitutes may come on }
+  KickKind: Byte;
+  IsFlagUp: Byte;
+  IsFlagTold: Byte;
+  g_D0BE: Word;                      { counts down after a goal and a near miss }
+  LabelStyle: ^Byte;                 { a byte 0..4: what is drawn for a player }
+  MatchGoals: array[0..1] of Byte;   { score of each side, printed }
+  HalfTimeGoals: array[0..1] of Byte;  { printed in the "(half time" screen 1B10; FFh before half time }
+  SideColours: array[0..1] of Byte;  { colour of each club name }
+  KeeperColours: array[0..1] of Byte;
+  HasAttacked: array[0..1] of Byte;
+  HasDefended: array[0..1] of Byte;
+  StartClock: Word;
+  { rows of the match statistics: corners, free kicks, penalties, shots, on target, saves, fouls, bookings, red cards }
+  MatchCounts: array[0..1, 0..9] of Byte;
+  MatchScorers: array[0..1, 1..11] of TScorer;  { eleven rows of player and minute of each side }
+  GoalsListed: array[0..1] of Byte;
+  SideStrengths: array[0..1] of Word;  { of the opponents }
+  raw_D12E: array[1..20] of Byte;    { no reference found }
+  ManOfTheMatch: Word;               { player drawn in the MAN OF THE MATCH screen 1B30 }
+  MenOfTheMatch: array[1..2] of Word;  { by manager }
+  Marks: array[0..1, 1..20] of Integer;  { from 55 on; 10000 more: did not start }
+  KeptConfidence: array[0..1, 1..20] of Byte;
+  Possession: array[0..1] of Word;   { the Possession bar of the match statistics }
+  Territory: array[0..1] of Word;    { the Territory bar of the match statistics }
+  IsHeader: Byte;
+  IsOnTarget: Byte;
+  IsOwnGoal: Byte;
+  HasManager: Byte;
+  IsResultAsked: Byte;
+  IsBoastful: array[0..1] of Byte;   { an over-confident player of the side keeps some of it }
+  OldTimerVector: Pointer;           { INT 1Ch vector saved and restored }
 
 procedure StopTimer;
 procedure StartTimer;
