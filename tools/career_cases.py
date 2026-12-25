@@ -70,7 +70,7 @@ def cases(world, rng, rounds):
             for i in range(1, 501):
                 out.append(poke(int(i <= lines) * rng.randrange(1, 9), "ManagerBlocks", m, i, "Season"))
                 if i <= lines + 7:
-                    out += [poke(rng.choice((14, 15, 15, 30, 0)), "ManagerBlocks", m, i, "Age"), poke(rng.choice((0, 0, 7, 13)), "ManagerBlocks", m, i, "Position"),
+                    out += [poke(rng.choice((14, 15, 15, 30, 0)), "ManagerBlocks", m, i, "AgeThen"), poke(rng.choice((0, 0, 7, 13)), "ManagerBlocks", m, i, "Position"),
                             poke(rng.choice((0, 1)), "ManagerBlocks", m, i, "Kind"), poke(rng.randrange(1, 3921), "ManagerBlocks", m, i, "Player"),
                             poke(rng.randrange(1, 177), "ManagerBlocks", m, i, "Club"), poke(rng.randrange(10 ** 7), "ManagerBlocks", m, i, "Price"),
                             poke(rng.choice((0, 1, 300)), "ManagerBlocks", m, i, "Games"), poke(rng.choice((0, 1, 99)), "ManagerBlocks", m, i, "Goals")]

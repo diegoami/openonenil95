@@ -413,7 +413,7 @@ var
       if LongInt(I) > LongInt(Last) then
         Continue;
       T := @ManagerBlocks^[GameState^.ActiveManager, I];
-      if T^.Age <= 14 then
+      if T^.AgeThen <= 14 then
         Continue;
       DrawScreen(Screen_7C7E, WorkPage);
       Year := Word(LeagueYear + T^.Season);
@@ -433,7 +433,7 @@ var
       DrawText(ClubNames^[T^.Club], Byte(Row), 44, WorkPage);
       GetMoneyText(S, T^.Price);
       DrawText(S, Byte(Row), 64, WorkPage);
-      NumberText(S, T^.Age);
+      NumberText(S, T^.AgeThen);
       DrawText(S, Byte(Row + 1), 10, WorkPage);
       NumberText(S, T^.Games);
       DrawText(S, Byte(Row + 1), 24, WorkPage);

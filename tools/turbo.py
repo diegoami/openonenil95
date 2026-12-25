@@ -30,9 +30,11 @@ from capstone import CS_ARCH_X86, CS_MODE_16, Cs  # noqa: E402
 UNITS = {"STUDIO": (0x24AC, (0xA334, 0xA4E2), (0xDE1A, 0xF924)),
          "HELPERS": (0x231A, (0xA2A6, 0xA334), (0xDD58, 0xDE06)),
          "WORLD": (0x2307, (0x8606, 0xA2A6), (0xD790, 0xDD58)),
-         "SCREENS": (0x2306, (0x132E, 0x8606))}
+         "SCREENS": (0x2306, (0x132E, 0x8606)),
+         "COMPET": (0x1B51, (0x0D90, 0x132E), (0xD1D4, 0xD790)),
+         "MATCHAUX": (0x1994, (0x0D18, 0x0D90), (0xD074, 0xD1D4))}
 # Units whose Pascal compiles but does not match yet; tools/turbo_routines.py counts what does.
-DRAFTS = {"COMPET": (0x1B51, (0x0D90, 0x132E), (0xD1D4, 0xD790))}
+DRAFTS = {}
 ALL = {**UNITS, **DRAFTS}
 WORK = ROOT / "build/tp7"
 DATA = 0x2854
@@ -99,14 +101,23 @@ def wrap(text, width=110):
     return "\n".join([*out, text])
 
 
+# Index ranges the matching code shows; config/data.tsv has another for the Free Pascal units.
+RANGES = {"KitColours": "array[1..176, 1..3] of byte", **dict.fromkeys(("MatchView", "PitchView", "KeptView", "StatisticsPage"), "PPitch")}
+
+
 def fill(source, original, item_map):
     """A source with its data put in."""
     types = item_map.types
     data = original.image[16 * DATA:]
-    size = lambda i: datatypes.records.screen_end(data, i.offset) - i.offset if i.kind[0] == "screen" else types.size(i.kind)
+    def size(i):
+        if i.kind[0] != "screen":
+            return types.size(i.kind)
+        end = datatypes.records.screen_end(data, i.offset)
+        following = item_map.items.get(end)         # a byte is not aligned: the free one before it is the screen's
+        return end + (following is not None and following.name.startswith("pad_")) - i.offset
 
     def name(i):
-        text = re.sub(r"raw\[(\d+)\]", lambda m: f"array[1..{m[1]}] of Byte" if m[1] != "1" else "Byte", i.type_text)
+        text = re.sub(r"raw\[(\d+)\]", lambda m: f"array[1..{m[1]}] of Byte" if m[1] != "1" else "Byte", RANGES.get(i.name, i.type_text))
         text = f"array[1..{size(i)}] of Byte" if i.kind[0] == "screen" else text
         return f"  {i.name}: " + re.sub(r"\bset\b", "set of Char", text)
 
@@ -136,26 +147,26 @@ def shared_types():
     return "\n".join(line.rstrip() for line in text.splitlines() if line.strip())
 
 
-def compile_units(original, compiler, sources=ROOT / "src/tp7"):
+def compile_units(original, compiler, sources=ROOT / "src/tp7", work=WORK):
     """(module, {segment name: (start, length)}) of a program that keeps all of every unit."""
-    shutil.rmtree(WORK, ignore_errors=True)
-    WORK.mkdir(parents=True)
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
     for name in ("TPC.EXE", "TURBO.TPL"):
-        shutil.copy(compiler / name, WORK / name)
+        shutil.copy(compiler / name, work / name)
     texts = {file.stem.upper(): fill(file.read_text(), original, datatypes.DataMap(DATA)) for file in sources.glob("*.pas")}
     texts["GAMEDATA"] = shared_types()
     for name, text in texts.items():
-        (WORK / f"{name}.PAS").write_bytes(text.replace("\n", "\r\n").encode("latin-1"))
+        (work / f"{name}.PAS").write_bytes(text.replace("\n", "\r\n").encode("latin-1"))
     keep = "".join(f"  P := @{unit}.{n};\r\n" for unit in ALL for n in public_routines((sources / f"{unit.lower()}.pas").read_text()))
-    (WORK / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {', '.join(ALL)};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
-    (WORK / "GO.BAT").write_text("TPC /B /GD KEEP.PAS > OUT.TXT\r\n")
-    subprocess.run(["dosbox", "-c", "core dynamic", "-c", "cycles max", "-c", "mount c .", "-c", "c:", "-c", "call GO.BAT", "-c", "exit"], cwd=WORK, timeout=60,
+    (work / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {', '.join(ALL)};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
+    (work / "GO.BAT").write_text("TPC /B /GD KEEP.PAS > OUT.TXT\r\n")
+    subprocess.run(["dosbox", "-c", "core dynamic", "-c", "cycles max", "-c", "mount c .", "-c", "c:", "-c", "call GO.BAT", "-c", "exit"], cwd=work, timeout=60,
                    env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    exe = WORK / "KEEP.EXE"
+    exe = work / "KEEP.EXE"
     if not exe.exists():
-        text = (WORK / "OUT.TXT").read_text(errors="replace")
+        text = (work / "OUT.TXT").read_text(errors="replace")
         raise CompileError(text[max(0, text.rfind("\n", 0, text.find("Error"))) if "Error" in text else 0:].strip())
-    table = (WORK / "KEEP.MAP").read_text(errors="replace")
+    table = (work / "KEEP.MAP").read_text(errors="replace")
     segments = {m[3]: (int(m[1], 16), int(m[2], 16)) for m in re.finditer(r"^ ([0-9A-F]{5})H [0-9A-F]{5}H ([0-9A-F]{5})H (\w+)", table, re.M)}
     module = mz.parse(exe.read_bytes())
     return module, segments
@@ -221,7 +232,7 @@ def compare(unit, original, compiled, show=20):
         return ["length"]
     old = old[:length]
     here, there = words(original), words(module)
-    wrong, data, at = [], {}, 0
+    wrong, data, at, added = [], {}, 0, []
     ours = next(k for k, v in segments.items() if k.upper() == unit)
     seg_of = {**{RUN_TIME[k]: k for k in RUN_TIME}, **{v: next((k for k in segments if k.upper() == n), None) for n, (v, *_) in ALL.items()}, DATA: "DATA"}
     fixed = set()
@@ -253,6 +264,8 @@ def compare(unit, original, compiled, show=20):
             if places or a[operand] + 256 * a[operand + 1] > 0x2000:
                 data.setdefault(("data", a[operand] + 256 * a[operand + 1]), set()).add(b[operand] + 256 * b[operand + 1])
                 at += 1
+        elif i.imm_offset and i.mnemonic == "add" and i.op_str.startswith("di, 0x") and set(places) == {i.imm_offset, i.imm_offset + 1}:
+            added.append((i, a, b))                 # the address of an element, or a mistake
         elif places:
             wrong.append(f"{i.address:04X}: {a.hex()} {i.mnemonic} {i.op_str} became {b.hex()}")
     base = segments["DATA"][0]
@@ -263,6 +276,16 @@ def compare(unit, original, compiled, show=20):
             b = module.image[base + low - min(shift):base + high - min(shift)]
             different = [low + p for p in range(high - low) if a[p] != b[p]]
             wrong += [f"{len(different)} bytes of its constants differ, from {different[0]:04X} ({datatypes.DataMap(DATA).reference(different[0], False)[1]}) on"] if different else []
+    ranges = [r for _, *both in ALL.values() for r in both]
+    def moved(address):                             # how far the variables around an address moved, by the other instructions
+        return {(k[1] - min(v)) & 0xFFFF for low, high in ranges if low - 0x100 <= address < high for k, v in data.items() if k[0] == "data" and low <= k[1] < high}
+    for i, a, b in added:
+        old_value, new_value = (int.from_bytes(x[i.imm_offset:i.imm_offset + 2], "little") for x in (a, b))
+        if moved(old_value) - {0, (old_value - new_value) & 0xFFFF}:
+            wrong.append(f"{i.address:04X}: {a.hex()} {i.mnemonic} {i.op_str} became {b.hex()}")
+        else:
+            at += 1
+            data.setdefault(("data", old_value), set()).add(new_value)
     for key, values in data.items():
         if len(values) > 1:
             wrong.append(f"{key[-1]:04X} stands for {len(values)} addresses: {sorted(map(str, values))}")
@@ -283,6 +306,20 @@ def compare(unit, original, compiled, show=20):
     return wrong
 
 
+def constants(original, compiled):
+    """A list of mismatches among the constants of the matching units, which lie together in the data segment as in the original."""
+    low, high = min(v[1][0] for v in UNITS.values()), max(v[1][1] for v in UNITS.values())
+    old = original.image[16 * DATA + low:16 * DATA + high]
+    module, segments = compiled
+    new = module.image[segments["DATA"][0]:]
+    if old in new:
+        print(f"constants: {len(old)} bytes, 0 wrong")
+        return []
+    length = max(n for n in range(0, len(old), 2) if old[:n] in new)
+    print(f"constants: differ from {low + length:04X} ({datatypes.DataMap(DATA).reference(low + length, False)[1]}) on")
+    return ["constants"]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("units", nargs="*")
@@ -300,6 +337,7 @@ def main():
         raise SystemExit(str(error))
     for unit in a.units or UNITS:
         failed |= bool(compare(unit.upper(), original, compiled, a.show))
+    failed |= bool(constants(original, compiled))
     raise SystemExit(failed)
 
 

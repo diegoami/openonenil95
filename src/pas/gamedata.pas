@@ -58,7 +58,7 @@ type
     RecentPoints: Byte;              { since the managers of the month were chosen, 1B51:70A5 }
     Place: Byte;                     { in its division, from 1 }
     Division: ShortInt;              { index of DivisionNames }
-    EuropeanCup: Byte;               { 6, 7 or 8: qualified for it, 06E4:0C87 }
+    EuropeanCup: ShortInt;           { 6, 7 or 8: qualified for it, 06E4:0C87 }
     Tactics: Byte;                   { a bit for each of TacticsWords }
     Marked: Byte;                    { its games stand out in the lists; the managers' clubs and next opponents }
     Feeders: array[1..3] of Byte;    { clubs of the same nation, 01EE:2B18; new players take their numbers, 1B51:5ABF }
@@ -205,7 +205,7 @@ type
     Player: Word;
     Kind: ShortInt;                  { index of SaleWords }
     Club: Byte;
-    Age: Byte;                       { below 15: not shown }
+    AgeThen: Byte;                   { below 15: not shown }
     Position: Byte;
     Price: LongInt;
     Games: Word;

@@ -23,23 +23,36 @@ function ShortYear(Year: Word): String10;
 procedure InitGameFiles;
 { Asks for a saved game; False: a new one was begun. }
 function OpenGame: Boolean;
+function FormationText(Club: Word): String10;
+function OpenAndTransfer(Load, Choose: Boolean): Boolean;
+procedure LoadLeague(Choose: Boolean);
+procedure ShowClubStaff(Club: Word);
+procedure StepGroundWork(Manager: Word);
+procedure ShowClubDetails(Club: Word; Mode: Byte);
+procedure AverageTeam(Club: Word);
+procedure ShowTeamStrength(Club: Word);
+function AvailableMoney(Manager: Word): LongInt;
+function ClubValue(Club: Word): LongInt;
+procedure SetPeakAge(Player: Word);
+procedure SetUpSquad(ClubNo: Word);
+function ChoosePosition(Limited: Boolean): Byte;
 procedure SaveGame;
 procedure QuitGame;
 function BaseName: String15;
 procedure SaveSeason;
-procedure LoadSeason(Name: string);
+procedure LoadSeason(Name: String12);
 
 { Names, results and competitions }
 function NationRating(Nation: Byte): Word;
 function IsManaged(Club: Word): Boolean;
 function ClubColour(Club: Word): Byte;
-procedure DrawClubName(Club: Word; Row, Column: Byte);
-procedure DrawClubRight(Club: Word; Row, Column: Byte);
+procedure DrawClubName(Club, Row, Column: Word);
+procedure DrawClubRight(Club, Row, Column: Word);
 function MoneyText(Amount: LongInt): String20;
 procedure DrawMoney(Amount: LongInt; Row: Byte; Column: Word);
-function CupTitle(Kind: Byte; Week: Word): String30;
+function CupTitle(Kind, Week: Byte): String30;
 function CompetitionText(Kind, Week: Byte): String20;
-procedure DrawResult(Score, Row: Byte; Column: Word);
+procedure DrawResult(Score, Row, Column: Word);
 { Opponents and result of a game; the second also moves Row on to the line of the legs. }
 procedure DrawGame(Club, Week, Row, Column: Word);
 procedure DrawTwoLegs(Club, Week, SecondWeek: Word; var Row: Word; Column: Word);
@@ -52,7 +65,7 @@ function IsAggregateWinner(Club, Week, SecondWeek: Word): Boolean;
 function InLeagueNation(Club: Word): Boolean;
 function ChooseNation(Nation: Byte): Byte;
 procedure DrawStaffRating(Number: Word; Row, Column: Byte);
-procedure DrawStaffRight(Number: Word; Row: Byte; Column: Word);
+procedure DrawStaffRight(Number, Row, Column: Word);
 procedure DrawStaffName(Number: Word; Row: Byte; Column: Word);
 procedure DrawListedPlayer(Player, Row, Column: Word);
 procedure CountLeagueGame(Club, Week: Word);
@@ -80,7 +93,7 @@ procedure ShowCashflow;
 { Games }
 procedure DrawWeekDate(Week: Word; Row: Byte; Column: Word);
 { Mark: the high nibble of Venue. }
-procedure SetGame(ClubA, ClubB, Week, Kind, Mark: Byte);
+procedure SetGame(ClubA, ClubB, Week, Cup, Mark: Byte);
 procedure ArrangeFriendlies(Week: Word);
 procedure SetUpLeague;
 function IsFreeWeek(Club, Week: Word): Boolean;
@@ -119,9 +132,9 @@ procedure GiveSafeOrders(Player: Word);
 procedure SetPlayerInstructions(Player: Word);
 procedure RestPlayer(Player: Word);
 function PercentString(Part, Whole: LongInt): String10;
-function NameColour(Player, Position: Word): Word;
-function IsAboveClub(Player, Club: Word): Boolean;
-function IsTooGood(Player, Club: Word): Boolean;
+function NameColour(Player, Place: Word): Byte;
+function IsAboveClub(Player, ClubNo: Word): Boolean;
+function IsTooGood(Player, ClubNo: Word): Boolean;
 
 { Squads and contracts }
 function SquadSlot(Player: Word; var Club: TClub): Word;
@@ -129,18 +142,18 @@ function FreeSlot(var Squad: TSquad): Word;
 function IsSquadFull(Manager: Word): Boolean;
 function HasEnoughPlayers(Manager: Word): Boolean;
 procedure TakeTrialist(Manager, ClubNo: Word);
-procedure CreatePlayer(ClubNo, Slot: Word; NewPosition: Byte);
+procedure CreatePlayer(ClubNo, Slot, NewPosition: Word);
 procedure SetUpPlayers;
-procedure AddTransfer(NewPlayer, ClubNo, Manager: Word; Other: Byte);
+procedure AddTransfer(NewPlayer, ClubNo, Manager, Other: Word);
 { Sold: also a line in the transfer history of Manager. }
 procedure CheckRecords(Player, Club: Word; Sold: Byte; Manager, Buyer: Word);
-procedure GiveContract(Player: Word; Weeks, NewWage: Byte; Star: Boolean);
+procedure GiveContract(Player, Weeks, NewWage: Word; Star: Boolean);
 procedure SetContract(Player: Word);
 procedure OfferForSale(Player: Word);
 procedure ErasePlayer(Player: Word);
 procedure DropPlayer(var Squad: TSquad; Slot: Word);
 procedure LeaveSquad(Manager: Word);
-procedure PickTeam(var Club: TClub; Number: Word);
+procedure PickTeam(var Squad: TSquad; Number: Word);
 
 { Staff and honours }
 function WouldEmploy(Number, ClubNo: Word): Boolean;
@@ -178,6 +191,7 @@ const
   LastYouth = $DC0;                  { computer clubs' numbers; the rest up to PlayerCount is for trialists }
   ThousandPlaces = 500000;           { the price of them }
   Tick = #251;
+  HidesMoney = False;                { the code for it is in the program }
 
 type
   TFlags = array[0..ClubCount] of Byte;
@@ -186,10 +200,14 @@ type
   PByteArray = ^TByteArray;
   TByteArray = array[0..32766] of Byte;
   TLine = array[1..80] of TCell;
+  { TTableRow with its games by where they were played: 1 at home, 2 away. }
+  TRowCounts = record
+    Played, Points: Byte;
+    Wins, Draws, Losses: array[1..2] of Byte;
+    GoalsFor, GoalsAgainst: Word;
+  end;
 
 { The current drive is A or B. }
-
-function AvailableMoney(Manager: Word): LongInt; forward;
 
 { 0000 }
 function NationRating(Nation: Byte): Word;
@@ -223,7 +241,7 @@ end;
 procedure NameLeagueFile;
 var
   S: String15;
-  Year: String10;
+  Unused: String15;
   Place: Integer;
 begin
   if LeagueNation = 2 then
@@ -248,8 +266,8 @@ end;
 { 03A5. The saved games of the folder, to choose from. }
 procedure ChooseSavedGame;
 var
-  Count, I: Word;
-  Row: Byte;
+  Count, I, Row: Word;
+  UnusedText: String15;
   Found: SearchRec;
   Names: array[1..40] of String12;
 
@@ -305,81 +323,12 @@ begin
       VisiblePage^ := WorkPage^;
       ReadKey;
       ScrollList(SavesLine, SavesTop, 9, Count);
-    until KeyCode = KeyEnter;
-    Choose(SavesLine + SavesTop - 1);
-  end;
-end;
-
-{ 05D8. The league files of the folder. }
-procedure ChooseLeague;
-var
-  Count, I: Word;
-  Row: Byte;
-  Found: SearchRec;
-  Nations: array[1..40] of Byte;
-  Years: array[1..40] of Word;
-  S, Year: String10;
-
-  { 04BB }
-  procedure AddFile;
-  begin
-    if OpenNamedFile(Found.Name) then
-    begin
-      Inc(Count);
-      ReadBlock(Nations[Count], 1);
-      ReadBlock(Years[Count], 2);
-    end;
-    CloseFile;
-  end;
-
-  { 050B }
-  procedure Choose;
-  begin
-    LeagueYear := Years[LeaguesLine + LeaguesTop - 1];
-    LeagueNation := Nations[LeaguesLine + LeaguesTop - 1];
-  end;
-
-  { 0541 }
-  procedure FindFiles(Pattern: String12);
-  begin
-    FindFirst(Pattern, $20, Found);
-    while (DosError = 0) and (Count < 40) do
-    begin
-      AddFile;
-      FindNext(Found);
-    end;
-  end;
-
-begin
-  DrawPrompt(25, 'Finding data files...', VisiblePage);
-  Count := 0;
-  FindFiles('*.DAT');
-  if Count = 1 then
-    Choose
-  else if Count = 0 then
-  begin
-    ShowMessage('Cannot find any data files');
-    Halt;
-  end
-  else
-  begin
-    repeat
-      DrawScreen(Screen_8238, WorkPage);
-      Row := 14;
-      for I := LeaguesTop to LeaguesTop + 8 do
-        if I <= Count then
-        begin
-          Inc(Row);
-          DrawTextIn($1F, NationNames[Nations[I]], Row, 28, WorkPage);
-          S := NumberString(Years[I] - 1);
-          DrawTextIn($17, S + '/' + ShortYear(Years[I]), Row, 37, WorkPage);
-        end;
-      Highlight(LeaguesLine + 14, 27, 18);
-      VisiblePage^ := WorkPage^;
-      ReadKey;
-      ScrollList(LeaguesLine, LeaguesTop, 9, Count);
-    until KeyCode = KeyEnter;
-    Choose;
+      if KeyCode = KeyEnter then
+      begin
+        Choose(SavesLine + SavesTop - 1);
+        Exit;
+      end;
+    until False;
   end;
 end;
 
@@ -387,6 +336,83 @@ end;
 procedure LoadLeague(Choose: Boolean);
 var
   I: Word;
+  Unused: LongInt;
+
+  { 05D8. The league files of the folder. }
+  procedure ChooseLeague;
+  var
+    Count, I, Row: Word;
+    UnusedText: String15;
+    Found: SearchRec;
+    Nations: array[1..40] of Byte;
+    Years: array[1..40] of Word;
+
+    { 04BB }
+    procedure AddFile;
+    begin
+      if OpenNamedFile(Found.Name) then
+      begin
+        Inc(Count);
+        ReadBlock(Nations[Count], 1);
+        ReadBlock(Years[Count], 2);
+      end;
+      CloseFile;
+    end;
+
+    { 050B }
+    procedure Choose;
+    begin
+      LeagueYear := Years[LeaguesLine + LeaguesTop - 1];
+      LeagueNation := Nations[LeaguesLine + LeaguesTop - 1];
+    end;
+
+    { 0541 }
+    procedure FindFiles(Pattern: String12);
+    begin
+      FindFirst(Pattern, $20, Found);
+      while (DosError = 0) and (Count < 40) do
+      begin
+        AddFile;
+        FindNext(Found);
+      end;
+    end;
+
+  begin
+    DrawPrompt(25, 'Finding data files...', VisiblePage);
+    Count := 0;
+    FindFiles('*.DAT');
+    if Count = 1 then
+      Choose
+    else if Count = 0 then
+    begin
+      ShowMessage('Cannot find any data files');
+      Halt;
+    end
+    else
+    begin
+      repeat
+        DrawScreen(Screen_8238, WorkPage);
+        Row := 14;
+        for I := LeaguesTop to LeaguesTop + 8 do
+          if I <= Count then
+          begin
+            Inc(Row);
+            DrawTextIn($1F, NationNames[Nations[I]], Row, 28, WorkPage);
+            DrawTextIn($17, NumberString(Years[I] - 1) + '/' + ShortYear(Years[I]), Row, 37, WorkPage);
+          end;
+        Highlight(LeaguesLine + 14, 27, 18);
+        VisiblePage^ := WorkPage^;
+        ReadKey;
+        ScrollList(LeaguesLine, LeaguesTop, 9, Count);
+        if KeyCode = KeyEnter then
+        begin
+          Choose;
+          Exit;
+        end;
+      until False;
+    end;
+  end;
+
 begin
   ClearBoxIn(16, 1, 80, 25, 25, WorkPage);
   if Choose then
@@ -430,7 +456,7 @@ end;
   nation and year of its league file, again after that file. }
 function TransferGame(Load: Boolean): Boolean;
 var
-  Good: Boolean;
+  Good, Unused: Boolean;
 
   { 08D9 }
   procedure Transfer(var Data; Size: Word);
@@ -442,6 +468,7 @@ var
   end;
 
 begin
+  TransferGame := True;
   Good := True;
   DrawPrompt(25, SaveLoadWords[Ord(Load)] + '.....', VisiblePage);
   Transfer(LeagueNation, 1);
@@ -450,7 +477,6 @@ begin
   begin
     HeaderOnly := 0;
     CloseFile;
-    TransferGame := True;
     Exit;
   end;
   Transfer(Players^, SizeOf(TPlayer) * (PlayerCount + 1));
@@ -465,7 +491,7 @@ begin
   Transfer(GroupOrder, SizeOf(GroupOrder));
   Transfer(GroupTables^, SizeOf(TGroupTables));
   Transfer(ManagerClubs, SizeOf(ManagerClubs));
-  Transfer(PWord(StudioSeedPtr)^, 2);
+  Transfer(StudioSeedPtr^, 2);
   Transfer(SeasonRecords^, SizeOf(TSeasonRecords));
   Transfer(ClubHistories^, SizeOf(TClubHistories));
   Transfer(Managers^, SizeOf(TManagers));
@@ -497,16 +523,17 @@ end;
 { 0BA1 }
 procedure AskPlayerCount;
 begin
+  with GameState^ do
   repeat
     DrawScreen(Screen_7B96, WorkPage);
     DrawTextIn(5, PlayerCountWords[Ord(PlayersAsked = 2)], 24, 36, WorkPage);
     Highlight(21, PlayersAskedColumns[Ord(PlayersAsked = 2)], 7);
     ShowAndStep(PlayersAsked, 2);
-    if KeyCode = KeyEnter then
-      GameState^.ManagerCount := PlayersAsked
-    else if KeyCode = KeyEscape then
-      Halt;
-  until GameState^.ManagerCount <> 0;
+    case KeyCode of
+      KeyEnter: ManagerCount := PlayersAsked;
+      KeyEscape: Halt;
+    end;
+  until ManagerCount <> 0;
 end;
 
 { 0C3A }
@@ -532,7 +559,10 @@ end;
 function OpenGame: Boolean;
 var
   Load: Boolean;
+  Unused: Word;
 begin
+  if False then                { the original keeps an empty string here that nothing uses }
+    ShowMessage('');
   DrawScreen(Screen_6734, WorkPage);
   VisiblePage^ := WorkPage^;
   Load := Confirm('Do you want to load a saved game');
@@ -543,13 +573,11 @@ begin
   end
   else
   begin
-    while not OpenAndTransfer(True, True) do
-      if not RetryAfterError(True) then
-        Break;
+    repeat
+    until OpenAndTransfer(True, True) or not RetryAfterError(True);
     LoadLeague(False);
-    while not OpenAndTransfer(True, False) do
-      if not RetryAfterError(True) then
-        Break;
+    repeat
+    until OpenAndTransfer(True, False) or not RetryAfterError(True);
   end;
   if not Load then
     AskPlayerCount;
@@ -559,9 +587,8 @@ end;
 { 0D48 }
 procedure SaveGame;
 begin
-  while not OpenAndTransfer(False, False) do
-    if not RetryAfterError(False) then
-      Break;
+  repeat
+  until OpenAndTransfer(False, False) or not RetryAfterError(False);
 end;
 
 { 0DA0 }
@@ -583,46 +610,45 @@ end;
 { 0E02 }
 function ClubColour(Club: Word): Byte;
 begin
-  if IsManaged(Club) then
-    ClubColour := 15
-  else
-    ClubColour := DivisionColours[Clubs^[Club].Division];
+  with Clubs^[Club] do
+    if IsManaged(Club) then
+      ClubColour := 15
+    else
+      ClubColour := DivisionColours[Division];
 end;
 
 { 0E43 }
-procedure DrawClubName(Club: Word; Row, Column: Byte);
+procedure DrawClubName(Club, Row, Column: Word);
 begin
   DrawTextIn(9, DashLine, Row, Column, WorkPage);
-  if Club <> 0 then
-  begin
-    TextColour := ClubColour(Club);
-    DrawText(ClubNames^[Club], Row, Column, WorkPage);
-  end;
+  if Club = 0 then
+    Exit;
+  TextColour := ClubColour(Club);
+  DrawText(ClubNames^[Club], Row, Column, WorkPage);
 end;
 
 { 0E9B }
-procedure DrawClubRight(Club: Word; Row, Column: Byte);
+procedure DrawClubRight(Club, Row, Column: Word);
 begin
   DrawRightIn(9, DashLine, Row, Column, WorkPage);
-  if Club <> 0 then
-  begin
-    TextColour := ClubColour(Club);
-    DrawRight(ClubNames^[Club], Row, Column, WorkPage);
-  end;
+  if Club = 0 then
+    Exit;
+  TextColour := ClubColour(Club);
+  DrawRight(ClubNames^[Club], Row, Column, WorkPage);
 end;
 
 { 0EF5. With commas between the thousands. }
 function MoneyText(Amount: LongInt): String20;
 var
-  T: String20;
   I, Digits: Word;
+  T: String20;
 begin
   T := NumberString(Amount);
   Digits := 0;
   for I := Length(T) downto 1 do
   begin
     Inc(Digits);
-    if (Digits = 3) and (I <> 1) and (T[I - 1] <> '-') then
+    if (Digits = 3) and (I - 1 <> 0) and (T[I - 1] <> '-') then
     begin
       Insert(',', T, I);
       Digits := 0;
@@ -643,7 +669,7 @@ begin
   for I := Length(S) downto 1 do
   begin
     Comma := Ord(S[I] = ',');
-    DrawTextIn(MoneyColours[Comma], S[I], Row, Comma + Column, WorkPage);
+    DrawTextIn(MoneyColours[ShortInt(Comma)], S[I], Row, Comma + Column, WorkPage);
     if Comma = 0 then
       Dec(Column, 2);
   end;
@@ -653,60 +679,53 @@ end;
 function FormationText(Club: Word): String10;
 var
   Rows: array[0..3] of Byte;
-  I, Player: Word;
-  Defence, Midfield, Attack: String10;
+  I: Word;
 begin
-  FillBytes(Rows, 4, 0);
-  for I := 1 to 11 do
+  with Clubs^[Club] do
   begin
-    Player := Clubs^[Club].Squad[I];
-    if not CannotPlay(Player) then
-      Inc(Rows[PositionRows[Players^[Player].Position]]);
+    LongInt(Rows) := 0;
+    for I := 1 to 11 do
+      if not CannotPlay(Squad[I]) then
+        Inc(Rows[PositionRows[Players^[Squad[I]].Position]]);
+    FormationText := NumberString(Rows[1]) + '-' + NumberString(Rows[2]) + '-' + NumberString(Rows[3]);
   end;
-  Defence := NumberString(Rows[1]);
-  Midfield := NumberString(Rows[2]);
-  FormationText := Defence + '-' + Midfield + '-' + NumberString(Rows[3]);
 end;
 
 { 1211. Only the final of cup 7 is called so; the others have no name for the round. }
-function CupTitle(Kind: Byte; Week: Word): String30;
-var
-  Round: String15;
+function CupTitle(Kind, Week: Byte): String30;
 
   { 1122 }
-  procedure FindRound;
+  function Round: String15;
   begin
     Round := '';
     case Week of
-      8, 10, 12, 23:
+      10, 12, 8, 23:
         Round := 'Round 1';
-      14, 20, 22, 29:
+      20, 22, 14, 29:
         Round := 'Round 2';
       18, 35:
         Round := 'Round 3';
-      25, 27, 33, 41:
+      27, 33, 25, 41:
         Round := 'Quarter Finals';
-      31, 39, 43, 46:
+      39, 43, 31, 46:
         Round := 'Semi Finals';
-      37, 48, 51, 53, 57:
+      48, 53, 37, 51, 57:
         if Kind = 7 then
           Round := 'Final';
     end;
   end;
 
 begin
-  FindRound;
-  CupTitle := CompetitionNames[Kind] + ' ' + Round;
+  CupTitle := CompetitionNames[ShortInt(Kind)] + ' ' + Round;
 end;
 
 { 138B }
 function CompetitionText(Kind, Week: Byte): String20;
 var
   T: String20;
-  Round: String10;
 
   { 1294 }
-  procedure FindRound;
+  function Round: String10;
   begin
     Round := '';
     if Kind <> 6 then
@@ -729,15 +748,14 @@ var
   end;
 
 begin
-  T := CompetitionNames[Kind] + ' ';
+  T := CompetitionNames[ShortInt(Kind)] + ' ';
   if WeekKinds[Week] = Kind then
     T := T + WeekLabels[Week];
-  if (WeekKinds[Week] = 5) and (Kind >= 6) and (Kind <= 8) then
+  if (WeekKinds[Week] = 5) and (Kind in [6..8]) then
     if Week <= 22 then
       T := T + WeekLabels[Week]
     else
     begin
-      FindRound;
       T := T + Round;
     end;
   if T[Length(T)] = ' ' then
@@ -746,10 +764,9 @@ begin
 end;
 
 { 14A2 }
-procedure DrawResult(Score, Row: Byte; Column: Word);
+procedure DrawResult(Score, Row, Column: Word);
 var
   Goals: TNibbles;
-  S: String10;
 begin
   UnpackNibbles(Score, Goals);
   if Goals[0] <> Goals[1] then
@@ -761,11 +778,11 @@ begin
 end;
 
 { 152F. A tick at the winner of a tie. }
-procedure DrawWinnerMark(Club, Week: Word; Row: Byte; Column: Word);
+procedure DrawWinnerMark(Club, Week, Row, Column: Word);
 begin
-  if (Fixtures^[Club][Week].Venue shr 4) = 8 then
+  if ((Fixtures^[Club][Week].Venue and $F0) shr 4) = 8 then
     DrawText(Tick, Row, Column - 2, WorkPage)
-  else if (Fixtures^[Fixtures^[Club][Week].Opponent][Week].Venue shr 4) = 8 then
+  else if ((Fixtures^[Fixtures^[Club][Week].Opponent][Week].Venue and $F0) shr 4) = 8 then
     DrawText(Tick, Row, Column + 4, WorkPage);
 end;
 
@@ -775,7 +792,7 @@ begin
   DrawClubRight(Club, Row, Column - 3);
   DrawClubName(Fixtures^[Club][Week].Opponent, Row, Column + 5);
   DrawTextIn(5, 'v', Row, Column + 1, WorkPage);
-  if (Fixtures^[Club][Week].Venue shr 4) > 1 then
+  if ((Fixtures^[Club][Week].Venue and $F0) shr 4) > 1 then
   begin
     DrawResult(Results^[Club][Week], Row, Column);
     DrawWinnerMark(Club, Week, Row, Column);
@@ -788,7 +805,7 @@ var
   Goals: TNibbles;
 begin
   UnpackNibbles(Results^[Club][Week], Goals);
-  IsWinner := (Goals[0] > Goals[1]) or ((Fixtures^[Club][Week].Venue shr 4) = 8);
+  IsWinner := (Goals[0] > Goals[1]) or (((Fixtures^[Club][Week].Venue and $F0) shr 4) = 8);
 end;
 
 { 16F8 }
@@ -812,7 +829,8 @@ var
   Goals: TNibbles;
 begin
   UnpackNibbles(Results^[Club][Week], Goals);
-  Total := Goals;
+  Total[0] := Goals[0];
+  Total[1] := Goals[1];
   UnpackNibbles(Results^[Club][SecondWeek], Goals);
   Inc(Total[0], Goals[0]);
   Inc(Total[1], Goals[1]);
@@ -833,15 +851,18 @@ end;
 { 181B }
 procedure DrawTwoLegs(Club, Week, SecondWeek: Word; var Row: Word; Column: Word);
 begin
-  Inc(Row);
-  DrawTextIn(5, '1st leg:  v', Row, Column - 17, WorkPage);
-  DrawText('2nd leg:  v', Row, Column, WorkPage);
-  if (Fixtures^[Club][Week].Venue shr 4) > 1 then
-    DrawResult(Results^[Club][Week], Row, Column - 8);
-  if (Fixtures^[Club][SecondWeek].Venue shr 4) > 1 then
+  with Fixtures^[Club][Week] do
   begin
-    DrawResult(Results^[Fixtures^[Club][Week].Opponent][SecondWeek], Row, Column + 9);
-    DrawAggregate(Club, Week, SecondWeek, Row - 1, Column);
+    Inc(Row);
+    DrawTextIn(5, '1st leg:  v', Row, Column - 17, WorkPage);
+    DrawText('2nd leg:  v', Row, Column, WorkPage);
+    if (Venue and $F0) shr 4 > 1 then
+      DrawResult(Results^[Club][Week], Row, Column - 8);
+    if (Fixtures^[Club][SecondWeek].Venue and $F0) shr 4 > 1 then
+    begin
+      DrawResult(Results^[Opponent][SecondWeek], Row, Column + 9);
+      DrawAggregate(Club, Week, SecondWeek, Row - 1, Column);
+    end;
   end;
 end;
 
@@ -849,12 +870,12 @@ end;
 function IsLevelOnAwayGoals(Club, Week, SecondWeek: Word): Boolean;
 var
   Total: TNibbles;
-  Own, Against: Byte;
 
   { 192D. The leg played away (0) or at home (1). }
   function LegAt(Home: Word): Word;
   begin
-    if Fixtures^[Club][Week].Venue and $F = Home then
+    with Fixtures^[Club][Week] do
+    if Venue and $F = Home then
       LegAt := Week
     else
       LegAt := SecondWeek;
@@ -862,21 +883,20 @@ var
 
 begin
   AddLegs(Club, Week, SecondWeek, Total);
-  Own := Results^[Club][LegAt(0)] and $F;
-  Against := Results^[Club][LegAt(1)] shr 4;
-  IsLevelOnAwayGoals := (Total[0] = Total[1]) and (Own = Against);
+  IsLevelOnAwayGoals := (Total[0] = Total[1]) and (Results^[Club][LegAt(0)] and $F = (Results^[Club][LegAt(1)] and
+    $F0) shr 4);
 end;
 
 { 1A3A }
 function IsAggregateWinner(Club, Week, SecondWeek: Word): Boolean;
 var
   Total: TNibbles;
-  Own, Against: Byte;
 
   { 19EB. The leg played away (0) or at home (1). }
   function LegAt(Home: Word): Word;
   begin
-    if Fixtures^[Club][Week].Venue and $F = Home then
+    with Fixtures^[Club][Week] do
+    if Venue and $F = Home then
       LegAt := Week
     else
       LegAt := SecondWeek;
@@ -884,11 +904,9 @@ var
 
 begin
   AddLegs(Club, Week, SecondWeek, Total);
-  Own := Results^[Club][LegAt(0)] and $F;
-  Against := Results^[Club][LegAt(1)] shr 4;
   IsAggregateWinner := (Total[0] > Total[1])
-    or ((Total[0] = Total[1]) and (Own > Against))
-    or (IsLevelOnAwayGoals(Club, Week, SecondWeek) and ((Fixtures^[Club][SecondWeek].Venue shr 4) = 8));
+    or ((Total[0] = Total[1]) and (Results^[Club][LegAt(0)] and $F > (Results^[Club][LegAt(1)] and $F0) shr 4))
+    or (IsLevelOnAwayGoals(Club, Week, SecondWeek) and (((Fixtures^[Club][SecondWeek].Venue and $F0) shr 4) = 8));
 end;
 
 { 1AEE }
@@ -908,11 +926,10 @@ var
   begin
     Top := 1;
     Line := 1;
-    if Nation <> 0 then
-    begin
-      Line := (Nation - 1) mod 16 + 1;
-      Top := Nation - Line + 1;
-    end;
+    if Nation = 0 then
+      Exit;
+    Line := (Nation - 1) mod 16 + 1;
+    Top := Nation - Line + 1;
   end;
 
   { 1B5B }
@@ -925,7 +942,7 @@ var
     Row := 4;
     for I := Top to Top + 15 do
     begin
-      DrawText(NationNames[I], Row, 58, WorkPage);
+      DrawText(NationNames[Lo(I)], Row, 58, WorkPage);
       Inc(Row);
     end;
     Highlight(Line + 3, 57, 17);
@@ -934,6 +951,7 @@ var
 
 begin
   DrawScreen(Screen_6322, WorkPage);
+  ChooseNation := 0;
   FindPage;
   repeat
     ShowPage;
@@ -980,33 +998,32 @@ end;
 { 1CDE }
 procedure DrawStaffRating(Number: Word; Row, Column: Byte);
 var
-  Kind, Grade: Byte;
-  Ability: Word;
+  Line: Byte;
+  Points: Word;
   S: String15;
 begin
-  Kind := Max(World.Staff^[Number].Kind, 1);               { a manager is rated like an assistant }
-  Ability := World.Staff^[Number].Ability;
-  if Ability > 176 then
-    Ability := 176;
-  if (Number = 958) and (LeagueNation = 9) then
-    S := 'Large chin'
-  else
+  with World.Staff^[Number] do
   begin
-    if Kind <> Assistant then
-      Grade := StaffGrades[Kind][(Ability - 1) div 16 + 1]
+    Line := Max(Kind, 1);                               { a manager is rated like an assistant }
+    Points := Ability;
+    if Points > 176 then
+      Points := 176;
+    if (Number = 958) and (LeagueNation = 9) then
+      S := 'Large chin'
+    else if Line <> Assistant then
+      S := RatingWords[StaffGrades[ShortInt(Line)][(Points + LongInt(-1)) div 16 + 1]]
     else
-      Grade := AssistantGrades[(Ability - 1) div 8 + 1];
-    S := RatingWords[Grade];
+      S := RatingWords[AssistantGrades[(Points + LongInt(-1)) div 8 + 1]];
+    S[1] := UpCase(S[1]);
+    DrawRight(S, Row, Column, WorkPage);
   end;
-  S[1] := UpCase(S[1]);
-  DrawRight(S, Row, Column, WorkPage);
 end;
 
 { 1DF0 }
-procedure DrawStaffRight(Number: Word; Row: Byte; Column: Word);
+procedure DrawStaffRight(Number, Row, Column: Word);
 begin
   DrawRight(StaffNames^[Number], Row, Column, WorkPage);
-  DrawRight(Chr(StaffInitials^[Number]), Row, Column - Length(StaffNames^[Number]) - 1, WorkPage);
+  DrawRight(Chr(StaffInitials^[Number]), Row, Column - (Length(StaffNames^[Number]) + 1), WorkPage);
 end;
 
 { 1E54 }
@@ -1019,8 +1036,8 @@ end;
 { 1EA6 }
 procedure ShowClubStaff(Club: Word);
 var
-  Kind, Row: Byte;
-  Number: Word;
+  Kind: ShortInt;
+  Row, Number: Word;
 begin
   with Clubs^[Club] do
   begin
@@ -1043,8 +1060,6 @@ end;
 
 { 1F51 }
 procedure DrawListedPlayer(Player, Row, Column: Word);
-var
-  S: String10;
 begin
   with Players^[Player] do
   begin
@@ -1064,23 +1079,20 @@ var
 
   { 206F. The longest runs of a club and of its division. }
   procedure KeepRuns(Club: Word);
-  var
-    NewDivision: ShortInt;
 
     { 2011 }
-    procedure Keep(Games: Byte; Kind: Word);
+    procedure Keep(Games, Kind: Word);
     begin
-      if GameState^.FormGames[NewDivision, Kind] < Games then
+      with Clubs^[Club] do
       begin
-        GameState^.FormClubs[NewDivision, Kind] := Club;
-        GameState^.FormGames[NewDivision, Kind] := Games;
+        GameState^.FormClubs[Division, Kind] := Club;
+        GameState^.FormGames[Division, Kind] := Games;
       end;
     end;
 
   begin
     with ClubHistories^[Club] do
     begin
-      NewDivision := Clubs^[Club].Division;
       if Wins[1] > Wins[0] then
         Wins[0] := Wins[1];
       if Defeats[1] > Defeats[0] then
@@ -1089,98 +1101,76 @@ var
         WithoutWin[0] := WithoutWin[1];
       if WithoutDefeat[1] > WithoutDefeat[0] then
         WithoutDefeat[0] := WithoutDefeat[1];
-      Keep(Wins[1], 1);
-      Keep(Defeats[1], 2);
-      Keep(WithoutWin[1], 3);
-      Keep(WithoutDefeat[1], 4);
-    end;
-  end;
-
-  { 219F }
-  procedure CountWin(Winner, Loser: Word);
-  begin
-    with ClubHistories^[Winner] do
-    begin
-      Inc(Wins[1]);
-      Inc(WithoutDefeat[1]);
-      WithoutWin[1] := 0;
-      Defeats[1] := 0;
-    end;
-    with ClubHistories^[Loser] do
-    begin
-      Inc(Defeats[1]);
-      Inc(WithoutWin[1]);
-      Wins[1] := 0;
-      WithoutDefeat[1] := 0;
-      with Clubs^[Winner] do
+      with GameState^, Clubs^[Club] do
       begin
-        Inc(RecentPoints, 2);
+        if FormGames[Division, 1] < Wins[1] then
+          Keep(Wins[1], 1);
+        if FormGames[Division, 2] < Defeats[1] then
+          Keep(Defeats[1], 2);
+        if FormGames[Division, 3] < WithoutWin[1] then
+          Keep(WithoutWin[1], 3);
+        if FormGames[Division, 4] < WithoutDefeat[1] then
+          Keep(WithoutDefeat[1], 4);
       end;
     end;
   end;
 
-  procedure CountDraw(Club: Word);
+  { 219F. Where: 1 at home, 2 away. }
+  procedure CountWin(Winner, Loser, WinnerWhere, LoserWhere: Word);
   begin
-    with ClubHistories^[Club] do
-    begin
-      Inc(WithoutDefeat[1]);
-      Inc(WithoutWin[1]);
-      Defeats[1] := 0;
-      Wins[1] := 0;
-      with Clubs^[Club] do
-      begin
-        Inc(RecentPoints);
-      end;
-    end;
+    Inc(ClubHistories^[Winner].Wins[1]);
+    Inc(ClubHistories^[Winner].WithoutDefeat[1]);
+    ClubHistories^[Winner].WithoutWin[1] := 0;
+    ClubHistories^[Winner].Defeats[1] := 0;
+    Inc(ClubHistories^[Loser].Defeats[1]);
+    Inc(ClubHistories^[Loser].WithoutWin[1]);
+    ClubHistories^[Loser].Wins[1] := 0;
+    ClubHistories^[Loser].WithoutDefeat[1] := 0;
+    Inc(TRowCounts(LeagueTable^[Winner]).Wins[WinnerWhere]);
+    Inc(LeagueTable^[Winner].Points, PointsForWin);
+    Inc(Clubs^[Winner].RecentPoints, 2);
+    Inc(TRowCounts(LeagueTable^[Loser]).Losses[LoserWhere]);
   end;
 
 begin
   UnpackNibbles(Results^[Club][Week], Goals);
   Opponent := Fixtures^[Club][Week].Opponent;
-  with LeagueTable^[Club] do
+  Inc(LeagueTable^[Club].Played);
+  Inc(LeagueTable^[Opponent].Played);
+  Inc(LeagueTable^[Club].GoalsFor, Goals[0]);
+  Inc(LeagueTable^[Opponent].GoalsAgainst, Goals[0]);
+  Inc(LeagueTable^[Club].GoalsAgainst, Goals[1]);
+  Inc(LeagueTable^[Opponent].GoalsFor, Goals[1]);
+  if Goals[0] > Goals[1] then
+    CountWin(Club, Opponent, 1, 2)
+  else if Goals[0] = Goals[1] then
   begin
-    with LeagueTable^[Opponent] do
-    begin
-      Inc(Played);
-      Inc(Played);
-      Inc(GoalsFor, Goals[0]);
-      Inc(GoalsAgainst, Goals[0]);
-      Inc(GoalsAgainst, Goals[1]);
-      Inc(GoalsFor, Goals[1]);
-      if Goals[0] > Goals[1] then
-      begin
-        CountWin(Club, Opponent);
-        Inc(HomeWins);
-        Inc(Points, PointsForWin);
-        Inc(AwayLosses);
-      end
-      else if Goals[0] = Goals[1] then
-      begin
-        CountDraw(Club);
-        CountDraw(Opponent);
-        Inc(HomeDraws);
-        Inc(Points);
-        Inc(AwayDraws);
-        Inc(Points);
-      end
-      else
-      begin
-        CountWin(Opponent, Club);
-        Inc(AwayWins);
-        Inc(Points, PointsForWin);
-        Inc(HomeLosses);
-      end;
-      KeepRuns(Club);
-      KeepRuns(Opponent);
-    end;
-  end;
+    Inc(ClubHistories^[Club].WithoutDefeat[1]);
+    Inc(ClubHistories^[Opponent].WithoutDefeat[1]);
+    Inc(ClubHistories^[Club].WithoutWin[1]);
+    Inc(ClubHistories^[Opponent].WithoutWin[1]);
+    ClubHistories^[Club].Defeats[1] := 0;
+    ClubHistories^[Opponent].Defeats[1] := 0;
+    ClubHistories^[Club].Wins[1] := 0;
+    ClubHistories^[Opponent].Wins[1] := 0;
+    Inc(LeagueTable^[Club].HomeDraws);
+    Inc(LeagueTable^[Club].Points);
+    Inc(Clubs^[Club].RecentPoints);
+    Inc(LeagueTable^[Opponent].AwayDraws);
+    Inc(LeagueTable^[Opponent].Points);
+    Inc(Clubs^[Opponent].RecentPoints);
+  end
+  else
+    CountWin(Opponent, Club, 2, 1);
+  KeepRuns(Club);
+  KeepRuns(Opponent);
 end;
 
 { 2423. A win is always two points here. }
 procedure CountGroupGame(Club, Week: Word);
 var
   Goals: TNibbles;
-  I, HomePlace, GuestPlace: Word;
+  I, GuestPlace, HomePlace: Word;
 begin
   UnpackNibbles(Results^[Club][Week], Goals);
   for I := 1 to 8 do
@@ -1189,142 +1179,115 @@ begin
   for I := 1 to 8 do
     if Fixtures^[Club][Week].Opponent = GroupClubs[I] then
       GuestPlace := I;
-  with GroupTables^[HomePlace] do
+  Inc(GroupTables^[HomePlace].Played);
+  Inc(GroupTables^[GuestPlace].Played);
+  Inc(GroupTables^[HomePlace].GoalsFor, Goals[0]);
+  Inc(GroupTables^[GuestPlace].GoalsAgainst, Goals[0]);
+  Inc(GroupTables^[HomePlace].GoalsAgainst, Goals[1]);
+  Inc(GroupTables^[GuestPlace].GoalsFor, Goals[1]);
+  if Goals[0] > Goals[1] then
   begin
-    with GroupTables^[GuestPlace] do
-    begin
-      Inc(Played);
-      Inc(Played);
-      Inc(GoalsFor, Goals[0]);
-      Inc(GoalsAgainst, Goals[0]);
-      Inc(GoalsAgainst, Goals[1]);
-      Inc(GoalsFor, Goals[1]);
-      if Goals[0] > Goals[1] then
-      begin
-        Inc(HomeWins);
-        Inc(Points, 2);
-        Inc(AwayLosses);
-      end
-      else if Goals[0] = Goals[1] then
-      begin
-        Inc(HomeDraws);
-        Inc(Points);
-        Inc(AwayDraws);
-        Inc(Points);
-      end
-      else
-      begin
-        Inc(HomeLosses);
-        Inc(AwayWins);
-        Inc(Points, 2);
-      end;
-    end;
+    Inc(GroupTables^[HomePlace].HomeWins);
+    Inc(GroupTables^[HomePlace].Points, 2);
+    Inc(GroupTables^[GuestPlace].AwayLosses);
+  end
+  else if Goals[0] = Goals[1] then
+  begin
+    Inc(GroupTables^[HomePlace].HomeDraws);
+    Inc(GroupTables^[HomePlace].Points);
+    Inc(GroupTables^[GuestPlace].AwayDraws);
+    Inc(GroupTables^[GuestPlace].Points);
+  end
+  else
+  begin
+    Inc(GroupTables^[HomePlace].HomeLosses);
+    Inc(GroupTables^[GuestPlace].AwayWins);
+    Inc(GroupTables^[GuestPlace].Points, 2);
   end;
 end;
 
 { 25BB. Before the first table a club's place is taken from its first player's Nature. }
 function Strength(Club: Word): Integer;
 var
-  NewPlace: Integer;
+  Standing: Word;
 begin
   with Clubs^[Club] do
   begin
     if Place = 0 then
-      NewPlace := Players^[Squad[1]].Nature
+      Standing := Players^[Squad[1]].Nature
     else
-      NewPlace := Place;
-    Strength := 193 - Rank - NewPlace;
+      Standing := Place;
+    Strength := 177 - Rank + 16 - Standing;
   end;
 end;
 
 { 261D }
 function ClubTarget(Club: Word): Word;
 begin
-  ClubTarget := 17 - Clubs^[Club].Place + TargetBases[Clubs^[Club].Division];
+  with Clubs^[Club] do
+    ClubTarget := 17 - Place + TargetBases[Division];
 end;
 
 { 2660. A thousand for each thousand places. }
 function GroundCosts(Club: Word): LongInt;
+var
+  Size: LongInt;
 begin
-  GroundCosts := LongInt(GroundSizes[Club]) * 1000;
+  Size := GroundSizes[Club];
+  GroundCosts := Size * 1000;
 end;
 
 { 2695. How many come for the sake of a club. }
 function FollowersOf(Club: Word): LongInt;
 var
-  Fixture: PFixture;
-  Weight, Place: Word;
-  Amount: LongInt;
-  Extra: Word;
+  Fans, Amount: LongInt;
+  Weight: Word;
 begin
-  with Fixtures^[Club][GameState^.Week] do
+  with Clubs^[Club], Fixtures^[Club][GameState^.Week] do
   begin
+    Fans := Support[Club];
     if Competitive = 0 then
       Weight := 8
     else if Kind = 0 then
       Weight := 12
     else
       Weight := 15;
-    Extra := RandomNumber(999);
-    Amount := CrowdFactors[Ord(Venue and $F <> 0), Min(11, Support[Club] div 18)];
-    Amount := Amount * Support[Club] * Weight;
-    Place := Clubs^[Club].Place;
-    FollowersOf := Amount * (31 - Place) div 30 + Extra;
+    Amount := CrowdFactors[Ord(Venue and $F <> 0), Min(11, Fans div 18)] * Fans * Weight * (31 - Place) div 30
+      + Integer(RandomNumber(999));
+    FollowersOf := Amount;
   end;
 end;
 
 { 27AE. The crowd of the match, and the managers' share of the gate. }
 procedure CountCrowd;
 var
-  Fixture: PFixture;
-  Manager, Limit, Extra: Word;
-
-  procedure CountGate(Manager: Word);
-  var
-    Price, NewThousands: LongInt;
-    Logs: ^TManagerLog;
-  begin
-    Price := TicketPrices[Clubs^[MatchClubs[1]].Division];
-    Price := Price + TicketExtras[Fixture^.Kind];
-    with Managers^[Manager] do
-    begin
-      Gate := Crowd * Price div 2;
-      NewThousands := Crowd div 1000;
-      Logs := @ManagerLogs^[Manager];
-      with Logs^[GameState^.Week] do
-      begin
-        Club := ManagerClubs[Manager];
-        Thousands := NewThousands;
-        Rest := Crowd - NewThousands * 1000;
-      end;
-    end;
-  end;
-
+  Price: LongInt;
+  Manager: Word;
 begin
   with Fixtures^[MatchClubs[1]][GameState^.Week] do
   begin
-    Crowd := FollowersOf(MatchClubs[0]);
-    Crowd := Crowd + FollowersOf(MatchClubs[1]);
+    Crowd := FollowersOf(MatchClubs[1]) + FollowersOf(MatchClubs[0]);
     if Venue and $F = 1 then
     begin
       if GroundCosts(MatchClubs[1]) < Crowd then
-      begin
-        Extra := RandomNumber(50);
-        Crowd := GroundCosts(MatchClubs[1]) + 1 - Extra;
-      end;
+        Crowd := GroundCosts(MatchClubs[1]) + 1 - Integer(RandomNumber(50));
     end
-    else
+    else if NeutralCrowds[Ord(Kind in [3..4])] < Crowd div 1000 then
     begin
-      Limit := NeutralCrowds[Ord((Kind = 3) or (Kind = 4))];
-      if Limit < Crowd div 1000 then
-      begin
-        Extra := RandomNumber(500);
-        Crowd := LongInt(Limit) * 1000 - Extra;
-      end;
+      Crowd := NeutralCrowds[Ord(Kind in [3..4])];
+      Crowd := Crowd * 1000 - Integer(RandomNumber(500));
     end;
     for Manager := 1 to 2 do
       if (ManagerClubs[Manager] = MatchClubs[1]) or (ManagerClubs[Manager] = MatchClubs[0]) then
-        CountGate(Manager);
+        with Managers^[Manager], ManagerLogs^[Manager][GameState^.Week] do
+        begin
+          Price := TicketPrices[Clubs^[MatchClubs[1]].Division];
+          Inc(Price, TicketExtras[ShortInt(Kind)]);
+          Gate := Crowd * Price div 2;
+          Club := ManagerClubs[Manager];
+          Thousands := Crowd div 1000;
+          Rest := Crowd mod 1000;
+        end;
   end;
 end;
 
@@ -1332,24 +1295,17 @@ end;
 procedure GrowGrounds;
 var
   Club: Word;
-  Division: ShortInt;
 begin
   for Club := 1 to ClubCount do
     if not IsManaged(Club) then
-    begin
-      Division := Clubs^[Club].Division;
-      if Division < 3 then
-        if GroundTargets[Division] > GroundSizes[Club] then
-          Inc(GroundSizes[Club], 5);
-    end;
+      with Clubs^[Club] do
+        if Division < 3 then
+          if GroundTargets[Division] > GroundSizes[Club] then
+            Inc(GroundSizes[Club], 5);
 end;
 
 { 2D19. One week of building; Ins on the cash flow screen orders it. }
 procedure StepGroundWork(Manager: Word);
-var
-  M: ^TManager;
-  S: String10;
-  Club: Word;
 
   { 2A2F }
   procedure ShowNotice(var Screen);
@@ -1363,106 +1319,98 @@ var
   { 2AA3 }
   procedure OrderGround;
   var
-    Thousands, Costs: LongInt;
+    Thousands: LongInt;
     Most, Choice: Byte;
-    S: String20;
   begin
-    Most := 150 - GroundSizes[Club];
-    Thousands := Most;
-    while AvailableMoney(Manager) - Thousands * ThousandPlaces < -OverdraftLimit(Club) do
-      Dec(Thousands);
-    Most := Thousands;
-    Thousands := 1;
-    repeat
-      Choice := Thousands;
-      DrawScreen(Screen_331E, WorkPage);
-      DrawTextIn(11, MoneyText(Thousands * 1000), 25, 16, WorkPage);
-      DrawText(MoneyText(Thousands * ThousandPlaces), 25, 42, WorkPage);
-      VisiblePage^[25] := WorkPage^[25];
-      ReadKey;
-      if KeyCode = KeyUp then                    { up is more }
-        KeyCode := KeyDown
-      else if KeyCode = KeyDown then
-        KeyCode := KeyUp;
-      StepByteRound(Choice, Most);
-      Thousands := Choice;
-      if KeyCode = KeyEscape then
-        Exit;
-    until KeyCode = KeyEnter;
-    ShowMessage('Ok...improvements will take a few months');
-    M^.GroundExtension := Thousands;
-    Costs := Thousands * ThousandPlaces;
-    Dec(M^.Funds, Costs);
-    Inc(M^.GroundMaintenance, Costs);
-    Inc(M^.TotalOut, Costs);
-    M^.ExtensionWeeks := 29;
+    with Managers^[Manager] do
+    begin
+      Thousands := 1;
+      Most := 150 - GroundSizes[ManagerClubs[Manager]];
+      Thousands := Most;
+      while -Thousands * ThousandPlaces + AvailableMoney(Manager) < -OverdraftLimit(ManagerClubs[Manager]) do
+        Dec(Thousands);
+      Most := Thousands;
+      Thousands := 1;
+      repeat
+        Choice := Thousands;
+        DrawScreen(Screen_331E, WorkPage);
+        DrawTextIn(11, MoneyText(Thousands * 1000), 25, 16, WorkPage);
+        DrawText(MoneyText(Thousands * ThousandPlaces), 25, 42, WorkPage);
+        VisiblePage^[25] := WorkPage^[25];
+        ReadKey;
+        if KeyCode = KeyUp then                         { up is more }
+          KeyCode := KeyDown
+        else if KeyCode = KeyDown then
+          KeyCode := KeyUp;
+        StepByteRound(Choice, Most);
+        Thousands := Choice;
+        if KeyCode = KeyEscape then
+          Exit;
+      until KeyCode = KeyEnter;
+      ShowMessage('Ok...improvements will take a few months');
+      GroundExtension := Thousands;
+      Dec(Funds, Thousands * ThousandPlaces);
+      Inc(GroundMaintenance, Thousands * ThousandPlaces);
+      Inc(TotalOut, Thousands * ThousandPlaces);
+      ExtensionWeeks := 29;
+    end;
   end;
 
 begin
-  with Managers^[Manager] do
-  begin
-    Club := ManagerClubs[Manager];
-    if Club = 0 then
-      Exit;
-    SaveLine;
-    if ExtensionWeeks > 0 then
+  with Managers^[Manager], GameState^ do
+    if ManagerClubs[Manager] <> 0 then
     begin
-      Dec(ExtensionWeeks);
-      if ExtensionWeeks = 0 then
+      SaveLine;
+      if ExtensionWeeks > 0 then
       begin
-        ShowNotice(Screen_32DA);
-        WaitForKey([Chr(KeyEscape)]);
-        Inc(GroundSizes[Club], GroundExtension);
-        GroundExtension := 0;
+        Dec(ExtensionWeeks);
+        if ExtensionWeeks = 0 then
+        begin
+          ShowNotice(Screen_32DA);
+          WaitForKey([Chr(KeyEscape)]);
+          Inc(GroundSizes[ManagerClubs[Manager]], GroundExtension);
+          GroundExtension := 0;
+        end
+        else if KeyCode = KeyInsert then
+          ShowMessage('Your stadium will be ready in ' + NumberString(ExtensionWeeks) + ' weeks');
       end
       else if KeyCode = KeyInsert then
-      begin
-        ShowMessage('Your stadium will be ready in ' + NumberString(ExtensionWeeks) + ' weeks');
-      end;
-    end
-    else if KeyCode = KeyInsert then
-      if not ReportIf(GroundSizes[Club] >= 150, 'Your stadium is as big as it''s going to get!!') then
-        if not ReportIf(AvailableMoney(Manager) - ThousandPlaces <= -OverdraftLimit(Club),
-          'You don''t have enough money') then
-          OrderGround;
-    RestoreLine;
-  end;
+        if not ReportIf(GroundSizes[ManagerClubs[Manager]] >= 150,
+          'Your stadium is as big as it''s going to get!!') then
+          if not ReportIf(AvailableMoney(Manager) - ThousandPlaces <= -OverdraftLimit(ManagerClubs[Manager]),
+            'You don''t have enough money') then
+            OrderGround;
+      RestoreLine;
+    end;
 end;
 
 { 2E5A }
 procedure ShowClubDetails(Club: Word; Mode: Byte);
 var
   I: Word;
-  S: String10;
-
-  procedure DrawNumber(Value: LongInt; Row: Byte);
-  begin
-    DrawRight(NumberString(Value), Row, 53, WorkPage);
-  end;
-
 begin
   with Clubs^[Club] do
   begin
     DrawScreen(Screen_23D8, WorkPage);
     for I := 1 to 3 do
-      DrawTextIn(KitColours[Club, I - 1], #2, 6, KitColumns[I], WorkPage);
+      DrawTextIn(KitColours[Club, I], #2, 6, KitColumns[I], WorkPage);
     DrawClubRight(Club, 4, 53);
     DrawRight(NationNames[ClubNations^[Club]], 8, 53, WorkPage);
     DrawRight(DivisionNames[Division], 10, 53, WorkPage);
-    DrawNumber(Place, 12);
-    DrawNumber(GroundCosts(Club), 14);
+    DrawRight(NumberString(Place), 12, 53, WorkPage);
+    DrawRight(NumberString(GroundCosts(Club)), 14, 53, WorkPage);
     DrawRight(RatingWords[SupportGrades[Min(11, Support[Club] div 18)]], 16, 53, WorkPage);
-    DrawNumber(SquadCount, 18);
-    if (Mode <> 0) or IsManaged(Club) or (GameState^.JobOffers[1] = Club) or (GameState^.JobOffers[2] = Club) then
-    begin
-      DrawScreen(Screen_2522, WorkPage);
-      TextColour := $70;
-      if IsManaged(Club) then
-        DrawMoney(Managers^[Ord(ManagerClubs[1] <> Club) + 1].Funds, 20, 54)
-      else
-        DrawMoney(StartingFunds(Club), 20, 54);
-      DrawMoney(OverdraftLimit(Club), 22, 54);
-    end;
+    DrawRight(NumberString(SquadCount), 18, 53, WorkPage);
+    with GameState^ do
+      if HidesMoney or ((Mode = 0) and not IsManaged(Club) and (JobOffers[1] <> Club) and (JobOffers[2] <> Club)) then
+        Exit;
+    DrawScreen(Screen_2522, WorkPage);
+    TextColour := $70;
+    if IsManaged(Club) then
+      DrawMoney(Managers^[Byte(ManagerClubs[1] <> Club) + 1].Funds, 20, 54)
+    else
+      DrawMoney(StartingFunds(Club), 20, 54);
+    DrawMoney(OverdraftLimit(Club), 22, 54);
   end;
 end;
 
@@ -1476,38 +1424,37 @@ end;
 { 307E. Always divided by eleven. }
 procedure AverageTeam(Club: Word);
 var
-  I, Player: Word;
+  I: Word;
 begin
-  TeamConfidence := 0;
-  TeamFitness := 0;
-  TeamHardness := 0;
-  TeamEnergy := 0;
-  for I := 1 to 11 do
+  with Clubs^[Club] do
   begin
-    Player := Clubs^[Club].Squad[I];
-    if CannotPlay(Player) then
-      Continue;
-    with PlayerRecords^[Player] do
-    begin
-      Inc(TeamConfidence, Min(Confidence, 32));
-      if Energy > 0 then
-        Inc(TeamFitness, Fitness);
-      Inc(TeamHardness, Hardness(Player));
-      Inc(TeamEnergy, Energy);
-    end;
+    TeamConfidence := 0;
+    TeamFitness := 0;
+    TeamHardness := 0;
+    TeamEnergy := 0;
+    for I := 1 to 11 do
+      if not CannotPlay(Squad[I]) then
+        with PlayerRecords^[Squad[I]] do
+        begin
+          Inc(TeamConfidence, Min(Confidence, 32));
+          if Energy > 0 then
+            Inc(TeamFitness, Fitness);
+          Inc(TeamHardness, Hardness(Squad[I]));
+          Inc(TeamEnergy, Energy);
+        end;
+    TeamConfidence := TeamConfidence div 11;
+    TeamFitness := TeamFitness div 11;
+    TeamHardness := TeamHardness div 11;
+    TeamEnergy := TeamEnergy div 11;
+    if TeamConfidence < 1 then
+      TeamConfidence := 1;
   end;
-  TeamConfidence := TeamConfidence div 11;
-  TeamFitness := TeamFitness div 11;
-  TeamHardness := TeamHardness div 11;
-  TeamEnergy := TeamEnergy div 11;
-  if TeamConfidence < 1 then
-    TeamConfidence := 1;
 end;
 
 { 317F. A bar for each line, and what the eleven would cost. }
 procedure ShowTeamStrength(Club: Word);
 var
-  I, Player: Word;
+  I: Word;
   Value: LongInt;
 begin
   AddUpTeam(Club, 1, False);
@@ -1521,12 +1468,10 @@ begin
   end;
   Value := 0;
   for I := 1 to 11 do
-  begin
-    Player := Clubs^[Club].Squad[I];
-    if Player <> 0 then
-      if Players^[Player].Age > 17 then
-        Value := Value + PriceOf(Player);
-  end;
+    with Clubs^[Club] do
+      if Squad[I] <> 0 then
+        if Players^[Squad[I]].Age > 17 then
+          Inc(Value, PriceOf(Squad[I]));
   TextColour := $70;
   DrawMoney(Value, 14, 54);
 end;
@@ -1535,20 +1480,22 @@ end;
 procedure ShowTeamView(Club: Word);
 var
   I: Word;
-  S: String10;
 begin
-  ClubView := 3;
-  DrawScreen(Screen_3B82, WorkPage);
-  DrawClubName(Club, 1, 23);
-  for I := 1 to 8 do
-    DrawRight(TacticsWords[I, Ord(BitSet(I, Clubs^[Club].Tactics))], I + 15, 53, WorkPage);
-  DrawRight(FormationText(Club), 2, 53, WorkPage);
-  AverageTeam(Club);
-  DrawRight(RatingWords[ConfidenceGrades[TeamConfidence]], 4, 53, WorkPage);
-  DrawRight(RatingWords[FitnessGrades[TeamFitness]], 5, 53, WorkPage);
-  DrawRight(RatingWords[EnergyGrades[TeamEnergy]], 6, 53, WorkPage);
-  DrawRight(RatingWords[HardnessGrades[TeamHardness]], 7, 53, WorkPage);
-  ShowTeamStrength(Club);
+  with Clubs^[Club] do
+  begin
+    ClubView := 3;
+    DrawScreen(Screen_3B82, WorkPage);
+    DrawClubName(Club, 1, 23);
+    for I := 1 to 8 do
+      DrawRight(TacticsWords[I, Ord(BitSet(I, Tactics))], I + 15, 53, WorkPage);
+    DrawRight(FormationText(Club), 2, 53, WorkPage);
+    AverageTeam(Club);
+    DrawRight(RatingWords[ConfidenceGrades[TeamConfidence]], 4, 53, WorkPage);
+    DrawRight(RatingWords[FitnessGrades[TeamFitness]], 5, 53, WorkPage);
+    DrawRight(RatingWords[EnergyGrades[TeamEnergy]], 6, 53, WorkPage);
+    DrawRight(RatingWords[HardnessGrades[TeamHardness]], 7, 53, WorkPage);
+    ShowTeamStrength(Club);
+  end;
 end;
 
 { 33BA }
@@ -1556,25 +1503,25 @@ procedure DrawClubView(Club: Word; Mode: Byte);
 begin
   DrawScreen(Screen_132E, WorkPage);
   DrawScreen(Screen_6346, WorkPage);
-  case ClubView of
-    1: ShowClubDetails(Club, Mode);
-    2: ShowClubStaff(Club);
-    3: ShowTeamView(Club);
-  end;
+  if ClubView = 1 then
+    ShowClubDetails(Club, Mode)
+  else if ClubView = 2 then
+    ShowClubStaff(Club)
+  else if ClubView = 3 then
+    ShowTeamView(Club);
 end;
 
 { 3411 }
 procedure PayCupPrize(Manager, Week: Word; Cup: Byte);
 var
-  Fixture: PFixture;
+  Prize: LongInt;
 begin
-  if ManagerClubs[Manager] = 0 then
+  if (ManagerClubs[Manager] = 0) or (Fixtures^[ManagerClubs[Manager]][Week].Opponent = 0)
+    or (Fixtures^[ManagerClubs[Manager]][Week].Kind <> Cup) then
     Exit;
-  with Fixtures^[ManagerClubs[Manager]][Week] do
-  begin
-    if (Opponent <> 0) and (Kind = Cup) then
-      Inc(Managers^[Manager].PrizeMoney, LongInt(CupPrizes[Kind]) * 1000);
-  end;
+  Prize := CupPrizes[ShortInt(Fixtures^[ManagerClubs[Manager]][Week].Kind)];
+  Prize := Prize * 1000;
+  Inc(Managers^[Manager].PrizeMoney, Prize);
 end;
 
 { 34DB }
@@ -1582,15 +1529,19 @@ function StartingFunds(Club: Word): LongInt;
 var
   Value: LongInt;
 begin
-  Value := LongInt(World.Staff^[Clubs^[Club].Staff[Chairman]].Ability) * 2;
-  Value := Value + Support[Club] + Strength(Club);
+  Value := World.Staff^[Clubs^[Club].Staff[Chairman]].Ability;
+  Value := Value * 2;
+  Inc(Value, Support[Club] + Strength(Club));
   StartingFunds := Value * 800;
 end;
 
 { 3555 }
 function ClubValue(Club: Word): LongInt;
+var
+  Value: LongInt;
 begin
-  ClubValue := LongInt((World.Staff^[Clubs^[Club].Staff[Chairman]].Ability + Strength(Club)) div 2) * 10000;
+  Value := (World.Staff^[Clubs^[Club].Staff[Chairman]].Ability + Strength(Club)) div 2;
+  ClubValue := Value * 10000;
 end;
 
 { 35AE }
@@ -1610,15 +1561,9 @@ end;
 
 { 3615 }
 function IsOverdrawn(Manager: Word): Boolean;
-var
-  Money: LongInt;
 begin
-  IsOverdrawn := False;
-  if ManagerClubs[Manager] = 0 then
-    Exit;
-  Money := AvailableMoney(Manager);
-  if Money < 0 then
-    IsOverdrawn := -Money > OverdraftLimit(ManagerClubs[Manager]);
+  IsOverdrawn := (ManagerClubs[Manager] <> 0) and (AvailableMoney(Manager) < 0)
+    and (Abs(AvailableMoney(Manager)) > OverdraftLimit(ManagerClubs[Manager]));
 end;
 
 { 36EA. Everybody with a contract goes on the transfer list. }
@@ -1630,24 +1575,17 @@ var
   { 3674 }
   procedure ListAll(var Squad: TSquad);
   var
-    I, Player: Word;
+    I: Word;
   begin
     for I := 1 to 20 do
-    begin
-      Player := Squad[I];
-      if Player = 0 then
-        Continue;
-      if Players^[Player].Age <= 17 then
-        Continue;
-      with PlayerRecords^[Player] do
-      begin
-        if (ContractWeeks > 0) and (ContractStatus <> Listed) then
-        begin
-          ContractStatus := Listed;
-          Inc(Count);
-        end;
-      end;
-    end;
+      if Squad[I] <> 0 then
+        if Players^[Squad[I]].Age > 17 then
+          with PlayerRecords^[Squad[I]] do
+            if (ContractWeeks > 0) and (ContractStatus <> Listed) then
+            begin
+              ContractStatus := Listed;
+              Inc(Count);
+            end;
   end;
 
 begin
@@ -1679,15 +1617,13 @@ end;
 
 { 384F }
 procedure ShowCashflow;
-var
-  Club: Word;
 begin
-  Club := ManagerClubs[GameState^.ActiveManager];
-  if Club = 0 then
-    Exit;
+  with GameState^ do
+  if ManagerClubs[ActiveManager] <> 0 then
+  begin
   DrawScreen(Screen_7CC4, WorkPage);
-  DrawClubName(Club, 2, 21);
-  with Managers^[GameState^.ActiveManager] do
+  DrawClubName(ManagerClubs[ActiveManager], 2, 21);
+  with Managers^[ActiveManager] do
   begin
     TextColour := $70;
     DrawMoney(GateShown, 6, 38);
@@ -1709,45 +1645,41 @@ begin
     DrawMoney(Sundries, 18, 79);
     DrawMoney(TotalOut, 20, 79);
     TextColour := $50;
-    DrawMoney(OverdraftLimit(Club), 23, 79);
+    DrawMoney(OverdraftLimit(ManagerClubs[ActiveManager]), 23, 79);
     DrawMoney(Funds, 23, 38);
     VisiblePage^ := WorkPage^;
     ReadKey;
-    StepGroundWork(GameState^.ActiveManager);
+    StepGroundWork(ActiveManager);
+  end;
   end;
 end;
 
 { 3A62. The next week blinks. }
 procedure DrawWeekDate(Week: Word; Row: Byte; Column: Word);
-var
-  S: String10;
 begin
-  DrawTextIn(g_0DA2[Ord(WeekKinds[Week] = 0)] + Ord(GameState^.Week + 1 = Week) * 128,
+  DrawTextIn(g_0DA2[Ord(WeekKinds[Week] = 0)] + Byte(GameState^.Week + 1 = Week) * 128,
     MonthNames[WeekMonths[Week]], Row, Column - 4, WorkPage);
   if WeekDays[Week] <> 0 then
-  begin
     DrawText(NumberString(WeekDays[Week]), Row, Column, WorkPage);
-  end;
 end;
 
 { 3AF9. Late rounds of the cups are on neutral ground. }
-procedure SetGame(ClubA, ClubB, Week, Kind, Mark: Byte);
+procedure SetGame(ClubA, ClubB, Week, Cup, Mark: Byte);
 var
   Neutral: Boolean;
-  Fixture: PFixture;
 begin
-  Neutral := ((Kind = 3) and (Week > 25)) or ((Kind = 4) and (Week > 41)) or ((Kind = 6) and (Week = 57))
-    or ((Kind = 7) and (Week = 48));
+  Neutral := ((Cup = 3) and (Week > 25)) or ((Cup = 4) and (Week > 41)) or ((Cup = 6) and (Week = 57))
+    or ((Cup = 7) and (Week = 48));
   with Fixtures^[ClubA][Week] do
   begin
     Opponent := ClubB;
-    Kind := Kind;
+    Kind := Cup;
     Venue := HomeMarks[Ord(Neutral)] + Mark shl 4;
   end;
   with Fixtures^[ClubB][Week] do
   begin
     Opponent := ClubA;
-    Kind := Kind;
+    Kind := Cup;
     Venue := AwayMarks[Ord(Neutral)] + Mark shl 4;
   end;
 end;
@@ -1762,29 +1694,30 @@ begin
     SwapBytes(ClubOrder[ShuffleFrom[Way, I]], ClubOrder[ShuffleTo[Way, I]], 8);
 end;
 
+{ 3C45 }
+function AcceptsFriendly(ClubA, ClubB, Week: Word): Boolean;
+var
+  Unused: Word;
+begin
+  AcceptsFriendly := False;
+  if not GameState^.Options[3] then
+    Exit;
+  SaveLine;
+  DrawScreen(Screen_26D0, WorkPage);
+  DrawClubRight(ClubA, 25, 49);
+  DrawClubName(ClubB, 25, 53);
+  DrawWeekDate(Week, 25, 29);
+  MoveBytes(WorkPage^[25], VisiblePage^[25], 160);
+  WaitForKey([Chr(KeyEscape)]);
+  RestoreLine;
+  AcceptsFriendly := True;
+end;
+
 { 3CCD. One round of friendlies for the clubs without a game. }
 procedure ArrangeFriendlies(Week: Word);
 var
+  A, B, Group, Round, ClubA, ClubB: Word;
   Order: TClubBytes;
-  A, B, Group, ClubA, ClubB, Round: Word;
-
-  { 3C45 }
-  function Accepts: Boolean;
-  begin
-    Accepts := False;
-    if not GameState^.Options[3] then
-      Exit;
-    SaveLine;
-    DrawScreen(Screen_26D0, WorkPage);
-    DrawClubRight(ClubA, 25, 49);
-    DrawClubName(ClubB, 25, 53);
-    DrawWeekDate(Week, 25, 29);
-    MoveBytes(WorkPage^[25], VisiblePage^[25], 160);
-    WaitForKey([Chr(KeyEscape)]);
-    RestoreLine;
-    Accepts := True;
-  end;
-
 begin
   MoveBytes(ClubOrder, Order, SizeOf(Order));
   for A := 1 to ClubCount do
@@ -1798,11 +1731,10 @@ begin
         begin
           ClubA := ClubOrder[GroupStarts[Group] + A];
           ClubB := ClubOrder[GroupStarts[Group] + B];
-          if (Clubs^[ClubA].Division >= 5) and (Clubs^[ClubB].Division >= 5) then
-            Continue;
-          if (Fixtures^[ClubA][Week].Opponent = 0) and (Fixtures^[ClubB][Week].Opponent = 0) then
-            if (not IsManaged(ClubA) and not IsManaged(ClubB)) or Accepts then
-              SetGame(ClubA, ClubB, Week, 2, 0);
+          if ((Clubs^[ClubA].Division < 5) or (Clubs^[ClubB].Division < 5)) and (Fixtures^[ClubA][Week].Opponent = 0)
+            and (Fixtures^[ClubB][Week].Opponent = 0)
+            and ((not IsManaged(ClubA) and not IsManaged(ClubB)) or AcceptsFriendly(ClubA, ClubB, Week)) then
+            SetGame(ClubA, ClubB, Week, 2, 0);
         end;
   MoveBytes(Order, ClubOrder, SizeOf(ClubOrder));
 end;
@@ -1810,24 +1742,28 @@ end;
 { 3F79. Four weeks of friendlies by rank, then thirty rounds in each of the five divisions. }
 procedure SetUpLeague;
 var
-  A, B, Group, Manager: Word;
+  A, B, Group, Unused: Word;
 
   { 3E6F }
   procedure SetUpFriendlies;
   var
-    Order: TClubBytes;
     A, B, Group, Week: Word;
+    Order: TClubBytes;
   begin
     MoveBytes(ClubOrder, Order, SizeOf(Order));
     for A := 1 to ClubCount do
       ClubOrder[Clubs^[Order[A]].Rank] := Order[A];
     ShuffleGroups;
-    for Week := 1 to 4 do
+    Week := 0;
+    while Week < 4 do
+    begin
+      Inc(Week);
       for A := 1 to 16 do
         for B := 1 to 16 do
           if (Meetings[A, B] <> 0) and (Meetings[A, B] = FriendlyRounds[Week]) then
             for Group := 1 to 11 do
               SetGame(ClubOrder[GroupStarts[Group] + A], ClubOrder[GroupStarts[Group] + B], Week, 1, 0);
+    end;
     MoveBytes(Order, ClubOrder, SizeOf(ClubOrder));
   end;
 
@@ -1839,9 +1775,9 @@ begin
         for Group := 1 to 5 do
           SetGame(ClubOrder[GroupStarts[Group] + A], ClubOrder[GroupStarts[Group] + B], LeagueWeeks[Meetings[A,
             B]], 0, 0);
-  for Manager := 1 to 2 do
-    if ManagerClubs[Manager] <> 0 then
-      Clubs^[ManagerClubs[Manager]].Marked := 1;
+  for A := 1 to 2 do
+    if ManagerClubs[A] <> 0 then
+      Clubs^[ManagerClubs[A]].Marked := 1;
 end;
 
 { 403F }
@@ -1853,57 +1789,45 @@ end;
 { 4079. A club and its next opponent; the managers' own games stay marked. }
 procedure ToggleMarked(Club: Word);
 var
-  Opponent: Word;
+  Rival: Word;
 begin
-  if IsFreeWeek(Club, GameState^.Week + 1) then
-    Exit;
-  Opponent := Fixtures^[Club][GameState^.Week + 1].Opponent;
-  asm
-    cld                              { as after the sets the original builds here }
-  end;
-  if IsManaged(Lo(Club)) or IsManaged(Opponent) then
-    Exit;
-  with Clubs^[Club] do
+  with GameState^ do
   begin
-    Marked := Ord(Marked = 0);
-  end;
-  with Clubs^[Opponent] do
-  begin
-    Marked := Ord(Marked = 0);
+    if IsFreeWeek(Club, Week + 1) then
+      Exit;
+    Rival := Fixtures^[Club][Week + 1].Opponent;
+    if (Club in [ManagerClubs[1], ManagerClubs[2]]) or (Rival in [ManagerClubs[1], ManagerClubs[2]]) then
+      Exit;
+    Clubs^[Club].Marked := Ord(Clubs^[Club].Marked = 0);
+    with Clubs^[Rival] do
+      Marked := Ord(Marked = 0);
   end;
 end;
 
 { 417A. Each game of the week once, by a club that is not away: in Entrants. }
 procedure ListGames(Week: Word);
 var
-  Done: TFlags;
-  I, Club: Word;
-  Fixture: PFixture;
+  Done: array[1..ClubCount] of Byte;
+  I: Word;
 begin
   TransferCount := 0;
-  FillBytes(Done[1], ClubCount, 0);
+  FillBytes(Done, SizeOf(Done), 0);
   for I := 1 to ClubCount do
-  begin
-    Club := ClubOrder[I];
-    with Fixtures^[Club][Week] do
-    begin
-      if (Opponent <> 0) and (Venue and $F <> 0) and (Done[Club] = 0) then
+    with Fixtures^[ClubOrder[I]][Week] do
+      if (Opponent <> 0) and (Venue and $F <> 0) and (Done[ClubOrder[I]] = 0) then
       begin
-        Done[Club] := 1;
+        Done[ClubOrder[I]] := 1;
         Done[Opponent] := 1;
         Inc(TransferCount);
-        Entrants[TransferCount] := Club;
+        Entrants[TransferCount] := ClubOrder[I];
       end;
-    end;
-  end;
 end;
 
 { 4237 }
 procedure ShowWeekFixtures(Week: Word);
 var
   Line: Byte;
-  I, Row, Top, Place, Club: Word;
-  S: String20;
+  I, Row, Top, Place: Word;
 begin
   if (Week + 1) > WeekCount then
     Exit;
@@ -1925,11 +1849,13 @@ begin
       if I <= TransferCount then
       begin
         DrawRightIn(5, NumberString(I), Row, 17, WorkPage);
-        Club := Entrants[I];
-        if Clubs^[Club].Marked <> 0 then
-          DrawTextIn(14, Tick, Row, 19, WorkPage);
-        DrawGame(Club, Week, Row, 39);
-        DrawTextIn(5, CompetitionText(Fixtures^[Club][Week].Kind, Week), Row, 62, WorkPage);
+        with Fixtures^[Entrants[I]][Week] do
+        begin
+          if Clubs^[Entrants[I]].Marked <> 0 then
+            DrawTextIn(14, Tick, Row, 19, WorkPage);
+          DrawGame(Entrants[I], Week, Row, 39);
+          DrawTextIn(5, CompetitionText(Kind, Week), Row, 62, WorkPage);
+        end;
         Inc(Row);
       end;
     DrawScreen(Screen_1CFC, WorkPage);
@@ -1937,10 +1863,11 @@ begin
     ShowMoreMarks(Place, 1, TransferCount, 23, 22);
     VisiblePage^ := WorkPage^;
     ReadKey;
-    if KeyCode = KeyEnter then
-      ToggleMarked(Entrants[Place])
+    case KeyCode of
+      KeyEnter: ToggleMarked(Entrants[Place]);
     else
       ScrollList(Line, Top, 16, TransferCount);
+    end;
   until KeyCode = KeyEscape;
 end;
 
@@ -1960,21 +1887,17 @@ end;
 { 449D }
 procedure AddToList(Number: Word);
 begin
-  if TransferCount >= 400 then
-    Exit;
-  Inc(TransferCount);
-  TransferList[TransferCount] := Number;
+  if TransferCount < 400 then
+  begin
+    Inc(TransferCount);
+    TransferList[TransferCount] := Number;
+  end;
 end;
 
 { 45F4 }
 procedure FindTopScorers(var First: Word);
 var
-  I, Club: Word;
-
-  function GoalsAt(Place: Word): Word;
-  begin
-    GoalsAt := PlayerRecords^[TransferList[Place]].SeasonGoals;
-  end;
+  I, Unused: Word;
 
   { 44BD. Most goals first. }
   procedure Sort(First, Last: Word);
@@ -1983,11 +1906,11 @@ var
   begin
     I := First;
     J := Last;
-    Middle := GoalsAt((First + Last) shr 1);
+    Middle := PlayerRecords^[TransferList[(First + Last) shr 1]].SeasonGoals;
     repeat
-      while GoalsAt(I) > Middle do
+      while PlayerRecords^[TransferList[I]].SeasonGoals > Middle do
         Inc(I);
-      while GoalsAt(J) < Middle do
+      while PlayerRecords^[TransferList[J]].SeasonGoals < Middle do
         Dec(J);
       if I <= J then
       begin
@@ -2019,12 +1942,15 @@ begin
   TransferCount := 0;
   for I := First to First + 15 do
   begin
-    Club := ClubOrder[I];
-    ListOutfield(Clubs^[Club].Squad);
-    if Club = ManagerClubs[1] then
-      ListOutfield(GameState^.SecondSquad[1])
-    else if Club = ManagerClubs[2] then
-      ListOutfield(GameState^.SecondSquad[2]);
+    ListOutfield(Clubs^[ClubOrder[I]].Squad);
+    if ClubOrder[I] = ManagerClubs[1] then
+    begin
+      with GameState^ do
+        ListOutfield(SecondSquad[1])
+    end
+    else if ClubOrder[I] = ManagerClubs[2] then
+      with GameState^ do
+        ListOutfield(SecondSquad[2]);
   end;
   Sort(1, TransferCount);
   MoveBytes(TransferList, TopScorers[Clubs^[ClubOrder[First]].Division, 1], 40);
@@ -2040,7 +1966,7 @@ end;
 { 46EC. Bars for 22 skills: Skill in the shape of position and Nature. }
 procedure DrawPlayerRecord(Player: Word);
 var
-  I, Size, Part: Word;
+  Size, Part, I: Word;
 begin
   DrawScreen(Screen_1D5E, WorkPage);
   if Player = 0 then
@@ -2048,7 +1974,8 @@ begin
   with Players^[Player] do
   begin
     TextColour := $70;
-    Size := Skill + 1;
+    Size := Skill;
+    Inc(Size);
     for I := 1 to 22 do
     begin
       Part := SkillShapes[Nature, SkillsByPosition[OwnPosition, I]];
@@ -2061,80 +1988,77 @@ end;
 { 479C }
 function WageOf(Step: Word): LongInt;
 begin
-  WageOf := LongInt(MoneySteps[Step]) * 2;
+  WageOf := MoneySteps[Step] * 2;
 end;
 
 { 47BD. Falls by a sixteenth for each year after 28, or 31 for a goalkeeper. }
 function PriceOf(Player: Word): LongInt;
 var
-  Limit: Integer;
+  Unused, Value: LongInt;
   Sixteenths: Word;
-  Value: LongInt;
 begin
-  with Players^[Player] do
+  with Players^[Player], PlayerRecords^[Player] do
   begin
-    Limit := PriceAges[Ord(OwnPosition = 0)];
-    if Limit < Age then
-      Sixteenths := Max(16 - (Age - Limit), 0)
+    if PriceAges[Ord(OwnPosition = 0)] < Age then
+      Sixteenths := Max(16 - (Age - PriceAges[Ord(OwnPosition = 0)]), 0)
     else
       Sixteenths := 16;
     Value := Skill;
-    Value := Value + DivisionValues[Clubs^[Club].Division];
+    Inc(Value, DivisionValues[Clubs^[Club].Division]);
     if Value < 0 then
       Value := 0;
-    if OwnPosition <> 0 then
-      if Age <= PeakAge + 2 then
-        Value := Value + PlayerRecords^[Player].CareerGoals div 10;
+    with Clubs^[Club] do
+      if (OwnPosition <> 0) and (Age <= PeakAge + 2) then
+        Inc(Value, CareerGoals div 10);
     Value := Min(256, Value * Sixteenths div 16);
-    PriceOf := LongInt(MoneySteps[Value]) * 1000;
+    Value := MoneySteps[Value];
+    Value := Value * 1000;
+    PriceOf := Value;
   end;
 end;
 
 { 4937 }
 function SkillGuess(Player: Word): Byte;
 var
-  More, Less: Word;
   Value: Integer;
 begin
-  More := RandomNumber(6);
-  Less := RandomNumber(6);
-  Value := Players^[Player].Skill + More - Less;
-  if Value > 255 then
-    Value := 255
-  else if Value < 4 then
-    Value := 4;
-  SkillGuess := Value;
+  with Players^[Player] do
+  begin
+    Value := Skill + -Integer(RandomNumber(6)) + Integer(RandomNumber(6));
+    if Value > 255 then
+      Value := 255
+    else if Value < 4 then
+      Value := 4;
+    SkillGuess := Value;
+  end;
 end;
 
 { 4997 }
 function CoachingBonus(Club: Word): Word;
 begin
-  CoachingBonus := World.Staff^[Clubs^[Club].Staff[Manager_]].Ability shr 5 +
-    World.Staff^[Clubs^[Club].Staff[Assistant]].Ability shr 4 + 16;
+  with Clubs^[Club] do
+    CoachingBonus := World.Staff^[Staff[Manager_]].Ability shr 5 + 16 + World.Staff^[Staff[Assistant]].Ability shr 4;
 end;
 
 { 49EF. Of a club's manager and assistant. }
 procedure ChangeStaffRatings(Club: Word; Change: Integer);
 var
-  Kind: Byte;
-  Number: Word;
   Value: Integer;
+  Kind: ShortInt;
 begin
   with Clubs^[Club] do
-  begin
     for Kind := Manager_ to Assistant do
-    begin
-      Number := Staff[Kind];
-      if Number = 0 then
-        Continue;
-      Value := World.Staff^[Number].Ability + Change;
-      if Value < 1 then
-        Value := 1
-      else if Value > 176 then
-        Value := 176;
-      World.Staff^[Number].Ability := Value;
-    end;
-  end;
+      if Staff[Kind] <> 0 then
+        with World.Staff^[Staff[Kind]] do
+        begin
+          Value := Ability;
+          Inc(Value, Change);
+          if Value < 1 then
+            Value := 1
+          else if Value > 176 then
+            Value := 176;
+          Ability := Value;
+        end;
 end;
 
 { 4A7C }
@@ -2152,21 +2076,22 @@ end;
   gains nothing from it; a goalkeeper gains 16, or with Strict loses a part. }
 function PlayerStrength(Player: Word; Strict: Boolean): Integer;
 var
-  Value: Integer;
+  Value, Unused: Integer;
 begin
-  PlayerStrength := 0;
-  if CannotPlay(Player) then
-    Exit;
-  with PlayerRecords^[Player] do
+  with Players^[Player], PlayerRecords^[Player] do
   begin
-    Value := Players^[Player].Skill + Energy - 62;
+    if CannotPlay(Player) then
+    begin
+      PlayerStrength := 0;
+      Exit;
+    end;
+    Value := -62 + Skill + Energy;
     if Confidence < 32 then
       Inc(Value, Confidence)
-    else if (Players^[Player].OwnPosition = 0) then
-      if Strict then
-        Dec(Value, Value div ConfidentLosses[1])
-      else
-        Inc(Value, 16);
+    else if Strict and (OwnPosition = 0) then
+      Dec(Value, Value div ConfidentLosses[Ord(OwnPosition = 0)])
+    else if OwnPosition = 0 then
+      Inc(Value, 16);
     if Value < 0 then
       Value := 0
     else if Value > 256 then
@@ -2225,7 +2150,8 @@ end;
   is used as a place in their pool. }
 function HeightOf(Player: Word): Word;
 begin
-  HeightOf := Heights[Players^[Player].OwnPosition] + PByteArray(PlayerNamePool)^[Player] mod 6;
+  with Players^[Player] do
+    HeightOf := Heights[OwnPosition] + PByteArray(PlayerNamePool)^[Player] mod 6;
 end;
 
 { 4D6C. A youth is softer by three for each year under 18. }
@@ -2237,18 +2163,20 @@ begin
   begin
     if Age < 18 then
     begin
-      Value := Nature - 1 - (18 - Age) * 3;
+      Value := Nature - 1;
+      Dec(Value, (18 - Age) * 3);
       Hardness := Max(Value, 0);
     end
     else
-      Hardness := Nature - Ord(Odd(PeakSkill));
+      Hardness := Nature - Byte(Odd(PeakSkill));
   end;
 end;
 
 { 4DE1. By the player's number and position. }
 function IsRightFooted(Player: Word): Boolean;
 begin
-  IsRightFooted := RightFeet[FootKinds[Player mod 3], Players^[Player].OwnPosition] <> 0;
+  with Players^[Player] do
+    IsRightFooted := Boolean(RightFeet[FootKinds[Player mod 3], OwnPosition]);
 end;
 
 { 4E1F. 0..7; half of it under 21. A negative difference gives a very large number, as in the original. }
@@ -2267,25 +2195,11 @@ end;
 
 { 4E65. Outfield players mind the wrong side only, goalkeepers and goal everything. }
 function IsOutOfPosition(Player: Word): Boolean;
-var
-  Position: Byte;
 begin
-  Position := Players^[Player].Position;
-  case Position of
-    3, 7, 10:
-      if IsRightFooted(Player) then
-      begin
-        IsOutOfPosition := True;
-        Exit;
-      end;
-    4, 8, 11:
-      if not IsRightFooted(Player) then
-      begin
-        IsOutOfPosition := True;
-        Exit;
-      end;
-  end;
-  IsOutOfPosition := (Position = 0) <> (Players^[Player].OwnPosition = 0);
+  with Players^[Player] do
+    IsOutOfPosition := (IsRightFooted(Player) and (Position in [3, 7, 10]))
+      or (not IsRightFooted(Player) and (Position in [4, 8, 11]))
+      or ((Position = 0) and (OwnPosition <> 0)) or ((OwnPosition = 0) and (Position <> 0));
 end;
 
 { 4EE9 }
@@ -2301,8 +2215,7 @@ end;
 { 4F6B. The slot of the reserve who suits Position best, or 0. The wrong foot halves it. }
 function BestReserve(var Squad: TSquad; Last, Position: Word): Word;
 var
-  I, Best, Value, BestValue: Word;
-  Side: Integer;
+  Best, I, BestValue, Value, Side: Word;
 begin
   Best := 0;
   BestValue := 0;
@@ -2326,65 +2239,60 @@ end;
 { 504B. The four lines of a team; wide players count half in two of them. }
 procedure AddUpTeam(Club, Side: Word; AtHome: Boolean);
 var
-  I, Player, Bonus, Value: Word;
-  Line: Byte;
+  I, Bonus, Value: Word;
 begin
-  Bonus := CoachingBonus(Club);
-  for I := 0 to 3 do
-    LineStrengths[I, Side] := 0;
-  for I := 1 to 11 do
+  with Clubs^[Club] do
   begin
-    Player := Clubs^[Club].Squad[I];
-    if Player = 0 then
-      Continue;
-    Value := PlayerStrength(Player, False);
-    if Value <> 0 then
-      Inc(Value, Bonus);
-    Line := PositionLines[Players^[Player].Position];
-    if Line < 4 then
-      Inc(LineStrengths[Line, Side], Value)
-    else
-    begin
-      Value := Value shr 1;
-      Inc(LineStrengths[Line - 3, Side], Value);
-      Inc(LineStrengths[Line - 2, Side], Value);
-    end;
-  end;
-  if AtHome then
+    Bonus := CoachingBonus(Club);
     for I := 0 to 3 do
-      Inc(LineStrengths[I, Side], LineStrengths[I, Side] div HomeParts[Ord(Clubs^[Club].Division = 0)]);
+      LineStrengths[I, Side] := 0;
+    for I := 1 to 11 do
+      if Squad[I] <> 0 then
+        with Players^[Squad[I]] do
+        begin
+          Value := PlayerStrength(Squad[I], False);
+          if Value <> 0 then
+            Inc(Value, Bonus);
+          if PositionLines[Position] < 4 then
+            Inc(LineStrengths[PositionLines[Position], Side], Value)
+          else
+          begin
+            Value := Value shr 1;
+            Inc(LineStrengths[PositionLines[Position] - 3, Side], Value);
+            Inc(LineStrengths[PositionLines[Position] - 2, Side], Value);
+          end;
+        end;
+    if AtHome then
+      for I := 0 to 3 do
+        Inc(LineStrengths[I, Side], LineStrengths[I, Side] div HomeParts[Ord(Division = 0)]);
+  end;
 end;
 
 { 51E4. Full skill for four years from the peak age, less before and after. }
 procedure MoveSkill(Player: Word);
 var
-  Years: Integer;
+  Sixteenths, Peak: Word;
 begin
   with Players^[Player] do
-  begin
     if (Age >= PeakAge) and (Age <= PeakAge + 3) then
-    begin
-      Skill := PeakSkill;
-      Exit;
-    end;
-    if Age > PeakAge + 3 then
-      Years := Age - PeakAge - 3
+      Skill := PeakSkill
     else
-      Years := (PeakAge - Age) shr 1;
-    Skill := (PeakSkill * (16 - (Min(15, Years)))) shr 4;
-  end;
+    begin
+      Peak := PeakSkill;
+      if Age > PeakAge + 3 then
+        Sixteenths := 16 - Min(15, Age - (PeakAge + 3))
+      else
+        Sixteenths := 16 - Min(15, (PeakAge - Age) shr 1);
+      Skill := Peak * Sixteenths shr 4;
+    end;
 end;
 
 { 52BB }
 procedure SetPeakAge(Player: Word);
-var
-  Less, More: Word;
 begin
   with Players^[Player] do
   begin
-    Less := RandomNumber(3);
-    More := RandomNumber(3);
-    PeakAge := PeakAges[Ord(OwnPosition = 0)] + More - Less;
+    PeakAge := PeakAges[Ord(OwnPosition = 0)] + Integer(RandomNumber(3)) - Integer(RandomNumber(3));
     while PeakAge + 6 < Age do
       Inc(PeakAge);
   end;
@@ -2403,22 +2311,20 @@ end;
 { 535B }
 procedure SetPlayerInstructions(Player: Word);
 begin
-  with PlayerRecords^[Player] do
+  with PlayerRecords^[Player], Players^[Player] do
   begin
     if Hardness(Player) < 4 then
       GiveSafeOrders(Player);
-    case Players^[Player].Position of
-      0, 1, 3, 4:
-        begin
-          SetBit(5, Orders);
-          SetBit(1, Orders);
-        end;
-      2:
-        begin
-          SetBit(5, Orders);
-          SetBit(6, Orders);
-          SetBit(2, Orders);
-        end;
+    if Position in [0..1, 3..4] then
+    begin
+      SetBit(5, Orders);
+      SetBit(1, Orders);
+    end
+    else if Position = 2 then
+    begin
+      SetBit(5, Orders);
+      SetBit(6, Orders);
+      SetBit(2, Orders);
     end;
   end;
 end;
@@ -2443,131 +2349,110 @@ end;
 { 5476. Games and goals of the years before the game began; the player's number is the random seed. }
 procedure MakeUpCareer(Player: Word);
 var
-  Year, Less, More: Word;
+  Year: Word;
   Goals: Integer;
 begin
-  with Players^[Player] do
+  with Players^[Player], PlayerRecords^[Player] do
   begin
-    with PlayerRecords^[Player] do
-    begin
-      PWord(StudioSeedPtr)^ := Player;
-      CareerGames := 0;
-      CareerGoals := 0;
-      for Year := 20 to Age do
-        if CoinFlip then
-          Inc(CareerGames, RandomNumber(32));
-      if CareerGames = 0 then
-        Exit;
+    StudioSeedPtr^ := Player;
+    CareerGames := 0;
+    CareerGoals := 0;
+    for Year := 20 to Age do
+      if CoinFlip then
+        Inc(CareerGames, RandomNumber(32));
+    if CareerGames > 0 then
       if OwnPosition = 0 then
-      begin
-        Less := RandomNumber(CareerGames shr 1);
-        More := RandomNumber(CareerGames);
-        CareerGoals := CareerGames + More - Less;
-      end
+        CareerGoals := CareerGames + Integer(RandomNumber(CareerGames)) - Integer(RandomNumber(CareerGames shr 1))
       else
       begin
         Goals := CareerGames div GamesPerGoal[OwnPosition];
-        Less := RandomNumber(Goals div 2);
-        More := RandomNumber(Goals);
-        Goals := Goals + More - Less;
+        Goals := Integer(RandomNumber(Goals)) + Goals - Integer(RandomNumber(Goals div 2));
         if Goals > 0 then
           CareerGoals := Goals;
       end;
-    end;
   end;
 end;
 
 { 5594. Part of Whole with two decimals, not a percentage: 1.50 for three goals in two games. }
 function PercentString(Part, Whole: LongInt): String10;
 var
-  Value, Units: LongInt;
-  T, First: String10;
+  Value: LongInt;
+  T: String10;
 begin
   if Part = 0 then
     Value := 0
   else
     Value := Part * 100 div Max(Whole, 1);
-  Units := Value div 100;
-  Str(Value - Units * 100:2, T);
+  Str(Value mod 100:2, T);
   if T[1] = ' ' then
     T[1] := '0';
-  T := NumberString(Units) + '.' + T;
-  PercentString := T;
+  PercentString := NumberString(Value div 100) + '.' + T;
 end;
 
 { 5647. The league file gives age and peak skill; the rest is drawn, with the player's number as the seed. }
 procedure SetUpSquad(ClubNo: Word);
 var
-  I, Player, More, Less: Word;
+  I: Word;
 begin
   with Clubs^[ClubNo] do
-  begin
     for I := 1 to SquadCount do
-    begin
-      Player := Squad[I];
-      with Players^[Player] do
+      with Players^[Squad[I]] do
       begin
-        with PlayerRecords^[Player] do
-        begin
-          PWord(StudioSeedPtr)^ := Player;
-          Club := ClubNo;
-          OwnPosition := FormationPositions[ClubFormations[Club], I];
-          Position := OwnPosition;
-          Nature := RandomNumber(16);
-          if Age = 0 then
-          begin
-            More := RandomNumber(7);
-            Less := RandomNumber(7);
-            Age := TypicalAges[Ord(OwnPosition = 0)] + More - Less;
-          end;
-          SetPeakAge(Player);
-          if ResetSkills <> 0 then
-            PeakSkill := 256 - Rank;
-          MoveSkill(Player);
-          Wage := Skill;
-          Confidence := RandomNumber(32);
-          if OneIn(SquadCount) then
-            ContractStatus := Listed
-          else
-            SetContract(Player);
-          Dec(ContractWeeks, RandomNumber(57));
-          if Skill > StarSkill then
-            SetBit(International, Flags);
-          SetPlayerInstructions(Player);
-          RestPlayer(Player);
-          MakeUpCareer(Player);
-        end;
+        StudioSeedPtr^ := Squad[I];
+        Club := ClubNo;
+        if I < 14 then
+          OwnPosition := FormationPositions[ClubFormations[Club], I]
+        else
+          OwnPosition := FormationPositions[ClubFormations[Club], BenchPlaces[I]];
+        Position := OwnPosition;
+        Nature := RandomNumber(16);
+        if Age = 0 then
+          Age := TypicalAges[Ord(OwnPosition = 0)] - RandomNumber(7) + RandomNumber(7);
+        SetPeakAge(Squad[I]);
+        if ResetSkills <> 0 then
+          PeakSkill := 176 - Rank + 80;
+        MoveSkill(Squad[I]);
+        PlayerRecords^[Squad[I]].Wage := Skill;
+        PlayerRecords^[Squad[I]].Confidence := RandomNumber(32);
+        if OneIn(SquadCount) then
+          PlayerRecords^[Squad[I]].ContractStatus := Listed
+        else
+          SetContract(Squad[I]);
+        Dec(PlayerRecords^[Squad[I]].ContractWeeks, RandomNumber(57));
+        if Skill > StarSkill then
+          SetBit(International, PlayerRecords^[Squad[I]].Flags);
+        SetPlayerInstructions(Squad[I]);
+        RestPlayer(Squad[I]);
+        MakeUpCareer(Squad[I]);
       end;
-    end;
-  end;
 end;
 
 { 59A1. 0..13, or 255. }
 function ChoosePosition(Limited: Boolean): Byte;
 var
-  I: Word;
+  I, Count: Word;
+
+  { 58B6 }
+  procedure CountTrialists(var Squad: TSquad);
+  var
+    I: Word;
+  begin
+    for I := 1 to 20 do
+      if Squad[I] <> 0 then
+        if PlayerRecords^[Squad[I]].ContractStatus = Trialist then
+          Inc(Count);
+  end;
 
   { 5902 }
   function HasEnoughTrialists: Boolean;
-  var
-    Count: Word;
-
-    { 58B6 }
-    procedure CountTrialists(var Squad: TSquad);
-    var
-      I: Word;
-    begin
-      for I := 1 to 20 do
-        if Squad[I] <> 0 then
-          if PlayerRecords^[Squad[I]].ContractStatus = Trialist then
-            Inc(Count);
-    end;
-
   begin
-    Count := 0;
-    CountTrialists(Clubs^[ManagerClubs[GameState^.ActiveManager]].Squad);
-    CountTrialists(GameState^.SecondSquad[GameState^.ActiveManager]);
-    HasEnoughTrialists := Count >= 11;
+    with GameState^ do
+    begin
+      Count := 0;
+      CountTrialists(Clubs^[ManagerClubs[ActiveManager]].Squad);
+      CountTrialists(SecondSquad[ActiveManager]);
+      HasEnoughTrialists := Count >= 11;
+    end;
   end;
 
 begin
@@ -2579,7 +2464,7 @@ begin
     DrawScreen(Screen_136A, WorkPage);
     for I := 0 to 13 do
       DrawTextIn(PositionColours[I], PositionNames[I], I + 5, 60, WorkPage);
-    Highlight(TrialistLine + 4, 59, 20);
+    Highlight(TrialistLine + 5 - 1, 59, 20);
     VisiblePage^ := WorkPage^;
     ReadKey;
     StepByteRound(TrialistLine, 14);
@@ -2594,7 +2479,8 @@ function FreeTrialist: Word;
 var
   Player: Word;
 begin
-  Player := RandomNumber(400) + LastYouth;
+  Player := RandomNumber(400);
+  Inc(Player, LastYouth);
   while Players^[Player].Club <> 0 do
   begin
     Inc(Player);
@@ -2607,31 +2493,29 @@ end;
 { 5ABF. A free number, with its name, of one of the feeder clubs, or any. }
 function FreePlayer(Club: Word): Word;
 var
-  I, J, Player: Word;
+  J, I, Before: Word;
 begin
   with Clubs^[Club] do
   begin
     for I := 1 to 3 do
     begin
-      Player := (Feeders[I] - 1) * 20;
+      Before := 0;
+      Before := (Feeders[I] - 1) * 20 + Before;
       for J := 1 to 20 do
-      begin
-        Inc(Player);
-        if Players^[Player].Club = 0 then
+        if Players^[J + Before].Club = 0 then
         begin
-          FreePlayer := Player;
+          FreePlayer := J + Before;
           Exit;
         end;
-      end;
     end;
-    Player := RandomNumber(LastYouth) - 1;
-    while Players^[Player].Club <> 0 do
+    I := RandomNumber(LastYouth) - 1;
+    while Players^[I].Club <> 0 do
     begin
-      Inc(Player);
-      if Player > LastYouth then
-        Player := 1;
+      Inc(I);
+      if I > LastYouth then
+        I := 1;
     end;
-    FreePlayer := Player;
+    FreePlayer := I;
   end;
 end;
 
@@ -2670,7 +2554,7 @@ begin
     if Squad[I] = 0 then
     begin
       FreeSlot := I;
-      Exit;
+      I := 20;
     end;
 end;
 
@@ -2688,7 +2572,7 @@ end;
 { 5D08. 22 to 37 professionals, by the chairman. }
 function HasEnoughPlayers(Manager: Word): Boolean;
 var
-  Count, Club: Word;
+  Count, Unused, Club: Word;
 
   { 5C9E }
   procedure CountPlayers(var Squad: TSquad);
@@ -2703,120 +2587,116 @@ var
   end;
 
 begin
-  Count := 0;
-  Club := ManagerClubs[Manager];
-  CountPlayers(Clubs^[Club].Squad);
-  CountPlayers(GameState^.SecondSquad[Manager]);
-  HasEnoughPlayers := Count >= (World.Staff^[Clubs^[Club].Staff[Chairman]].Ability - 1) div 16 + 22;
+  with GameState^ do
+  begin
+    Count := 0;
+    Club := ManagerClubs[Manager];
+    CountPlayers(Clubs^[Club].Squad);
+    CountPlayers(SecondSquad[Manager]);
+    HasEnoughPlayers := Count >= (World.Staff^[Clubs^[Club].Staff[Chairman]].Ability + -1) div 16 + 2 + 20;
+  end;
 end;
 
 { 5D9D }
 function NewInitial: Byte;
 begin
-  NewInitial := InitialLetters[RandomNumber(InitialCount)];
+  NewInitial := Ord(InitialLetters[RandomNumber(Length(InitialLetters))]);
 end;
 
 { 5DBA. The position asked for decides which one he is best at. }
 procedure TakeTrialist(Manager, ClubNo: Word);
 var
-  Player, Value, Need, Slot, FromScout: Word;
-  NewPosition, Asked: Byte;
-  Side: Integer;
+  Player, Unused, Side: Word;
+  NewPosition, Need, Asked: ShortInt;
   Found: Boolean;
-  NewSquad: PSquad;
+  Value: Integer;
 begin
   NewTrialist := 0;
   if IsSquadFull(Manager) then
     Exit;
   NewPosition := ChoosePosition(True);
-  if NewPosition = 255 then
+  if NewPosition = -1 then
     Exit;
   Player := FreeTrialist;
+  Asked := NewPosition;
+  if NewPosition <> 0 then
+  begin
+    Need := RandomNumber(5) + 9;
+    Side := Pos(Chr(NewPosition), SidedPositions);
+    Found := False;
+    repeat
+      Value := RandomNumber(13);
+      Players^[Player].OwnPosition := Value;             { IsRightFooted looks at it }
+      if PositionSuits[NewPosition, Value] >= Need then
+        if (Side = 0) or ((Side > 3) = IsRightFooted(Player)) then
+        begin
+          NewPosition := Value;
+          Found := True;
+        end;
+    until Found;
+  end;
+  if not InLeagueNation(ManagerClubs[Manager]) then
+    PlayerNations^[Player] := ClubNations^[ManagerClubs[Manager]];
+  PlayerInitials^[Player] := NewInitial;
+  FillBytes(Players^[Player], SizeOf(TPlayer), 0);
+  FillBytes(PlayerRecords^[Player], SizeOf(TPlayerRecord), 0);
+  with Clubs^[ClubNo] do
+    if FreeSlot(GameState^.SecondSquad[Manager]) <> 0 then
+      GameState^.SecondSquad[Manager][FreeSlot(GameState^.SecondSquad[Manager])] := Player
+    else
+      Squad[FreeSlot(Squad)] := Player;
   with Players^[Player] do
   begin
+    Club := ClubNo;
+    OwnPosition := NewPosition;
+    Position := Asked;
+    Nature := RandomNumber(16);
+    if OwnPosition = 0 then
+      Age := 17
+    else
+      Age := RandomNumber(3) + 14;
+    SetPeakAge(Player);
+    if OneIn(SurpriseOdds[Clubs^[Club].Division]) then
+      Value := RandomNumber(176)
+    else
+      Value := RandomNumber(177 - Clubs^[ClubNo].Rank)
+        + RandomNumber(World.Staff^[Clubs^[ClubNo].Staff[Scout]].Ability);
+    Value := (Value + 79) div 2;
+    PeakSkill := Value;
+    MoveSkill(Player);
+    Dec(Skill, RandomNumber(Skill shr 1));
+    SetNewForm(Player);
     with PlayerRecords^[Player] do
     begin
-      with Clubs^[ClubNo] do
-      begin
-        Asked := NewPosition;
-        if NewPosition <> 0 then
-        begin
-          Need := RandomNumber(5) + 9;
-          Side := Pos(Chr(NewPosition), SidedPositions);
-          Found := False;
-          repeat
-            Value := RandomNumber(13);
-            OwnPosition := Value;             { IsRightFooted looks at it }
-            if PositionSuits[NewPosition, Value] >= Need then
-              if (Side = 0) or ((Side > 3) = IsRightFooted(Player)) then
-                Found := True;
-          until Found;
-          NewPosition := Value;
-        end;
-        if not InLeagueNation(ManagerClubs[Manager]) then
-          PlayerNations^[Player] := ClubNations^[ManagerClubs[Manager]];
-        PlayerInitials^[Player] := NewInitial;
-        FillBytes(Players^[Player], SizeOf(TPlayer), 0);
-        FillBytes(PlayerRecords^[Player], SizeOf(TPlayerRecord), 0);
-        NewSquad := @GameState^.SecondSquad[Manager];
-        Slot := FreeSlot(NewSquad^);
-        if Slot = 0 then
-        begin
-          NewSquad := @Squad;
-          Slot := FreeSlot(NewSquad^);
-        end;
-        NewSquad^[Slot] := Player;
-        Club := ClubNo;
-        OwnPosition := NewPosition;
-        Position := Asked;
-        Nature := RandomNumber(16);
-        if OwnPosition = 0 then
-          Age := 17
-        else
-          Age := RandomNumber(3) + 14;
-        SetPeakAge(Player);
-        if OneIn(SurpriseOdds[Clubs^[Club].Division]) then
-          Value := RandomNumber(176)
-        else
-        begin
-          FromScout := RandomNumber(World.Staff^[Clubs^[ClubNo].Staff[Scout]].Ability);
-          Value := RandomNumber(177 - Rank) + FromScout;
-        end;
-        PeakSkill := (Value + 79) div 2;
-        MoveSkill(Player);
-        Dec(Skill, RandomNumber(Skill shr 1));
-        SetNewForm(Player);
-        Wage := 20;
-        ContractStatus := Trialist;
-        SetPlayerInstructions(Player);
-        Inc(SquadCount);
-        NewTrialist := Player;
-      end;
+      Wage := 20;
+      ContractStatus := Trialist;
     end;
+    SetPlayerInstructions(Player);
+    Inc(Clubs^[ClubNo].SquadCount);
+    NewTrialist := Player;
   end;
 end;
 
 { 60B1 }
-procedure CreatePlayer(ClubNo, Slot: Word; NewPosition: Byte);
+procedure CreatePlayer(ClubNo, Slot, NewPosition: Word);
 var
-  Player, Less, More: Word;
+  Player: Word;
 begin
   Player := FreePlayer(ClubNo);
   PlayerInitials^[Player] := NewInitial;
   FillBytes(Players^[Player], SizeOf(TPlayer), 0);
   FillBytes(PlayerRecords^[Player], SizeOf(TPlayerRecord), 0);
-  Clubs^[ClubNo].Squad[Slot] := Player;
+  with Clubs^[ClubNo] do
+    Squad[Slot] := Player;
   with Players^[Player] do
   begin
     Club := ClubNo;
     OwnPosition := NewPosition;
     Position := NewPosition;
     Nature := RandomNumber(16);
-    Less := RandomNumber(3);
-    More := RandomNumber(2);
-    Age := NewAges[Ord(OwnPosition = 0)] + More - Less;
+    Age := NewAges[Ord(OwnPosition = 0)] + RandomNumber(2) - RandomNumber(3);
     SetPeakAge(Player);
-    PeakSkill := 256 - Clubs^[ClubNo].Rank;
+    PeakSkill := 176 - Clubs^[ClubNo].Rank + 80;
     MoveSkill(Player);
     SetNewForm(Player);
     SetContract(Player);
@@ -2827,7 +2707,7 @@ end;
 { 61C5. Twenty numbers for each club. }
 procedure SetUpPlayers;
 var
-  Club, I, Before: Word;
+  I, Club, Before, Unused: Word;
 begin
   Before := 0;
   for Club := 1 to ClubCount do
@@ -2843,8 +2723,20 @@ begin
   end;
 end;
 
+{ 6249 }
+procedure KeepRecordPlayer(var Best: TRecordPlayer; NewPlayer, NewCount: Word);
+begin
+  with Best do
+  begin
+    Initial := Chr(PlayerInitials^[NewPlayer]);
+    Player := NewPlayer;
+    Count := NewCount;
+    Position := Players^[NewPlayer].OwnPosition;
+  end;
+end;
+
 { 6291. The first line of the history is the newest. }
-procedure AddTransfer(NewPlayer, ClubNo, Manager: Word; Other: Byte);
+procedure AddTransfer(NewPlayer, ClubNo, Manager, Other: Word);
 begin
   with Players^[NewPlayer] do
   begin
@@ -2857,7 +2749,7 @@ begin
         Player := NewPlayer;
         Kind := Ord(ManagerClubs[Manager] = ClubNo);
         Club := Other;
-        Age := Age;
+        AgeThen := Age;
         Games := CareerGames;
         Goals := CareerGoals;
         Position := OwnPosition;
@@ -2870,82 +2762,60 @@ end;
 
 { 6388 }
 procedure CheckRecords(Player, Club: Word; Sold: Byte; Manager, Buyer: Word);
-
-  { 6249 }
-  procedure Keep(var Best: TRecordPlayer; Count: Word);
-  begin
-    if Count <= Best.Count then
-      Exit;
-    Best.Initial := Chr(PlayerInitials^[Player]);
-    Best.Player := Player;
-    Best.Count := Count;
-    Best.Position := Players^[Player].OwnPosition;
-  end;
-
 begin
-  with ClubHistories^[Club] do
+  with ClubHistories^[Club], PlayerRecords^[Player] do
   begin
-    with PlayerRecords^[Player] do
-    begin
-      Keep(MostGames, CareerGames);
-      if Sold <> 0 then
-        AddTransfer(Player, Club, Manager, Buyer);
-      if (Players^[Player].OwnPosition = 0) then
-        Exit;
-      Keep(TopSeason, SeasonGoals);
-      Keep(TopTotal, CareerGoals);
-    end;
+    if CareerGames > MostGames.Count then
+      KeepRecordPlayer(MostGames, Player, CareerGames);
+    if Sold <> 0 then
+      AddTransfer(Player, Club, Manager, Buyer);
+    if Players^[Player].OwnPosition = 0 then
+      Exit;
+    if SeasonGoals > TopSeason.Count then
+      KeepRecordPlayer(TopSeason, Player, SeasonGoals);
+    if CareerGoals > TopTotal.Count then
+      KeepRecordPlayer(TopTotal, Player, CareerGoals);
   end;
 end;
 
 { 6448 }
-procedure GiveContract(Player: Word; Weeks, NewWage: Byte; Star: Boolean);
+procedure GiveContract(Player, Weeks, NewWage: Word; Star: Boolean);
 begin
   with PlayerRecords^[Player] do
   begin
     ContractStatus := 0;
     ContractWeeks := Weeks;
     Wage := NewWage;
-    AssignBit(International, Flags, Star);
+    if Star then
+      SetBit(International, Flags)
+    else
+      ClearBit(International, Flags);
   end;
 end;
 
 { 6498. One year for the old, longer ones for the young. }
 procedure SetContract(Player: Word);
-var
-  Seasons: Word;
 begin
-  with Players^[Player] do
-  begin
+  with Players^[Player], PlayerRecords^[Player] do
     if Age > PeakAge + 2 then
-      Seasons := 1
+      GiveContract(Player, ContractLengths[1], Skill, Skill > StarSkill)
     else if Age < 22 then
-      Seasons := RandomNumber(2) + 2
+      GiveContract(Player, ContractLengths[RandomNumber(2) + 2], Skill, Skill > StarSkill)
     else if Age < 25 then
-      Seasons := RandomNumber(3) + 1
-    else if Age <= PeakAge + 1 then
-      Seasons := RandomNumber(2) + 1
+      GiveContract(Player, ContractLengths[RandomNumber(3) + 1], Skill, Skill > StarSkill)
+    else if (Age <= PeakAge) or (Age = PeakAge + 1) then
+      GiveContract(Player, ContractLengths[RandomNumber(2) + 1], Skill, Skill > StarSkill)
     else
-      Seasons := RandomNumber(4);
-    GiveContract(Player, ContractLengths[Seasons], Skill, Skill > StarSkill);
-  end;
+      GiveContract(Player, ContractLengths[RandomNumber(4)], Skill, Skill > StarSkill);
 end;
 
 { 662F }
 procedure OfferForSale(Player: Word);
-var
-  S: String10;
 begin
-  if Player = 0 then
+  if (Player = 0) or (PlayerRecords^[Player].ContractStatus = Listed)
+    or ReportIf(Players^[Player].Age < 18, 'You can''t sell youth players') or not Confirm('Sell ' + PlayerName(Player)) then
     Exit;
-  if PlayerRecords^[Player].ContractStatus = Listed then
-    Exit;
-  if ReportIf(Players^[Player].Age < 18, 'You can''t sell youth players') then
-    Exit;
-  S := PlayerName(Player);
-  if not Confirm('Sell ' + S) then
-    Exit;
-  ShowMessage(S + ' has been placed on the transfer market');
+  ShowMessage(PlayerName(Player) + ' has been placed on the transfer market');
   PlayerRecords^[Player].ContractStatus := Listed;
 end;
 
@@ -2966,97 +2836,89 @@ end;
 { 682C. When a manager goes, the club's squad becomes a computer club's: one squad of the usual size. }
 procedure LeaveSquad(Manager: Word);
 var
-  ClubNo, I, J, Slot, Player: Word;
-  C: PClub;
-  Reserves: PSquad;
+  ClubNo, I, J, Unused: Word;
 
   { 6727 }
-  procedure Drop(var NewSquad: TSquad; Slot: Word);
+  procedure DropOne(var Squad: TSquad; Slot: Word);
   begin
-    DropPlayer(NewSquad, Slot);
-    Dec(C^.SquadCount);
+    DropPlayer(Squad, Slot);
+    Dec(Clubs^[ClubNo].SquadCount);
   end;
 
   { 674C }
-  procedure Add(Slot: Word; NewPosition: Byte);
+  procedure AddOne(Slot, Position: Word);
   begin
-    CreatePlayer(ClubNo, Slot, NewPosition);
-    Inc(C^.SquadCount);
+    CreatePlayer(ClubNo, Slot, Position);
+    Inc(Clubs^[ClubNo].SquadCount);
   end;
 
   { 6776. While there are too many, those under 19 or without a contract go. }
-  procedure Thin(var NewSquad: TSquad);
+  procedure ThinSquad(var Reserves: TSquad);
   var
     I: Word;
   begin
-    for I := 1 to 20 do
-      if SquadLimits[C^.Division] <= C^.SquadCount then
-        if NewSquad[I] <> 0 then
-          if (Players^[NewSquad[I]].Age < 19) or (PlayerRecords^[NewSquad[I]].ContractWeeks = 0) then
-            Drop(NewSquad, I);
+    with Clubs^[ClubNo] do
+      for I := 1 to 20 do
+        if SquadLimits[Division] <= SquadCount then
+          if Reserves[I] <> 0 then
+            with Players^[Reserves[I]], PlayerRecords^[Reserves[I]] do
+              if (Age < 19) or (ContractWeeks = 0) then
+                DropOne(Reserves, I);
   end;
 
 begin
-  ClubNo := ManagerClubs[Manager];
-  C := @Clubs^[ClubNo];
-  Reserves := @GameState^.SecondSquad[Manager];
-  C^.Tactics := FormationTactics[ClubFormations[ClubNo]];
-  Thin(Reserves^);
-  Thin(C^.Squad);
-  for I := 1 to 20 do
-    if Reserves^[I] <> 0 then
+  with GameState^ do
+  begin
+    ClubNo := ManagerClubs[Manager];
+    with Clubs^[ClubNo] do
     begin
-      Slot := FreeSlot(C^.Squad);
-      if Slot <> 0 then
+      Tactics := FormationTactics[ClubFormations[ClubNo]];
+      ThinSquad(SecondSquad[Manager]);
+      ThinSquad(Squad);
+      for I := 1 to 20 do
+        if SecondSquad[Manager][I] <> 0 then
+          if FreeSlot(Squad) <> 0 then
+          begin
+            Squad[FreeSlot(Squad)] := SecondSquad[Manager][I];
+            SecondSquad[Manager][I] := 0;
+          end;
+      for I := 1 to 20 do
+        if SecondSquad[Manager][I] <> 0 then
+          DropOne(SecondSquad[Manager], I);
+      for J := 2 to 20 do                            { empty slots to the end }
+        for I := 20 downto J do
+          if Squad[I - 1] = 0 then
+            SwapBytes(Squad[I - 1], Squad[I], 2);
+      for I := 1 to 13 do
+        if Squad[I] = 0 then
+          AddOne(I, FormationPositions[ClubFormations[ClubNo], I]);
+      for I := 14 to SquadLimits[Division] do
+        if Squad[I] = 0 then
+          AddOne(I, FormationPositions[ClubFormations[ClubNo], BenchPlaces[I]]);
+      for I := 1 to SquadCount do
+        with Players^[Squad[I]] do
+          Position := OwnPosition;
+      PickTeam(Squad, ClubNo);
+      if Players^[Squad[1]].OwnPosition <> 0 then
       begin
-        C^.Squad[Slot] := Reserves^[I];
-        Reserves^[I] := 0;
+        AddOne(SquadCount + 1, 0);
+        SwapBytes(Squad[SquadCount], Squad[1], 2);
       end;
-    end;
-  for I := 1 to 20 do
-    if Reserves^[I] <> 0 then
-      Drop(Reserves^, I);
-  for J := 2 to 20 do                            { empty slots to the end }
-    for I := 20 downto J do
-      if C^.Squad[I - 1] = 0 then
-        SwapBytes(C^.Squad[I - 1], C^.Squad[I], 2);
-  for I := 1 to 13 do
-    if C^.Squad[I] = 0 then
-      Add(I, FormationPositions[ClubFormations[ClubNo], I]);
-  for I := 14 to SquadLimits[C^.Division] do
-    if C^.Squad[I] = 0 then
-      Add(I, FormationPositions[ClubFormations[ClubNo], I]);
-  for I := 1 to C^.SquadCount do
-  begin
-    with Players^[C^.Squad[I]] do
-    begin
-      Position := OwnPosition;
-    end;
-  end;
-  PickTeam(C^, ClubNo);
-  if not (Players^[C^.Squad[1]].OwnPosition = 0) then
-  begin
-    Add(C^.SquadCount + 1, 0);
-    SwapBytes(C^.Squad[C^.SquadCount], C^.Squad[1], 2);
-  end;
-  for I := 1 to C^.SquadCount do
-  begin
-    Player := C^.Squad[I];
-    with Players^[Player] do
-    begin
-      if I < 12 then
-        Position := FormationPositions[ClubFormations[ClubNo], I];
-      with PlayerRecords^[Player] do
-      begin
-        Orders := 0;
-        if ContractWeeks > 0 then
+      for I := 1 to SquadCount do
+        with Players^[Squad[I]] do
         begin
-          if ContractStatus = Listed then
-            ContractStatus := 0;
-        end
-        else if Age < 18 then
-          SetContract(Player);
-      end;
+          if I < 12 then
+            Position := FormationPositions[ClubFormations[ClubNo], I];
+          with PlayerRecords^[Squad[I]] do
+          begin
+            Orders := 0;
+            if (ContractWeeks > 0) and (ContractStatus = Listed) then
+              ContractStatus := 0
+            else if ContractWeeks = 0 then
+              if Age < 18 then
+                SetContract(Squad[I]);
+          end;
+        end;
     end;
   end;
 end;
@@ -3064,57 +2926,50 @@ end;
 { 6BAC. Not his last club, not one of the first three, not one with a better manager. }
 function WouldEmploy(Number, ClubNo: Word): Boolean;
 begin
-  with World.Staff^[Number] do
-  begin
-    WouldEmploy := (LastClub <> ClubNo) and (Clubs^[ClubNo].Place > 3)
-      and (World.Staff^[Clubs^[ClubNo].Staff[Manager_]].Ability < Max(Ability, 32)) and not IsManaged(ClubNo);
-  end;
+  with World.Staff^[Number], Clubs^[ClubNo] do
+    WouldEmploy := (LastClub <> ClubNo) and (Place > 3)
+      and (World.Staff^[Staff[Manager_]].Ability < Max(Ability, 32)) and not IsManaged(ClubNo);
 end;
 
 { 6DB5. Up to five of a manager's best foreigners leave for a week. }
 procedure EverySixthWeek;
 var
-  Manager, Count: Word;
+  Count, Manager: Word;
   Nation: Byte;
+  Kept: TSquad;
 
   { 6C45 }
   procedure CallUp(var Squad: TSquad);
   var
-    I, Player: Word;
+    I: Word;
   begin
     for I := 1 to 20 do
-    begin
-      Player := Squad[I];
-      if (Player = 0) or (Count >= 5) then
-        Continue;
-      with PlayerRecords^[Player] do
-      begin
-        if PlayerNations^[Player] <> Nation then
-          if Players^[Player].Skill > RandomNumber(100) + StarSkill then
-            if (Energy > 0) and BitSet(International, Flags) then
-            begin
-              SetBit(Away, Flags);
-              Inc(Count);
-            end;
-      end;
-    end;
+      if (Squad[I] <> 0) and (Count < 5) then
+        with Players^[Squad[I]], PlayerRecords^[Squad[I]] do
+          if (PlayerNations^[Squad[I]] <> Nation) and (Skill > Integer(RandomNumber(100)) + StarSkill)
+            and (Energy > 0) and BitSet(International, Flags) then
+          begin
+            SetBit(Away, Flags);
+            Inc(Count);
+          end;
   end;
 
-  { 6D81, 6D25. In random order. }
-  procedure CallUpAtRandom(var Squad: TSquad);
+  { 6D25 }
+  procedure ShuffleSquad(var Squad: TSquad);
   var
-    Kept: TSquad;
-    I, A, B: Word;
+    I: Word;
   begin
-    Kept := Squad;
+    MoveBytes(Squad, Kept, SizeOf(Kept));
     for I := 1 to 10 do
-    begin
-      A := RandomNumber(20);
-      B := RandomNumber(20);
-      SwapBytes(Squad[A], Squad[B], 2);
-    end;
+      SwapBytes(Squad[RandomNumber(20)], Squad[RandomNumber(20)], 2);
+  end;
+
+  { 6D81 }
+  procedure CallUpAtRandom(var Squad: TSquad);
+  begin
+    ShuffleSquad(Squad);
     CallUp(Squad);
-    Squad := Kept;
+    MoveBytes(Kept, Squad, SizeOf(Kept));
   end;
 
 begin
@@ -3130,9 +2985,6 @@ end;
 
 { 6EC0. Cup 0: the league. }
 procedure ShowHonours(Manager: Word; Cup: Byte);
-var
-  Before: ShortInt;
-  S: String80;
 
   { 6E20 }
   procedure Congratulate(S: String80);
@@ -3153,76 +3005,66 @@ begin
       Congratulate(OnWinningText + 'THE ' + CupTitle(Cup, GameState^.Week));
       Exit;
     end;
-    Before := SeasonRecords^[1].Own[Manager].Division;
-    if (Before = Division) and (Place = 1) then
+    if (SeasonRecords^[1].Own[Manager].Division = Division) and (Place = 1) then
     begin
       if Division = 0 then
         Congratulate(OnWinningText + 'THE ' + DivisionNames[Division])
       else
         Congratulate(OnWinningText + DivisionNames[Division]);
     end
-    else if Before > Division then
+    else if SeasonRecords^[1].Own[Manager].Division > Division then
       Congratulate('ON GAINING PROMOTION');
   end;
+end;
+
+{ 6FD1 }
+procedure ShowMonthManagers;
+var
+  Level: ShortInt;
+begin
+  DrawScreen(Screen_716A, WorkPage);
+  DrawScreen(Screen_4EDA, WorkPage);
+  for Level := 0 to 4 do
+    with GameState^ do
+    begin
+      DrawTextIn(DivisionColours[Level], DivisionNames[Level], Byte(Level) + 19, 15, WorkPage);
+      DrawClubName(MonthClubs[Level], Byte(Level) + 19, 51);
+      DrawText(StaffNames^[MonthManagers[Level]], Byte(Level) + 19, 32, WorkPage);
+    end;
+  VisiblePage^ := WorkPage^;
+  ReadKey;
 end;
 
 { 70A5. The managers of the month. }
 procedure EveryNinthWeek;
 var
-  First, I, Most: Word;
-  NewDivision: Byte;
-
-  { 6FD1 }
-  procedure ShowManagers;
-  var
-    NewDivision: Byte;
-  begin
-    DrawScreen(Screen_716A, WorkPage);
-    DrawScreen(Screen_4EDA, WorkPage);
-    for NewDivision := 0 to 4 do
-    begin
-      DrawTextIn(DivisionColours[NewDivision], DivisionNames[NewDivision], NewDivision + 19, 15, WorkPage);
-      DrawClubName(GameState^.MonthClubs[NewDivision], NewDivision + 19, 51);
-      DrawText(StaffNames^[GameState^.MonthManagers[NewDivision]], NewDivision + 19, 32, WorkPage);
-    end;
-    VisiblePage^ := WorkPage^;
-    ReadKey;
-  end;
-
+  Most, I, First: Word;
+  Level: ShortInt;
 begin
   First := 1;
-  for NewDivision := 0 to 4 do
+  for Level := 0 to 4 do
   begin
     Most := 0;
     for I := First to First + 15 do
-    begin
       with Clubs^[ClubOrder[I]] do
-      begin
         if RecentPoints > Most then
         begin
           Most := RecentPoints;
-          GameState^.MonthClubs[NewDivision] := ClubOrder[I];
-          GameState^.MonthManagers[NewDivision] := Staff[Manager_];
+          GameState^.MonthClubs[Level] := ClubOrder[I];
+          GameState^.MonthManagers[Level] := Clubs^[ClubOrder[I]].Staff[Manager_];
         end;
-      end;
-    end;
     Inc(First, 16);
-    ChangeStaffRatings(GameState^.MonthClubs[NewDivision], 4);
+    ChangeStaffRatings(GameState^.MonthClubs[Level], 4);
   end;
   for I := 1 to ClubCount do
-  begin
-    with Clubs^[I] do
-    begin
-      RecentPoints := 0;
-    end;
-  end;
-  ShowManagers;
+    Clubs^[I].RecentPoints := 0;
+  ShowMonthManagers;
 end;
 
 { 718B. Brown injured, magenta suspended, red away; else his position's colour. }
-function NameColour(Player, Position: Word): Word;
+function NameColour(Player, Place: Word): Byte;
 begin
-  with PlayerRecords^[Player] do
+  with PlayerRecords^[Player], Players^[Player] do
   begin
     if Energy = 0 then
       NameColour := 6
@@ -3231,7 +3073,7 @@ begin
     else if BitSet(Away, Flags) then
       NameColour := 4
     else
-      NameColour := PositionColours[Position];
+      NameColour := PositionColours[Place];
   end;
 end;
 
@@ -3239,16 +3081,16 @@ end;
 procedure AwardCup(Club, Week: Word);
 
   { 7217. The winner plays in European cup Next. }
-  procedure Award(Cup, Next: Byte; Gain: Word);
+  procedure AwardWinner(Cup, Next: Byte; Gain: Word);
   var
     Winner: Word;
-    Won: Boolean;
   begin
     if Cup = 8 then
-      Won := IsAggregateWinner(Club, 48, 53)
-    else
-      Won := IsWinner(Club, Week);
-    if Won then
+      if IsAggregateWinner(Club, 48, 53) then
+        Winner := Club
+      else
+        Winner := Fixtures^[Club][Week].Opponent
+    else if IsWinner(Club, Week) then
       Winner := Club
     else
       Winner := Fixtures^[Club][Week].Opponent;
@@ -3258,20 +3100,21 @@ procedure AwardCup(Club, Week: Word);
       EuropeanCup := Next;
       if IsManaged(Winner) then
       begin
-        ShowHonours(Ord(ManagerClubs[1] <> Winner) + 1, Cup);
-        PayCupPrize(Ord(ManagerClubs[1] <> Winner) + 1, Week, Cup);
+        ShowHonours(Byte(ManagerClubs[1] <> Winner) + 1, Cup);
+        PayCupPrize(Byte(ManagerClubs[1] <> Winner) + 1, Week, Cup);
       end;
     end;
   end;
 
 begin
-  case GameState^.Week of
-    37: Award(3, 8, 2);
-    51: Award(4, 7, 2);
-    48: Award(7, 7, 4);
-    53: Award(8, 8, 4);
-    57: Award(6, 6, 6);
-  end;
+  with GameState^ do
+    case Week of
+      37: AwardWinner(3, 8, 2);
+      51: AwardWinner(4, 7, 2);
+      48: AwardWinner(7, 7, 4);
+      53: AwardWinner(8, 8, 4);
+      57: AwardWinner(6, 6, 6);
+    end;
 end;
 
 { 73F0. A cup's lost finalist gets its place when the winner plays in a better one, or as champion. }
@@ -3279,120 +3122,116 @@ procedure MarkEuropeanClubs;
 var
   Winner: Word;
 
-  function CupOf(Club: Word): ShortInt;
-  begin
-    CupOf := Clubs^[Club].EuropeanCup;
-  end;
-
   { 7373. The best club of the league, from the second on, without a place. }
-  procedure MarkNext(Cup: Byte);
+  procedure MarkNextClub(Cup: ShortInt);
   var
     I: Word;
   begin
     I := 18;
-    while CupOf(ClubOrder[I]) <= Cup do
+    while Clubs^[ClubOrder[I]].EuropeanCup <= Cup do
       Inc(I);
     Clubs^[ClubOrder[I]].EuropeanCup := Cup;
   end;
 
   { 73B9 }
-  procedure MarkFinalist(Kind, Cup: Byte);
-  var
-    Club: Word;
+  procedure MarkFinalist(Kind, Cup: ShortInt);
   begin
-    Club := SeasonRecords^[1].Finalists[Kind, 0];
-    if CupOf(Club) > Cup then
-      Clubs^[Club].EuropeanCup := Cup;
+    with SeasonRecords^[1], Clubs^[Finalists[Kind, 0]] do
+      if EuropeanCup > Cup then
+        EuropeanCup := Cup;
   end;
 
 begin
-  Winner := SeasonRecords^[1].Finalists[4, 1];
-  if (CupOf(Winner) = 6) or (ClubOrder[17] = Winner) then
-    MarkFinalist(4, 7);
-  Winner := SeasonRecords^[1].Finalists[3, 1];
-  if (CupOf(Winner) < 8) or (ClubOrder[17] = Winner) then
-    MarkFinalist(3, 8);
-  if CupOf(ClubOrder[18]) <= 8 then
-    MarkNext(8);
+  with SeasonRecords^[1] do
+  begin
+    Winner := Finalists[4, 1];
+    with Clubs^[Winner] do
+      if (EuropeanCup = 6) or (ClubOrder[17] = Winner) then
+        MarkFinalist(4, 7);
+    Winner := Finalists[3, 1];
+    with Clubs^[Winner] do
+      if (EuropeanCup < 8) or (ClubOrder[17] = Winner) then
+        MarkFinalist(3, 8);
+    with Clubs^[ClubOrder[18]] do
+      if EuropeanCup <= 8 then
+        MarkNextClub(8);
+  end;
 end;
 
 { 76B8. Sorts the eleven by the positions they are to play and keeps the places of the formation. The order
   of equals differs: a manager's players stay as they stood. }
-procedure PickTeam(var Club: TClub; Number: Word);
+procedure PickTeam(var Squad: TSquad; Number: Word);
 var
-  I: Word;
   Places: array[1..11] of Byte;
-
-  function PositionAt(Slot: Word): Byte;
-  begin
-    PositionAt := Players^[Club.Squad[Slot]].Position;
-  end;
-
-  procedure Swap(A, B: Word);
-  begin
-    SwapBytes(Places[A], Places[B], 1);
-    SwapBytes(Club.Squad[A], Club.Squad[B], 2);
-  end;
+  I: Word;
 
   { 7482 }
-  procedure Sort(First, Last: Word);
+  procedure SortTeam(First, Last: Word);
   var
-    I, J: Word;
-    Middle: Byte;
+    I, J, Kept, Middle: Word;
   begin
     I := First;
     J := Last;
-    Middle := PositionAt((First + Last) shr 1);
+    Middle := Players^[Squad[(First + Last) shr 1]].Position;
     repeat
-      while PositionAt(I) < Middle do
+      while Players^[Squad[I]].Position < Middle do
         Inc(I);
-      while PositionAt(J) > Middle do
+      while Players^[Squad[J]].Position > Middle do
         Dec(J);
       if I <= J then
       begin
-        Swap(I, J);
+        Kept := Squad[I];
+        Squad[I] := Squad[J];
+        Squad[J] := Kept;
+        SwapBytes(Places[I], Places[J], 1);
         Inc(I);
         Dec(J);
       end;
     until I > J;
     if First < J then
-      Sort(First, J);
+      SortTeam(First, J);
     if I < Last then
-      Sort(I, Last);
+      SortTeam(I, Last);
   end;
 
   { 75C9 }
-  procedure SortInOrder(First, Last: Word);
+  procedure SortTeamInOrder(First, Last: Word);
   var
     I, J: Word;
   begin
     for I := First + 1 to Last do
       for J := Last downto I do
-        if PositionAt(J) < PositionAt(J - 1) then
-          Swap(J, J - 1);
+        with Players^[Squad[J - 1]] do
+          if Players^[Squad[J]].Position < Position then
+          begin
+            SwapBytes(Places[J], Places[J - 1], 1);
+            SwapBytes(Squad[J], Squad[J - 1], 2);
+          end;
   end;
 
 begin
   for I := 1 to 11 do
-  begin
-    Places[I] := PositionAt(I);
-    if Club.Squad[I] = 0 then
-      Players^[0].Position := 14;                { an empty slot goes last }
-  end;
+    with Players^[Squad[I]] do
+    begin
+      Places[I] := Position;
+      if Squad[I] = 0 then
+        Position := 14;                { an empty slot goes last }
+    end;
   if IsManaged(Number) then
-    SortInOrder(1, 11)
+    SortTeamInOrder(1, 11)
   else
-    Sort(1, 11);
+    SortTeam(1, 11);
   for I := 1 to 11 do
-    Players^[Club.Squad[I]].Position := Places[I];
+    with Players^[Squad[I]] do
+      Position := Places[I];
 end;
 
 { 785F. The league's games, by name within each division. }
 procedure PrepareResults(Week: Word);
 var
-  I: Word;
+  I, Unused: Word;
 
-  { 7758 }
+  { 7767 }
   procedure SortEntrants(First, Last: Word);
   var
     I, J, Kept: Word;
@@ -3428,8 +3267,6 @@ end;
 
 { 789B }
 function BaseName: String15;
-var
-  T: String15;
 begin
   BaseName := Copy(GamePath.Name, 1, Pos('.', GamePath.Name) - 1);
 end;
@@ -3439,48 +3276,52 @@ procedure SaveSeason;
 var
   Path: TPathRecord;
   Save: String80;
-  Name: String15;
-  Year: String10;
 begin
-  Dec(GameState^.Week);
-  Save := SavePath;
-  Path := GamePath;
-  Name := BaseName;
-  GamePath.Name := Name + '.' + ShortYear(GameState^.Season + LeagueYear - 1);
-  SavePath := GamePath.Folder + GamePath.Name;
-  SaveGame;
-  GamePath := Path;
-  SavePath := Save;
-  GameState^.Week := WeekCount;
+  with GameState^ do
+  begin
+    Dec(Week);
+    Save := SavePath;
+    Path := GamePath;
+    GamePath.Name := BaseName + '.' + ShortYear(Season + LeagueYear - 1);
+    SavePath := GamePath.Folder + GamePath.Name;
+    SaveGame;
+    GamePath := Path;
+    SavePath := Save;
+    Week := WeekCount;
+  end;
 end;
 
 { 799E }
-procedure LoadSeason(Name: string);
+procedure LoadSeason(Name: String12);
 var
   Path: TPathRecord;
   Save: String80;
 begin
-  Save := SavePath;
+  with GameState^ do
+  begin
+    Save := SavePath;
   Path := GamePath;
   GamePath.Name := Name;
   SavePath := GamePath.Folder + GamePath.Name;
-  while not OpenAndTransfer(True, False) do
-    if not RetryAfterError(False) then
-      Break;
+  repeat
+  until OpenAndTransfer(True, False) or not RetryAfterError(False);
   GamePath := Path;
   SavePath := Save;
+  end;
 end;
 
 { 7A5A }
-function IsAboveClub(Player, Club: Word): Boolean;
+function IsAboveClub(Player, ClubNo: Word): Boolean;
 begin
-  IsAboveClub := Players^[Player].Skill - 80 > Strength(Club);
+  with Players^[Player], Clubs^[ClubNo] do
+    IsAboveClub := -80 + Skill > Strength(ClubNo);
 end;
 
 { 7AA4 }
-function IsTooGood(Player, Club: Word): Boolean;
+function IsTooGood(Player, ClubNo: Word): Boolean;
 begin
-  IsTooGood := Players^[Player].Skill - 96 > 177 - Clubs^[Club].Rank;
+  with Players^[Player] do
+    IsTooGood := -96 + Skill > 177 - Clubs^[ClubNo].Rank;
 end;
 
 { 7B1F }

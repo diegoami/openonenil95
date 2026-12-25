@@ -2810,7 +2810,7 @@ end;
 { 5D9D }
 function NewInitial: Byte;
 begin
-  NewInitial := InitialLetters[RandomNumber(InitialCount)];
+  NewInitial := Ord(InitialLetters[RandomNumber(Length(InitialLetters))]);
 end;
 
 procedure EmptyPlayer(Player: Word);
@@ -2956,7 +2956,7 @@ begin
   T^.Player := Player;
   T^.Kind := Ord(ManagerClubs[Manager] = Club);
   T^.Club := Other;
-  T^.Age := P^.Age;
+  T^.AgeThen := P^.Age;
   T^.Games := R^.CareerGames;
   T^.Goals := R^.CareerGoals;
   T^.Position := P^.OwnPosition;
