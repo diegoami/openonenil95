@@ -11,9 +11,12 @@ import turbo  # noqa: E402
 
 
 class Tool(unittest.TestCase):
-    def test_public_routines_are_those_of_the_interface(self):
-        source = "unit A;\ninterface\n{ procedure No; }\nprocedure B(X: Word);\nfunction C: Word;\nimplementation\nprocedure D; begin end;\nend."
-        self.assertEqual(turbo.public_routines(source), ["B", "C"])
+    def test_a_changed_byte_is_found(self):
+        original = turbo.mz.Mz({f: 0 for f in turbo.mz.FIELDS}, bytes(range(256)) * 2, [(0, 4)])
+        data = {**original.header, "ss": 1}
+        changed = turbo.mz.Mz(data, original.image[:-1] + b"\0", [(0, 6)])
+        self.assertEqual(turbo.differences(original, original), [])
+        self.assertEqual(turbo.differences(original, changed), ["ss", "relocations"])
 
 
 @needs_turbo
@@ -23,42 +26,38 @@ class Match(unittest.TestCase):
         quiet.__enter__()
         self.addCleanup(quiet.__exit__, None, None, None)
 
-    def check(self, units, unit=None, old="", new=""):
-        """The mismatches of `units`, with `old` replaced in the source of `unit`."""
+    def check(self, unit=None, old="", new=""):
+        """What differs from the original, with `old` replaced in the source of `unit`."""
         original = turbo.mz.parse((ROOT / "build/1-095.EXE").read_bytes())
         with tempfile.TemporaryDirectory() as folder:
             for file in (ROOT / "src/tp7").glob("*.pas"):
                 text = file.read_text()
-                if file.stem.upper() == unit:
+                if file.stem == unit:
                     self.assertIn(old, text)
                     text = text.replace(old, new, 1)
                 (Path(folder) / file.name).write_text(text)
-            compiled = turbo.compile_units(original, ROOT / ".cache/tp7/tp", Path(folder), Path(folder) / "work")
-            return {**{name: turbo.compare(name, original, compiled, 5) for name in units}, "constants": turbo.constants(original, compiled)}
+            return turbo.compare(original, turbo.compile_program(original, ROOT / ".cache/tp7/tp", Path(folder), Path(folder) / "work"), 5)
 
-    def test_every_unit_is_the_original(self):
-        self.assertEqual(self.check(turbo.UNITS), {**{name: [] for name in turbo.UNITS}, "constants": []})
+    def test_the_program_is_the_original(self):
+        self.assertEqual(self.check(), [])
 
-    # unit, what is right, what is wrong instead
+    # source, what is right, what is wrong instead, where it must show
     MISTAKES = (
-        ("STUDIO", "Mouse.Delay := 5", "Mouse.Delay := 6"),                                     # a constant
-        ("STUDIO", "+ Low - 1", "+ Low + 1"),                                                   # a sign
-        ("STUDIO", "LastKey := PendingKey", "KeyCopy := PendingKey"),                           # a variable of the same size
-        ("STUDIO", "GetIntVec(9, OldKeyboardVector)", "SetIntVec(9, OldKeyboardVector)"),       # a routine of the run-time
-        ("STUDIO", "  Countdown: Word;\n", "  Countdown: LongInt;\n"),                          # a variable moved
-        ("COMPET", "PriceAges[Ord(OwnPosition = 0)] < Age", "NewAges[Ord(OwnPosition = 0)] < Age"),     # another table
-        ("COMPET", "TopTotal, Player, CareerGoals", "MostGames, Player, CareerGoals"),          # a field of the same type
-        ("COMPET", "MarkNextClub(Cup: ShortInt)", "MarkNextClub(Cup: Byte)"),                   # signedness
-        ("constants", "{$CONSTANTS 0D90 132E}", "{$CONSTANTS 0D90 0E6A}\n  Extra: Word = 1;\n  {$CONSTANTS 0E6A 132E}"))
+        ("studio", "Mouse.Delay := 5", "Mouse.Delay := 6", "STUDIO"),                                   # a constant
+        ("studio", "LastKey := PendingKey", "KeyCopy := PendingKey", "STUDIO"),                         # a variable of the same size
+        ("studio", "GetIntVec(9, OldKeyboardVector)", "SetIntVec(9, OldKeyboardVector)", "STUDIO"),     # a routine of the run-time
+        ("studio", "  Countdown: Word;\n", "  Countdown: LongInt;\n", "ss"),                            # a variable moved
+        ("compet", "PriceAges[Ord(OwnPosition = 0)] < Age", "NewAges[Ord(OwnPosition = 0)] < Age", "COMPET"),   # another table
+        ("compet", "MarkNextClub(Cup: ShortInt)", "MarkNextClub(Cup: Byte)", "COMPET"),                 # signedness
+        ("match", "Ball.AlongStep := DownUp[CoinFlip]", "Ball.AcrossStep := DownUp[CoinFlip]", "MATCH"),        # the other direction
+        ("match", "GameData, Studio, Helpers,", "GameData, Studio, Crt, Helpers,", "MATCH"),            # KeyPressed of Crt
+        ("onenil95", "if not OpenGame", "if OpenGame", "MAIN"),                                         # a condition
+        ("compet", "{$CONSTANTS 0D90 132E}", "{$CONSTANTS 0D90 0E6A}\n  Extra: Word = 1;\n  {$CONSTANTS 0E6A 132E}", "DATA"))
 
     def test_mistakes_are_found(self):
-        def found(mistake):
-            where, old, new = mistake
-            unit = "COMPET" if where == "constants" else where
-            return self.check([unit], unit, old, new)[where]
         with ThreadPoolExecutor(4) as pool:                     # each compiles in a folder of its own
-            for mistake, wrong in zip(self.MISTAKES, pool.map(found, self.MISTAKES)):
-                self.assertTrue(wrong, mistake)
+            for mistake, wrong in zip(self.MISTAKES, pool.map(lambda m: self.check(*m[:3]), self.MISTAKES)):
+                self.assertIn(mistake[3], wrong, mistake)
 
 
 if __name__ == "__main__":

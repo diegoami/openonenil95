@@ -9,7 +9,7 @@ unit Finance;
 interface
 
 uses
-  Dos, Crt, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match;
+  Dos, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match;
 
 const
   {$CONSTANTS 02D6 037E}

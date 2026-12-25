@@ -12,7 +12,7 @@ unit Compet;
 interface
 
 uses
-  Dos, Crt, GameData, Studio, Helpers, World, Screens;
+  Dos, GameData, Studio, Helpers, World, Screens;
 
 type
   String10 = string[10];
@@ -20,7 +20,6 @@ type
 
 { Files and the start }
 function ShortYear(Year: Word): String10;
-procedure InitGameFiles;
 { Asks for a saved game; False: a new one was begun. }
 function OpenGame: Boolean;
 function FormationText(Club: Word): String10;
@@ -116,7 +115,7 @@ function CoachingBonus(Club: Word): Word;
 procedure ChangeStaffRatings(Club: Word; Change: Integer);
 procedure RaiseRating(Club, Gain: Word);
 { Strict: an over-confident goalkeeper loses too. }
-function PlayerStrength(Player: Word; Strict: Boolean): Integer;
+function PlayerStrength(Player: Word; Strict: Boolean): Word;
 procedure DrawStrength(Player, Row, Column: Word);
 procedure DrawPerformance(Value: Integer; Row, Column: Word);
 function HeightOf(Player: Word): Word;
@@ -2074,7 +2073,7 @@ end;
 
 { 4AAA. 0..256: skill, energy and confidence, half of it out of position. An over-confident outfield player
   gains nothing from it; a goalkeeper gains 16, or with Strict loses a part. }
-function PlayerStrength(Player: Word; Strict: Boolean): Integer;
+function PlayerStrength(Player: Word; Strict: Boolean): Word;
 var
   Value, Unused: Integer;
 begin
@@ -3325,7 +3324,6 @@ begin
 end;
 
 { 7B1F }
-procedure InitGameFiles;
 begin
   GamePath.Name := 'save1.1-0';
   if IsOnFloppy then
@@ -3333,6 +3331,4 @@ begin
     ShowMessage('Type install to install to hard disk');
     Halt;
   end;
-end;
-
 end.

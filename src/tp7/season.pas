@@ -7,7 +7,7 @@ unit Season;
 interface
 
 uses
-  Dos, Crt, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match, Finance;
+  Dos, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match, Finance;
 
 const
   {$CONSTANTS 00E4 02D6}

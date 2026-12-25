@@ -55,7 +55,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] The studio library (24AC, 7,646 bytes, 85 routines).
 - [x] Borland's run-time (8,086 bytes) replaced by our own code in the mixed build ([docs/r3-units.md](docs/r3-units.md)).
 - [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing.
-- [ ] Every unit matches the original's bytes under Turbo Pascal 7.0 ([docs/r3-turbo.md](docs/r3-turbo.md)). *Four of twelve segments, 13,273 bytes; `COMPET` in work.*
+- [x] Every unit matches the original's bytes under Turbo Pascal 7.0: the whole program does, 207,472 bytes ([docs/r3-turbo.md](docs/r3-turbo.md)).
 
 ## R4 Match, player and management routines
 

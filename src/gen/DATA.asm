@@ -1266,8 +1266,10 @@ MenuRows:  ; 0CCC array[1..8] of byte
     db 6, 8, 10, 12, 14, 16, 18, 20
 PlayerMenuLine:  ; 0CD4 byte
     db 1
-raw_0CD5:  ; 0CD5 raw[3]
-    db 0x00,0x13,0x06
+pad_0CD5:  ; 0CD5 raw[1]
+    db 0x00
+raw_0CD6:  ; 0CD6 raw[2]
+    db 0x13,0x06
 DialogRows:  ; 0CD8 array[1..4] of byte
     db 13, 15, 17, 19
 DialogClubRows:  ; 0CDC array[0..1] of byte

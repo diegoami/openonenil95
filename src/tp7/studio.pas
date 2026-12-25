@@ -10,7 +10,7 @@ unit Studio;
 interface
 
 uses
-  Dos, Crt, GameData;
+  Dos, GameData;
 
 type
   String3 = string[3];

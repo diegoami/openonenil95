@@ -7,10 +7,12 @@ unit Career;
 interface
 
 uses
-  Dos, Crt, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match, Finance, Season;
+  Dos, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match, Finance, Season;
 
 const
-  {$CONSTANTS 0002 00E4}
+  {$CONSTANTS 0002 00E2}
+const
+  {$CONSTANTS 00E2 00E4}
 
 { Mode 0 chooses a manager's own club, 2 shows fixtures, 3 histories, 4 the next opponent, 5 the clubs with a job. }
 procedure BrowseClubs(Mode: Byte);
