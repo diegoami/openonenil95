@@ -51,10 +51,10 @@ extern RandomNumber
 extern NumberString
 extern ReadKey
 extern StepByteRound
-extern STUDIO_01C2
-extern STUDIO_0203
-extern STUDIO_0222
-extern STUDIO_04C0
+extern MoveBytes
+extern SwapBytes
+extern FillBytes
+extern Max
 extern Studio_OneIn
 extern Studio_CoinFlip
 extern SYSTEM_0A12
@@ -630,7 +630,7 @@ FINANCE_0409:
     adc dx, strict byte -0x1                    ; 042A
     push dx                                     ; 042D
     push ax                                     ; 042E
-    call far STUDIO_04C0                        ; 042F
+    call far Max                                ; 042F
     les di, [byte bp-0x8]                       ; 0434
     mov word [es:byte di+TManager.Sundries], ax ; 0437
     mov word [es:byte di+TManager.Sundries+2], dx; 043B
@@ -1072,7 +1072,7 @@ FINANCE_08C9:
     push ds                                     ; 08E0
     push di                                     ; 08E1
     push strict byte 0x1                        ; 08E2
-    call far STUDIO_0203                        ; 08E4
+    call far SwapBytes                          ; 08E4
     dec word [byte bp+0xA]                      ; 08E9
     cmp word [byte bp-0x4], strict byte 0x2     ; 08EC
     jne short FINANCE_08C6                      ; 08F0
@@ -1203,7 +1203,7 @@ FINANCE_0A01:
     push es                                     ; 0A1F
     push di                                     ; 0A20
     push strict byte 0x2                        ; 0A21
-    call far STUDIO_01C2                        ; 0A23
+    call far MoveBytes                          ; 0A23
     jmp short FINANCE_0A40                      ; 0A28
 FINANCE_0A2A:
     mov di, Entrants                            ; 0A2A
@@ -1214,7 +1214,7 @@ FINANCE_0A2A:
     push es                                     ; 0A37
     push di                                     ; 0A38
     push strict byte 0x2                        ; 0A39
-    call far STUDIO_01C2                        ; 0A3B
+    call far MoveBytes                          ; 0A3B
 FINANCE_0A40:
     leave                                       ; 0A40
     ret 0x2                                     ; 0A41
@@ -1587,7 +1587,7 @@ FINANCE_0D92:
     push ds                                     ; 0DAF
     push di                                     ; 0DB0
     push strict byte 0x1                        ; 0DB1
-    call far STUDIO_0203                        ; 0DB3
+    call far SwapBytes                          ; 0DB3
     cmp word [byte bp-0x2], strict byte 0x1     ; 0DB8
     jbe short FINANCE_0DC3                      ; 0DBC
     dec word [byte bp-0x2]                      ; 0DBE
@@ -1613,7 +1613,7 @@ DrawFirstRound:
     push di                                     ; 0DE3
     push strict word 0x80                       ; 0DE4
     push strict byte 0x0                        ; 0DE7
-    call far STUDIO_0222                        ; 0DE9
+    call far FillBytes                          ; 0DE9
     push word [byte bp+0x6]                     ; 0DEE
     push bp                                     ; 0DF1
     call near AddForeign                        ; 0DF2
@@ -1680,37 +1680,37 @@ FINANCE_0E89:
     push di                                     ; 0E8E
     push strict word 0x1D0                      ; 0E8F
     push strict byte 0x0                        ; 0E92
-    call far STUDIO_0222                        ; 0E94
+    call far FillBytes                          ; 0E94
     les di, [Fixtures]                          ; 0E99
     push es                                     ; 0E9D
     push di                                     ; 0E9E
     push strict word 0x77A0                     ; 0E9F
     push strict byte 0x0                        ; 0EA2
-    call far STUDIO_0222                        ; 0EA4
+    call far FillBytes                          ; 0EA4
     les di, [Results]                           ; 0EA9
     push es                                     ; 0EAD
     push di                                     ; 0EAE
     push strict word 0x27E0                     ; 0EAF
     push strict byte 0x0                        ; 0EB2
-    call far STUDIO_0222                        ; 0EB4
+    call far FillBytes                          ; 0EB4
     mov di, GroupClubs                          ; 0EB9
     push ds                                     ; 0EBC
     push di                                     ; 0EBD
     push strict byte 0x8                        ; 0EBE
     push strict byte 0x0                        ; 0EC0
-    call far STUDIO_0222                        ; 0EC2
+    call far FillBytes                          ; 0EC2
     les di, [GroupTables]                       ; 0EC7
     push es                                     ; 0ECB
     push di                                     ; 0ECC
     push strict byte 0x60                       ; 0ECD
     push strict byte 0x0                        ; 0ECF
-    call far STUDIO_0222                        ; 0ED1
+    call far FillBytes                          ; 0ED1
     les di, [LeagueTable]                       ; 0ED6
     push es                                     ; 0EDA
     push di                                     ; 0EDB
     push strict word 0x840                      ; 0EDC
     push strict byte 0x0                        ; 0EDF
-    call far STUDIO_0222                        ; 0EE1
+    call far FillBytes                          ; 0EE1
     mov word [byte bp-0x2], strict word 0x1     ; 0EE6
     jmp short FINANCE_0EF0                      ; 0EEB
 FINANCE_0EED:
@@ -1744,7 +1744,7 @@ FINANCE_0EFA:
     push di                                     ; 0F35
     push strict word 0xB0                       ; 0F36
     push strict byte 0x0                        ; 0F39
-    call far STUDIO_0222                        ; 0F3B
+    call far FillBytes                          ; 0F3B
     mov di, ClubOrder+80                        ; 0F40
     push ds                                     ; 0F43
     push di                                     ; 0F44
@@ -1752,7 +1752,7 @@ FINANCE_0EFA:
     push ds                                     ; 0F48
     push di                                     ; 0F49
     push strict byte 0x60                       ; 0F4A
-    call far STUDIO_01C2                        ; 0F4C
+    call far MoveBytes                          ; 0F4C
     mov word [byte bp-0x2], strict word 0x1     ; 0F51
     jmp short FINANCE_0F5B                      ; 0F56
 FINANCE_0F58:
@@ -1971,7 +1971,7 @@ FINANCE_1139:
     push es                                     ; 1157
     push di                                     ; 1158
     push strict byte 0x2                        ; 1159
-    call far STUDIO_01C2                        ; 115B
+    call far MoveBytes                          ; 115B
     jmp short FINANCE_1178                      ; 1160
 FINANCE_1162:
     mov di, Entrants                            ; 1162
@@ -1982,7 +1982,7 @@ FINANCE_1162:
     push es                                     ; 116F
     push di                                     ; 1170
     push strict byte 0x2                        ; 1171
-    call far STUDIO_01C2                        ; 1173
+    call far MoveBytes                          ; 1173
 FINANCE_1178:
     leave                                       ; 1178
     ret 0x8                                     ; 1179
@@ -2015,7 +2015,7 @@ DrawGroupFinal:
     push es                                     ; 11BC
     push di                                     ; 11BD
     push strict byte 0x2                        ; 11BE
-    call far STUDIO_01C2                        ; 11C0
+    call far MoveBytes                          ; 11C0
     mov word [byte bp-0x2], strict word 0x1     ; 11C5
     jmp short FINANCE_11CF                      ; 11CA
 FINANCE_11CC:
@@ -2106,7 +2106,7 @@ FINANCE_1290:
     push ds                                     ; 12AD
     push di                                     ; 12AE
     push strict byte 0x1                        ; 12AF
-    call far STUDIO_0203                        ; 12B1
+    call far SwapBytes                          ; 12B1
     dec word [byte bp-0x2]                      ; 12B6
     jmp short FINANCE_1290                      ; 12B9
 FINANCE_12BB:
@@ -3192,7 +3192,7 @@ CollectFinalists:
     push di                                     ; 1C9E
     push strict byte 0x6                        ; 1C9F
     push strict byte 0x0                        ; 1CA1
-    call far STUDIO_0222                        ; 1CA3
+    call far FillBytes                          ; 1CA3
     les di, [byte bp-0xE]                       ; 1CA8
     add di, strict word 0x9                     ; 1CAB
     push es                                     ; 1CAF
@@ -3201,7 +3201,7 @@ CollectFinalists:
     push ss                                     ; 1CB4
     push di                                     ; 1CB5
     push strict byte 0x6                        ; 1CB6
-    call far STUDIO_01C2                        ; 1CB8
+    call far MoveBytes                          ; 1CB8
     mov word [byte bp-0x4], strict word 0x1     ; 1CBD
     jmp short FINANCE_1CC7                      ; 1CC2
 FINANCE_1CC4:
@@ -3251,7 +3251,7 @@ FINANCE_1D02:
     push es                                     ; 1D33
     push di                                     ; 1D34
     push strict byte 0x1                        ; 1D35
-    call far STUDIO_0203                        ; 1D37
+    call far SwapBytes                          ; 1D37
 FINANCE_1D3C:
     cmp word [byte bp-0x4], strict byte 0x5     ; 1D3C
     jne short FINANCE_1CFF                      ; 1D40
@@ -4057,7 +4057,7 @@ FINANCE_2485:
     push es                                     ; 24AC
     push di                                     ; 24AD
     push strict byte 0x3                        ; 24AE
-    call far STUDIO_01C2                        ; 24B0
+    call far MoveBytes                          ; 24B0
     mov al, byte [byte bp-0x1]                  ; 24B5
     cbw                                         ; 24B8
     RR mov, dx, ax                              ; 24B9
@@ -4271,13 +4271,13 @@ RecordSeason:
     push es                                     ; 26D5
     push di                                     ; 26D6
     push strict word 0x6AF                      ; 26D7
-    call far STUDIO_01C2                        ; 26DA
+    call far MoveBytes                          ; 26DA
     les di, [SeasonRecords]                     ; 26DF
     push es                                     ; 26E3
     push di                                     ; 26E4
     push strict byte 0x3B                       ; 26E5
     push strict byte 0x0                        ; 26E7
-    call far STUDIO_0222                        ; 26E9
+    call far FillBytes                          ; 26E9
     les di, [GameState]                         ; 26EE
     mov al, byte [es:byte di+TGameState.Season] ; 26F2
     xor ah, ah                                  ; 26F6
@@ -4368,7 +4368,7 @@ SwapPlaces:
     push ds                                     ; 27C8
     push di                                     ; 27C9
     push strict byte 0x1                        ; 27CA
-    call far STUDIO_0203                        ; 27CC
+    call far SwapBytes                          ; 27CC
     mov word [byte bp-0x2], strict word 0x1     ; 27D1
     jmp short FINANCE_27DB                      ; 27D6
 FINANCE_27D8:
@@ -4518,7 +4518,7 @@ FINANCE_28F7:
     mov ax, 0x60                                ; 292F
     sub ax, word [byte bp-0x2]                  ; 2932
     push ax                                     ; 2935
-    call far STUDIO_01C2                        ; 2936
+    call far MoveBytes                          ; 2936
     mov al, byte [byte bp-0x4]                  ; 293B
     mov byte [ClubOrder+95], al                 ; 293E
     mov word [byte bp-0x2], strict word 0x50    ; 2941
@@ -4573,7 +4573,7 @@ FINANCE_2974:
     mov ax, word [byte bp-0x2]                  ; 29BA
     sub ax, strict word 0x11                    ; 29BD
     push ax                                     ; 29C0
-    call far STUDIO_01C2                        ; 29C1
+    call far MoveBytes                          ; 29C1
     mov al, byte [byte bp-0x4]                  ; 29C6
     mov byte [ClubOrder+16], al                 ; 29C9
     inc word [byte bp-0x6]                      ; 29CC
@@ -4622,7 +4622,7 @@ FINANCE_29F9:
     push ds                                     ; 2A35
     push di                                     ; 2A36
     push strict byte 0x1                        ; 2A37
-    call far STUDIO_0203                        ; 2A39
+    call far SwapBytes                          ; 2A39
     mov al, byte [ClubOrder+95]                 ; 2A3E
     xor ah, ah                                  ; 2A41
     mov word [byte bp-0x4], ax                  ; 2A43
@@ -4633,7 +4633,7 @@ FINANCE_29F9:
     push ds                                     ; 2A4E
     push di                                     ; 2A4F
     push strict byte 0x4F                       ; 2A50
-    call far STUDIO_01C2                        ; 2A52
+    call far MoveBytes                          ; 2A52
     mov al, byte [byte bp-0x4]                  ; 2A57
     mov byte [ClubOrder+16], al                 ; 2A5A
     mov word [byte bp-0x2], strict word 0xB0    ; 2A5D
@@ -4659,7 +4659,7 @@ OrderClubs:
     push ds                                     ; 2A8C
     push di                                     ; 2A8D
     push strict word 0xB0                       ; 2A8E
-    call far STUDIO_01C2                        ; 2A91
+    call far MoveBytes                          ; 2A91
     mov word [byte bp-0x2], strict word 0x1     ; 2A96
     jmp short FINANCE_2AA0                      ; 2A9B
 FINANCE_2A9D:
@@ -4689,7 +4689,7 @@ FINANCE_2AA0:
     push ds                                     ; 2AD9
     push di                                     ; 2ADA
     push strict byte 0x1                        ; 2ADB
-    call far STUDIO_0203                        ; 2ADD
+    call far SwapBytes                          ; 2ADD
 FINANCE_2AE2:
     cmp word [byte bp-0x2], strict byte 0x6     ; 2AE2
     jne short FINANCE_2A9D                      ; 2AE6
@@ -4716,7 +4716,7 @@ StartNewOrder:
     push ds                                     ; 2B0F
     push di                                     ; 2B10
     push strict word 0xB0                       ; 2B11
-    call far STUDIO_01C2                        ; 2B14
+    call far MoveBytes                          ; 2B14
     push bp                                     ; 2B19
     call near MoveDivisions                     ; 2B1A
     push bp                                     ; 2B1D
@@ -5040,7 +5040,7 @@ FINANCE_2E52:
     push di                                     ; 2E56
     push strict byte 0xE                        ; 2E57
     push strict byte 0x0                        ; 2E59
-    call far STUDIO_0222                        ; 2E5B
+    call far FillBytes                          ; 2E5B
     les di, [byte bp-0xA]                       ; 2E60
     mov al, byte [es:byte di+TClub.SquadCount]  ; 2E63
     xor ah, ah                                  ; 2E67
@@ -5132,7 +5132,7 @@ FINANCE_2EFB:
     push es                                     ; 2F44
     push di                                     ; 2F45
     push strict byte 0x2                        ; 2F46
-    call far STUDIO_0203                        ; 2F48
+    call far SwapBytes                          ; 2F48
 FINANCE_2F4D:
     cmp word [byte bp-0x4], strict byte 0xB     ; 2F4D
     jbe short FINANCE_2F93                      ; 2F51
@@ -5161,7 +5161,7 @@ FINANCE_2F4D:
     sub ax, word [byte bp-0x4]                  ; 2F88
     shl ax, 0x1                                 ; 2F8B
     push ax                                     ; 2F8D
-    call far STUDIO_01C2                        ; 2F8E
+    call far MoveBytes                          ; 2F8E
 FINANCE_2F93:
     les di, [byte bp-0xA]                       ; 2F93
     mov al, byte [es:byte di+TClub.SquadCount]  ; 2F96

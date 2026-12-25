@@ -6,7 +6,8 @@ bits 16
 cpu 286
 segment TPGLUE align=16 class=CODE use16
 extern NumberText, GetShortYear, GetMoneyText, GetCompetitionText, GetCupTitle, GetBaseName, Surname, PercentText
-extern STUDIO_005A, SYSTEM_0B91, System_Halt
+extern GetUpperText, GetPaddedText, GetCentredText, RepeatChar, GetNumberText, GetCurrentFolder
+extern SYSTEM_07E5, SYSTEM_0878, SYSTEM_08A4, SYSTEM_0B91, System_Halt
 extern SYSTEM_0A67, SYSTEM_12C6, SYSTEM_12D8, SYSTEM_12DE, SYSTEM_12EC, SYSTEM_12F8, SYSTEM_149C, SYSTEM_1545
 
 ; function NumberString(Value: LongInt): string; the original's 231A:07C9, for the original's callers:
@@ -65,9 +66,25 @@ global %1
     retf 4 + 2 * %3
 %endmacro
 
-STRING_FUNCTION GetUpperText, STUDIO_005A, 2
+STRING_FUNCTION GetParameter, SYSTEM_08A4, 1
 
-; The other way round, for the original's callers: string function %1 with %3 words of arguments, the work
+; procedure WriteLine(var F; const S: string); the original's two calls for WriteLn: the first leaves F to the second.
+global WriteLine
+WriteLine:
+    push bp
+    mov bp, sp
+    push word [bp+12]
+    push word [bp+10]
+    push word [bp+8]
+    push word [bp+6]
+    push 0
+    call far SYSTEM_0878
+    call far SYSTEM_07E5
+    mov sp, bp
+    pop bp
+    retf 8
+
+; The other way round, for the comparison with the original: string function %1 with %3 words of arguments, the work
 ; done by procedure %2(var S: string; ...). The address of the result stays on the stack, as in NumberString.
 %macro ORIGINAL_FUNCTION 3
 global %1
@@ -92,6 +109,12 @@ ORIGINAL_FUNCTION CupTitle, GetCupTitle, 2
 ORIGINAL_FUNCTION BaseName, GetBaseName, 0
 ORIGINAL_FUNCTION PlayerName, Surname, 1
 ORIGINAL_FUNCTION PercentString, PercentText, 4
+ORIGINAL_FUNCTION UpperText, GetUpperText, 2
+ORIGINAL_FUNCTION PaddedText, GetPaddedText, 3
+ORIGINAL_FUNCTION CentredText, GetCentredText, 3
+ORIGINAL_FUNCTION RepeatedChar, RepeatChar, 2
+ORIGINAL_FUNCTION LongText, GetNumberText, 2
+ORIGINAL_FUNCTION CurrentFolder, GetCurrentFolder, 0
 
 ; function NoteDivisor(Octave, Note: Word): Word;
 ; Round(Exp(Ln(2.0) * ((15 - Octave) + (11 - Note) / 12.0))); the differences are unsigned words.

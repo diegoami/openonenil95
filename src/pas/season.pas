@@ -29,7 +29,7 @@ procedure PlayWeek;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Compet, MatchDay;
+  GameData, GameVars, Borland, Studio, Helpers, MatchAux, Finance, Compet, MatchDay;
 
 const
   Listed = 2;                        { TPlayerRecord.ContractStatus }
@@ -44,7 +44,6 @@ type
   { Up to six clubs by division. }
   TMoves = array[0..6, 1..6] of Byte;
 
-procedure Randomize; external name 'System_Randomize';
 { A long question in src/gen/TEXTS.asm, see config/texts.tsv: whether to keep the finished season as a file. }
 procedure SaveSeasonText; external name 'SaveSeasonText';
 

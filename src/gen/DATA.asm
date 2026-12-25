@@ -421,23 +421,23 @@ global Screen_A2EE
 global g_A32E
 global g_A330
 global InsertMode
-global g_A334
-global g_A335
-global g_A336
+global MessageColour
+global QuestionColour
+global KeepsBottomLine
 global DownUp
 global g_A33A
 global ScanCodeChars
-global g_A3EC
-global g_A3ED
-global g_A3EE
-global g_A3EF
-global g_A3F1
-global g_A3F2
-global g_A43D
-global g_A44A
+global CapsLock
+global NumLock
+global InsertLock
+global ScrollLock
+global ReportsFiles
+global DefaultExtension
+global AfterWrite
+global RestoresTimer
 global DefaultPalette
-global g_A4AC
-global g_A4CC
+global FileNameChars
+global StudioTicks
 global ColourMap
 global g_A4E2
 global g_A4E8
@@ -459,10 +459,10 @@ global ErrorAddr
 global PrefixSeg
 global g_A51A
 global RandSeed
-global g_A522
-global g_A524
-global g_A526
-global g_A528
+global Seg0040
+global SegA000
+global SegB000
+global SegB800
 global Test8086
 global Commentary
 global MatchPlayers
@@ -610,53 +610,43 @@ global g_DE15
 global g_DE16
 global g_DE17
 global g_DE18
-global g_DE1A
-global g_DE1C
+global TextPage
 global DisplayPage
 global SparePage
 global BiosTicks
-global g_DE30
-global g_DE82
+global Copyright
+global BottomLine
 global StudioSeedPtr
 global LastKey
-global g_DE8A
-global g_DE8C
-global g_DE8E
-global g_DE90
-global g_DE92
-global g_DEA4
-global g_DEC0
-global g_DECD
-global g_DED9
-global g_DEDB
-global g_DEFA
-global g_DEFC
-global g_DEFE
-global g_DF00
+global KeyCopy
+global PendingKey
+global QueuedKeys
+global KeyQueue
+global KeysDown
+global OldKeyboardVector
+global ScanCode
+global BytesRead
 global DiskError
 global FileHandle
-global g_DF08
-global g_DFDC
-global g_E080
-global g_E0C5
-global g_E0D4
-global g_E0D6
-global g_E0D8
-global g_E0DA
-global g_E0DC
-global g_E0DE
-global g_E0E0
-global g_E0E8
-global g_E0EA
-global g_E0EE
-global g_F575
-global g_F872
-global g_F874
-global g_F876
-global g_F878
-global g_F918
-global g_F920
-global g_F922
+global FileName
+global StartPath
+global CurrentPath
+global OldTimerTick
+global Countdown
+global ClockRate
+global TextColumns
+global IsLowResolution
+global GraphicsPage
+global FontHeight
+global FontRows
+global SmallFont
+global Palette
+global TextRows
+global StartRows
+global StartColumns
+global KeptLine
+global Mouse
+global NextExit
 global DosError
 global InputFile
 global OutputFile
@@ -3975,11 +3965,11 @@ InsertMode:  ; A332 byte
     db 1
 pad_A333:  ; A333 raw[1]
     db 0x00
-g_A334:  ; A334 byte
+MessageColour:  ; A334 byte
     db 3
-g_A335:  ; A335 byte
+QuestionColour:  ; A335 byte
     db 14
-g_A336:  ; A336 byte
+KeepsBottomLine:  ; A336 byte
     db 1
 pad_A337:  ; A337 raw[1]
     db 0x00
@@ -4002,29 +3992,29 @@ ScanCodeChars:  ; A340 array[0..1, 1..86] of byte
     db 78, 77, 60, 62, 63, 0, 42, 0, 32, 0, 221, 222, 223, 224, 225, 226
     db 227, 228, 229, 230, 0, 0, 55, 56, 57, 45, 52, 53, 54, 43, 49, 50
     db 51, 48, 46, 0, 0, 124
-g_A3EC:  ; A3EC byte
+CapsLock:  ; A3EC byte
     db 0
-g_A3ED:  ; A3ED byte
+NumLock:  ; A3ED byte
     db 0
-g_A3EE:  ; A3EE byte
+InsertLock:  ; A3EE byte
     db 0
-g_A3EF:  ; A3EF byte
+ScrollLock:  ; A3EF byte
     db 0
 raw_A3F0:  ; A3F0 raw[1]
     db 0x00
-g_A3F1:  ; A3F1 byte
+ReportsFiles:  ; A3F1 byte
     db 1
-g_A3F2:  ; A3F2 byte
-    db 0
-raw_A3F3:  ; A3F3 raw[74]
-    db 0x00,0x00,0x00,0x00,0x00,0x01,0x5C,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+DefaultExtension:  ; A3F2 string[3]
+    PSTR 3
+raw_A3F6:  ; A3F6 raw[71]
+    db 0x00,0x00,0x01,0x5C,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-    db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-g_A43D:  ; A43D array[0..12] of byte
-    db 1, 92, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-g_A44A:  ; A44A byte
+    db 0x00,0x00,0x00,0x00,0x00,0x00,0x00
+AfterWrite:  ; A43D string[12]
+    PSTR 12, '\'
+RestoresTimer:  ; A44A byte
     db 0
 raw_A44B:  ; A44B raw[49]
     db 0x00,0x00,0x00,0x00,0x0C,0x0C,0x0C,0x20,0x20,0x20,0x3F,0x3F,0x3F,0x3F,0x00,0x00
@@ -4048,10 +4038,10 @@ DefaultPalette:  ; A47C array[0..15, 0..2] of byte
     db 63, 0, 63
     db 63, 63, 0
     db 63, 63, 63
-g_A4AC:  ; A4AC set
+FileNameChars:  ; A4AC set
     db 0x00,0x00,0x00,0x00,0xFA,0x67,0xFF,0x87,0xFF,0xFF,0xFF,0xD7,0xFF,0xFF,0xFF,0x6F
     db 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
-g_A4CC:  ; A4CC word
+StudioTicks:  ; A4CC word
     dw 0
 ColourMap:  ; A4CE array[0..16] of byte
     db 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15
@@ -4108,13 +4098,13 @@ RandSeed:  ; A51C longint
     dd 0
 raw_A520:  ; A520 raw[2]
     db 0x00,0x10
-g_A522:  ; A522 word
+Seg0040:  ; A522 word
     dw 64
-g_A524:  ; A524 word
+SegA000:  ; A524 word
     dw 40960
-g_A526:  ; A526 word
+SegB000:  ; A526 word
     dw 45056
-g_A528:  ; A528 word
+SegB800:  ; A528 word
     dw 47104
 Test8086:  ; A52A byte
     db 0
@@ -4281,65 +4271,54 @@ g_DE16: resb 1  ; DE16 byte
 g_DE17: resb 1  ; DE17 byte
 g_DE18: resb 1  ; DE18 byte
 pad_DE19: resb 1  ; DE19 raw[1]
-g_DE1A: resb 2  ; DE1A word
-g_DE1C: resb 2  ; DE1C word
+TextPage: resb 4  ; DE1A pointer
 DisplayPage: resb 4  ; DE1E pointer
 SparePage: resb 4  ; DE22 pointer
 BiosTicks: resb 4  ; DE26 pointer
 raw_DE2A: resb 6  ; DE2A raw[6]
-g_DE30: resb 1  ; DE30 byte
-raw_DE31: resb 81  ; DE31 raw[81]
-g_DE82: resb 2  ; DE82 word
+Copyright: resb 81  ; DE30 string[80]
+pad_DE81: resb 1  ; DE81 raw[1]
+BottomLine: resb 2  ; DE82 word
 StudioSeedPtr: resb 4  ; DE84 pointer
 LastKey: resb 2  ; DE88 word
-g_DE8A: resb 2  ; DE8A word
-g_DE8C: resb 2  ; DE8C word
-g_DE8E: resb 2  ; DE8E word
-g_DE90: resb 2  ; DE90 word
-g_DE92: resb 18  ; DE92 array[0..17] of byte
-g_DEA4: resb 28  ; DEA4 array[1..28] of byte
-g_DEC0: resb 1  ; DEC0 byte
-raw_DEC1: resb 12  ; DEC1 raw[12]
-g_DECD: resb 1  ; DECD byte
-raw_DECE: resb 11  ; DECE raw[11]
-g_DED9: resb 1  ; DED9 byte
-raw_DEDA: resb 1  ; DEDA raw[1]
-g_DEDB: resb 1  ; DEDB byte
-raw_DEDC: resb 30  ; DEDC raw[30]
-g_DEFA: resb 2  ; DEFA word
-g_DEFC: resb 2  ; DEFC word
-g_DEFE: resb 2  ; DEFE word
-g_DF00: resb 2  ; DF00 word
+KeyCopy: resb 2  ; DE8A word
+PendingKey: resb 2  ; DE8C word
+QueuedKeys: resb 2  ; DE8E word
+KeyQueue: resb 20  ; DE90 array[1..10] of word
+KeysDown: resb 86  ; DEA4 array[1..86] of byte
+OldKeyboardVector: resb 4  ; DEFA pointer
+ScanCode: resb 2  ; DEFE word
+BytesRead: resb 2  ; DF00 word
 DiskError: resb 2  ; DF02 word
 FileHandle: resb 2  ; DF04 word
 raw_DF06: resb 2  ; DF06 raw[2]
-g_DF08: resb 212  ; DF08 array[0..211] of byte
-g_DFDC: resb 164  ; DFDC array[0..163] of byte
-g_E080: resb 69  ; E080 string[68]
-g_E0C5: resb 15  ; E0C5 string[14]
-g_E0D4: resb 2  ; E0D4 word
-g_E0D6: resb 2  ; E0D6 word
-g_E0D8: resb 2  ; E0D8 word
-g_E0DA: resb 1  ; E0DA byte
+FileName: resb 81  ; DF08 string[80]
+raw_DF59: resb 131  ; DF59 raw[131]
+StartPath: resb 82  ; DFDC TPathRecord
+raw_E02E: resb 82  ; E02E raw[82]
+CurrentPath: resb 82  ; E080 TPathRecord
+pad_E0D2: resb 2  ; E0D2 raw[2]
+OldTimerTick: resb 4  ; E0D4 pointer
+Countdown: resb 2  ; E0D8 word
+ClockRate: resb 1  ; E0DA byte
 pad_E0DB: resb 1  ; E0DB raw[1]
-g_E0DC: resb 2  ; E0DC word
-g_E0DE: resb 1  ; E0DE byte
+TextColumns: resb 2  ; E0DC word
+IsLowResolution: resb 1  ; E0DE byte
 pad_E0DF: resb 1  ; E0DF raw[1]
-g_E0E0: resb 4  ; E0E0 pointer
+GraphicsPage: resb 4  ; E0E0 pointer
 raw_E0E4: resb 4  ; E0E4 raw[4]
-g_E0E8: resb 1  ; E0E8 byte
+FontHeight: resb 1  ; E0E8 byte
 pad_E0E9: resb 1  ; E0E9 raw[1]
-g_E0EA: resb 4  ; E0EA pointer
-g_E0EE: resb 4  ; E0EE pointer
+FontRows: resb 4  ; E0EA pointer
+SmallFont: resb 4  ; E0EE pointer
 raw_E0F2: resb 5251  ; E0F2 raw[5251]
-g_F575: resb 765  ; F575 array[0..764] of byte
-g_F872: resb 2  ; F872 word
-g_F874: resb 2  ; F874 word
-g_F876: resb 2  ; F876 word
-g_F878: resb 160  ; F878 array[0..159] of byte
-g_F918: resb 8  ; F918 array[0..7] of byte
-g_F920: resb 2  ; F920 word
-g_F922: resb 2  ; F922 word
+Palette: resb 765  ; F575 array[0..254, 0..2] of byte
+TextRows: resb 2  ; F872 word
+StartRows: resb 2  ; F874 word
+StartColumns: resb 2  ; F876 word
+KeptLine: resb 160  ; F878 array[1..80] of TCell
+Mouse: resb 8  ; F918 TMouse
+NextExit: resb 4  ; F920 pointer
 DosError: resb 2  ; F924 word
 InputFile: resb 256  ; F926 raw[256]
 OutputFile: resb 256  ; FA26 raw[256]

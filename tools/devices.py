@@ -17,14 +17,18 @@ class Devices:
     faults: {DOS function: error code}. printer: status in AH of INT 17h/2. short: bytes missing from each
     write. break_at: this write and all later ones fail. end: stop the program when the keys are used up. drive: 0 = A.
     opens: later attempts to open a file fail. polls: the program is lost after so many polls. looks: the display is
-    compared at every so many polls. idle: when the keys are used up no poll finds one, and a read gets Escape."""
+    compared at every so many polls. idle: when the keys are used up no poll finds one, and a read gets Escape.
+    keyboard: false runs the real KeyPressed and ReadAnyKey; pending is then {poll: code} for the interrupt that brings
+    a key. mouse: [(CX, DX, buttons)], a state for each look, the last one for ever; none = no mouse."""
 
     def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False, drive=2, opens=99,
-                 polls=MOST_POLLS, looks=1, idle=False):
+                 polls=MOST_POLLS, looks=1, idle=False,
+                 keyboard=True, pending=None, mouse=()):
         self.keys, self.files, self.faults = list(keys), dict(files or {}), dict(faults or {})
         self.printer, self.step, self.short, self.break_at = printer, step, short, break_at
         self.written, self.end, self.drive, self.opens = 0, end, drive, opens
         self.log, self.open, self.polls, self.taken = [], {}, 0, 0
+        self.keyboard, self.pending, self.mouse = keyboard, dict(pending or {}), list(mouse)
         self.most_polls, self.looks, self.idle = polls, looks, idle
         self.wait = self.keys[0][0] if self.keys else 0
         self.lost = False
@@ -34,6 +38,15 @@ class Devices:
     def display(self, m, page):
         offset, segment = m.peek(page), m.peek(page + 2)
         return zlib.crc32(m.uc.mem_read(16 * segment + offset, 4000))
+
+    def real_poll(self, m, pending_key):
+        """Before the real KeyPressed runs: the clock goes on, and a key may have come."""
+        ticks = int.from_bytes(m.uc.mem_read(0x46C, 4), "little") + self.step
+        m.uc.mem_write(0x46C, (ticks & 0xFFFFFFFF).to_bytes(4, "little"))
+        self.polls += 1
+        if self.polls in self.pending:
+            m.poke(pending_key, self.pending[self.polls])
+        self.check(m)
 
     def key_pressed(self, m, page):
         self.polls += 1
@@ -77,8 +90,24 @@ class Devices:
             self.log.append(("font", bx, cx, dx, memory("ES", "BP", cx * (bx >> 8))))
         elif number == 0x10 and ax == 0x1012:
             self.log.append(("palette", bx, cx, memory("ES", "DX", 3 * cx)))
-        elif number == 0x10:
-            self.log.append(("display", ax, bx, cx, dx))
+        elif number == 0x10 and ax == 0x1002:
+            self.log.append(("colours", memory("ES", "DX", 17)))
+        elif number == 0x10:                            # only what the function looks at: the rest may be left over
+            kept = {0: (ax,), 2: (ah, bx >> 8, dx), 0x12: (ax, bx & 0xFF)}.get(ah) or ((ax, bx) if ax == 0x1013 else (ax, bx, cx, dx))
+            self.log.append(("display", *kept))
+        elif number == 0x33:
+            self.log.append(("mouse", ax, *((cx, dx) if ax in (4, 7, 8) else ())))
+            if ax == 0:
+                put("AX", 0xFFFF if self.mouse else 0)
+                put("BX", 0x5A03)
+            elif ax == 3:
+                x, y, buttons = self.mouse.pop(0) if len(self.mouse) > 1 else self.mouse[0]
+                put("CX", x)
+                put("DX", y)
+                put("BX", buttons)
+        elif number == 0x21 and ah == 0x2C:
+            put("CX", 0x0A1B)
+            put("DX", 0x1C2D)
         elif number == 0x17 and ah == 2:
             self.log.append(("printer", dx))
             put("AX", self.printer << 8)
@@ -150,5 +179,5 @@ def attach(stage, symbols, page, last_key):
         if stage.devices is not None:
             stage.devices.log.append(("halt", machine.uc.reg_read(X.UC_X86_REG_AX)))
             machine.stop()
-    m.on_entry(*symbols["ReadAnyKey"], lambda _: stage.devices is not None and stage.devices.read_key(m, page, last_key))
+    m.on_entry(*symbols["ReadAnyKey"], lambda _: stage.devices is not None and stage.devices.keyboard and stage.devices.read_key(m, page, last_key))
     m.on_entry(*symbols["System_Halt"], halt)

@@ -27,12 +27,12 @@ def cases(world, rng, rounds):
         ranks = list(range(1, 177))
         rng.shuffle(ranks)
         clubs = clubs or (rng.randrange(1, 177), rng.choice((0, rng.randrange(1, 177))))
-        out = [poke(25, "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"), poke(rng.choice((0, 1)), "g_A336"),
+        out = [poke(25, "TextRows"), poke(80 * 24 + 1, "BottomLine"), poke(80, "TextColumns"), poke(0, "ReportsFiles"), poke(rng.choice((0, 1)), "KeepsBottomLine"),
                ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0])),
                ("data", data["ClubOrder"], bytes(order)), poke(clubs[0], "ManagerClubs", 1), poke(clubs[1], "ManagerClubs", 2),
                poke(rng.choice((1, 2)), "GameState", "ActiveManager"), poke(rng.randrange(1, 58) if week is None else week, "GameState", "Week"),
                poke(rng.randrange(65536), "RandSeed"), poke(rng.choice((2, 3)), "PointsForWin"), poke(rng.choice((9, 9, 5)), "LeagueNation"), poke(1994, "LeagueYear"),
-               poke(rng.randrange(65536), "LastKey"), poke(0, "g_DE8A"), poke(rng.choice((0, 1)), "ResetSkills"),
+               poke(rng.randrange(65536), "LastKey"), poke(0, "KeyCopy"), poke(rng.choice((0, 1)), "ResetSkills"),
                ("data", data["GamePath"], text("C:\\GAMES\\", 69) + text("SAVE1.1-0", 13)), ("data", data["SavePath"], text("C:\\GAMES\\SAVE1.1-0", 81))]
         out += [poke(r, "Clubs", c + 1, "Rank") for c, r in enumerate(ranks)]
         out += [poke(rng.choice((9, 9, 9, rng.randrange(1, 40))), "ClubNations", c) for c in clubs if c]
@@ -385,7 +385,7 @@ def cases(world, rng, rounds):
     for name in ("SaveGame", "SaveSeason", "QuitGame"):
         for more in ({}, {}, dict(break_at=1), dict(break_at=5), dict(short=1), dict(faults={0x3C: 3})):
             for blocked in (0, 1):
-                yield case(name, (), state() + [poke(blocked, "g_DE8A"), poke(rng.randrange(1, 12), "GameState", "Season")], keys=("y", rng.choice("yn"), "y", ESC, "n", ESC, "n"), **more)
+                yield case(name, (), state() + [poke(blocked, "KeyCopy"), poke(rng.randrange(1, 12), "GameState", "Season")], keys=("y", rng.choice("yn"), "y", ESC, "n", ESC, "n"), **more)
         yield case(name, (), state(), keys=("n", "n"))
     for name in ("OLD.1-0", "SAVE1.95", "NONE.1-0", "LONGERNAME.1-0"):
         old = [("heap", SPARE, text(name))]

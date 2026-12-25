@@ -29,9 +29,9 @@ extern DrawScreen
 extern RandomNumber
 extern NumberString
 extern ReadKey
-extern STUDIO_0259
-extern STUDIO_034B
-extern STUDIO_0C58
+extern BitSet
+extern FillColour
+extern KeyPressed
 extern Studio_OneIn
 extern DOSUNIT_007C
 extern DOSUNIT_0094
@@ -296,7 +296,7 @@ MATCHAUX_00E6:
     mov ax, word [byte bp+0x6]                  ; 00E6
     mov word [MatchDelay], ax                   ; 00E9
 MATCHAUX_00EC:
-    call far STUDIO_0C58                        ; 00EC
+    call far KeyPressed                         ; 00EC
     or al, al                                   ; 00F1
     jne short MATCHAUX_00FC                     ; 00F3
     cmp word [MatchDelay], strict byte 0x0      ; 00F5
@@ -420,7 +420,7 @@ MATCHAUX_0200:
     push strict byte 0x7                        ; 020B
     push strict byte 0x1                        ; 020D
     call near PlayNote                          ; 020F
-    call far STUDIO_0C58                        ; 0212
+    call far KeyPressed                         ; 0212
     or al, al                                   ; 0217
     jne short MATCHAUX_0222                     ; 0219
     cmp word [MatchDelay], strict byte 0x0      ; 021B
@@ -654,7 +654,7 @@ MATCHAUX_03EF:
     mov al, byte [SideColours+1]                ; 0418
     push ax                                     ; 041B
     push word [byte bp-0x2]                     ; 041C
-    call far STUDIO_034B                        ; 041F
+    call far FillColour                         ; 041F
     mov ax, word [byte bp-0x2]                  ; 0424
     add ax, strict word 0x23                    ; 0427
     shl ax, 0x1                                 ; 042A
@@ -671,7 +671,7 @@ MATCHAUX_03EF:
     mov ax, 0x18                                ; 0445
     sub ax, word [byte bp-0x2]                  ; 0448
     push ax                                     ; 044B
-    call far STUDIO_034B                        ; 044C
+    call far FillColour                         ; 044C
 MATCHAUX_0451:
     leave                                       ; 0451
     ret 0x8                                     ; 0452
@@ -1840,7 +1840,7 @@ MATCHAUX_0F8B:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 0F9D
     xor ah, ah                                  ; 0FA1
     push ax                                     ; 0FA3
-    call far STUDIO_0259                        ; 0FA4
+    call far BitSet                             ; 0FA4
     or al, al                                   ; 0FA9
     jne short MATCHAUX_0FB0                     ; 0FAB
     jmp near MATCHAUX_10C6                      ; 0FAD
@@ -2188,7 +2188,7 @@ StepPlayerFlags:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 12F4
     xor ah, ah                                  ; 12F8
     push ax                                     ; 12FA
-    call far STUDIO_0259                        ; 12FB
+    call far BitSet                             ; 12FB
     or al, al                                   ; 1300
     je short MATCHAUX_1314                      ; 1302
     push strict byte 0x8                        ; 1304
@@ -2209,7 +2209,7 @@ MATCHAUX_1314:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 1329
     xor ah, ah                                  ; 132D
     push ax                                     ; 132F
-    call far STUDIO_0259                        ; 1330
+    call far BitSet                             ; 1330
     or al, al                                   ; 1335
     je short MATCHAUX_1380                      ; 1337
     push strict byte 0x4                        ; 1339
@@ -2217,7 +2217,7 @@ MATCHAUX_1314:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 133E
     xor ah, ah                                  ; 1342
     push ax                                     ; 1344
-    call far STUDIO_0259                        ; 1345
+    call far BitSet                             ; 1345
     or al, al                                   ; 134A
     jne short MATCHAUX_1360                     ; 134C
     push strict byte 0x4                        ; 134E
@@ -2434,7 +2434,7 @@ StepSkill:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 157C
     xor ah, ah                                  ; 1580
     push ax                                     ; 1582
-    call far STUDIO_0259                        ; 1583
+    call far BitSet                             ; 1583
     or al, al                                   ; 1588
     je short MATCHAUX_15D0                      ; 158A
 MATCHAUX_158C:
@@ -2787,7 +2787,7 @@ MATCHAUX_18D8:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 18FB
     xor ah, ah                                  ; 18FF
     push ax                                     ; 1901
-    call far STUDIO_0259                        ; 1902
+    call far BitSet                             ; 1902
     or al, al                                   ; 1907
     jne short MATCHAUX_190E                     ; 1909
     jmp near MATCHAUX_19BE                      ; 190B

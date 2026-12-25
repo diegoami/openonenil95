@@ -47,8 +47,8 @@ def cases(world, rng, rounds):
         return [(rng.choice(wait), ord(c) if isinstance(c, str) else c) for c in codes]
 
     def case(name, args=(), pokes=(), result=None, df=None, ticks=None, **devices):
-        bottom = [poke(rng.choice((0, 1, 1)), "g_A336"), poke(rng.choice((25, 25, 24)), "g_F872"), poke(80 * 24 + 1, "g_DE82"),
-                  poke(80, "g_E0DC"), ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0]))]
+        bottom = [poke(rng.choice((0, 1, 1)), "KeepsBottomLine"), poke(rng.choice((25, 25, 24)), "TextRows"), poke(80 * 24 + 1, "BottomLine"),
+                  poke(80, "TextColumns"), ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0]))]
         return name, list(args), bottom + list(pokes), dict(
             result=result, devices=devices, df=rng.random() < 0.3 if df is None else df,
             ticks=rng.choice((0x12345, 0xFFFD, 0x1FFFE, rng.randrange(1 << 20))) if ticks is None else ticks)
@@ -75,7 +75,7 @@ def cases(world, rng, rounds):
     for value in (0, 1, -1, 9, 10, 99999, 2147483647, -2147483648, rng.randrange(1 << 31), -rng.randrange(1 << 31)):
         yield case("NumberString", (at(BUFFER), value >> 16 & 0xFFFF, value & 0xFFFF))
     for waiting in (0, 5, 9, 10, 11):
-        yield case("PutKey", (byte(),), [poke(waiting, "g_DE8E")])
+        yield case("PutKey", (byte(),), [poke(waiting, "QueuedKeys")])
 
     for _ in range(rounds):
         # ---- cells ----
@@ -120,14 +120,14 @@ def cases(world, rng, rounds):
 
     # ---- keys, and printing the page ----
     for code in (2, 0, 0x01CD, 0xCE, 0xCC, 0x02FF):
-        yield case("ReadKey", (), [poke(200, "g_F872")], keys=keys(code, "a"))
+        yield case("ReadKey", (), [poke(200, "TextRows")], keys=keys(code, "a"))
     page_pokes = lambda: [("heap", 16 * (world.blocks["WorkPage"][0] - worlds.HEAP), bytes(
         rng.choice((0x1F, 0x20, 0x21, 0x41, 0x7F, 0x80, 0x81, 0xFF)) if i % 2 == 0 else 7 for i in range(4000)))]
-    plain = [poke(25, "g_F872"), poke(0x77, "FileHandle"), poke(3, "DiskError"), poke(0, "g_A3F1")]
+    plain = [poke(25, "TextRows"), poke(0x77, "FileHandle"), poke(3, "DiskError"), poke(0, "ReportsFiles")]
     for printer in (0x90, 0x10, 0xD0, 0xB0, 0x98):
         yield case("ReadKey", (), plain + page_pokes(), keys=keys(PRINT, "y", "q"), printer=printer)
     for lines in (200, 199, 201, 25):
-        yield case("ReadKey", (), plain + [poke(lines, "g_F872")], keys=keys(PRINT, "n", PRINT, "y", "q"))
+        yield case("ReadKey", (), plain + [poke(lines, "TextRows")], keys=keys(PRINT, "n", PRINT, "y", "q"))
     yield case("ReadKey", (), plain, keys=keys(PRINT, "y", "k", "q"), faults={0x40: 5})
     yield case("ReadKey", (), plain, keys=keys(PRINT, "y", "k", "q"), short=1)
     yield case("ReadKey", (), plain, keys=keys(PRINT, "y", "k", "q"), break_at=1)
@@ -161,11 +161,11 @@ def cases(world, rng, rounds):
 
     # ---- files ----
     files = {"SAVE1.1-0": rng.randbytes(700)}
-    quiet = [poke(0, "g_A3F1")]
+    quiet = [poke(0, "ReportsFiles")]
     for name in ("SAVE1.1-0", "NONE.DAT", "n" * 80, long_):
         for faults in ({}, {0x3C: 5, 0x3D: 5}, {0x3D: 0x98, 0x3C: 3}):
             for loud in (0, 1):
-                p = [text(name), poke(loud, "g_A3F1")]
+                p = [text(name), poke(loud, "ReportsFiles")]
                 yield case("OpenNamedFile", (at(TEXT),), p, "byte", files=files, faults=faults if 0x98 not in faults.values() or loud else {}, keys=keys("n", "n"))
                 yield case("CreateNamedFile", (at(TEXT),), p, "byte", files=files, faults=faults, keys=keys("n", "n"))
     for handle in (0, 5):

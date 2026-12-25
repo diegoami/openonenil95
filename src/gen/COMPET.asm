@@ -33,23 +33,23 @@ extern WriteBlock
 extern ReadBlock
 extern CreateNamedFile
 extern OpenNamedFile
-extern STUDIO_005A
-extern STUDIO_01C2
-extern STUDIO_0203
-extern STUDIO_0222
-extern STUDIO_0259
-extern STUDIO_034B
-extern STUDIO_04C0
-extern STUDIO_04FA
-extern STUDIO_0568
-extern STUDIO_0598
-extern STUDIO_0702
+extern UpperText
+extern MoveBytes
+extern SwapBytes
+extern FillBytes
+extern BitSet
+extern FillColour
+extern Max
+extern Min
+extern SaveLine
+extern RestoreLine
+extern ShowMessage
 extern Studio_OneIn
 extern Studio_CoinFlip
 extern CloseFile
-extern STUDIO_13FA
+extern IsOnFloppy
 extern ReserveMemory
-extern STUDIO_14EE
+extern SplitPath
 extern DOSUNIT_0000
 extern DOSUNIT_003E
 extern System_Halt
@@ -238,7 +238,7 @@ extern WorkPage
 extern TextColour
 extern StudioSeedPtr
 extern LastKey
-extern g_DE8A
+extern KeyCopy
 extern DiskError
 extern DosError
 segment COMPET align=16 class=GAME use16
@@ -584,7 +584,7 @@ COMPET_015A:
     add di, strict word NationNames             ; 016A
     push ds                                     ; 016E
     push di                                     ; 016F
-    call far STUDIO_005A                        ; 0170
+    call far UpperText                          ; 0170
     lea di, [byte bp-0x10]                      ; 0175
     push ss                                     ; 0178
     push di                                     ; 0179
@@ -788,7 +788,7 @@ SetSavePath:
     mov di, GamePath                            ; 0334
     push ds                                     ; 0337
     push di                                     ; 0338
-    call far STUDIO_14EE                        ; 0339
+    call far SplitPath                          ; 0339
     lea di, [word bp+0xFF00]                    ; 033E
     push ss                                     ; 0342
     push di                                     ; 0343
@@ -836,7 +836,7 @@ ChooseSavedGame:
     mov di, COMPET_0389                         ; 03CE
     push cs                                     ; 03D1
     push di                                     ; 03D2
-    call far STUDIO_0702                        ; 03D3
+    call far ShowMessage                        ; 03D3
     xor ax, ax                                  ; 03D8
     call far System_Halt                        ; 03DA
     jmp near COMPET_04B9                        ; 03DF
@@ -1073,7 +1073,7 @@ COMPET_0608:
     mov di, COMPET_05BB                         ; 060E
     push cs                                     ; 0611
     push di                                     ; 0612
-    call far STUDIO_0702                        ; 0613
+    call far ShowMessage                        ; 0613
     xor ax, ax                                  ; 0618
     call far System_Halt                        ; 061A
     jmp near COMPET_072C                        ; 061F
@@ -1349,7 +1349,7 @@ COMPET_0873:
     push di                                     ; 08B7
     push strict byte 0x5                        ; 08B8
     push strict byte 0x1                        ; 08BA
-    call far STUDIO_0222                        ; 08BC
+    call far FillBytes                          ; 08BC
     push strict byte 0x10                       ; 08C1
     push strict byte 0x1A                       ; 08C3
     push strict byte 0x3F                       ; 08C5
@@ -1620,7 +1620,7 @@ AskGameName:
     push es                                     ; 0B0A
     push di                                     ; 0B0B
     push strict word 0xA0                       ; 0B0C
-    call far STUDIO_01C2                        ; 0B0F
+    call far MoveBytes                          ; 0B0F
     lea di, [word bp+0xFF00]                    ; 0B14
     push ss                                     ; 0B18
     push di                                     ; 0B19
@@ -1665,7 +1665,7 @@ AskGameName:
     mov di, GamePath                            ; 0B6F
     push ds                                     ; 0B72
     push di                                     ; 0B73
-    call far STUDIO_14EE                        ; 0B74
+    call far SplitPath                          ; 0B74
     lea di, [word bp+0xFF00]                    ; 0B79
     push ss                                     ; 0B7D
     push di                                     ; 0B7E
@@ -1762,7 +1762,7 @@ OpenAndTransfer:
     call near ChooseSavedGame                   ; 0C44
 COMPET_0C47:
     mov byte [byte bp-0x2], 0x0                 ; 0C47
-    cmp byte [g_DE8A], 0x1                      ; 0C4B
+    cmp byte [KeyCopy], 0x1                     ; 0C4B
     jne short COMPET_0C5A                       ; 0C50
     mov word [DiskError], strict word 0xFF      ; 0C52
     jmp short COMPET_0C7C                       ; 0C58
@@ -3605,7 +3605,7 @@ DrawStaffRating:
     push ax                                     ; 1CFD
     push strict byte 0x0                        ; 1CFE
     push strict byte 0x1                        ; 1D00
-    call far STUDIO_04C0                        ; 1D02
+    call far Max                                ; 1D02
     mov byte [byte bp-0x1], al                  ; 1D07
     les di, [byte bp-0x18]                      ; 1D0A
     mov al, byte [es:byte di+TStaff.Ability]    ; 1D0D
@@ -4571,7 +4571,7 @@ COMPET_2709:
     call far SYSTEM_0A67                        ; 2723
     push dx                                     ; 2728
     push ax                                     ; 2729
-    call far STUDIO_04FA                        ; 272A
+    call far Min                                ; 272A
     RR mov, dx, ax                              ; 272F
     les di, [byte bp-0x16]                      ; 2731
     mov al, byte [es:byte di+0x2]               ; 2734
@@ -5075,7 +5075,7 @@ COMPET_2C38:
     mov di, COMPET_2A7A                         ; 2C38
     push cs                                     ; 2C3B
     push di                                     ; 2C3C
-    call far STUDIO_0702                        ; 2C3D
+    call far ShowMessage                        ; 2C3D
     mov ax, word [byte bp-0x4]                  ; 2C42
     les di, [byte bp-0xA]                       ; 2C45
     mov word [es:di], ax                        ; 2C48
@@ -5130,7 +5130,7 @@ StepGroundWork:
     jne short COMPET_2D42                       ; 2D3D
     jmp near COMPET_2E54                        ; 2D3F
 COMPET_2D42:
-    call far STUDIO_0568                        ; 2D42
+    call far SaveLine                           ; 2D42
     les di, [byte bp-0x4]                       ; 2D47
     cmp word [es:byte di+TManager.ExtensionWeeks], strict byte 0x0; 2D4A
     ja short COMPET_2D54                        ; 2D4F
@@ -5185,7 +5185,7 @@ COMPET_2D98:
     push cs                                     ; 2DCD
     push di                                     ; 2DCE
     call far SYSTEM_0BD2                        ; 2DCF
-    call far STUDIO_0702                        ; 2DD4
+    call far ShowMessage                        ; 2DD4
 COMPET_2DD9:
     jmp short COMPET_2E4F                       ; 2DD9
 COMPET_2DDB:
@@ -5246,7 +5246,7 @@ COMPET_2E3C:
     push bp                                     ; 2E4B
     call near OrderGround                       ; 2E4C
 COMPET_2E4F:
-    call far STUDIO_0598                        ; 2E4F
+    call far RestoreLine                        ; 2E4F
 COMPET_2E54:
     leave                                       ; 2E54
     retf 0x2                                    ; 2E55
@@ -5371,7 +5371,7 @@ COMPET_2E8B:
     cwd                                         ; 2F6C
     push dx                                     ; 2F6D
     push ax                                     ; 2F6E
-    call far STUDIO_04FA                        ; 2F6F
+    call far Min                                ; 2F6F
     RR mov, di, ax                              ; 2F74
     mov al, byte [word di+SupportGrades]        ; 2F76
     xor ah, ah                                  ; 2F7A
@@ -5541,7 +5541,7 @@ COMPET_30B4:
     push ax                                     ; 30EC
     push strict byte 0x0                        ; 30ED
     push strict byte 0x20                       ; 30EF
-    call far STUDIO_04FA                        ; 30F1
+    call far Min                                ; 30F1
     add word [TeamConfidence], ax               ; 30F6
     les di, [byte bp-0xA]                       ; 30FA
     cmp byte [es:byte di+TPlayerRecord.Energy], 0x0; 30FD
@@ -5724,7 +5724,7 @@ COMPET_32C4:
     mov al, byte [es:byte di+TClub.Tactics]     ; 32CA
     xor ah, ah                                  ; 32CE
     push ax                                     ; 32D0
-    call far STUDIO_0259                        ; 32D1
+    call far BitSet                             ; 32D1
     cbw                                         ; 32D6
     shl ax, 0x4                                 ; 32D7
     mov di, word [byte bp-0x2]                  ; 32DA
@@ -6178,7 +6178,7 @@ COMPET_372C:
     push ss                                     ; 373A
     push di                                     ; 373B
     push strict word 0xA0                       ; 373C
-    call far STUDIO_01C2                        ; 373F
+    call far MoveBytes                          ; 373F
     mov di, Screen_2E6A                         ; 3744
     push ds                                     ; 3747
     push di                                     ; 3748
@@ -6203,7 +6203,7 @@ COMPET_372C:
     push es                                     ; 3777
     push di                                     ; 3778
     push strict word 0xA0                       ; 3779
-    call far STUDIO_01C2                        ; 377C
+    call far MoveBytes                          ; 377C
     lea di, [word bp+0xFF3E]                    ; 3781
     push ss                                     ; 3785
     push di                                     ; 3786
@@ -6218,7 +6218,7 @@ COMPET_372C:
     push es                                     ; 37A1
     push di                                     ; 37A2
     push strict word 0xA0                       ; 37A3
-    call far STUDIO_01C2                        ; 37A6
+    call far MoveBytes                          ; 37A6
 COMPET_37AB:
     leave                                       ; 37AB
     retf 0x2                                    ; 37AC
@@ -6684,7 +6684,7 @@ COMPET_3BFA:
     push ds                                     ; 3C34
     push di                                     ; 3C35
     push strict byte 0x8                        ; 3C36
-    call far STUDIO_0203                        ; 3C38
+    call far SwapBytes                          ; 3C38
     cmp word [byte bp-0x2], strict byte 0x6     ; 3C3D
     jne short COMPET_3BF7                       ; 3C41
     leave                                       ; 3C43
@@ -6698,7 +6698,7 @@ AcceptsFriendly:
     jne short COMPET_3C5B                       ; 3C57
     jmp short COMPET_3CC6                       ; 3C59
 COMPET_3C5B:
-    call far STUDIO_0568                        ; 3C5B
+    call far SaveLine                           ; 3C5B
     mov di, Screen_26D0                         ; 3C60
     push ds                                     ; 3C63
     push di                                     ; 3C64
@@ -6730,14 +6730,14 @@ COMPET_3C5B:
     push es                                     ; 3CA2
     push di                                     ; 3CA3
     push strict word 0xA0                       ; 3CA4
-    call far STUDIO_01C2                        ; 3CA7
+    call far MoveBytes                          ; 3CA7
     lea di, [byte bp-0x24]                      ; 3CAC
     push ss                                     ; 3CAF
     push di                                     ; 3CB0
     push strict byte 0x2                        ; 3CB1
     call far SYSTEM_0D94                        ; 3CB3
     call far WaitForKey                         ; 3CB8
-    call far STUDIO_0598                        ; 3CBD
+    call far RestoreLine                        ; 3CBD
     mov byte [byte bp-0x1], 0x1                 ; 3CC2
 COMPET_3CC6:
     mov al, byte [byte bp-0x1]                  ; 3CC6
@@ -6753,7 +6753,7 @@ ArrangeFriendlies:
     push ss                                     ; 3CDA
     push di                                     ; 3CDB
     push strict word 0xB0                       ; 3CDC
-    call far STUDIO_01C2                        ; 3CDF
+    call far MoveBytes                          ; 3CDF
     mov word [byte bp-0x2], strict word 0x1     ; 3CE4
     jmp short COMPET_3CEE                       ; 3CE9
 COMPET_3CEB:
@@ -6907,7 +6907,7 @@ COMPET_3E58:
     push ds                                     ; 3E61
     push di                                     ; 3E62
     push strict word 0xB0                       ; 3E63
-    call far STUDIO_01C2                        ; 3E66
+    call far MoveBytes                          ; 3E66
     leave                                       ; 3E6B
     retf 0x2                                    ; 3E6C
 
@@ -6920,7 +6920,7 @@ SetUpFriendlies:
     push ss                                     ; 3E7C
     push di                                     ; 3E7D
     push strict word 0xB0                       ; 3E7E
-    call far STUDIO_01C2                        ; 3E81
+    call far MoveBytes                          ; 3E81
     mov word [byte bp-0x2], strict word 0x1     ; 3E86
     jmp short COMPET_3E90                       ; 3E8B
 COMPET_3E8D:
@@ -7016,7 +7016,7 @@ COMPET_3F62:
     push ds                                     ; 3F6B
     push di                                     ; 3F6C
     push strict word 0xB0                       ; 3F6D
-    call far STUDIO_01C2                        ; 3F70
+    call far MoveBytes                          ; 3F70
     leave                                       ; 3F75
     ret 0x2                                     ; 3F76
 
@@ -7245,7 +7245,7 @@ ListGames:
     push di                                     ; 4188
     push strict word 0xB0                       ; 4189
     push strict byte 0x0                        ; 418C
-    call far STUDIO_0222                        ; 418E
+    call far FillBytes                          ; 418E
     mov word [word bp+0xFF4E], strict word 0x1  ; 4193
     jmp short COMPET_419F                       ; 4199
 COMPET_419B:
@@ -7551,7 +7551,7 @@ PlayerName:
     mov ax, word [byte bp-0x10]                 ; 4473
     sub ax, word [byte bp-0xE]                  ; 4476
     push ax                                     ; 4479
-    call far STUDIO_01C2                        ; 447A
+    call far MoveBytes                          ; 447A
     mov ax, word [byte bp-0x10]                 ; 447F
     sub ax, word [byte bp-0xE]                  ; 4482
     mov byte [byte bp-0xC], al                  ; 4485
@@ -7777,7 +7777,7 @@ COMPET_4675:
     push ds                                     ; 46A5
     push di                                     ; 46A6
     push strict byte 0x28                       ; 46A7
-    call far STUDIO_01C2                        ; 46A9
+    call far MoveBytes                          ; 46A9
     les di, [byte bp+0x6]                       ; 46AE
     add word [es:di], strict byte 0x10          ; 46B1
     leave                                       ; 46B5
@@ -7867,7 +7867,7 @@ COMPET_4736:
     mov al, byte [TextColour]                   ; 4786
     push ax                                     ; 4789
     push word [byte bp-0x4]                     ; 478A
-    call far STUDIO_034B                        ; 478D
+    call far FillColour                         ; 478D
     cmp word [byte bp-0x6], strict byte 0x16    ; 4792
     jne short COMPET_4733                       ; 4796
 COMPET_4798:
@@ -7935,7 +7935,7 @@ COMPET_480A:
     push ax                                     ; 4829
     push strict byte 0x0                        ; 482A
     push strict byte 0x0                        ; 482C
-    call far STUDIO_04C0                        ; 482E
+    call far Max                                ; 482E
     mov word [byte bp-0xE], ax                  ; 4833
     jmp short COMPET_483D                       ; 4836
 COMPET_4838:
@@ -8010,7 +8010,7 @@ COMPET_48CE:
     call far SYSTEM_0A67                        ; 48E8
     push dx                                     ; 48ED
     push ax                                     ; 48EE
-    call far STUDIO_04FA                        ; 48EF
+    call far Min                                ; 48EF
     mov word [byte bp-0xC], ax                  ; 48F4
     mov word [byte bp-0xA], dx                  ; 48F7
     mov di, word [byte bp-0xC]                  ; 48FA
@@ -8351,7 +8351,7 @@ COMPET_4C1E:
     push di                                     ; 4C5D
     push strict byte 0x70                       ; 4C5E
     push word [byte bp-0x2]                     ; 4C60
-    call far STUDIO_034B                        ; 4C63
+    call far FillColour                         ; 4C63
 COMPET_4C68:
     leave                                       ; 4C68
     retf 0x6                                    ; 4C69
@@ -8424,7 +8424,7 @@ COMPET_4CD2:
     push di                                     ; 4D13
     push strict byte 0x70                       ; 4D14
     push word [byte bp-0x2]                     ; 4D16
-    call far STUDIO_034B                        ; 4D19
+    call far FillColour                         ; 4D19
     leave                                       ; 4D1E
     retf 0x6                                    ; 4D1F
 
@@ -8487,7 +8487,7 @@ Hardness:
     push ax                                     ; 4DAE
     push strict byte 0x0                        ; 4DAF
     push strict byte 0x0                        ; 4DB1
-    call far STUDIO_04C0                        ; 4DB3
+    call far Max                                ; 4DB3
     mov byte [byte bp-0x1], al                  ; 4DB8
     jmp short COMPET_4DDA                       ; 4DBB
 COMPET_4DBD:
@@ -8636,7 +8636,7 @@ CannotPlay:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 4F0C
     xor ah, ah                                  ; 4F10
     push ax                                     ; 4F12
-    call far STUDIO_0259                        ; 4F13
+    call far BitSet                             ; 4F13
     or al, al                                   ; 4F18
     jne short COMPET_4F5F                       ; 4F1A
     push strict byte 0x6                        ; 4F1C
@@ -8644,7 +8644,7 @@ CannotPlay:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 4F21
     xor ah, ah                                  ; 4F25
     push ax                                     ; 4F27
-    call far STUDIO_0259                        ; 4F28
+    call far BitSet                             ; 4F28
     or al, al                                   ; 4F2D
     jne short COMPET_4F5F                       ; 4F2F
     push strict byte 0x2                        ; 4F31
@@ -8652,7 +8652,7 @@ CannotPlay:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 4F36
     xor ah, ah                                  ; 4F3A
     push ax                                     ; 4F3C
-    call far STUDIO_0259                        ; 4F3D
+    call far BitSet                             ; 4F3D
     or al, al                                   ; 4F42
     jne short COMPET_4F5F                       ; 4F44
     push strict byte 0x3                        ; 4F46
@@ -8660,7 +8660,7 @@ CannotPlay:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 4F4B
     xor ah, ah                                  ; 4F4F
     push ax                                     ; 4F51
-    call far STUDIO_0259                        ; 4F52
+    call far BitSet                             ; 4F52
     or al, al                                   ; 4F57
     jne short COMPET_4F5F                       ; 4F59
     mov al, 0x0                                 ; 4F5B
@@ -8978,7 +8978,7 @@ COMPET_5224:
     cwd                                         ; 525C
     push dx                                     ; 525D
     push ax                                     ; 525E
-    call far STUDIO_04FA                        ; 525F
+    call far Min                                ; 525F
     RR mov, cx, ax                              ; 5264
     RR mov, bx, dx                              ; 5266
     mov ax, 0x10                                ; 5268
@@ -9001,7 +9001,7 @@ COMPET_5276:
     cwd                                         ; 528F
     push dx                                     ; 5290
     push ax                                     ; 5291
-    call far STUDIO_04FA                        ; 5292
+    call far Min                                ; 5292
     RR mov, cx, ax                              ; 5297
     RR mov, bx, dx                              ; 5299
     mov ax, 0x10                                ; 529B
@@ -9324,7 +9324,7 @@ COMPET_55AA:
     push word [byte bp+0x6]                     ; 55AD
     push strict byte 0x0                        ; 55B0
     push strict byte 0x1                        ; 55B2
-    call far STUDIO_04C0                        ; 55B4
+    call far Max                                ; 55B4
     push dx                                     ; 55B9
     push ax                                     ; 55BA
     mov ax, word [byte bp+0xA]                  ; 55BB
@@ -10000,7 +10000,7 @@ COMPET_5C7E:
     mov di, COMPET_5C26                         ; 5C87
     push cs                                     ; 5C8A
     push di                                     ; 5C8B
-    call far STUDIO_0702                        ; 5C8C
+    call far ShowMessage                        ; 5C8C
 COMPET_5C91:
     mov al, byte [byte bp-0x2]                  ; 5C91
     mov byte [byte bp-0x1], al                  ; 5C94
@@ -10244,7 +10244,7 @@ COMPET_5EBB:
     push di                                     ; 5ED9
     push strict byte 0x8                        ; 5EDA
     push strict byte 0x0                        ; 5EDC
-    call far STUDIO_0222                        ; 5EDE
+    call far FillBytes                          ; 5EDE
     imul ax, word [byte bp-0x2], strict byte 0xF; 5EE3
     les di, [PlayerRecords]                     ; 5EE7
     RR add, di, ax                              ; 5EEB
@@ -10252,7 +10252,7 @@ COMPET_5EBB:
     push di                                     ; 5EEE
     push strict byte 0xF                        ; 5EEF
     push strict byte 0x0                        ; 5EF1
-    call far STUDIO_0222                        ; 5EF3
+    call far FillBytes                          ; 5EF3
     imul ax, word [byte bp+0x6], strict byte 0x3E; 5EF8
     les di, [Clubs]                             ; 5EFC
     RR add, di, ax                              ; 5F00
@@ -10435,7 +10435,7 @@ CreatePlayer:
     push di                                     ; 60DC
     push strict byte 0x8                        ; 60DD
     push strict byte 0x0                        ; 60DF
-    call far STUDIO_0222                        ; 60E1
+    call far FillBytes                          ; 60E1
     imul ax, word [byte bp-0x2], strict byte 0xF; 60E6
     les di, [PlayerRecords]                     ; 60EA
     RR add, di, ax                              ; 60EE
@@ -10443,7 +10443,7 @@ CreatePlayer:
     push di                                     ; 60F1
     push strict byte 0xF                        ; 60F2
     push strict byte 0x0                        ; 60F4
-    call far STUDIO_0222                        ; 60F6
+    call far FillBytes                          ; 60F6
     imul ax, word [byte bp+0xA], strict byte 0x3E; 60FB
     les di, [Clubs]                             ; 60FF
     RR add, di, ax                              ; 6103
@@ -10622,7 +10622,7 @@ AddTransfer:
     push es                                     ; 62D7
     push di                                     ; 62D8
     push strict word 0x2316                     ; 62D9
-    call far STUDIO_01C2                        ; 62DC
+    call far MoveBytes                          ; 62DC
     imul ax, word [byte bp+0x8], strict word 0x233A; 62E1
     les di, [ManagerBlocks]                     ; 62E6
     RR add, di, ax                              ; 62EA
@@ -10990,7 +10990,7 @@ COMPET_669C:
     push cs                                     ; 66AC
     push di                                     ; 66AD
     call far SYSTEM_0BD2                        ; 66AE
-    call far STUDIO_0702                        ; 66B3
+    call far ShowMessage                        ; 66B3
     imul ax, word [byte bp+0x6], strict byte 0xF; 66B8
     les di, [PlayerRecords]                     ; 66BC
     RR add, di, ax                              ; 66C0
@@ -11010,7 +11010,7 @@ ErasePlayer:
     push di                                     ; 66DB
     push strict byte 0x8                        ; 66DC
     push strict byte 0x0                        ; 66DE
-    call far STUDIO_0222                        ; 66E0
+    call far FillBytes                          ; 66E0
     imul ax, word [byte bp+0x6], strict byte 0xF; 66E5
     les di, [PlayerRecords]                     ; 66E9
     RR add, di, ax                              ; 66ED
@@ -11018,7 +11018,7 @@ ErasePlayer:
     push di                                     ; 66F0
     push strict byte 0xF                        ; 66F1
     push strict byte 0x0                        ; 66F3
-    call far STUDIO_0222                        ; 66F5
+    call far FillBytes                          ; 66F5
     leave                                       ; 66FA
     retf 0x2                                    ; 66FB
 
@@ -11294,7 +11294,7 @@ COMPET_6964:
     push es                                     ; 6995
     push di                                     ; 6996
     push strict byte 0x2                        ; 6997
-    call far STUDIO_0203                        ; 6999
+    call far SwapBytes                          ; 6999
 COMPET_699E:
     mov ax, word [byte bp-0x4]                  ; 699E
     cmp ax, word [byte bp-0x12]                 ; 69A1
@@ -11428,7 +11428,7 @@ COMPET_6A92:
     push es                                     ; 6ADB
     push di                                     ; 6ADC
     push strict byte 0x2                        ; 6ADD
-    call far STUDIO_0203                        ; 6ADF
+    call far SwapBytes                          ; 6ADF
 COMPET_6AE4:
     les di, [byte bp-0x10]                      ; 6AE4
     mov al, byte [es:byte di+TClub.SquadCount]  ; 6AE7
@@ -11535,7 +11535,7 @@ WouldEmploy:
     push ax                                     ; 6BFA
     push strict byte 0x0                        ; 6BFB
     push strict byte 0x20                       ; 6BFD
-    call far STUDIO_04C0                        ; 6BFF
+    call far Max                                ; 6BFF
     RR mov, cx, ax                              ; 6C04
     RR mov, bx, dx                              ; 6C06
     les di, [byte bp-0xA]                       ; 6C08
@@ -11634,7 +11634,7 @@ COMPET_6C74:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 6CF1
     xor ah, ah                                  ; 6CF5
     push ax                                     ; 6CF7
-    call far STUDIO_0259                        ; 6CF8
+    call far BitSet                             ; 6CF8
     or al, al                                   ; 6CFD
     je short COMPET_6D18                        ; 6CFF
     push strict byte 0x2                        ; 6D01
@@ -11663,7 +11663,7 @@ ShuffleSquad:
     push ss                                     ; 6D35
     push di                                     ; 6D36
     push strict byte 0x28                       ; 6D37
-    call far STUDIO_01C2                        ; 6D39
+    call far MoveBytes                          ; 6D39
     mov word [byte bp-0x2], strict word 0x1     ; 6D3E
     jmp short COMPET_6D48                       ; 6D43
 COMPET_6D45:
@@ -11686,7 +11686,7 @@ COMPET_6D48:
     push es                                     ; 6D6E
     push di                                     ; 6D6F
     push strict byte 0x2                        ; 6D70
-    call far STUDIO_0203                        ; 6D72
+    call far SwapBytes                          ; 6D72
     cmp word [byte bp-0x2], strict byte 0xA     ; 6D77
     jne short COMPET_6D45                       ; 6D7B
     leave                                       ; 6D7D
@@ -11715,7 +11715,7 @@ CallUpAtRandom:
     push es                                     ; 6DA8
     push di                                     ; 6DA9
     push strict byte 0x28                       ; 6DAA
-    call far STUDIO_01C2                        ; 6DAC
+    call far MoveBytes                          ; 6DAC
     leave                                       ; 6DB1
     ret 0x6                                     ; 6DB2
 
@@ -12147,7 +12147,7 @@ COMPET_71BB:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 71C0
     xor ah, ah                                  ; 71C4
     push ax                                     ; 71C6
-    call far STUDIO_0259                        ; 71C7
+    call far BitSet                             ; 71C7
     or al, al                                   ; 71CC
     jne short COMPET_71E5                       ; 71CE
     push strict byte 0x6                        ; 71D0
@@ -12155,7 +12155,7 @@ COMPET_71BB:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 71D5
     xor ah, ah                                  ; 71D9
     push ax                                     ; 71DB
-    call far STUDIO_0259                        ; 71DC
+    call far BitSet                             ; 71DC
     or al, al                                   ; 71E1
     je short COMPET_71EB                        ; 71E3
 COMPET_71E5:
@@ -12167,7 +12167,7 @@ COMPET_71EB:
     mov al, byte [es:byte di+TPlayerRecord.Flags]; 71F0
     xor ah, ah                                  ; 71F4
     push ax                                     ; 71F6
-    call far STUDIO_0259                        ; 71F7
+    call far BitSet                             ; 71F7
     or al, al                                   ; 71FC
     je short COMPET_7206                        ; 71FE
     mov byte [byte bp-0x1], 0x4                 ; 7200
@@ -12543,7 +12543,7 @@ COMPET_7511:
     push ss                                     ; 7581
     push di                                     ; 7582
     push strict byte 0x1                        ; 7583
-    call far STUDIO_0203                        ; 7585
+    call far SwapBytes                          ; 7585
     inc word [byte bp-0x2]                      ; 758A
     dec word [byte bp-0x4]                      ; 758D
 COMPET_7590:
@@ -12639,7 +12639,7 @@ COMPET_7600:
     push ss                                     ; 7665
     push di                                     ; 7666
     push strict byte 0x1                        ; 7667
-    call far STUDIO_0203                        ; 7669
+    call far SwapBytes                          ; 7669
     mov ax, word [byte bp-0x4]                  ; 766E
     shl ax, 0x1                                 ; 7671
     mov di, word [byte bp+0x4]                  ; 7673
@@ -12658,7 +12658,7 @@ COMPET_7600:
     push es                                     ; 7695
     push di                                     ; 7696
     push strict byte 0x2                        ; 7697
-    call far STUDIO_0203                        ; 7699
+    call far SwapBytes                          ; 7699
 COMPET_769E:
     mov ax, word [byte bp-0x4]                  ; 769E
     cmp ax, word [byte bp-0x8]                  ; 76A1
@@ -13155,13 +13155,13 @@ InitGameFiles:
     push di                                     ; 7B2B
     push strict byte 0xC                        ; 7B2C
     call far SYSTEM_0B6D                        ; 7B2E
-    call far STUDIO_13FA                        ; 7B33
+    call far IsOnFloppy                         ; 7B33
     or al, al                                   ; 7B38
     je short COMPET_7B4D                        ; 7B3A
     mov di, COMPET_7AFA                         ; 7B3C
     push cs                                     ; 7B3F
     push di                                     ; 7B40
-    call far STUDIO_0702                        ; 7B41
+    call far ShowMessage                        ; 7B41
     xor ax, ax                                  ; 7B46
     call far System_Halt                        ; 7B48
 COMPET_7B4D:

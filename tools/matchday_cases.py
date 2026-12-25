@@ -70,7 +70,7 @@ def cases(world, rng, rounds):
         managers = [c for i, c in enumerate(clubs) if managed[i]] + [0, 0]
         out += [poke(managers[0], "ManagerClubs", 1), poke(managers[1], "ManagerClubs", 2), poke(1, "GameState", "ActiveManager"), poke(week, "GameState", "Week"),
                 poke(rng.randrange(1, 9), "GameState", "Season"), poke(delay, "GameState", "MatchDelay"), poke(watch, "GameState", "WatchMatch"), poke(rng.randrange(65536), "RandSeed"),
-                poke(minute, "MinuteLength"), poke(25, "g_F872"), poke(0, "MatchStarted"), poke(0, "IsMatchOn"), poke(0, "IsMatchOver"), poke(kind, "WeekKinds", week),
+                poke(minute, "MinuteLength"), poke(25, "TextRows"), poke(0, "MatchStarted"), poke(0, "IsMatchOn"), poke(0, "IsMatchOver"), poke(kind, "WeekKinds", week),
                 poke(0, "OtherPlayerView"), poke(rng.randrange(2), "GameState", "Options", 4), poke(9, "LeagueNation")]
         return week, out
 
@@ -107,7 +107,7 @@ def cases(world, rng, rounds):
               poke(bytes(rng.randrange(2) for _ in range(2)), "KeeperReplaced"), poke(struct.pack("<2H", rng.randrange(1, 130), rng.randrange(1, 130)), "SideStrengths"), poke(bytes(rng.randrange(1, 33) for _ in range(40)), "KeptConfidence"),
               poke(struct.pack("<40H", *[rng.randrange(40, 90) for _ in range(40)]), "Marks"), poke(0, "HasAttacked"), poke(0, "HasDefended"), ("data", data["LabelStyle"], far("ClubHistories", 23)), poke(5, "CommentaryLast"),
               poke(b"".join(struct.pack("<B2Hb", rng.randrange(68), rng.randrange(101, 112), rng.randrange(101, 112), rng.randrange(2)) for _ in range(5)) + b"\xff" * 6 * 1695, "Commentary"),
-              poke(25, "g_F872")]
+              poke(25, "TextRows")]
         owner = rng.randrange(1, 23)
         s += [poke(owner, "Owner"), poke(rng.choice((0, 0, rng.randrange(1, 23), owner)), "Receiver")]
         for side in (0, 1):

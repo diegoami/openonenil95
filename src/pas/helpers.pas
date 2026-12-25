@@ -12,7 +12,7 @@ unit Helpers;
 interface
 
 uses
-  GameData, GameVars, StudioLib;
+  GameData, GameVars, Borland, Studio;
 
 type
   PScreenPage = ^TScreenPage;
@@ -376,7 +376,7 @@ var
   Good: Boolean;
   C: Byte;
 begin
-  if g_F872 = 200 then
+  if TextRows = 200 then
     Exit;
   if not PrinterReady then
     Exit;

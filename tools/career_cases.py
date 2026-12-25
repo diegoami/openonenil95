@@ -34,7 +34,7 @@ def cases(world, rng, rounds):
             nations[order[i] - 1] = 1 if rng.random() < 0.9 else 2
         clubs = clubs or (rng.choice((0, 17, order[rng.randrange(176)])), rng.choice((0, 33, order[rng.randrange(80)])))
         count = rng.choice((1, 2))
-        out = [poke(rng.choice((25, 24)), "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"), poke(rng.randrange(65536), "g_DE8A"),
+        out = [poke(rng.choice((25, 24)), "TextRows"), poke(80 * 24 + 1, "BottomLine"), poke(80, "TextColumns"), poke(0, "ReportsFiles"), poke(rng.randrange(65536), "KeyCopy"),
                ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0])),
                ("data", data["ClubOrder"], bytes(order)), poke(1, "LeagueNation"), poke(1994, "LeagueYear"),
                ("heap", 16 * (world.blocks["ClubNations"][0] - worlds.HEAP), bytes(nations)),

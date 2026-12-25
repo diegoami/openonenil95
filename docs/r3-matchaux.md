@@ -9,7 +9,7 @@ player's week after a match: games, goals, recovery, fitness and form.
 
 ## How it is built
 
-- The original's variables are declared in the generated `src/gen/gamevars.pas`, its other units by label in `matchaux.pas` and `studiolib.pas`.
+- The original's variables are declared in the generated `src/gen/gamevars.pas`, its other units by label in `matchaux.pas`.
 - **Every procedure uses the `pascal` convention.** Under Free Pascal's default a caller expects SI and DI to survive, and Turbo
   Pascal's code does not keep them.
 - `src/asm/tp_glue.asm` wraps what Free Pascal cannot express: functions returning strings, which leave the result's address on

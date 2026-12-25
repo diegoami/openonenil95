@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mz  # noqa: E402
-from unicorn import UC_ARCH_X86, UC_HOOK_BLOCK, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_INTR, UC_HOOK_MEM_WRITE, UC_MODE_16, Uc, UcError  # noqa: E402
+from unicorn import UC_ARCH_X86, UC_HOOK_BLOCK, UC_HOOK_CODE, UC_HOOK_INSN, UC_HOOK_INTR, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE, UC_MODE_16, Uc, UcError  # noqa: E402
 from unicorn import x86_const as X  # noqa: E402
 
 LOAD_SEGMENT = 0x1000
@@ -32,6 +32,7 @@ class Machine:
         self.writes = []
         self.interrupts = []
         self.ports = []
+        self.inputs = {}               # what a port answers; the others alternate, see _read_port
         self.service = None             # service(number, AH) -> handled, for further interrupts
         self.stopped = False
         if log_writes:
@@ -43,6 +44,8 @@ class Machine:
     def _read_port(self, uc, port, size, _):
         """Low bits set, then clear, in turn: masks and sets both show."""
         self.ports.append((port, size))
+        if port in self.inputs:
+            return self.inputs[port]
         return 0x0F if len(self.ports) % 2 else 0xF0
 
     def _interrupt(self, uc, number, _):

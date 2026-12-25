@@ -11,7 +11,7 @@ unit MatchDay;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers;
+  GameData, GameVars, Borland, Studio, Helpers;
 
 { For the other units }
 procedure InitMatchPages;
@@ -970,7 +970,7 @@ begin
   if KeyPressed then
     ReadKey
   else
-    TNibbles(g_DE8A)[0] := 1;
+    TNibbles(KeyCopy)[0] := 1;
   MoveBytes(Line, VisiblePage^[25], SizeOf(Line));
 end;
 
@@ -1078,11 +1078,11 @@ begin
     ShowWorkPage;
     ReadKey;
     Key := KeyCode;
-    TNibbles(g_DE8A)[0] := Key;
+    TNibbles(KeyCopy)[0] := Key;
     if (Key >= KeyLeft) and (Key <= KeyRight) then
       SetKeyCode(0);
     StepByteRound(SkillsLine, 20);
-    SetKeyCode(Lo(g_DE8A));
+    SetKeyCode(Lo(KeyCopy));
     if KeyCode = KeyInsert then
       SwapViews;
   until (KeyCode = KeyEscape) or (KeyCode = KeyEnter);
@@ -1460,7 +1460,7 @@ var
     { C4B3 }
     procedure Choose(Line: Byte);
     begin
-      TNibbles(g_DE8A)[0] := KeyCode;
+      TNibbles(KeyCopy)[0] := KeyCode;
       PlayerMenuLine := Line;
       SetKeyCode(KeyEnter);
     end;
@@ -1509,7 +1509,7 @@ var
           Ord('F'): Choose(7);
           KeyEnter:
             if PlayerMenuLine = 1 then
-              TNibbles(g_DE8A)[0] := KeyGreyMinus;
+              TNibbles(KeyCopy)[0] := KeyGreyMinus;
         end;
       case KeyCode of
         KeyEscape: IsDone := True;
@@ -1517,7 +1517,7 @@ var
         KeyEnter:
           if CanChoose[PlayerMenuLine] <> 0 then
             case PlayerMenuLine of
-              1: StepPosition(Player, Lo(g_DE8A) = KeyGreyMinus);
+              1: StepPosition(Player, Lo(KeyCopy) = KeyGreyMinus);
               2: ResetPosition(Player);
               3: OfferForSale(Player);
               4: TakeOffList(Player);

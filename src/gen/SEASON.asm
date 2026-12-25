@@ -89,12 +89,12 @@ extern NumberString
 extern ReadKey
 extern StepByteRound
 extern ScrollList
-extern STUDIO_01C2
-extern STUDIO_0203
-extern STUDIO_0222
-extern STUDIO_04C0
-extern STUDIO_04FA
-extern STUDIO_0702
+extern MoveBytes
+extern SwapBytes
+extern FillBytes
+extern Max
+extern Min
+extern ShowMessage
 extern Studio_OneIn
 extern SYSTEM_0A12
 extern SYSTEM_0A2A
@@ -477,7 +477,7 @@ ListForSale:
     push di                                     ; 01BB
     push strict word 0xB1                       ; 01BC
     push strict byte 0x1                        ; 01BF
-    call far STUDIO_0222                        ; 01C1
+    call far FillBytes                          ; 01C1
     mov al, byte [ManagerClubs]                 ; 01C6
     xor ah, ah                                  ; 01C9
     RR mov, di, ax                              ; 01CB
@@ -1054,7 +1054,7 @@ RaisedPrice:
     xor dx, dx                                  ; 077B
     push dx                                     ; 077D
     push ax                                     ; 077E
-    call far STUDIO_04FA                        ; 077F
+    call far Min                                ; 077F
     les di, [byte bp-0xC]                       ; 0784
     mov byte [es:byte di+TPlayer.Skill], al     ; 0787
     push word [byte bp+0x6]                     ; 078B
@@ -2839,13 +2839,13 @@ DrawLeagueStatistics:
     push di                                     ; 19D0
     push strict byte 0x10                       ; 19D1
     push strict byte 0x0                        ; 19D3
-    call far STUDIO_0222                        ; 19D5
+    call far FillBytes                          ; 19D5
     lea di, [byte bp-0x14]                      ; 19DA
     push ss                                     ; 19DD
     push di                                     ; 19DE
     push strict byte 0x10                       ; 19DF
     push strict byte 0x0                        ; 19E1
-    call far STUDIO_0222                        ; 19E3
+    call far FillBytes                          ; 19E3
     mov word [byte bp-0x22], strict word 0xFF   ; 19E8
     mov word [byte bp-0x20], strict word 0xFF   ; 19ED
     mov ax, word [byte bp-0x4]                  ; 19F2
@@ -3615,25 +3615,25 @@ SetDivisions:
     push di                                     ; 214A
     push strict byte 0x2A                       ; 214B
     push strict byte 0x0                        ; 214D
-    call far STUDIO_0222                        ; 214F
+    call far FillBytes                          ; 214F
     lea di, [byte bp-0x54]                      ; 2154
     push ss                                     ; 2157
     push di                                     ; 2158
     push strict byte 0x2A                       ; 2159
     push strict byte 0x0                        ; 215B
-    call far STUDIO_0222                        ; 215D
+    call far FillBytes                          ; 215D
     lea di, [byte bp-0x5C]                      ; 2162
     push ss                                     ; 2165
     push di                                     ; 2166
     push strict byte 0x7                        ; 2167
     push strict byte 0x0                        ; 2169
-    call far STUDIO_0222                        ; 216B
+    call far FillBytes                          ; 216B
     lea di, [byte bp-0x64]                      ; 2170
     push ss                                     ; 2173
     push di                                     ; 2174
     push strict byte 0x7                        ; 2175
     push strict byte 0x0                        ; 2177
-    call far STUDIO_0222                        ; 2179
+    call far FillBytes                          ; 2179
     push strict byte 0x1                        ; 217E
     push strict byte 0x10                       ; 2180
     push strict byte 0x0                        ; 2182
@@ -3789,7 +3789,7 @@ RankClubs:
     push ds                                     ; 22DA
     push di                                     ; 22DB
     push strict word 0xB0                       ; 22DC
-    call far STUDIO_01C2                        ; 22DF
+    call far MoveBytes                          ; 22DF
     push strict byte 0x1                        ; 22E4
     push strict word 0xB0                       ; 22E6
     push bp                                     ; 22E9
@@ -3817,7 +3817,7 @@ SEASON_22F7:
     push ds                                     ; 2323
     push di                                     ; 2324
     push strict word 0xB0                       ; 2325
-    call far STUDIO_0203                        ; 2328
+    call far SwapBytes                          ; 2328
     leave                                       ; 232D
     ret                                         ; 232E
 
@@ -3921,7 +3921,7 @@ SEASON_241A:
     push es                                     ; 2436
     push di                                     ; 2437
     push strict byte 0x1                        ; 2438
-    call far STUDIO_0203                        ; 243A
+    call far SwapBytes                          ; 243A
     les di, [byte bp-0x4]                       ; 243F
     imul ax, word [es:byte di+TClub.Staff+2], strict byte 0xB; 2442
     les di, [StaffNames]                        ; 2447
@@ -3935,7 +3935,7 @@ SEASON_241A:
     push es                                     ; 245D
     push di                                     ; 245E
     push strict byte 0xB                        ; 245F
-    call far STUDIO_0203                        ; 2461
+    call far SwapBytes                          ; 2461
     les di, [byte bp-0x4]                       ; 2466
     mov ax, word [es:byte di+TClub.Staff+2]     ; 2469
     shl ax, 0x2                                 ; 246D
@@ -3951,7 +3951,7 @@ SEASON_241A:
     push es                                     ; 2488
     push di                                     ; 2489
     push strict byte 0x4                        ; 248A
-    call far STUDIO_0203                        ; 248C
+    call far SwapBytes                          ; 248C
     les di, [byte bp-0x4]                       ; 2491
     mov ax, word [es:byte di+TClub.Staff+2]     ; 2494
     les di, [StaffNations]                      ; 2498
@@ -3965,7 +3965,7 @@ SEASON_241A:
     push es                                     ; 24AD
     push di                                     ; 24AE
     push strict byte 0x1                        ; 24AF
-    call far STUDIO_0203                        ; 24B1
+    call far SwapBytes                          ; 24B1
     les di, [byte bp-0x4]                       ; 24B6
     mov ax, word [es:byte di+TClub.Staff]       ; 24B9
     shl ax, 0x2                                 ; 24BD
@@ -4057,7 +4057,7 @@ SEASON_2524:
     cwd                                         ; 25A1
     push dx                                     ; 25A2
     push ax                                     ; 25A3
-    call far STUDIO_04C0                        ; 25A4
+    call far Max                                ; 25A4
     les di, [byte bp-0x8]                       ; 25A9
     mov byte [es:byte di+TStaff.Ability], al    ; 25AC
 SEASON_25B0:
@@ -4336,7 +4336,7 @@ SEASON_280B:
     push ax                                     ; 2844
     push strict byte 0x0                        ; 2845
     push strict byte 0x1                        ; 2847
-    call far STUDIO_04C0                        ; 2849
+    call far Max                                ; 2849
     les di, [byte bp-0xA]                       ; 284E
     mov byte [es:byte di+TPlayerRecord.Confidence], al; 2851
 SEASON_2855:
@@ -4350,7 +4350,7 @@ SEASON_2855:
     push di                                     ; 286A
     push strict byte 0x5E                       ; 286B
     push strict byte 0x0                        ; 286D
-    call far STUDIO_0222                        ; 286F
+    call far FillBytes                          ; 286F
     mov di, word [byte bp+0x6]                  ; 2874
     mov al, byte [word di+ManagerClubs-1]       ; 2877
     xor ah, ah                                  ; 287B
@@ -4614,13 +4614,13 @@ ChooseFeeders:
     push di                                     ; 2B21
     push strict word 0xA00                      ; 2B22
     push strict byte 0x0                        ; 2B25
-    call far STUDIO_0222                        ; 2B27
+    call far FillBytes                          ; 2B27
     lea di, [word bp+0xF51C]                    ; 2B2C
     push ss                                     ; 2B30
     push di                                     ; 2B31
     push strict word 0x80                       ; 2B32
     push strict byte 0x0                        ; 2B35
-    call far STUDIO_0222                        ; 2B37
+    call far FillBytes                          ; 2B37
     mov word [word bp+0xF51A], strict word 0x1  ; 2B3C
     jmp short SEASON_2B48                       ; 2B42
 SEASON_2B44:
@@ -4635,7 +4635,7 @@ SEASON_2B48:
     push di                                     ; 2B5C
     push strict byte 0x3                        ; 2B5D
     push strict byte 0x0                        ; 2B5F
-    call far STUDIO_0222                        ; 2B61
+    call far FillBytes                          ; 2B61
     mov ax, word [word bp+0xF51A]               ; 2B66
     les di, [ClubNations]                       ; 2B6A
     RR add, di, ax                              ; 2B6E
@@ -4984,7 +4984,7 @@ FillStaffList:
     push di                                     ; 2F0C
     push strict word 0xB0                       ; 2F0D
     push strict byte 0x0                        ; 2F10
-    call far STUDIO_0222                        ; 2F12
+    call far FillBytes                          ; 2F12
     mov word [byte bp-0x2], strict word 0x1     ; 2F17
     jmp short SEASON_2F21                       ; 2F1C
 SEASON_2F1E:
@@ -5805,7 +5805,7 @@ SwapStaff:
     push es                                     ; 373D
     push di                                     ; 373E
     call far SYSTEM_0BD2                        ; 373F
-    call far STUDIO_0702                        ; 3744
+    call far ShowMessage                        ; 3744
 SEASON_3749:
     push word [byte bp+0x8]                     ; 3749
     mov di, word [byte bp+0x4]                  ; 374C
@@ -6312,7 +6312,7 @@ SEASON_3BF3:
     cwd                                         ; 3C38
     push dx                                     ; 3C39
     push ax                                     ; 3C3A
-    call far STUDIO_04C0                        ; 3C3B
+    call far Max                                ; 3C3B
     les di, [byte bp-0xA]                       ; 3C40
     mov byte [es:byte di+TStaff.Ability], al    ; 3C43
     jmp short SEASON_3C90                       ; 3C47
@@ -6342,7 +6342,7 @@ SEASON_3C49:
     cwd                                         ; 3C81
     push dx                                     ; 3C82
     push ax                                     ; 3C83
-    call far STUDIO_04C0                        ; 3C84
+    call far Max                                ; 3C84
     les di, [byte bp-0xA]                       ; 3C89
     mov byte [es:byte di+TStaff.Ability], al    ; 3C8C
 SEASON_3C90:
@@ -6440,7 +6440,7 @@ SEASON_3D3E:
     push di                                     ; 3D92
     push strict byte 0x8                        ; 3D93
     push strict byte 0x1                        ; 3D95
-    call far STUDIO_0222                        ; 3D97
+    call far FillBytes                          ; 3D97
     les di, [byte bp-0xA]                       ; 3D9C
     mov byte [es:byte di+TGameState.ScoutSearch+24-168], 0x1; 3D9F
     mov byte [es:byte di+TGameState.ScoutSearch+25-168], 0x1; 3DA4
@@ -6854,7 +6854,7 @@ SEASON_41B6:
     push ds                                     ; 41C9
     push di                                     ; 41CA
     push strict byte 0x1                        ; 41CB
-    call far STUDIO_0203                        ; 41CD
+    call far SwapBytes                          ; 41CD
 SEASON_41D2:
     mov ax, word [byte bp-0x4]                  ; 41D2
     cmp ax, word [byte bp-0x8]                  ; 41D5
@@ -7095,7 +7095,7 @@ SEASON_441A:
     push ds                                     ; 442D
     push di                                     ; 442E
     push strict byte 0x1                        ; 442F
-    call far STUDIO_0203                        ; 4431
+    call far SwapBytes                          ; 4431
 SEASON_4436:
     mov ax, word [byte bp-0x4]                  ; 4436
     cmp ax, word [byte bp-0x8]                  ; 4439
@@ -8030,14 +8030,14 @@ PlayWeek:
     push di                                     ; 4D0C
     push strict byte 0x14                       ; 4D0D
     push strict byte 0x0                        ; 4D0F
-    call far STUDIO_0222                        ; 4D11
+    call far FillBytes                          ; 4D11
     les di, [byte bp-0x8]                       ; 4D16
     add di, strict word 0x44                    ; 4D19
     push es                                     ; 4D1D
     push di                                     ; 4D1E
     push strict byte 0x14                       ; 4D1F
     push strict byte 0x0                        ; 4D21
-    call far STUDIO_0222                        ; 4D23
+    call far FillBytes                          ; 4D23
 SEASON_4D28:
     les di, [byte bp-0x8]                       ; 4D28
     mov al, byte [es:di]                        ; 4D2B

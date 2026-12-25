@@ -52,7 +52,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] `SEASON` (20,320 bytes, 87 routines).
 - [x] `COMPET` (31,568 bytes, 181 routines).
 - [x] The last game unit: `MATCH` (60,912 bytes, 271 routines), in two Pascal units.
-- [ ] The studio library (24AC, 7,646 bytes, 85 routines) in Pascal; it has no differential cases of its own but for the random numbers.
+- [x] The studio library (24AC, 7,646 bytes, 85 routines).
 - [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing.
 - [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
 

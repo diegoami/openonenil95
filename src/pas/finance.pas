@@ -39,7 +39,7 @@ function OfferTrialContract(Player: Word): Boolean;
 implementation
 
 uses
-  GameVars, StudioLib, Helpers, MatchAux, Compet, MatchDay;
+  GameVars, Borland, Studio, Helpers, MatchAux, Compet, MatchDay;
 
 const
   LastWeek = 58;

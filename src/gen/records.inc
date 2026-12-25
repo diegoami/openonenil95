@@ -234,3 +234,10 @@ TCell_size equ 2
 TPathRecord.Folder equ 0
 TPathRecord.Name equ 69
 TPathRecord_size equ 82
+
+TMouse.Ticks equ 0
+TMouse.ButtonCount equ 4
+TMouse.Buttons equ 5
+TMouse.Delay equ 6
+TMouse.IsPresent equ 7
+TMouse_size equ 8

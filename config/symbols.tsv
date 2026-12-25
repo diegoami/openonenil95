@@ -302,6 +302,84 @@
 0AB5:ED89	InitMatchPages	95-direct	read at 0AB5:ED89: pointers to the pages of the match
 01EE:3CDA	SetUpNewGame	95-direct	read at 01EE:3CDA: state of a new game
 24AC:1485	ReserveMemory	95-direct	read at 24AC:1485: GetMem and zeros, ends the program when memory is short
+24AC:0000	UnpackScreen	95-direct	read at 24AC:0000: position of the first cell, rows, columns
+24AC:005A	UpperText	95-direct	read at 24AC:005A: only a
+24AC:0098	PaddedText	95-direct	read at 24AC:0098: text in Width characters, filled up with blanks
+24AC:00E4	CentredText	95-direct	read at 24AC:00E4: in the middle
+24AC:01C2	MoveBytes	95-direct	read at 24AC:01C2: blocks may overlap
+24AC:0203	SwapBytes	95-direct	read at 24AC:0203: a Count of 0 is 65536
+24AC:0222	FillBytes	95-direct	read at 24AC:0222: fill bytes
+24AC:0243	FillWords	95-direct	read at 24AC:0243: fill words
+24AC:0259	BitSet	95-direct	read at 24AC:0259: bits count from 1
+24AC:0277	PutText	95-direct	read at 24AC:0277: put text
+24AC:0294	PutTextBack	95-direct	read at 24AC:0294: put text back
+24AC:02B2	WriteAt	95-direct	read at 24AC:02B2: write at
+24AC:034B	FillColour	95-direct	read at 24AC:034B: fill colour
+24AC:036D	ClearDisplay	95-direct	read at 24AC:036D: clear display
+24AC:039D	ReportError	95-direct	read at 24AC:039D: report error
+24AC:03D9	LimitInteger	95-direct	read at 24AC:03D9: limit integer
+24AC:0402	LimitByte	95-direct	read at 24AC:0402: limit byte
+24AC:042B	StepWord	95-direct	read at 24AC:042B: the sums are compared with their signs
+24AC:048C	StepAround	95-direct	read at 24AC:048C: step around
+24AC:04C0	Max	95-direct	read at 24AC:04C0: max
+24AC:04FA	Min	95-direct	read at 24AC:04FA: min
+24AC:0534	RepeatedChar	95-direct	read at 24AC:0534: repeated char
+24AC:0568	SaveLine	95-direct	read at 24AC:0568: save line
+24AC:0598	RestoreLine	95-direct	read at 24AC:0598: restore line
+24AC:05C8	WriteBottomLine	95-direct	read at 24AC:05C8: write bottom line
+24AC:0637	Tell	95-direct	read at 24AC:0637: tell
+24AC:066F	TellError	95-direct	read at 24AC:066F: tell error
+24AC:06BE	StopProgram	95-direct	read at 24AC:06BE: stop program
+24AC:0702	ShowMessage	95-direct	read at 24AC:0702: show message
+24AC:0784	Ask	95-direct	read at 24AC:0784: ask
+24AC:0802	LongText	95-direct	read at 24AC:0802: long text
+24AC:082F	LastPlace	95-direct	read at 24AC:082F: 0 = not there
+24AC:087E	RemoveChar	95-direct	read at 24AC:087E: remove char
+24AC:08C0	PlaceMouse	95-direct	read at 24AC:08C0: place mouse
+24AC:08E5	LimitMouse	95-direct	read at 24AC:08E5: limit mouse
+24AC:092B	InitMouse	95-direct	read at 24AC:092B: init mouse
+24AC:098F	ReadMouse	95-direct	read at 24AC:098F: buttons are Enter, Escape and the space bar, movements the arrow keys
+24AC:0AD0	KeyboardTick	95-direct	read at 24AC:0AD0: iNT 9 instead of the BIOS's
+24AC:0C17	ReadAnyKey	95-direct	read at 24AC:0C17: keys the program gave itself come first
+24AC:0C58	KeyPressed	95-direct	read at 24AC:0C58: key pressed
+24AC:0C81	QueueKey	95-direct	read at 24AC:0C81: an eleventh is lost
+24AC:0CA0	InitKeyboard	95-direct	read at 24AC:0CA0: init keyboard
+24AC:0D5F	PlaceCursor	95-direct	read at 24AC:0D5F: row 26 hides it
+24AC:0E82	TellDiskError	95-direct	read at 24AC:0E82: tell disk error
+24AC:0FD6	CopyWithZero	95-direct	read at 24AC:0FD6: copy with zero
+24AC:101C	KeepResult	95-direct	read at 24AC:101C: dOS sets the carry flag for an error
+24AC:10A4	AccessFile	95-direct	read at 24AC:10A4: access: the DOS function and its mode
+24AC:116A	WriteBytes	95-direct	read at 24AC:116A: to the printer (4) less may be written than asked
+24AC:11E1	ReadBytes	95-direct	read at 24AC:11E1: nothing read at all counts as everything
+24AC:126D	PrinterReady	95-direct	read at 24AC:126D: printer ready
+24AC:12CD	CreateAnyway	95-direct	read at 24AC:12CD: create anyway
+24AC:1304	CreateFile	95-direct	read at 24AC:1304: create file
+24AC:1341	OpenFile	95-direct	read at 24AC:1341: open file
+24AC:1389	ReadWholeFile	95-direct	read at 24AC:1389: read whole file
+24AC:13FA	IsOnFloppy	95-direct	read at 24AC:13FA: is on floppy
+24AC:141F	CurrentFolder	95-direct	read at 24AC:141F: current folder
+24AC:14EE	SplitPath	95-direct	read at 24AC:14EE: split path
+24AC:18F7	StudioTick	95-direct	read at 24AC:18F7: iNT 1Ch
+24AC:194F	HookStudioTick	95-direct	read at 24AC:194F: hook studio tick
+24AC:197C	SetClock	95-direct	read at 24AC:197C: set clock
+24AC:1991	ResetClock	95-direct	read at 24AC:1991: reset clock
+24AC:19A6	WaitSeconds	95-direct	read at 24AC:19A6: the number of ticks is a word
+24AC:19ED	SetTextMode	95-direct	read at 24AC:19ED: set text mode
+24AC:1A45	SetUpColours	95-direct	read at 24AC:1A45: a new mode leaves the palette alone from now on
+24AC:1AB7	AllowPalette	95-direct	read at 24AC:1AB7: allow palette
+24AC:1AD5	SetPalette	95-direct	read at 24AC:1AD5: set palette
+24AC:1B08	SetFillColour	95-direct	read at 24AC:1B08: set fill colour
+24AC:1B1C	SetBitMask	95-direct	read at 24AC:1B1C: set bit mask
+24AC:1B30	ClearRows	95-direct	read at 24AC:1B30: clear rows
+24AC:1B83	SetWriteMode	95-direct	read at 24AC:1B83: set write mode
+24AC:1B97	DrawFontText	95-direct	read at 24AC:1B97: write mode 2 is on: a byte is a colour for the dots of the mask, reading a cell loads the others
+24AC:1BE8	DrawSmallText	95-direct	read at 24AC:1BE8: a character is its width and eight rows of dots
+24AC:1C96	DrawLowResolution	95-direct	read at 24AC:1C96: draw low resolution
+24AC:1CEC	DrawInGraphics	95-direct	read at 24AC:1CEC: draw in graphics
+24AC:1D87	ShowDisplay	95-direct	read at 24AC:1D87: show display
+24AC:1DDA	CheckMachine	95-direct	read at 24AC:1DDA: the page of a VGA keeps what is written to it
+24AC:1E4F	LeaveScreen	95-direct	read at 24AC:1E4F: leave screen
+24AC:1E8A	StudioExit	95-direct	read at 24AC:1E8A: called by Halt
 01EE:0000	StepContracts	95-direct	read at 01EE:0000: a manager's players: listing, contracts running out
 01EE:01B2	ListForSale	95-direct	read at 01EE:01B2: the week's TransferList
 01EE:03BD	SortList	95-direct	read at 01EE:03BD: quicksort of TransferList by position
