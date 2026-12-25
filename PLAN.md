@@ -86,4 +86,5 @@ for the exact build only.
 
 Needed:
 
-1. **Is a private Turbo Pascal 7 available?** Without it high-level source can be shown equivalent, not byte-identical.
+1. **Byte-matching Pascal.** The owner supplied Turbo Pascal 7.0 privately; it reproduces the original's code
+   ([docs/r0-binary.md](docs/r0-binary.md)). Rewrite the units for it until they match, unit by unit?

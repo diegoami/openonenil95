@@ -52,8 +52,14 @@ initialisation chain, string layout, nested frames, callee clean-up. The generat
 `Dos` and `Crt` as separate units. The copyright string alone would only date the library.
 Switches: `{$G+}` (286 instructions) and `{$S-}` (no stack check on entry) from the code; `{$M}` as above.
 
-*Not determined*: 7.0, 7.01 or Borland Pascal 7.0. They would need reference libraries, which are
-proprietary and not used here. The studio library has much inline assembly.
+**Confirmed on 2026-12-25** with a compiler the owner supplied privately: `TPC` "Version 7.0, Copyright (c) 1983,92". It is proprietary and
+not in this repository. Compiled with `/$G+ /$S- /$R-`:
+
+- its `Crt` (662 instructions) and `Dos` (162) are the original's 244A and 26A8, except for the addresses of variables;
+- the studio library's random numbers (24AC:0CDC-0D5E, four routines, 131 bytes) come out identical from Pascal, except for the
+  address of one variable. `NextRandom` is an inline assembly block; `OneIn` and `CoinFlip` call it, not `StudioRandom`.
+
+`System` was not compared to the end: the linker leaves out what a program does not use. 7.01 was not tried.
 
 | Tool | Finding |
 | --- | --- |
