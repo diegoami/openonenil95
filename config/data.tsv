@@ -289,8 +289,7 @@
 12DE	TypicalAges	array[0..1] of byte	95-direct	0	1 for goalkeepers, 1B51:574A
 12E0	TrialistLine	byte	95-direct	0	line of the list of positions, 1B51:5A22
 12E1	pad_12E1	raw[1]	95-direct	0	alignment
-12E2	InitialCount	byte	95-direct	0	letters in InitialLetters, 1B51:5DA1
-12E3	InitialLetters	array[1..21] of byte	95-direct	1	initials of new players, 1B51:5DA9
+12E2	InitialLetters	string[21]	95-direct	0	initials of new players, 1B51:5DA1 (the length) and 5DA9
 12F8	raw_12F8	raw[18]	95-direct	0	no reference found
 130A	SurpriseOdds	array[0..7] of byte	95-direct	0	by division: one in so many trialists is of any quality, 1B51:5FDC
 1312	NewAges	array[0..1] of byte	95-direct	0	1 for goalkeepers, 1B51:616C

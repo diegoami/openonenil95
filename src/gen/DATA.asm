@@ -249,7 +249,6 @@ global PeakAges
 global GamesPerGoal
 global TypicalAges
 global TrialistLine
-global InitialCount
 global InitialLetters
 global SurpriseOdds
 global NewAges
@@ -1560,11 +1559,8 @@ TrialistLine:  ; 12E0 byte
     db 1
 pad_12E1:  ; 12E1 raw[1]
     db 0x00
-InitialCount:  ; 12E2 byte
-    db 21
-InitialLetters:  ; 12E3 array[1..21] of byte
-    db 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80
-    db 82, 83, 84, 86, 87
+InitialLetters:  ; 12E2 string[21]
+    PSTR 21, 'ABCDEFGHIJKLMNOPRSTVW'
 raw_12F8:  ; 12F8 raw[18]
     db 0x00,0x03,0x08,0x82,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
     db 0x00,0x00

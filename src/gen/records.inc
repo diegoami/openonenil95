@@ -165,7 +165,7 @@ TTransfer.Initial equ 0
 TTransfer.Player equ 1
 TTransfer.Kind equ 3
 TTransfer.Club equ 4
-TTransfer.Age equ 5
+TTransfer.AgeThen equ 5
 TTransfer.Position equ 6
 TTransfer.Price equ 7
 TTransfer.Games equ 11

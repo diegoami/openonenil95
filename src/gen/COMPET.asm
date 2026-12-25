@@ -123,7 +123,6 @@ extern PeakAges
 extern GamesPerGoal
 extern TypicalAges
 extern TrialistLine
-extern InitialCount
 extern InitialLetters
 extern SurpriseOdds
 extern NewAges
@@ -10114,12 +10113,12 @@ COMPET_5D93:
 
 NewInitial:
     enter 0x2, 0                                ; 5D9D
-    mov al, byte [InitialCount]                 ; 5DA1
+    mov al, byte [InitialLetters]               ; 5DA1
     xor ah, ah                                  ; 5DA4
     push ax                                     ; 5DA6
     call far RandomNumber                       ; 5DA7
     RR mov, di, ax                              ; 5DAC
-    mov al, byte [word di+InitialLetters-1]     ; 5DAE
+    mov al, byte [word di+InitialLetters]       ; 5DAE
     mov byte [byte bp-0x1], al                  ; 5DB2
     mov al, byte [byte bp-0x1]                  ; 5DB5
     leave                                       ; 5DB8

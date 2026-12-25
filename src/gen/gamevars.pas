@@ -249,8 +249,7 @@ var
   GamesPerGoal: array[1..14] of byte; external name 'GamesPerGoal';
   TypicalAges: array[0..1] of byte; external name 'TypicalAges';
   TrialistLine: byte; external name 'TrialistLine';
-  InitialCount: byte; external name 'InitialCount';
-  InitialLetters: array[1..21] of byte; external name 'InitialLetters';
+  InitialLetters: string[21]; external name 'InitialLetters';
   SurpriseOdds: array[0..7] of byte; external name 'SurpriseOdds';
   NewAges: array[0..1] of byte; external name 'NewAges';
   ContractLengths: array[1..4] of byte; external name 'ContractLengths';
