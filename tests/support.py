@@ -31,3 +31,4 @@ def temporary(test):
     folder = tempfile.TemporaryDirectory()
     test.addCleanup(folder.cleanup)
     return folder.name
+needs_turbo = unittest.skipUnless((ROOT / ".cache/tp7/tp/TPC.EXE").exists() and shutil.which("dosbox"), "needs the owner's Turbo Pascal 7.0 and DOSBox")

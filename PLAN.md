@@ -38,7 +38,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 282 bytes; 2,069 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
 - [x] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save (`make check-records`).
 - [ ] Every record field has a meaning shown on 95, or a stated reason why not. *See `record_fields_understood` in progress.json.*
-- [x] Every run-time and studio-library routine the game calls is named, with its contract. *Replaced by our own code in the mixed build, see the decision below; the names of the studio library are complete.*
+- [ ] Every run-time and studio-library routine the game calls is named, with its contract. *The studio library's are, and what the Pascal source needs of Borland's; the compiler's own helpers (string loads, sets, Real) keep their addresses as names. Borland's run-time is replaced by our own code in the mixed build, see the decision below.*
 - [ ] `inventory/findings.tsv`: no `unverified` entry for any finding the source relies on.
 
 ## R3 Incremental high-level decompilation with mixed builds
@@ -55,7 +55,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] The studio library (24AC, 7,646 bytes, 85 routines).
 - [x] Borland's run-time (8,086 bytes) replaced by our own code in the mixed build ([docs/r3-units.md](docs/r3-units.md)).
 - [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing.
-- [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
+- [ ] Every unit matches the original's bytes under Turbo Pascal 7.0 ([docs/r3-turbo.md](docs/r3-turbo.md)). *Four of twelve segments, 13,273 bytes; `COMPET` in work.*
 
 ## R4 Match, player and management routines
 
@@ -81,9 +81,12 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 **Decided 2026-12-24:** the generated disassembly, with the game's code, texts and tables, is committed in
 `src/gen`. Executables, data files, saves and screenshots stay out.
 
+**Decided 2026-12-25:** the units are rewritten for Turbo Pascal 7.0, which the owner supplied privately, until they match the
+original's bytes ([docs/r3-turbo.md](docs/r3-turbo.md)). The compiler stays out of the repository.
+
 **Decided 2026-12-25:** Borland's run-time (`CRT`, `DOSUNIT`, `SYSTEM`) is replaced by our own code. Its disassembly stays in `src/gen`
 for the exact build only.
 
 Needed:
 
-1. **Is a private Turbo Pascal 7 available?** Without it high-level source can be shown equivalent, not byte-identical.
+None open.
