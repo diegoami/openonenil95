@@ -66,6 +66,9 @@ size is known. Two empty strings that nothing refers to, before `OpenGame` and b
 
 ## Checks
 
+`python3 tools/turbo.py --padded` builds the program with extra code, constants and variables in every unit, so that everything has another address.
+In DOSBox a match week and a new game are the original's, screen by screen: nothing leans on an address.
+
 `tests/test_turbo.py` compiles the program as it is, and twelve times with one mistake: another constant, variable, table, direction,
 condition, signedness, library routine, unit order, text or screen. Each is found in the unit where it is. Without the compiler these tests are skipped.
 

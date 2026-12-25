@@ -14,6 +14,10 @@ class Report(unittest.TestCase):
     def run_of(self, log=CLEAN, saves=(), end="halted", weeks=3):
         return list(log), list(saves), end, 1.0, weeks, 0, 0
 
+    def test_a_manager_without_a_team_is_reported(self):
+        log = [CLEAN[0], ("no team",), CLEAN[0]]
+        self.assertIn("no team to field", season.report(1, self.run_of(log), self.run_of(log), None)[1])
+
     def test_only_two_finished_equal_runs_are_equal(self):
         good, save = self.run_of(), [((1, 0), "SAVE1.1-0", b"abc")]
         cases = ((good, good, True, "EQUAL"), (good, self.run_of(log=CLEAN[:1] + [("other",)]), False, "MISMATCH"),

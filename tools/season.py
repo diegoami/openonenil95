@@ -338,7 +338,7 @@ def report(seed, old, new, where):
     if old[:3] == new[:3] and old[2] == "halted":
         keys = sum(e[0] == "key" for e in old[0])
         games = sum(name.endswith(".1-0") for _, name, _ in old[1])
-        end = "; then he had no team to field" if old[0][-1] == ("no team",) else ""
+        end = "; then he had no team to field" if ("no team",) in old[0][-3:] else ""
         return True, (f"EQUAL: player {seed}, {old[4]} weeks, {keys} keys with their displays, {len(old[0])} events, {games} saved games"
                       f"{end}; the unset variable was read {old[5]} times, {old[6]} of them not 0; {old[3]:.0f} and {new[3]:.0f} s")
     n = next((i for i, (x, y) in enumerate(zip(old[0], new[0])) if x != y), None)
