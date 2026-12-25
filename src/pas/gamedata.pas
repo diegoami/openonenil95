@@ -152,7 +152,7 @@ type
 
   TRecordGame = packed record        { 4 bytes }
     Opponent: Byte;                  { 0 = none }
-    Division: Byte;
+    Division: ShortInt;
     Score: Byte;                     { two nibbles }
     Unknown03: Byte;
   end;

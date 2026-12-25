@@ -309,7 +309,7 @@ begin
             DrawRight(NumberString(Minute), Row + 11, g_0D62[Side] + 18, WorkPage)
           else
           begin
-            if SquadSlot(Player, Clubs^[MatchClubs[Side]]) <> 0 then
+            if SquadSlot(Player, Clubs^[MatchClubs[Side]].Squad) <> 0 then
               DrawText('P', Row + 11, g_0D62[Side] + 14, WorkPage)
             else
               DrawText('og', Row + 11, g_0D62[Side] + 13, WorkPage);

@@ -137,7 +137,7 @@ function IsAboveClub(Player, ClubNo: Word): Boolean;
 function IsTooGood(Player, ClubNo: Word): Boolean;
 
 { Squads and contracts }
-function SquadSlot(Player: Word; var Club: TClub): Word;
+function SquadSlot(Player: Word; var Squad: TSquad): Word;
 function FreeSlot(var Squad: TSquad): Word;
 function IsSquadFull(Manager: Word): Boolean;
 function HasEnoughPlayers(Manager: Word): Boolean;
@@ -2531,13 +2531,13 @@ begin
 end;
 
 { 5BAF }
-function SquadSlot(Player: Word; var Club: TClub): Word;
+function SquadSlot(Player: Word; var Squad: TSquad): Word;
 var
   I: Word;
 begin
   SquadSlot := 0;
   for I := 1 to 20 do
-    if Club.Squad[I] = Player then
+    if Squad[I] = Player then
     begin
       SquadSlot := I;
       Exit;
