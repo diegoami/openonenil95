@@ -27,7 +27,8 @@ import mz  # noqa: E402
 from capstone import CS_ARCH_X86, CS_MODE_16, Cs  # noqa: E402
 
 # The unit's segment and the ranges of its constants and variables in the data segment.
-UNITS = {"STUDIO": (0x24AC, (0xA334, 0xA4E2), (0xDE1A, 0xF924))}
+UNITS = {"STUDIO": (0x24AC, (0xA334, 0xA4E2), (0xDE1A, 0xF924)),
+         "HELPERS": (0x231A, (0xA2A6, 0xA334), (0xDD58, 0xDE06))}
 WORK = ROOT / "build/tp7"
 DATA = 0x2854
 RUN_TIME = {"System": 0x26B9, "Dos": 0x26A8, "Crt": 0x244A}
@@ -46,17 +47,16 @@ def public_routines(source):
     return re.findall(r"\b(?:procedure|function)\s+(\w+)", part, re.I)
 
 
-def compile_unit(unit, compiler, sources=ROOT / "src/tp7"):
-    """(image, relocations, {segment name: (start, length)}, {public name: address}) of a program that keeps all of `unit`."""
+def compile_units(compiler, sources=ROOT / "src/tp7"):
+    """(module, {segment name: (start, length)}) of a program that keeps all of every unit."""
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True)
     for name in ("TPC.EXE", "TURBO.TPL"):
         shutil.copy(compiler / name, WORK / name)
     for file in sources.glob("*.pas"):
         (WORK / file.name.upper()).write_bytes(file.read_text().replace("\n", "\r\n").encode("cp437"))
-    names = public_routines((sources / f"{unit.lower()}.pas").read_text())
-    keep = "".join(f"  P := @{unit}.{n};\r\n" for n in names)
-    (WORK / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {unit};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
+    keep = "".join(f"  P := @{unit}.{n};\r\n" for unit in UNITS for n in public_routines((sources / f"{unit.lower()}.pas").read_text()))
+    (WORK / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {', '.join(UNITS)};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
     (WORK / "GO.BAT").write_text("TPC /B /GD KEEP.PAS > OUT.TXT\r\n")
     subprocess.run(["dosbox", "-c", "mount c .", "-c", "c:", "-c", "call GO.BAT", "-c", "exit"], cwd=WORK, timeout=60,
                    env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -65,11 +65,8 @@ def compile_unit(unit, compiler, sources=ROOT / "src/tp7"):
         raise CompileError((WORK / "OUT.TXT").read_text(errors="replace"))
     table = (WORK / "KEEP.MAP").read_text(errors="replace")
     segments = {m[3]: (int(m[1], 16), int(m[2], 16)) for m in re.finditer(r"^ ([0-9A-F]{5})H [0-9A-F]{5}H ([0-9A-F]{5})H (\w+)", table, re.M)}
-    names = {}
-    for m in re.finditer(r"^ ([0-9A-F]{4}):([0-9A-F]{4})       (\S+)", table, re.M):
-        names.setdefault(m[3], (int(m[1], 16), int(m[2], 16)))
     module = mz.parse(exe.read_bytes())
-    return module, segments, names
+    return module, segments
 
 
 def words(module):
@@ -107,12 +104,21 @@ def report(segment, old, new, show):
     return len(blocks)
 
 
-def compare(unit, original, compiler, show=20, sources=ROOT / "src/tp7"):
+def original_code(module, cache={}):
+    """{segment: [instruction]} of the original; what lies between them is constants."""
+    if not cache:
+        program = analyze.Program(module).run([(analyze.address(r[0]), r[1]) for r in datatypes.table("config/roots.tsv")])
+        for (segment, _), i in sorted(program.ins.items()):
+            cache.setdefault(segment, []).append(i)
+    return cache
+
+
+def compare(unit, original, compiled, show=20):
     """A list of mismatches; empty when the unit is the original's."""
     segment, *own = UNITS[unit]
     size = {int(r[0], 16): None for r in datatypes.table("config/units.tsv")}
     following = min(s for s in size if s > segment)
-    module, segments, names = compile_unit(unit, compiler, sources)
+    module, segments = compiled
     by_segment = {start // 16: name for name, (start, _) in segments.items()}
     start, length = next(v for k, v in segments.items() if k.upper() == unit)
     new = module.image[start:start + length]
@@ -139,7 +145,10 @@ def compare(unit, original, compiler, show=20, sources=ROOT / "src/tp7"):
             elif seg_of[s] in RUN_TIME and old[p - 3] == 0x9A:
                 fixed |= {p - 2, p - 1}             # the offset in Borland's unit: the linker leaves out other parts of it
                 data.setdefault(("far", s, old[p - 2] + 256 * old[p - 1]), set()).add((t, new[p - 2] + 256 * new[p - 1]))
-    for i in MODE.disasm(old, 0):
+    code = original_code(original)[segment]
+    covered = {o for i in code for o in range(i.address, i.address + i.size)}
+    wrong += [f"{p:04X}: constant {old[p]:02X} became {new[p]:02X}" for p in range(length) if p not in covered and old[p] != new[p]]
+    for i in code:
         n = i.size
         a, b = old[i.address:i.address + n], new[i.address:i.address + n]
         places = [k for k in range(n) if a[k] != b[k] and i.address + k not in fixed]
@@ -185,12 +194,12 @@ def main():
         raise SystemExit(f"Turbo Pascal 7.0 (TPC.EXE, TURBO.TPL) is not in {a.compiler}; it is not part of this repository.")
     original = mz.parse(a.original.read_bytes())
     failed = False
+    try:
+        compiled = compile_units(a.compiler)
+    except CompileError as error:
+        raise SystemExit(str(error))
     for unit in a.units or UNITS:
-        try:
-            failed |= bool(compare(unit.upper(), original, a.compiler, a.show))
-        except CompileError as error:
-            print(f"{unit}: {error}")
-            failed = True
+        failed |= bool(compare(unit.upper(), original, compiled, a.show))
     raise SystemExit(failed)
 
 
