@@ -59,12 +59,12 @@ extern Studio_OneIn
 extern Studio_CoinFlip
 extern SYSTEM_0A12
 extern SYSTEM_0A2A
-extern SYSTEM_0A67
+extern DivideLong
 extern SYSTEM_0BD2
-extern SYSTEM_0BFE
+extern TextPos
 extern SYSTEM_0C6F
 extern SYSTEM_0E1F
-extern SYSTEM_1986
+extern UpperLetter
 extern DrawingCup
 extern DivisionStarts
 extern StaffRates
@@ -379,7 +379,7 @@ FINANCE_015B:
     mov dx, word [byte bp-0xA]                  ; 0182
     mov cx, 0x5                                 ; 0185
     xor bx, bx                                  ; 0188
-    call far SYSTEM_0A67                        ; 018A
+    call far DivideLong                         ; 018A
     RR mov, cx, ax                              ; 018F
     RR mov, bx, dx                              ; 0191
     les di, [byte bp-0x10]                      ; 0193
@@ -625,7 +625,7 @@ FINANCE_0409:
     call far OverdraftLimit                     ; 0418
     mov cx, 0x78                                ; 041D
     xor bx, bx                                  ; 0420
-    call far SYSTEM_0A67                        ; 0422
+    call far DivideLong                         ; 0422
     add ax, strict word 0xE4A8                  ; 0427
     adc dx, strict byte -0x1                    ; 042A
     push dx                                     ; 042D
@@ -706,7 +706,7 @@ CountMaintenance:
     call far GroundCosts                        ; 04FD
     mov cx, 0x4                                 ; 0502
     xor bx, bx                                  ; 0505
-    call far SYSTEM_0A67                        ; 0507
+    call far DivideLong                         ; 0507
     les di, [byte bp-0x4]                       ; 050C
     mov word [es:byte di+TManager.GroundMaintenance], ax; 050F
     mov word [es:byte di+TManager.GroundMaintenance+2], dx; 0513
@@ -947,7 +947,7 @@ FINANCE_078B:
 FINANCE_07A1:
     mov cx, 0x294                               ; 07A1
     xor bx, bx                                  ; 07A4
-    call far SYSTEM_0A67                        ; 07A6
+    call far DivideLong                         ; 07A6
     les di, [byte bp-0xC]                       ; 07AB
     mov word [es:byte di+TManager.Interest], ax ; 07AE
     mov word [es:byte di+TManager.Interest+2], dx; 07B2
@@ -4883,7 +4883,7 @@ FINANCE_2CA8:
     les di, [byte bp-0x8]                       ; 2CBB
     push es                                     ; 2CBE
     push di                                     ; 2CBF
-    call far SYSTEM_0BFE                        ; 2CC0
+    call far TextPos                            ; 2CC0
     or ax, ax                                   ; 2CC5
     je short FINANCE_2CE3                       ; 2CC7
     push word [byte bp-0x4]                     ; 2CC9
@@ -5273,7 +5273,7 @@ FINANCE_3086:
     call near ShowPlayerNotice                  ; 3093
     mov al, byte [LastKey]                      ; 3096
     push ax                                     ; 3099
-    call far SYSTEM_1986                        ; 309A
+    call far UpperLetter                        ; 309A
     mov byte [LastKey], al                      ; 309F
     mov al, byte [LastKey]                      ; 30A2
     mov ah, 0x1                                 ; 30A5
@@ -5653,7 +5653,7 @@ RaisePrice:
     call far SYSTEM_0A2A                        ; 3452
     mov cx, 0x3                                 ; 3457
     xor bx, bx                                  ; 345A
-    call far SYSTEM_0A67                        ; 345C
+    call far DivideLong                         ; 345C
     les di, [byte bp+0x6]                       ; 3461
     mov word [es:di], ax                        ; 3464
     mov word [es:byte di+0x2], dx               ; 3467
@@ -5847,7 +5847,7 @@ DrawOffer:
     call far SYSTEM_0A2A                        ; 365E
     mov cx, 0xA                                 ; 3663
     xor bx, bx                                  ; 3666
-    call far SYSTEM_0A67                        ; 3668
+    call far DivideLong                         ; 3668
     mov di, word [byte bp+0x4]                  ; 366D
     mov word [ss:byte di-0x8], ax               ; 3670
     mov word [ss:byte di-0x6], dx               ; 3674
@@ -6046,7 +6046,7 @@ FINANCE_37E9:
     call far ReadKey                            ; 3867
     mov al, byte [LastKey]                      ; 386C
     push ax                                     ; 386F
-    call far SYSTEM_1986                        ; 3870
+    call far UpperLetter                        ; 3870
     mov byte [LastKey], al                      ; 3875
     cmp byte [LastKey], 0xD                     ; 3878
     je short FINANCE_389A                       ; 387D

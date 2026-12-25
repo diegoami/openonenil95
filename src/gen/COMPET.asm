@@ -50,26 +50,26 @@ extern CloseFile
 extern IsOnFloppy
 extern ReserveMemory
 extern SplitPath
-extern DOSUNIT_0000
-extern DOSUNIT_003E
+extern FindFirst
+extern FindNext
 extern System_Halt
 extern SYSTEM_0A12
 extern SYSTEM_0A2A
-extern SYSTEM_0A67
+extern DivideLong
 extern SYSTEM_0B53
 extern SYSTEM_0B6D
-extern SYSTEM_0B91
+extern CopyString
 extern SYSTEM_0BD2
-extern SYSTEM_0BFE
+extern TextPos
 extern SYSTEM_0C44
 extern SYSTEM_0C6F
-extern SYSTEM_0C9C
-extern SYSTEM_0CFB
+extern InsertText
+extern DeleteText
 extern SYSTEM_0D94
 extern SYSTEM_0DAA
 extern SYSTEM_0E1F
-extern SYSTEM_190A
-extern SYSTEM_1986
+extern StrLong
+extern UpperLetter
 extern ClubView
 extern BenchPlaces
 extern SidedPositions
@@ -597,7 +597,7 @@ COMPET_0181:
     lea di, [byte bp-0x10]                      ; 0186
     push ss                                     ; 0189
     push di                                     ; 018A
-    call far SYSTEM_0BFE                        ; 018B
+    call far TextPos                            ; 018B
     mov word [byte bp-0x22], ax                 ; 0190
 COMPET_0193:
     cmp word [byte bp-0x22], strict byte 0x0    ; 0193
@@ -610,7 +610,7 @@ COMPET_0193:
     lea di, [byte bp-0x10]                      ; 01A5
     push ss                                     ; 01A8
     push di                                     ; 01A9
-    call far SYSTEM_0BFE                        ; 01AA
+    call far TextPos                            ; 01AA
     mov word [byte bp-0x22], ax                 ; 01AF
     jmp short COMPET_0193                       ; 01B2
 COMPET_01B4:
@@ -620,7 +620,7 @@ COMPET_01B4:
     lea di, [byte bp-0x10]                      ; 01B9
     push ss                                     ; 01BC
     push di                                     ; 01BD
-    call far SYSTEM_0BFE                        ; 01BE
+    call far TextPos                            ; 01BE
     or ax, ax                                   ; 01C3
     je short COMPET_01E5                        ; 01C5
     lea di, [byte bp-0x10]                      ; 01C7
@@ -632,10 +632,10 @@ COMPET_01B4:
     lea di, [byte bp-0x10]                      ; 01D1
     push ss                                     ; 01D4
     push di                                     ; 01D5
-    call far SYSTEM_0BFE                        ; 01D6
+    call far TextPos                            ; 01D6
     push ax                                     ; 01DB
     push strict byte 0x1                        ; 01DC
-    call far SYSTEM_0CFB                        ; 01DE
+    call far DeleteText                         ; 01DE
     jmp short COMPET_01B4                       ; 01E3
 COMPET_01E5:
     cmp byte [byte bp-0x10], 0x4                ; 01E5
@@ -707,10 +707,10 @@ AddSavedName:
     add di, strict word 0xFFDC                  ; 027C
     push ss                                     ; 0280
     push di                                     ; 0281
-    call far SYSTEM_0BFE                        ; 0282
+    call far TextPos                            ; 0282
     dec ax                                      ; 0287
     push ax                                     ; 0288
-    call far SYSTEM_0B91                        ; 0289
+    call far CopyString                         ; 0289
     mov di, word [byte bp+0x4]                  ; 028E
     imul ax, word [ss:byte di-0x2], strict byte 0xD; 0291
     RR add, di, ax                              ; 0296
@@ -748,7 +748,7 @@ COMPET_02C1:
     add di, strict word 0xFFBE                  ; 02D3
     push ss                                     ; 02D7
     push di                                     ; 02D8
-    call far DOSUNIT_0000                       ; 02D9
+    call far FindFirst                          ; 02D9
 COMPET_02DE:
     cmp word [DosError], strict byte 0x0        ; 02DE
     jne short COMPET_0303                       ; 02E3
@@ -761,7 +761,7 @@ COMPET_02DE:
     add di, strict word 0xFFBE                  ; 02F6
     push ss                                     ; 02FA
     push di                                     ; 02FB
-    call far DOSUNIT_003E                       ; 02FC
+    call far FindNext                           ; 02FC
     jmp short COMPET_02DE                       ; 0301
 COMPET_0303:
     leave                                       ; 0303
@@ -1018,7 +1018,7 @@ COMPET_0559:
     add di, strict word 0xFFBE                  ; 056B
     push ss                                     ; 056F
     push di                                     ; 0570
-    call far DOSUNIT_0000                       ; 0571
+    call far FindFirst                          ; 0571
 COMPET_0576:
     cmp word [DosError], strict byte 0x0        ; 0576
     jne short COMPET_059B                       ; 057B
@@ -1031,7 +1031,7 @@ COMPET_0576:
     add di, strict word 0xFFBE                  ; 058E
     push ss                                     ; 0592
     push di                                     ; 0593
-    call far DOSUNIT_003E                       ; 0594
+    call far FindNext                           ; 0594
     jmp short COMPET_0576                       ; 0599
 COMPET_059B:
     leave                                       ; 059B
@@ -1634,10 +1634,10 @@ AskGameName:
     mov di, GamePath+69                         ; 0B26
     push ds                                     ; 0B29
     push di                                     ; 0B2A
-    call far SYSTEM_0BFE                        ; 0B2B
+    call far TextPos                            ; 0B2B
     dec ax                                      ; 0B30
     push ax                                     ; 0B31
-    call far SYSTEM_0B91                        ; 0B32
+    call far CopyString                         ; 0B32
     mov di, SavePath                            ; 0B37
     push ds                                     ; 0B3A
     push di                                     ; 0B3B
@@ -2095,7 +2095,7 @@ COMPET_0F2D:
     push di                                     ; 0F53
     push strict byte 0x14                       ; 0F54
     push word [byte bp-0x2]                     ; 0F56
-    call far SYSTEM_0C9C                        ; 0F59
+    call far InsertText                         ; 0F59
     xor ax, ax                                  ; 0F5E
     mov word [byte bp-0x4], ax                  ; 0F60
 COMPET_0F63:
@@ -3637,7 +3637,7 @@ COMPET_1D44:
     adc dx, strict byte -0x1                    ; 1D52
     mov cx, 0x10                                ; 1D55
     xor bx, bx                                  ; 1D58
-    call far SYSTEM_0A67                        ; 1D5A
+    call far DivideLong                         ; 1D5A
     add ax, strict word 0x1                     ; 1D5F
     adc dx, strict byte 0x0                     ; 1D62
     RR mov, dx, ax                              ; 1D65
@@ -3665,7 +3665,7 @@ COMPET_1D8F:
     adc dx, strict byte -0x1                    ; 1D97
     mov cx, 0x8                                 ; 1D9A
     xor bx, bx                                  ; 1D9D
-    call far SYSTEM_0A67                        ; 1D9F
+    call far DivideLong                         ; 1D9F
     add ax, strict word 0x1                     ; 1DA4
     adc dx, strict byte 0x0                     ; 1DA7
     RR mov, di, ax                              ; 1DAA
@@ -3684,7 +3684,7 @@ COMPET_1D8F:
 COMPET_1DC9:
     mov al, byte [byte bp-0x13]                 ; 1DC9
     push ax                                     ; 1DCC
-    call far SYSTEM_1986                        ; 1DCD
+    call far UpperLetter                        ; 1DCD
     mov byte [byte bp-0x13], al                 ; 1DD2
     lea di, [byte bp-0x14]                      ; 1DD5
     push ss                                     ; 1DD8
@@ -4568,7 +4568,7 @@ COMPET_2709:
     mov dx, word [byte bp-0x6]                  ; 271B
     mov cx, 0x12                                ; 271E
     xor bx, bx                                  ; 2721
-    call far SYSTEM_0A67                        ; 2723
+    call far DivideLong                         ; 2723
     push dx                                     ; 2728
     push ax                                     ; 2729
     call far Min                                ; 272A
@@ -4607,7 +4607,7 @@ COMPET_2741:
     call far SYSTEM_0A2A                        ; 277D
     mov cx, 0x1E                                ; 2782
     xor bx, bx                                  ; 2785
-    call far SYSTEM_0A67                        ; 2787
+    call far DivideLong                         ; 2787
     pop cx                                      ; 278C
     pop bx                                      ; 278D
     RR add, ax, cx                              ; 278E
@@ -4688,7 +4688,7 @@ COMPET_2843:
     mov dx, word [Crowd+2]                      ; 2846
     mov cx, 0x3E8                               ; 284A
     xor bx, bx                                  ; 284D
-    call far SYSTEM_0A67                        ; 284F
+    call far DivideLong                         ; 284F
     RR mov, cx, ax                              ; 2854
     RR mov, bx, dx                              ; 2856
     les di, [byte bp-0xA]                       ; 2858
@@ -4812,7 +4812,7 @@ COMPET_28FB:
     call far SYSTEM_0A2A                        ; 2976
     mov cx, 0x2                                 ; 297B
     xor bx, bx                                  ; 297E
-    call far SYSTEM_0A67                        ; 2980
+    call far DivideLong                         ; 2980
     les di, [byte bp-0xE]                       ; 2985
     mov word [es:byte di+TManager.Gate], ax     ; 2988
     mov word [es:byte di+TManager.Gate+2], dx   ; 298C
@@ -4824,14 +4824,14 @@ COMPET_28FB:
     mov dx, word [Crowd+2]                      ; 29A1
     mov cx, 0x3E8                               ; 29A5
     xor bx, bx                                  ; 29A8
-    call far SYSTEM_0A67                        ; 29AA
+    call far DivideLong                         ; 29AA
     les di, [byte bp-0x12]                      ; 29AF
     mov byte [es:di], al                        ; 29B2
     mov ax, word [Crowd]                        ; 29B5
     mov dx, word [Crowd+2]                      ; 29B8
     mov cx, 0x3E8                               ; 29BC
     xor bx, bx                                  ; 29BF
-    call far SYSTEM_0A67                        ; 29C1
+    call far DivideLong                         ; 29C1
     mov ax, cx                                  ; 29C6
     mov dx, bx                                  ; 29C8
     les di, [byte bp-0x12]                      ; 29CA
@@ -6275,7 +6275,7 @@ DirectorsGift:
     call near ClubValue                         ; 3832
     mov cx, 0x4                                 ; 3835
     xor bx, bx                                  ; 3838
-    call far SYSTEM_0A67                        ; 383A
+    call far DivideLong                         ; 383A
     mov word [byte bp-0x4], ax                  ; 383F
     mov word [byte bp-0x2], dx                  ; 3842
     mov ax, word [byte bp-0x4]                  ; 3845
@@ -8007,7 +8007,7 @@ COMPET_48CE:
     call far SYSTEM_0A2A                        ; 48DE
     mov cx, 0x10                                ; 48E3
     xor bx, bx                                  ; 48E6
-    call far SYSTEM_0A67                        ; 48E8
+    call far DivideLong                         ; 48E8
     push dx                                     ; 48ED
     push ax                                     ; 48EE
     call far Min                                ; 48EF
@@ -8688,7 +8688,7 @@ BestReserve:
     mov di, SidedPositions                      ; 4F88
     push ds                                     ; 4F8B
     push di                                     ; 4F8C
-    call far SYSTEM_0BFE                        ; 4F8D
+    call far TextPos                            ; 4F8D
     mov word [byte bp-0xC], ax                  ; 4F92
     mov ax, word [byte bp+0x8]                  ; 4F95
     mov word [byte bp-0xE], ax                  ; 4F98
@@ -9334,7 +9334,7 @@ COMPET_55AA:
     call far SYSTEM_0A2A                        ; 55C6
     pop cx                                      ; 55CB
     pop bx                                      ; 55CC
-    call far SYSTEM_0A67                        ; 55CD
+    call far DivideLong                         ; 55CD
     mov word [byte bp-0x4], ax                  ; 55D2
     mov word [byte bp-0x2], dx                  ; 55D5
 COMPET_55D8:
@@ -9342,7 +9342,7 @@ COMPET_55D8:
     mov dx, word [byte bp-0x2]                  ; 55DB
     mov cx, 0x64                                ; 55DE
     xor bx, bx                                  ; 55E1
-    call far SYSTEM_0A67                        ; 55E3
+    call far DivideLong                         ; 55E3
     mov ax, cx                                  ; 55E8
     mov dx, bx                                  ; 55EA
     push dx                                     ; 55EC
@@ -9352,7 +9352,7 @@ COMPET_55D8:
     push ss                                     ; 55F3
     push di                                     ; 55F4
     push strict byte 0xA                        ; 55F5
-    call far SYSTEM_190A                        ; 55F7
+    call far StrLong                            ; 55F7
     cmp byte [byte bp-0xF], 0x20                ; 55FC
     jne short COMPET_5606                       ; 5600
     mov byte [byte bp-0xF], 0x30                ; 5602
@@ -9364,7 +9364,7 @@ COMPET_5606:
     mov dx, word [byte bp-0x2]                  ; 560F
     mov cx, 0x64                                ; 5612
     xor bx, bx                                  ; 5615
-    call far SYSTEM_0A67                        ; 5617
+    call far DivideLong                         ; 5617
     push dx                                     ; 561C
     push ax                                     ; 561D
     call far NumberString                       ; 561E
@@ -10165,7 +10165,7 @@ COMPET_5DF8:
     mov di, SidedPositions                      ; 5E14
     push ds                                     ; 5E17
     push di                                     ; 5E18
-    call far SYSTEM_0BFE                        ; 5E19
+    call far TextPos                            ; 5E19
     mov word [byte bp-0x6], ax                  ; 5E1E
     mov byte [byte bp-0xA], 0x0                 ; 5E21
 COMPET_5E25:
@@ -12888,10 +12888,10 @@ BaseName:
     mov di, GamePath+69                         ; 78B1
     push ds                                     ; 78B4
     push di                                     ; 78B5
-    call far SYSTEM_0BFE                        ; 78B6
+    call far TextPos                            ; 78B6
     dec ax                                      ; 78BB
     push ax                                     ; 78BC
-    call far SYSTEM_0B91                        ; 78BD
+    call far CopyString                         ; 78BD
     les di, [byte bp+0x6]                       ; 78C2
     push es                                     ; 78C5
     push di                                     ; 78C6

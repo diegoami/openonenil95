@@ -3,7 +3,8 @@
     python3 tools/mutate.py ORIGINAL.EXE src/pas/UNIT.pas [--sample N] [--rounds N] [--jobs N]
 
 A mutant changes one number, comparison, sign or Boolean operator below `implementation`. Survivors are
-printed: each is a gap in the unit's cases or a change without effect. Works in a temporary directory;
+printed: each is a gap in the unit's cases or a change without effect. The unchanged build is compared first:
+it must be equal, and a mutant that takes far longer than it is counted as "never returned". Works in a temporary directory;
 the source and the build are not touched. Needs `make build-mixed` first.
 """
 import argparse
@@ -12,6 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -20,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import build  # noqa: E402
 
-UNITS = {"studio.pas": "24AC", "start.pas": "0", "career.pas": "0005", "finance.pas": "6E4", "season.pas": "1EE", "compet.pas": "1B51", "match.pas": "AB5", "matchday.pas": "AB5", "matchaux.pas": "1994", "helpers.pas": "231A"}
+UNITS = {"runtime.pas": "26B9", "studio.pas": "24AC", "start.pas": "0", "career.pas": "0005", "finance.pas": "6E4", "season.pas": "1EE", "compet.pas": "1B51", "match.pas": "AB5", "matchday.pas": "AB5", "matchaux.pas": "1994", "helpers.pas": "231A"}
 SWAP = {"<": "<=", "<=": "<", ">": ">=", ">=": ">", "<>": "=", "+": "-", "-": "+", "and": "or", "or": "and",
         "True": "False", "False": "True", "Inc": "Dec", "Dec": "Inc", "Gain": "Loss", "Loss": "Gain"}
 TOKEN = re.compile(r"\$[0-9A-Fa-f]+|\b\d+\b|<=|>=|<>|(?<!:)[<>]|(?<![(,=] )[+-](?= )|\b(?:and|or|True|False|Inc|Dec|Gain|Loss)\b")
@@ -70,11 +72,15 @@ def trial(args, name, mutant):
         if link.returncode:
             return "does not link", number, what
         try:
-            run = subprocess.run([sys.executable, ROOT / "tools/differential.py", args.original, "--built", folder / "m.exe",
-                                  "--rounds", str(args.rounds), "--unit", UNITS[name], "--quick"], capture_output=True, text=True, timeout=1800 if UNITS[name] == "AB5" else 90)
+            run = compare(args, name, folder / "m.exe", args.limit)
         except subprocess.TimeoutExpired:
-            return "noticed", number, what       # it never returned
+            return "never returned", number, what
         return ("SURVIVED" if run.returncode == 0 else "noticed"), number, what
+
+
+def compare(args, name, built, limit=None):
+    return subprocess.run([sys.executable, ROOT / "tools/differential.py", args.original, "--built", built,
+                           "--rounds", str(args.rounds), "--unit", UNITS[name], "--quick"], capture_output=True, text=True, timeout=limit)
 
 
 def main():
@@ -91,6 +97,11 @@ def main():
         found = [m for m in found if m[0] in args.lines]
     if args.sample:
         found = sorted(random.Random(95).sample(found, min(args.sample, len(found))))
+    began = time.monotonic()
+    clean = compare(args, args.source.name, ROOT / "build/1-095-mixed.EXE")
+    if clean.returncode:
+        raise SystemExit("the unchanged build differs already: " + clean.stdout + clean.stderr)
+    args.limit = 60 + 4 * (time.monotonic() - began)     # they share the computer
     counts = Counter()
     with ThreadPoolExecutor(args.jobs) as pool:
         for verdict, number, what in pool.map(lambda m: trial(args, args.source.name, m), found):

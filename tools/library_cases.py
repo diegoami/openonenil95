@@ -5,6 +5,8 @@ unit does not use itself. SegA000 and SegB800 point there too, so what is drawn 
 """
 import struct
 
+import runtime_cases
+
 ESC, ENTER, UP, DOWN, LEFT, RIGHT = 1, 2, 5, 6, 7, 8
 SCANS = (0, 1, 2, 28, 29, 30, 42, 44, 50, 54, 56, 57, 58, 69, 70, 71, 72, 82, 83, 84, 86, 87, 88, 127)
 
@@ -181,11 +183,12 @@ def cases(world, rng, rounds):
 
     # ---- memory, start and end ----
     block = worlds.HEAP + FREE // 16
-    memory = lambda size: ("data", data["g_A4F4"], struct.pack("<8H", 0, block, 0, block, 0, block + size, 0, block))
+    memory = lambda size: ("data", data["HeapStart"], struct.pack("<8H", 0, block, 0, block, 0, block + size, 0, block))
     # the heap error routine the run-time installs: XOR AX,AX / RETF 2
-    empty = [raw(FREE, bytes(16)), raw(OTHER, bytes.fromhex("31C0CA0200")), ("data", data["g_A508"], far(OTHER))]
+    empty = [raw(FREE, bytes(16)), raw(OTHER, bytes.fromhex("31C0CA0200")), ("data", data["HeapError"], far(OTHER))]
     for size, wanted in ((0x100, 4000), (0x100, 4096), (0x100, 4097), (0x100, 0), (0x100, 1), (0x10, 256), (0x10, 257)):
         yield case("ReserveMemory", (heap(BUFFER), wanted), [memory(size), *empty], keys=(ENTER,))
+    plain += runtime_cases.output(data, poke)
     for parameter in ("", " BAMI", " BAM", " BAMIX", " XAMI", " BXMI", " BAXI", " BAMX", " bami"):
         psp = raw(FREE + 0x80, bytes([len(parameter)]) + parameter.encode() + b"\r")
         for copyright in ("", "(c)"):

@@ -2,3 +2,5 @@
 bits 16
 segment STACK align=16 class=STACK use16
     resb 0x4000
+global StackEnd
+StackEnd:

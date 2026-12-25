@@ -15,3 +15,7 @@
 01EE:0000	4F60	src/pas/season.pas	pascal	*
 1B51:0000	7B50	src/pas/compet.pas	pascal	*
 0AB5:0000	EDF0	src/pas/match.pas	pascal	*
+# method own: not recovered. Our own code does the work of Borland's run-time in the mixed build; the rest of the unit is left out.
+244A:0000	0620	src/pas/runtime.pas	own	-
+26A8:0000	0110	src/pas/runtime.pas	own	-
+26B9:0000	19B0	src/pas/runtime.pas	own	-

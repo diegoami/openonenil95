@@ -12,7 +12,7 @@ unit Helpers;
 interface
 
 uses
-  GameData, GameVars, Borland, Studio;
+  GameData, GameVars, RunTime, Studio;
 
 type
   PScreenPage = ^TScreenPage;

@@ -15,7 +15,7 @@ procedure ProgramEntry;
 implementation
 
 uses
-  GameData, GameVars, Borland, Studio, Helpers, Career, Season, Compet, MatchDay;
+  GameData, GameVars, RunTime, Studio, Helpers, Career, Season, Compet, MatchDay;
 
 procedure InitSystem; external name 'System_Init';
 procedure InitCrt; external name 'Crt_Init';

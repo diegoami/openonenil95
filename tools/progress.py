@@ -50,12 +50,15 @@ def main():
     names = {analyze.address(r[0]): (r[1], r[2]) for r in analyze.rows(ROOT / "config/symbols.tsv")}
     delta = {analyze.address(r[0]): r[3] if len(r) > 3 else r[-1]
              for r in analyze.rows(ROOT / "inventory/edition-delta.tsv")}
-    recovered, pascal, files, replaced = {}, {}, set(), 0
+    recovered, pascal, files, replaced, own = {}, {}, set(), 0, set()
     for start, end, file, method, symbols in analyze.rows(ROOT / "config/recovered.tsv"):
         s, o = analyze.address(start)
         if method == "asm":
             files.add((s, o, int(end, 16)))
             recovered.update(dict.fromkeys(symbols.split(), file))
+            continue
+        if method == "own":         # our own code in its place: nothing of the original is recovered
+            own.add(s)
             continue
         replaced += int(end, 16) - o
         inside = [names.get((x, y), ("",))[0] for x, y, _ in p.routines() if x == s and o <= y < int(end, 16)]
@@ -89,6 +92,8 @@ def main():
         status = "generated"
         if name and (name in recovered or name in pascal):
             status = "+".join(k for k, v in (("asm", recovered), ("pascal", pascal)) if name in v)
+        elif s in own:
+            status = "replaced"
         lines.append(f"{s:04X}:{o:04X}\t{end - o}\t{units[s][0]}\t{kind}\t{'+'.join(sorted(p.roots[s, o]))}"
                      f"\t{status}\t{name}\t{provenance}\t{delta.get((s, o), '')}")
     for s, x, y in p.gaps():
@@ -152,6 +157,10 @@ def main():
             "original_instructions_reached_by_unit": reached,
             "original_code_bytes_replaced_in_mixed_build": replaced,
             "original_code_bytes_replaced_percent_of_code": round(100 * replaced / sum(code_bytes.values()), 2),
+        },
+        "borlands_run_time": {
+            "note": "not the game's: our own code does its work in the mixed build, and is not counted as recovered",
+            "original_code_bytes_left_out_of_mixed_build": code_bytes["runtime"] if own else 0,
         },
         "source": {
             "note": "generated source is committed, so building does not open the original; it is a mechanical "

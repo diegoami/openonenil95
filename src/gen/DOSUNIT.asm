@@ -8,14 +8,14 @@ extern DosError
 segment DOSUNIT align=16 class=RUNTIME use16
 global DOSUNIT_BASE
 DOSUNIT_BASE:
-global DOSUNIT_0000
-global DOSUNIT_003E
-global DOSUNIT_007C
-global DOSUNIT_0094
-global DOSUNIT_00A7
-global DOSUNIT_00B2
+global FindFirst
+global FindNext
+global GetIntVec
+global SetIntVec
+global MsDos
+global Intr
 
-DOSUNIT_0000:
+FindFirst:
     push bp                                     ; 0000
     RR mov, bp, sp                              ; 0001
     sub sp, strict byte 0x50                    ; 0003
@@ -51,7 +51,7 @@ DOSUNIT_0017:
     pop bp                                      ; 003A
     retf 0xA                                    ; 003B
 
-DOSUNIT_003E:
+FindNext:
     push bp                                     ; 003E
     RR mov, bp, sp                              ; 003F
     push ds                                     ; 0041
@@ -91,7 +91,7 @@ DOSUNIT_0078:
     mov word [DosError], ax                     ; 0078
     ret                                         ; 007B
 
-DOSUNIT_007C:
+GetIntVec:
     push bp                                     ; 007C
     RR mov, bp, sp                              ; 007D
     mov al, byte [byte bp+0xA]                  ; 007F
@@ -107,7 +107,7 @@ DOSUNIT_007C:
     pop bp                                      ; 0090
     retf 0x6                                    ; 0091
 
-DOSUNIT_0094:
+SetIntVec:
     push bp                                     ; 0094
     RR mov, bp, sp                              ; 0095
     push ds                                     ; 0097
@@ -119,7 +119,7 @@ DOSUNIT_0094:
     pop bp                                      ; 00A3
     retf 0x6                                    ; 00A4
 
-DOSUNIT_00A7:
+MsDos:
     pop si                                      ; 00A7
     pop dx                                      ; 00A8
     pop cx                                      ; 00A9
@@ -131,7 +131,7 @@ DOSUNIT_00A7:
     push dx                                     ; 00B0
     push si                                     ; 00B1
 
-DOSUNIT_00B2:
+Intr:
     push bp                                     ; 00B2
     push ds                                     ; 00B3
     RR mov, bp, sp                              ; 00B4

@@ -576,22 +576,18 @@ A4EA	g_A4EA	word	95-direct	0	word access at 26B9:0021
 A4EC	g_A4EC	word	95-direct	0	word access at 26B9:0028
 A4EE	g_A4EE	word	95-direct	0	word access at 26B9:0129
 A4F0	raw_A4F0	raw[4]	95-direct	0	no reference found
-A4F4	g_A4F4	word	95-direct	0	word access at 26B9:0430
-A4F6	g_A4F6	word	95-direct	0	word access at 26B9:002B
-A4F8	g_A4F8	word	95-direct	0	word access at 26B9:02C0
-A4FA	g_A4FA	word	95-direct	0	word access at 26B9:002E
-A4FC	g_A4FC	word	95-direct	0	word access at 26B9:0323
-A4FE	g_A4FE	word	95-direct	0	word access at 26B9:003C
-A500	g_A500	pointer	95-direct	0	LES at 26B9:02DC
+A4F4	HeapStart	pointer	95-direct	0	the lowest address FreeMem takes back, 26B9:0428
+A4F8	HeapPtr	pointer	95-direct	0	the end of the used memory, 26B9:03F1
+A4FC	HeapEnd	pointer	95-direct	0	compared with the new HeapPtr at 26B9:03DD
+A500	FreeList	pointer	95-direct	0	the first free block; HeapPtr ends the list, 26B9:0364
 A504	raw_A504	raw[4]	95-direct	0	no reference found
-A508	g_A508	word	95-direct	0	word access at 26B9:003F
-A50A	g_A50A	word	95-direct	0	word access at 26B9:0045
+A508	HeapError	pointer	95-direct	0	called when no block is large enough, 26B9:0402
 A50C	ExitProc	pointer	95-direct	0	chained and cleared at 26B9:016E
 A510	ExitCode	word	95-direct	0	passed to INT 21h/4Ch at 26B9:01E9
 A512	ErrorAddr	pointer	95-direct	0	printed after "Runtime error " at 26B9:01D2
 A516	PrefixSeg	word	95-direct	0	PSP segment stored at 26B9:0005
 A518	raw_A518	raw[2]	95-direct	0	no reference found
-A51A	g_A51A	word	95-direct	0	word access at 26B9:0180
+A51A	InOutRes	word	95-direct	0	the error of the last file operation, 26B9:060D
 A51C	RandSeed	longint	95-direct	0	written by System_Randomize and stepped by System_NextRandom
 A520	raw_A520	raw[2]	95-direct	0	no reference found
 A522	Seg0040	word	95-direct	0	40h, the BIOS data; Turbo Pascal's variable, 24AC:1F08
@@ -748,12 +744,12 @@ DE07	g_DE07	byte	95-direct	0	byte access at 244A:0064
 DE08	g_DE08	byte	95-direct	0	byte access at 244A:0129
 DE09	g_DE09	byte	95-direct	0	byte access at 244A:0125
 DE0A	g_DE0A	word	95-direct	0	word access at 244A:011E
-DE0C	g_DE0C	byte	95-direct	0	byte access at 244A:005F
+DE0C	CrtColour	byte	95-direct	0	attribute of what Crt writes, 244A:05E5
 DE0D	pad_DE0D	raw[1]	95-direct	0	alignment
-DE0E	g_DE0E	byte	95-direct	0	byte access at 244A:0130
-DE0F	g_DE0F	byte	95-direct	0	byte access at 244A:0239
-DE10	g_DE10	byte	95-direct	0	byte access at 244A:0133
-DE11	g_DE11	byte	95-direct	0	byte access at 244A:023F
+DE0E	WindowLeft	byte	95-direct	0	244A:056E
+DE0F	WindowTop	byte	95-direct	0	high byte of the window's corner, 244A:0239
+DE10	WindowRight	byte	95-direct	0	244A:0535
+DE11	WindowBottom	byte	95-direct	0	244A:04E4
 DE12	g_DE12	word	95-direct	0	word access at 244A:0093
 DE14	g_DE14	byte	95-direct	0	byte access at 244A:0121
 DE15	g_DE15	byte	95-direct	0	byte access at 244A:01B8
@@ -813,5 +809,5 @@ F924	DosError	word	95-direct	0	set by FindFirst and FindNext, 1B51:02DE
 F926	InputFile	raw[256]	95-direct	0	opened at 26B9:0088 with 26B9:0263
 FA26	OutputFile	raw[256]	95-direct	0	opened at 26B9:009C with 26B9:0263
 FB26	SavedVectors	array[0..18] of pointer	95-direct	0	19 interrupt vectors saved at 26B9:0049
-FB72	g_FB72	word	95-direct	0	word access at 26B9:0357
+FB72	HeapRequest	word	95-direct	0	the size asked for, 26B9:0357
 FB74	raw_FB74	raw[12]	95-direct	0	no reference found

@@ -19,11 +19,11 @@ class Devices:
     opens: later attempts to open a file fail. polls: the program is lost after so many polls. looks: the display is
     compared at every so many polls. idle: when the keys are used up no poll finds one, and a read gets Escape.
     keyboard: false runs the real KeyPressed and ReadAnyKey; pending is then {poll: code} for the interrupt that brings
-    a key. mouse: [(CX, DX, buttons)], a state for each look, the last one for ever; none = no mouse."""
+    a key. mode, rows, colour: what the display BIOS answers. mouse: [(CX, DX, buttons)], a state for each look, the last one for ever; none = no mouse."""
 
     def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False, drive=2, opens=99,
                  polls=MOST_POLLS, looks=1, idle=False,
-                 keyboard=True, pending=None, mouse=()):
+                 keyboard=True, pending=None, mouse=(), mode=3, rows=24, colour=7):
         self.keys, self.files, self.faults = list(keys), dict(files or {}), dict(faults or {})
         self.printer, self.step, self.short, self.break_at = printer, step, short, break_at
         self.written, self.end, self.drive, self.opens = 0, end, drive, opens
@@ -32,6 +32,7 @@ class Devices:
         self.most_polls, self.looks, self.idle = polls, looks, idle
         self.wait = self.keys[0][0] if self.keys else 0
         self.lost = False
+        self.mode, self.rows, self.colour = mode, rows, colour
 
     # ---- keyboard: these two replace the studio library's KeyPressed and ReadAnyKey ----
 
@@ -92,8 +93,16 @@ class Devices:
             self.log.append(("palette", bx, cx, memory("ES", "DX", 3 * cx)))
         elif number == 0x10 and ax == 0x1002:
             self.log.append(("colours", memory("ES", "DX", 17)))
+        elif number == 0x10 and ah == 0x0F:
+            put("AX", 0x5000 | self.mode)
+        elif number == 0x10 and ax == 0x1130:
+            self.log.append(("rows", bx >> 8, dx & 0xFF))
+            put("DX", dx & 0xFF00 | self.rows)
+        elif number == 0x10 and ah == 8:
+            self.log.append(("colour", bx >> 8))
+            put("AX", self.colour << 8 | 0x20)
         elif number == 0x10:                            # only what the function looks at: the rest may be left over
-            kept = {0: (ax,), 2: (ah, bx >> 8, dx), 0x12: (ax, bx & 0xFF)}.get(ah) or ((ax, bx) if ax == 0x1013 else (ax, bx, cx, dx))
+            kept = {0: (ax,), 2: (ah, bx >> 8, dx), 6: (ax, bx >> 8, cx, dx), 0x12: (ax, bx & 0xFF)}.get(ah) or ((ax, bx) if ax == 0x1013 else (ax, bx, cx, dx))
             self.log.append(("display", *kept))
         elif number == 0x33:
             self.log.append(("mouse", ax, *((cx, dx) if ax in (4, 7, 8) else ())))
@@ -177,7 +186,10 @@ def attach(stage, symbols, page, last_key):
 
     def halt(machine):
         if stage.devices is not None:
-            stage.devices.log.append(("halt", machine.uc.reg_read(X.UC_X86_REG_AX)))
+            uc = machine.uc             # Borland's Halt has its code in AX, ours has a parameter
+            at = 16 * uc.reg_read(X.UC_X86_REG_SS) + uc.reg_read(X.UC_X86_REG_SP) + 4
+            code = int.from_bytes(uc.mem_read(at, 2), "little") if "StopAt" in symbols else uc.reg_read(X.UC_X86_REG_AX)
+            stage.devices.log.append(("halt", code))
             machine.stop()
     m.on_entry(*symbols["ReadAnyKey"], lambda _: stage.devices is not None and stage.devices.keyboard and stage.devices.read_key(m, page, last_key))
     m.on_entry(*symbols["System_Halt"], halt)

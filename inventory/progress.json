@@ -15,8 +15,8 @@
       "typed_bytes": 11967,
       "typed_with_inferred_extent_bytes": 443,
       "alignment_bytes": 122,
-      "items_declared": 812,
-      "items_named": 465,
+      "items_declared": 808,
+      "items_named": 477,
       "uninitialised_bytes": 22096,
       "uninitialised_not_understood_bytes": 6202
     },
@@ -32,7 +32,7 @@
     "runtime": 116,
     "studio": 85
   },
-  "routines_named": 836,
+  "routines_named": 853,
   "reassembly": {
     "instructions": 62335,
     "reassembled_as_plain_nasm_text": 57757,
@@ -50,7 +50,7 @@
     "routines_recovered": 829,
     "routines_compiled_into_mixed_build": 829,
     "routines_differentially_verified": 829,
-    "differential_calls": 44632,
+    "differential_calls": 59694,
     "original_instructions_reached_by_unit": {
       "MAIN": "20 of 20",
       "CAREER": "2877 of 2901",
@@ -66,6 +66,10 @@
     },
     "original_code_bytes_replaced_in_mixed_build": 156768,
     "original_code_bytes_replaced_percent_of_code": 96.95
+  },
+  "borlands_run_time": {
+    "note": "not the game's: our own code does its work in the mixed build, and is not counted as recovered",
+    "original_code_bytes_left_out_of_mixed_build": 8086
   },
   "source": {
     "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",

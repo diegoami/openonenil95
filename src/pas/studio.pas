@@ -15,7 +15,7 @@ unit Studio;
 interface
 
 uses
-  GameData, GameVars, Borland;
+  GameData, GameVars, RunTime;
 
 { A stored screen; the first parameter is where the text page is. }
 procedure UnpackScreen(Page: Pointer; const Screen);
@@ -109,11 +109,6 @@ const
 function CellAt(Number: Word): Pointer;
 begin
   CellAt := @PCells(DisplayPage)^[Number];
-end;
-
-function FarPointer(Segment, Offset: Word): Pointer;
-begin
-  FarPointer := Pointer(LongInt(Segment) shl 16 + Offset);
 end;
 
 function Ticks: LongInt;
@@ -1469,7 +1464,7 @@ begin
   ClearDisplay;
   PlaceCursor(1, 1);
   if Length(Copyright) <> 0 then
-    WriteLine(OutputFile, Copyright);
+    WriteLine(Copyright);
 end;
 
 { 1E8A. Called by Halt. The game started with BAMI as its parameter leaves the screen as it is. }

@@ -73,8 +73,8 @@ extern SYSTEM_0B53
 extern SYSTEM_0B6D
 extern SYSTEM_0BD2
 extern SYSTEM_0C6F
-extern SYSTEM_0CFB
-extern SYSTEM_1986
+extern DeleteText
+extern UpperLetter
 extern LastClubPage
 extern SaleWords
 extern SaleColours
@@ -266,13 +266,13 @@ CAREER_00B4:
     xor ah, ah                                  ; 00B4
     inc ax                                      ; 00B6
     push ax                                     ; 00B7
-    call far SYSTEM_0CFB                        ; 00B8
+    call far DeleteText                         ; 00B8
     imul ax, word [byte bp+0xE], strict byte 0xB; 00BD
     les di, [StaffNames]                        ; 00C1
     RR add, di, ax                              ; 00C5
     mov al, byte [es:byte di+0x1]               ; 00C7
     push ax                                     ; 00CB
-    call far SYSTEM_1986                        ; 00CC
+    call far UpperLetter                        ; 00CC
     RR mov, dl, al                              ; 00D1
     imul ax, word [byte bp+0xE], strict byte 0xB; 00D3
     les di, [StaffNames]                        ; 00D7
@@ -1128,7 +1128,7 @@ CAREER_08F4:
 CAREER_0908:
     mov al, byte [LastKey]                      ; 0908
     push ax                                     ; 090B
-    call far SYSTEM_1986                        ; 090C
+    call far UpperLetter                        ; 090C
     cmp al, 0xB                                 ; 0911
     jne short CAREER_0930                       ; 0913
     cmp byte [byte bp+0x6], 0x2                 ; 0915
@@ -3214,7 +3214,7 @@ CAREER_1CAD:
 CAREER_1CBC:
     mov al, byte [LastKey]                      ; 1CBC
     push ax                                     ; 1CBF
-    call far SYSTEM_1986                        ; 1CC0
+    call far UpperLetter                        ; 1CC0
     cmp al, 0x54                                ; 1CC5
     jne short CAREER_1CF5                       ; 1CC7
     les di, [byte bp-0x6]                       ; 1CC9

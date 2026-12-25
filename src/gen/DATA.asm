@@ -444,20 +444,16 @@ global g_A4E8
 global g_A4EA
 global g_A4EC
 global g_A4EE
-global g_A4F4
-global g_A4F6
-global g_A4F8
-global g_A4FA
-global g_A4FC
-global g_A4FE
-global g_A500
-global g_A508
-global g_A50A
+global HeapStart
+global HeapPtr
+global HeapEnd
+global FreeList
+global HeapError
 global ExitProc
 global ExitCode
 global ErrorAddr
 global PrefixSeg
-global g_A51A
+global InOutRes
 global RandSeed
 global Seg0040
 global SegA000
@@ -599,11 +595,11 @@ global g_DE07
 global g_DE08
 global g_DE09
 global g_DE0A
-global g_DE0C
-global g_DE0E
-global g_DE0F
-global g_DE10
-global g_DE11
+global CrtColour
+global WindowLeft
+global WindowTop
+global WindowRight
+global WindowBottom
 global g_DE12
 global g_DE14
 global g_DE15
@@ -651,7 +647,7 @@ global DosError
 global InputFile
 global OutputFile
 global SavedVectors
-global g_FB72
+global HeapRequest
 raw_0000:  ; 0000 raw[2]
     db 0x00,0x00
 LastClubPage:  ; 0002 array[0..1] of byte
@@ -4062,26 +4058,18 @@ g_A4EE:  ; A4EE word
     dw 0
 raw_A4F0:  ; A4F0 raw[4]
     db 0x00,0x00,0xFF,0xFF
-g_A4F4:  ; A4F4 word
-    dw 0
-g_A4F6:  ; A4F6 word
-    dw 0
-g_A4F8:  ; A4F8 word
-    dw 0
-g_A4FA:  ; A4FA word
-    dw 0
-g_A4FC:  ; A4FC word
-    dw 0
-g_A4FE:  ; A4FE word
-    dw 0
-g_A500:  ; A500 pointer
+HeapStart:  ; A4F4 pointer
+    dw 0, 0
+HeapPtr:  ; A4F8 pointer
+    dw 0, 0
+HeapEnd:  ; A4FC pointer
+    dw 0, 0
+FreeList:  ; A500 pointer
     dw 0, 0
 raw_A504:  ; A504 raw[4]
     db 0x00,0x00,0x00,0x00
-g_A508:  ; A508 word
-    dw 0
-g_A50A:  ; A50A word
-    dw 0
+HeapError:  ; A508 pointer
+    dw 0, 0
 ExitProc:  ; A50C pointer
     dw 0, 0
 ExitCode:  ; A510 word
@@ -4092,7 +4080,7 @@ PrefixSeg:  ; A516 word
     dw 0
 raw_A518:  ; A518 raw[2]
     db 0x00,0x00
-g_A51A:  ; A51A word
+InOutRes:  ; A51A word
     dw 0
 RandSeed:  ; A51C longint
     dd 0
@@ -4258,12 +4246,12 @@ g_DE07: resb 1  ; DE07 byte
 g_DE08: resb 1  ; DE08 byte
 g_DE09: resb 1  ; DE09 byte
 g_DE0A: resb 2  ; DE0A word
-g_DE0C: resb 1  ; DE0C byte
+CrtColour: resb 1  ; DE0C byte
 pad_DE0D: resb 1  ; DE0D raw[1]
-g_DE0E: resb 1  ; DE0E byte
-g_DE0F: resb 1  ; DE0F byte
-g_DE10: resb 1  ; DE10 byte
-g_DE11: resb 1  ; DE11 byte
+WindowLeft: resb 1  ; DE0E byte
+WindowTop: resb 1  ; DE0F byte
+WindowRight: resb 1  ; DE10 byte
+WindowBottom: resb 1  ; DE11 byte
 g_DE12: resb 2  ; DE12 word
 g_DE14: resb 1  ; DE14 byte
 g_DE15: resb 1  ; DE15 byte
@@ -4323,5 +4311,5 @@ DosError: resb 2  ; F924 word
 InputFile: resb 256  ; F926 raw[256]
 OutputFile: resb 256  ; FA26 raw[256]
 SavedVectors: resb 76  ; FB26 array[0..18] of pointer
-g_FB72: resb 2  ; FB72 word
+HeapRequest: resb 2  ; FB72 word
 raw_FB74: resb 12  ; FB74 raw[12]

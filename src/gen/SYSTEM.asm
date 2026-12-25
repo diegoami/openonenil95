@@ -11,49 +11,45 @@ extern g_A4E8
 extern g_A4EA
 extern g_A4EC
 extern g_A4EE
-extern g_A4F4
-extern g_A4F6
-extern g_A4F8
-extern g_A4FA
-extern g_A4FC
-extern g_A4FE
-extern g_A500
-extern g_A508
-extern g_A50A
+extern HeapStart
+extern HeapPtr
+extern HeapEnd
+extern FreeList
+extern HeapError
 extern ExitProc
 extern ExitCode
 extern ErrorAddr
 extern PrefixSeg
-extern g_A51A
+extern InOutRes
 extern RandSeed
 extern Test8086
-extern g_FB72
+extern HeapRequest
 segment SYSTEM align=16 class=RUNTIME use16
 global SYSTEM_BASE
 SYSTEM_BASE:
 global System_Init
 global System_Halt
-global SYSTEM_028A
-global SYSTEM_0303
+global TakeMemory
+global MemoryLeft
 global SYSTEM_056C
 global SYSTEM_0571
 global SYSTEM_07E5
 global SYSTEM_0878
-global SYSTEM_08A4
-global SYSTEM_092C
+global ParameterText
+global GetDir
 global SYSTEM_0A12
 global SYSTEM_0A2A
-global SYSTEM_0A67
+global DivideLong
 global SYSTEM_0B53
 global SYSTEM_0B6D
-global SYSTEM_0B91
+global CopyString
 global SYSTEM_0BD2
-global SYSTEM_0BFE
+global TextPos
 global SYSTEM_0C44
 global SYSTEM_0C6F
 global SYSTEM_0C81
-global SYSTEM_0C9C
-global SYSTEM_0CFB
+global InsertText
+global DeleteText
 global SYSTEM_0D94
 global SYSTEM_0DAA
 global SYSTEM_0E1F
@@ -68,8 +64,8 @@ global System_RandomWord
 global System_RandomReal
 global System_NextRandom
 global System_Randomize
-global SYSTEM_190A
-global SYSTEM_1986
+global StrLong
+global UpperLetter
 
 System_Init:
     mov dx, seg DATA_BASE                       ; 0000
@@ -88,14 +84,14 @@ System_Init:
     mov word [g_A4EA], ax                       ; 0021
     add ax, word [g_A4E2]                       ; 0024
     mov word [g_A4EC], ax                       ; 0028
-    mov word [g_A4F6], ax                       ; 002B
-    mov word [g_A4FA], ax                       ; 002E
-    mov word [g_A500+2], ax                     ; 0031
+    mov word [HeapStart+2], ax                  ; 002B
+    mov word [HeapPtr+2], ax                    ; 002E
+    mov word [FreeList+2], ax                   ; 0031
     mov es, word [PrefixSeg]                    ; 0034
     mov ax, word [es:word 0x0002]               ; 0038
-    mov word [g_A4FE], ax                       ; 003C
-    mov word [g_A508], strict word 0xD6         ; 003F
-    mov word [g_A50A], cs                       ; 0045
+    mov word [HeapEnd+2], ax                    ; 003C
+    mov word [HeapError], strict word 0xD6      ; 003F
+    mov word [HeapError+2], cs                  ; 0045
     mov di, 0xFB26                              ; 0049
     mov si, 0x239                               ; 004C
     mov cx, 0x13                                ; 004F
@@ -270,7 +266,7 @@ SYSTEM_0166:
     RR xor, ax, ax                              ; 0178
     mov word [ExitProc], ax                     ; 017A
     mov word [ExitProc+2], ax                   ; 017D
-    mov word [g_A51A], ax                       ; 0180
+    mov word [InOutRes], ax                     ; 0180
     mov ax, 0x16E                               ; 0183
     push cs                                     ; 0186
     push ax                                     ; 0187
@@ -381,7 +377,7 @@ SYSTEM_0232:
     db '>?uRuntime error ',0x00,' at ',0x00,'.',0x0D,0x0A,0x00,'Portions Copyright (c) 1983,92 Borla'  ; 0249
     db 'nd'  ; 0288
 
-SYSTEM_028A:
+TakeMemory:
     push bp                                     ; 028A
     RR mov, bp, sp                              ; 028B
     mov ax, word [byte bp+0x6]                  ; 028D
@@ -411,9 +407,9 @@ SYSTEM_02B9:
     RR mov, bx, sp                              ; 02B9
     les di, [ss:byte bx+0x4]                    ; 02BB
     cld                                         ; 02BF
-    mov ax, word [g_A4F8]                       ; 02C0
+    mov ax, word [HeapPtr]                      ; 02C0
     stosw                                       ; 02C3
-    mov ax, word [g_A4FA]                       ; 02C4
+    mov ax, word [HeapPtr+2]                    ; 02C4
     stosw                                       ; 02C7
     retf 0x4                                    ; 02C8
 
@@ -421,10 +417,10 @@ SYSTEM_02CB:
     RR mov, bx, sp                              ; 02CB
     les di, [ss:byte bx+0x4]                    ; 02CD
     les di, [es:di]                             ; 02D1
-    mov word [g_A4F8], di                       ; 02D4
-    mov word [g_A4FA], es                       ; 02D8
-    mov word [g_A500], di                       ; 02DC
-    mov word [g_A500+2], es                     ; 02E0
+    mov word [HeapPtr], di                      ; 02D4
+    mov word [HeapPtr+2], es                    ; 02D8
+    mov word [FreeList], di                     ; 02DC
+    mov word [FreeList+2], es                   ; 02E0
     retf 0x4                                    ; 02E4
 
 SYSTEM_02E7:
@@ -446,7 +442,7 @@ SYSTEM_02F7:
     jne short SYSTEM_02F2                       ; 0300
     ret                                         ; 0302
 
-SYSTEM_0303:
+MemoryLeft:
     mov bx, 0x31C                               ; 0303
     jmp short SYSTEM_0323                       ; 0306
 
@@ -466,14 +462,14 @@ SYSTEM_031A:
     jne short SYSTEM_0308                       ; 0320
     ret                                         ; 0322
 SYSTEM_0323:
-    mov ax, word [g_A4FC]                       ; 0323
-    mov dx, word [g_A4FE]                       ; 0326
-    sub ax, word [g_A4F8]                       ; 032A
-    sbb dx, word [g_A4FA]                       ; 032E
+    mov ax, word [HeapEnd]                      ; 0323
+    mov dx, word [HeapEnd+2]                    ; 0326
+    sub ax, word [HeapPtr]                      ; 032A
+    sbb dx, word [HeapPtr+2]                    ; 032E
     and ax, strict word 0xF                     ; 0332
     push ds                                     ; 0335
-    mov di, word [g_A4FA]                       ; 0336
-    lds si, [g_A500]                            ; 033A
+    mov di, word [HeapPtr+2]                    ; 0336
+    lds si, [FreeList]                          ; 033A
     call bx                                     ; 033E
     pop ds                                      ; 0340
     mov cl, 0x4                                 ; 0341
@@ -488,7 +484,7 @@ SYSTEM_0323:
 SYSTEM_0353:
     RR or, ax, ax                               ; 0353
     je short SYSTEM_03CE                        ; 0355
-    mov word [g_FB72], ax                       ; 0357
+    mov word [HeapRequest], ax                  ; 0357
 SYSTEM_035A:
     call near SYSTEM_04DC                       ; 035A
     mov di, 0xA500                              ; 035D
@@ -499,7 +495,7 @@ SYSTEM_0364:
     mov bx, es                                  ; 0366
     les di, [es:di]                             ; 0368
     mov si, es                                  ; 036B
-    cmp si, word [g_A4FA]                       ; 036D
+    cmp si, word [HeapPtr+2]                    ; 036D
     je short SYSTEM_03D2                        ; 0371
     cmp dx, word [es:byte di+0x6]               ; 0373
     ja short SYSTEM_0364                        ; 0377
@@ -554,34 +550,34 @@ SYSTEM_03D2:
     add al, 0xF0                                ; 03D6
     adc dx, strict byte 0x0                     ; 03D8
     and al, 0xF                                 ; 03DB
-    cmp dx, word [g_A4FE]                       ; 03DD
+    cmp dx, word [HeapEnd+2]                    ; 03DD
     jb short SYSTEM_03EB                        ; 03E1
     ja short SYSTEM_040A                        ; 03E3
-    cmp ax, word [g_A4FC]                       ; 03E5
+    cmp ax, word [HeapEnd]                      ; 03E5
     ja short SYSTEM_040A                        ; 03E9
 SYSTEM_03EB:
     push es                                     ; 03EB
     push di                                     ; 03EC
     RR mov, di, cx                              ; 03ED
     mov es, bx                                  ; 03EF
-    mov word [g_A4F8], ax                       ; 03F1
-    mov word [g_A4FA], dx                       ; 03F4
+    mov word [HeapPtr], ax                      ; 03F1
+    mov word [HeapPtr+2], dx                    ; 03F4
     mov word [es:di], ax                        ; 03F8
     mov word [es:byte di+0x2], dx               ; 03FB
     RR xor, ax, ax                              ; 03FF
     push ax                                     ; 0401
-    call far [g_A508]                           ; 0402
+    call far [HeapError]                        ; 0402
     pop ax                                      ; 0406
     pop dx                                      ; 0407
     clc                                         ; 0408
     ret                                         ; 0409
 SYSTEM_040A:
-    push word [g_FB72]                          ; 040A
-    call far [g_A508]                           ; 040E
+    push word [HeapRequest]                     ; 040A
+    call far [HeapError]                        ; 040E
     cmp al, 0x1                                 ; 0412
     jb short SYSTEM_03CD                        ; 0414
     je short SYSTEM_03CE                        ; 0416
-    mov ax, word [g_FB72]                       ; 0418
+    mov ax, word [HeapRequest]                  ; 0418
     jmp near SYSTEM_035A                        ; 041B
 
 SYSTEM_041E:
@@ -589,16 +585,16 @@ SYSTEM_041E:
     je short SYSTEM_047C                        ; 0420
     test cx, 0xFFF7                             ; 0422
     jne short SYSTEM_047B                       ; 0426
-    cmp bx, word [g_A4F6]                       ; 0428
+    cmp bx, word [HeapStart+2]                  ; 0428
     ja short SYSTEM_0436                        ; 042C
     jb short SYSTEM_047B                        ; 042E
-    cmp cx, word [g_A4F4]                       ; 0430
+    cmp cx, word [HeapStart]                    ; 0430
     jb short SYSTEM_047B                        ; 0434
 SYSTEM_0436:
-    cmp bx, word [g_A4FA]                       ; 0436
+    cmp bx, word [HeapPtr+2]                    ; 0436
     jb short SYSTEM_0444                        ; 043A
     ja short SYSTEM_047B                        ; 043C
-    cmp cx, word [g_A4F8]                       ; 043E
+    cmp cx, word [HeapPtr]                      ; 043E
     jae short SYSTEM_047B                       ; 0442
 SYSTEM_0444:
     call near SYSTEM_04DC                       ; 0444
@@ -648,12 +644,12 @@ SYSTEM_047D:
     jne short SYSTEM_04D4                       ; 0498
     RR cmp, cx, ax                              ; 049A
     jne short SYSTEM_04D4                       ; 049C
-    cmp dx, word [g_A4FA]                       ; 049E
+    cmp dx, word [HeapPtr+2]                    ; 049E
     jne short SYSTEM_04B3                       ; 04A2
-    cmp ax, word [g_A4F8]                       ; 04A4
+    cmp ax, word [HeapPtr]                      ; 04A4
     jne short SYSTEM_04B3                       ; 04A8
-    mov word [g_A4F8], di                       ; 04AA
-    mov word [g_A4FA], es                       ; 04AE
+    mov word [HeapPtr], di                      ; 04AA
+    mov word [HeapPtr+2], es                    ; 04AE
     ret                                         ; 04B2
 SYSTEM_04B3:
     push ds                                     ; 04B3
@@ -777,7 +773,7 @@ SYSTEM_0579:
     je short SYSTEM_059A                        ; 058B
     cmp ax, strict word 0xD7B0                  ; 058D
     je short SYSTEM_05A2                        ; 0590
-    mov word [g_A51A], strict word 0x66         ; 0592
+    mov word [InOutRes], strict word 0x66       ; 0592
     jmp short SYSTEM_05BE                       ; 0598
 SYSTEM_059A:
     push dx                                     ; 059A
@@ -813,7 +809,7 @@ SYSTEM_05C8:
     je short SYSTEM_05EE                        ; 05D4
     cmp word [es:byte di+0x2], strict word 0xD7B2; 05D6
     je short SYSTEM_05E6                        ; 05DC
-    mov word [g_A51A], strict word 0x67         ; 05DE
+    mov word [InOutRes], strict word 0x67       ; 05DE
     jmp short SYSTEM_05FE                       ; 05E4
 SYSTEM_05E6:
     push ax                                     ; 05E6
@@ -838,7 +834,7 @@ SYSTEM_0602:
     call far [es:bx+di]                         ; 0606
     RR or, ax, ax                               ; 0609
     je short SYSTEM_0610                        ; 060B
-    mov word [g_A51A], ax                       ; 060D
+    mov word [InOutRes], ax                     ; 060D
 SYSTEM_0610:
     pop di                                      ; 0610
     pop es                                      ; 0611
@@ -914,7 +910,7 @@ SYSTEM_069E:
     retf 0x4                                    ; 069E
 
 SYSTEM_06A1:
-    cmp word [g_A51A], strict byte 0x0          ; 06A1
+    cmp word [InOutRes], strict byte 0x0        ; 06A1
     jne short SYSTEM_06DD                       ; 06A6
     cmp word [es:byte bx+0x2], strict word 0xD7B1; 06A8
     jne short SYSTEM_06DE                       ; 06AE
@@ -944,7 +940,7 @@ SYSTEM_06BA:
 SYSTEM_06DD:
     ret                                         ; 06DD
 SYSTEM_06DE:
-    mov word [g_A51A], strict word 0x68         ; 06DE
+    mov word [InOutRes], strict word 0x68       ; 06DE
     ret                                         ; 06E4
 SYSTEM_06E5:
     push ax                                     ; 06E5
@@ -966,7 +962,7 @@ SYSTEM_06E5:
     ret                                         ; 06FE
 
 SYSTEM_06FF:
-    cmp word [g_A51A], strict byte 0x0          ; 06FF
+    cmp word [InOutRes], strict byte 0x0        ; 06FF
     jne short SYSTEM_0746                       ; 0704
     cmp word [es:byte bx+0x2], strict word 0xD7B2; 0706
     jne short SYSTEM_0747                       ; 070C
@@ -1003,11 +999,11 @@ SYSTEM_0742:
 SYSTEM_0746:
     ret                                         ; 0746
 SYSTEM_0747:
-    mov word [g_A51A], strict word 0x69         ; 0747
+    mov word [InOutRes], strict word 0x69       ; 0747
     ret                                         ; 074D
 
 SYSTEM_074E:
-    cmp word [g_A51A], strict byte 0x0          ; 074E
+    cmp word [InOutRes], strict byte 0x0        ; 074E
     jne short SYSTEM_079D                       ; 0753
     cmp word [es:byte bx+0x2], strict word 0xD7B2; 0755
     jne short SYSTEM_079E                       ; 075B
@@ -1052,7 +1048,7 @@ SYSTEM_0799:
 SYSTEM_079D:
     ret                                         ; 079D
 SYSTEM_079E:
-    mov word [g_A51A], strict word 0x69         ; 079E
+    mov word [InOutRes], strict word 0x69       ; 079E
     ret                                         ; 07A4
 
 SYSTEM_07A5:
@@ -1119,7 +1115,7 @@ SYSTEM_0806:
     les bx, [byte bp+0x6]                       ; 0809
     cmp word [es:byte bx+0x1A], strict byte 0x0 ; 080C
     je short SYSTEM_081D                        ; 0811
-    cmp word [g_A51A], strict byte 0x0          ; 0813
+    cmp word [InOutRes], strict byte 0x0        ; 0813
     jne short SYSTEM_081D                       ; 0818
     call near SYSTEM_082F                       ; 081A
 SYSTEM_081D:
@@ -1132,7 +1128,7 @@ SYSTEM_0821:
     call far [es:byte bx+0x14]                  ; 0823
     RR or, ax, ax                               ; 0827
     je short SYSTEM_082E                        ; 0829
-    mov word [g_A51A], ax                       ; 082B
+    mov word [InOutRes], ax                     ; 082B
 SYSTEM_082E:
     ret                                         ; 082E
 
@@ -1142,7 +1138,7 @@ SYSTEM_082F:
     call far [es:byte bx+0x18]                  ; 0831
     RR or, ax, ax                               ; 0835
     je short SYSTEM_083C                        ; 0837
-    mov word [g_A51A], ax                       ; 0839
+    mov word [InOutRes], ax                     ; 0839
 SYSTEM_083C:
     ret                                         ; 083C
 
@@ -1207,7 +1203,7 @@ SYSTEM_08A0:
     pop bp                                      ; 08A0
     retf 0x6                                    ; 08A1
 
-SYSTEM_08A4:
+ParameterText:
     push bp                                     ; 08A4
     RR mov, bp, sp                              ; 08A5
     mov dx, word [byte bp+0x6]                  ; 08A7
@@ -1289,7 +1285,7 @@ SYSTEM_0921:
 SYSTEM_092B:
     ret                                         ; 092B
 
-SYSTEM_092C:
+GetDir:
     push bp                                     ; 092C
     RR mov, bp, sp                              ; 092D
     sub sp, strict word 0x80                    ; 092F
@@ -1354,7 +1350,7 @@ SYSTEM_097D:
     int 0x21                                    ; 099F
     RR cmp, al, dl                              ; 09A1
     je short SYSTEM_09AD                        ; 09A3
-    mov word [g_A51A], strict word 0xF          ; 09A5
+    mov word [InOutRes], strict word 0xF        ; 09A5
     jmp short SYSTEM_09B8                       ; 09AB
 SYSTEM_09AD:
     cmp byte [byte bp-0x7E], 0x0                ; 09AD
@@ -1417,7 +1413,7 @@ SYSTEM_0A03:
     int 0x21                                    ; 0A09
     pop ds                                      ; 0A0B
     jae short SYSTEM_0A11                       ; 0A0C
-    mov word [g_A51A], ax                       ; 0A0E
+    mov word [InOutRes], ax                     ; 0A0E
 SYSTEM_0A11:
     ret                                         ; 0A11
 
@@ -1460,7 +1456,7 @@ SYSTEM_0A4C:
     RR add, dx, cx                              ; 0A64
     retf                                        ; 0A66
 
-SYSTEM_0A67:
+DivideLong:
     cmp byte [Test8086], 0x2                    ; 0A67
     jb short SYSTEM_0A95                        ; 0A6C
     shl eax, 0x10                               ; 0A6E
@@ -1625,7 +1621,7 @@ SYSTEM_0B85:
     mov ds, dx                                  ; 0B8C
     retf 0xA                                    ; 0B8E
 
-SYSTEM_0B91:
+CopyString:
     cld                                         ; 0B91
     RR mov, bx, sp                              ; 0B92
     mov dx, ds                                  ; 0B94
@@ -1682,7 +1678,7 @@ SYSTEM_0BF2:
     mov ds, dx                                  ; 0BF9
     retf 0x4                                    ; 0BFB
 
-SYSTEM_0BFE:
+TextPos:
     push bp                                     ; 0BFE
     RR mov, bp, sp                              ; 0BFF
     push ds                                     ; 0C01
@@ -1774,7 +1770,7 @@ SYSTEM_0C81:
     mov ds, dx                                  ; 0C97
     retf 0x6                                    ; 0C99
 
-SYSTEM_0C9C:
+InsertText:
     push bp                                     ; 0C9C
     RR mov, bp, sp                              ; 0C9D
     sub sp, strict word 0x200                   ; 0C9F
@@ -1794,7 +1790,7 @@ SYSTEM_0CAE:
     dec ax                                      ; 0CC0
     push ax                                     ; 0CC1
     push cs                                     ; 0CC2
-    call near SYSTEM_0B91                       ; 0CC3
+    call near CopyString                        ; 0CC3
     les di, [byte bp+0xE]                       ; 0CC6
     push es                                     ; 0CC9
     push di                                     ; 0CCA
@@ -1810,7 +1806,7 @@ SYSTEM_0CAE:
     mov ax, 0xFF                                ; 0CDD
     push ax                                     ; 0CE0
     push cs                                     ; 0CE1
-    call near SYSTEM_0B91                       ; 0CE2
+    call near CopyString                        ; 0CE2
     push cs                                     ; 0CE5
     call near SYSTEM_0BD2                       ; 0CE6
     les di, [byte bp+0xA]                       ; 0CE9
@@ -1823,7 +1819,7 @@ SYSTEM_0CAE:
     pop bp                                      ; 0CF7
     retf 0xC                                    ; 0CF8
 
-SYSTEM_0CFB:
+DeleteText:
     push bp                                     ; 0CFB
     RR mov, bp, sp                              ; 0CFC
     sub sp, strict word 0x200                   ; 0CFE
@@ -1849,7 +1845,7 @@ SYSTEM_0D21:
     dec ax                                      ; 0D33
     push ax                                     ; 0D34
     push cs                                     ; 0D35
-    call near SYSTEM_0B91                       ; 0D36
+    call near CopyString                        ; 0D36
     lea di, [word bp+0xFE00]                    ; 0D39
     push ss                                     ; 0D3D
     push di                                     ; 0D3E
@@ -1862,7 +1858,7 @@ SYSTEM_0D21:
     mov ax, 0xFF                                ; 0D4B
     push ax                                     ; 0D4E
     push cs                                     ; 0D4F
-    call near SYSTEM_0B91                       ; 0D50
+    call near CopyString                        ; 0D50
     push cs                                     ; 0D53
     call near SYSTEM_0BD2                       ; 0D54
     les di, [byte bp+0xA]                       ; 0D57
@@ -3388,7 +3384,7 @@ SYSTEM_1908:
     clc                                         ; 1908
     ret                                         ; 1909
 
-SYSTEM_190A:
+StrLong:
     push bp                                     ; 190A
     RR mov, bp, sp                              ; 190B
     sub sp, strict byte 0x20                    ; 190D
@@ -3461,7 +3457,7 @@ SYSTEM_197C:
     pop bp                                      ; 1982
     retf 0x8                                    ; 1983
 
-SYSTEM_1986:
+UpperLetter:
     RR mov, bx, sp                              ; 1986
     mov al, byte [ss:byte bx+0x4]               ; 1988
     cmp al, 0x61                                ; 198C

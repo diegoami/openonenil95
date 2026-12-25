@@ -20,14 +20,17 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 | 0005 `career.pas` | 7,824 | 25 | 924 each | 2,877 of 2,901 | 414 of 439, with an older case set | desk 57 of 57, new game 40 of 40 screens |
 | 06E4 `finance.pas` | 15,632 | 77 | 1,545 each | 5,679 of 5,684 | 142 of 148 | match week 28 of 28 screens and the save |
 | 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | 141 of 150 | match week, and 48 of 48 screens of its own |
-| 1B51 `compet.pas` | 31,568 | 181 | 14,488 each | 11,528 of 11,541 | not measured | all five scripts: 209 of 209 screens and the saves |
+| 1B51 `compet.pas` | 31,568 | 181 | 14,590 each | 11,528 of 11,541 | 143 of 145 | all five scripts: 209 of 209 screens and the saves |
 | 0AB5 `match.pas`, `matchday.pas` | 60,912 | 271 | 2,969 random world, 667 save | 23,240 of 23,309 | 101 of 117 | a watched match: 36 of 36 screens and the save |
 | 24AC `studio.pas` | 7,646 | 85 | 7,971 each | 3,254 of 3,268 | 133 of 143 | all five scripts |
+| 244A, 26A8, 26B9 replaced by `runtime.pas` | | | 7,560 each, 7,400 more | not counted | 134 of 149 | all five scripts: 209 of 209 screens and the saves |
 | 0000, 2306, 2307 `start.pas` | 400 | 3 | 14 each | 138 of 138 | | every run above starts here |
 
 Mutants are samples (`make mutate`). Those of 0AB5 ran on an eighth of its cases, for time; the 16 that survived stand on lines
 read again against the instructions, or change nothing: a comparison with 0 that cannot be 0, a table row that is never used. The ten that survived in 24AC change nothing the original could show either:
-a sub-function byte that DOS and the BIOS ignore, a limit no value reaches, the second of two equal backslashes.
+a sub-function byte that DOS and the BIOS ignore, a limit no value reaches, the second of two equal backslashes. The same holds for the
+15 in the run-time and the 2 in 1B51. An earlier count for 1B51 was void: the tool gave up after 90 seconds, which that unit needs without any
+mistake, and called it noticed. It times the unchanged build first now. Three mistakes in 1B51 had shown gaps in its cases, now closed.
 
 ## CAREER, unit 0005
 
@@ -132,7 +135,7 @@ Quirks kept as they are:
 
 `studio.pas`: 85 routines the game shares with other programs of its makers. Stored screens, block moves, small arithmetic, messages on the bottom
 line, mouse and keyboard, random numbers, files and paths, a timer, colours, text in graphics, start and end of the program.
-`borland.pas` declares what it and the game still call of Borland's run-time.
+What it and the game call of Borland's run-time is in our own `runtime.pas`, see below.
 
 - Its interrupt handlers and start-up run too: scan codes, mouse positions, BIOS calls and the clock are scripted, and what is
   drawn in graphics goes to memory that is compared.
@@ -148,7 +151,27 @@ line, mouse and keyboard, random numbers, files and paths, a timer, colours, tex
 ## The start, segments 0000, 2306 and 2307
 
 The main program with the initialisation calls Turbo Pascal puts in front, an empty unit, and the reservation of the records. The
-program entry of the mixed build is compiled Pascal. Borland's run-time still initialises itself.
+program entry of the mixed build is compiled Pascal.
+
+## Borland's run-time, segments 244A, 26A8 and 26B9
+
+Replaced, not recovered (owner decision, 2026-12-25). Borland's Crt, Dos and System units are 8,086 bytes of code; the recovered
+source needs 18 of their routines, their Real arithmetic for one sum, text output for one line, the start and the end. [src/pas/runtime.pas](../src/pas/runtime.pas) and [src/asm/interrupts.asm](../src/asm/interrupts.asm)
+do that work with code written here. The mixed build links nothing of Borland's any more; the exact build still needs the disassembly.
+
+`python3 tools/differential.py build/1-095.EXE --unit 26B9` compares each routine with Borland's: strings, numbers as text, memory, DOS calls with every
+register, a search for files, the parameters, LongInt division (7,000 pairs), all 192 notes (Borland's 6-byte Real there, a table here), the
+start with the vectors it takes over, the end by `Halt`, by a division by zero and by Ctrl-C with the message, the exit code and the vectors
+put back, and the handler for a device that failed. The closing line on the screen is compared with the studio library, wrapped and scrolled too.
+It reports no coverage: most of Borland's code is never used.
+
+Different on purpose, none of it visible in the game:
+
+- No measuring of the computer's speed. Borland's Crt does that at the start for `Delay`, which the game never calls, and stops with
+  run-time error 200 on a fast computer. The original has that defect; the mixed build does not.
+- No list of free memory: the game never gives memory back. A run-time error 203 cannot happen, the library asks how much is left first.
+- No handler for Ctrl-Break: the game's own keyboard handler never calls the BIOS, which would raise it.
+- No numeric coprocessor and overlay vectors: only the interrupts 0, 23h and 24h are taken over and put back.
 
 ## What the comparison itself got wrong
 

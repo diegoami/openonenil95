@@ -14,7 +14,7 @@ unit Match;
 interface
 
 uses
-  GameData, GameVars, Borland, Studio, Helpers;
+  GameData, GameVars, RunTime, Studio, Helpers;
 
 const
   { TMatchPlayer.Task }

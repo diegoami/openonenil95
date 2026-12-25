@@ -10,11 +10,10 @@ page, files, the speaker, bits and nibbles, and the font and palette loaded at t
 
 As the [first unit](r3-matchaux.md), with these additions:
 
-- Borland's Dos and System units are declared once, in `src/pas/borland.pas`. They are still the original's machine code.
+- Borland's Dos and System units were the original's machine code at first; since then [our own](r3-units.md#borlands-run-time-segments-244a-26a8-and-26b9) takes their place.
 - Strings are value parameters where the original copies them. The comparison showed the difference: the copy clears the
   direction flag, which the text routine leaves alone for an empty string.
-- Three routines of the original's run-time need wrappers in `src/asm/tp_glue.asm`: `Copy`, `Halt`, and `NumberString`, a string function
-  whose result address stays on the stack. Free Pascal's string assignment and concatenation are written there too.
+- `NumberString` needs a wrapper in `src/asm/tp_glue.asm`: a string function whose result address stays on the stack. Free Pascal's string assignment and concatenation are written there too.
 - Free Pascal puts jump tables of `case` in the same segment as its type records. The linker keeps that segment now and leaves
   links between type records empty: no code uses them.
 - 248 of the 1,152 free bytes of DGROUP are used now. The compiled unit has 5,584 bytes; no routine was shown to match the original's bytes.
