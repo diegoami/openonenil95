@@ -29,7 +29,7 @@ procedure PlayWeek;
 implementation
 
 uses
-  GameData, GameVars, Borland, Studio, Helpers, MatchAux, Finance, Compet, MatchDay;
+  GameData, GameVars, RunTime, Studio, Helpers, MatchAux, Finance, Compet, MatchDay;
 
 const
   Listed = 2;                        { TPlayerRecord.ContractStatus }

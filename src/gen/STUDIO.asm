@@ -5,31 +5,31 @@ cpu 386
 %include "encoding.inc"
 %include "records.inc"
 extern DATA_BASE
-extern DOSUNIT_007C
-extern DOSUNIT_0094
-extern DOSUNIT_00A7
-extern DOSUNIT_00B2
+extern GetIntVec
+extern SetIntVec
+extern MsDos
+extern Intr
 extern System_Halt
-extern SYSTEM_028A
-extern SYSTEM_0303
+extern TakeMemory
+extern MemoryLeft
 extern SYSTEM_07E5
 extern SYSTEM_0878
-extern SYSTEM_08A4
-extern SYSTEM_092C
+extern ParameterText
+extern GetDir
 extern SYSTEM_0A12
 extern SYSTEM_0B53
 extern SYSTEM_0B6D
-extern SYSTEM_0B91
+extern CopyString
 extern SYSTEM_0BD2
-extern SYSTEM_0BFE
+extern TextPos
 extern SYSTEM_0C44
 extern SYSTEM_0C6F
-extern SYSTEM_0C9C
-extern SYSTEM_0CFB
+extern InsertText
+extern DeleteText
 extern SYSTEM_0E1F
 extern System_Randomize
-extern SYSTEM_190A
-extern SYSTEM_1986
+extern StrLong
+extern UpperLetter
 extern MessageColour
 extern QuestionColour
 extern KeepsBottomLine
@@ -1210,7 +1210,7 @@ STUDIO_07C9:
 STUDIO_07E4:
     mov al, byte [LastKey]                      ; 07E4
     push ax                                     ; 07E7
-    call far SYSTEM_1986                        ; 07E8
+    call far UpperLetter                        ; 07E8
     cmp al, 0x59                                ; 07ED
     mov al, 0x0                                 ; 07EF
     jne short STUDIO_07F4                       ; 07F1
@@ -1232,7 +1232,7 @@ LongText:
     push ss                                     ; 0811
     push di                                     ; 0812
     push strict byte 0xF                        ; 0813
-    call far SYSTEM_190A                        ; 0815
+    call far StrLong                            ; 0815
     lea di, [byte bp-0x10]                      ; 081A
     push ss                                     ; 081D
     push di                                     ; 081E
@@ -1290,7 +1290,7 @@ STUDIO_0882:
     les di, [byte bp+0x6]                       ; 0891
     push es                                     ; 0894
     push di                                     ; 0895
-    call far SYSTEM_0BFE                        ; 0896
+    call far TextPos                            ; 0896
     mov byte [byte bp-0x1], al                  ; 089B
     cmp byte [byte bp-0x1], 0x0                 ; 089E
     jbe short STUDIO_08B6                       ; 08A2
@@ -1301,7 +1301,7 @@ STUDIO_0882:
     xor ah, ah                                  ; 08AC
     push ax                                     ; 08AE
     push strict byte 0x1                        ; 08AF
-    call far SYSTEM_0CFB                        ; 08B1
+    call far DeleteText                         ; 08B1
 STUDIO_08B6:
     cmp byte [byte bp-0x1], 0x0                 ; 08B6
     jne short STUDIO_0882                       ; 08BA
@@ -1319,7 +1319,7 @@ PlaceMouse:
     lea di, [byte bp-0x14]                      ; 08D7
     push ss                                     ; 08DA
     push di                                     ; 08DB
-    call far DOSUNIT_00B2                       ; 08DC
+    call far Intr                               ; 08DC
     leave                                       ; 08E1
     retf 0x8                                    ; 08E2
 
@@ -1336,7 +1336,7 @@ LimitMouse:
     lea di, [byte bp-0x14]                      ; 0900
     push ss                                     ; 0903
     push di                                     ; 0904
-    call far DOSUNIT_00B2                       ; 0905
+    call far Intr                               ; 0905
     mov word [byte bp-0x14], strict word 0x8    ; 090A
     mov ax, word [byte bp+0xA]                  ; 090F
     mov word [byte bp-0x10], ax                 ; 0912
@@ -1346,7 +1346,7 @@ LimitMouse:
     lea di, [byte bp-0x14]                      ; 091D
     push ss                                     ; 0920
     push di                                     ; 0921
-    call far DOSUNIT_00B2                       ; 0922
+    call far Intr                               ; 0922
     leave                                       ; 0927
     ret 0x8                                     ; 0928
 
@@ -1358,7 +1358,7 @@ InitMouse:
     lea di, [byte bp-0x14]                      ; 0936
     push ss                                     ; 0939
     push di                                     ; 093A
-    call far DOSUNIT_00B2                       ; 093B
+    call far Intr                               ; 093B
     cmp word [byte bp-0x14], strict byte -0x1   ; 0940
     mov al, 0x0                                 ; 0944
     jne short STUDIO_0949                       ; 0946
@@ -1402,7 +1402,7 @@ STUDIO_09A0:
     lea di, [byte bp-0x14]                      ; 09A7
     push ss                                     ; 09AA
     push di                                     ; 09AB
-    call far DOSUNIT_00B2                       ; 09AC
+    call far Intr                               ; 09AC
     les di, [byte bp+0x6]                       ; 09B1
     mov al, byte [es:byte di+0x5]               ; 09B4
     xor ah, ah                                  ; 09B8
@@ -1758,13 +1758,13 @@ InitKeyboard:
     mov di, OldKeyboardVector                   ; 0CC1
     push ds                                     ; 0CC4
     push di                                     ; 0CC5
-    call far DOSUNIT_007C                       ; 0CC6
+    call far GetIntVec                          ; 0CC6
     push strict byte 0x9                        ; 0CCB
     mov di, 0xAD0                               ; 0CCD
     mov ax, seg STUDIO_BASE                     ; 0CD0
     push ax                                     ; 0CD3
     push di                                     ; 0CD4
-    call far DOSUNIT_0094                       ; 0CD5
+    call far SetIntVec                          ; 0CD5
     leave                                       ; 0CDA
     ret                                         ; 0CDB
 
@@ -1783,7 +1783,7 @@ PlaceCursor:
     lea di, [byte bp-0x14]                      ; 0D79
     push ss                                     ; 0D7C
     push di                                     ; 0D7D
-    call far DOSUNIT_00B2                       ; 0D7E
+    call far Intr                               ; 0D7E
     leave                                       ; 0D83
     retf 0x4                                    ; 0D84
 STUDIO_0D87:
@@ -2066,7 +2066,7 @@ STUDIO_1061:
     lea di, [byte bp-0x14]                      ; 106B
     push ss                                     ; 106E
     push di                                     ; 106F
-    call far DOSUNIT_00A7                       ; 1070
+    call far MsDos                              ; 1070
 STUDIO_1075:
     leave                                       ; 1075
     retf                                        ; 1076
@@ -2136,7 +2136,7 @@ STUDIO_1108:
     lea di, [byte bp-0x66]                      ; 111F
     push ss                                     ; 1122
     push di                                     ; 1123
-    call far DOSUNIT_00A7                       ; 1124
+    call far MsDos                              ; 1124
     lea di, [byte bp-0x66]                      ; 1129
     push ss                                     ; 112C
     push di                                     ; 112D
@@ -2191,7 +2191,7 @@ STUDIO_117D:
     lea di, [byte bp-0x14]                      ; 119A
     push ss                                     ; 119D
     push di                                     ; 119E
-    call far DOSUNIT_00A7                       ; 119F
+    call far MsDos                              ; 119F
     mov ax, word [byte bp-0x2]                  ; 11A4
     and ax, strict word 0x1                     ; 11A7
     cmp ax, strict word 0x1                     ; 11AA
@@ -2241,7 +2241,7 @@ STUDIO_11F4:
     lea di, [byte bp-0x14]                      ; 1211
     push ss                                     ; 1214
     push di                                     ; 1215
-    call far DOSUNIT_00A7                       ; 1216
+    call far MsDos                              ; 1216
     mov ax, word [byte bp-0x10]                 ; 121B
     mov word [BytesRead], ax                    ; 121E
     mov ax, word [byte bp-0x2]                  ; 1221
@@ -2276,7 +2276,7 @@ PrinterReady:
     lea di, [byte bp-0x16]                      ; 1280
     push ss                                     ; 1283
     push di                                     ; 1284
-    call far DOSUNIT_00B2                       ; 1285
+    call far Intr                               ; 1285
     mov al, byte [byte bp-0x15]                 ; 128A
     and al, 0x80                                ; 128D
     or al, al                                   ; 128F
@@ -2473,7 +2473,7 @@ IsOnFloppy:
     lea di, [byte bp-0x16]                      ; 1402
     push ss                                     ; 1405
     push di                                     ; 1406
-    call far DOSUNIT_00A7                       ; 1407
+    call far MsDos                              ; 1407
     cmp byte [byte bp-0x16], 0x2                ; 140C
     mov al, 0x0                                 ; 1410
     jae short STUDIO_1415                       ; 1412
@@ -2493,7 +2493,7 @@ CurrentFolder:
     push ss                                     ; 1428
     push di                                     ; 1429
     push strict byte 0x44                       ; 142A
-    call far SYSTEM_092C                        ; 142C
+    call far GetDir                             ; 142C
     mov al, byte [byte bp-0x46]                 ; 1431
     xor ah, ah                                  ; 1434
     RR mov, di, ax                              ; 1436
@@ -2532,7 +2532,7 @@ STUDIO_1477:
 ReserveMemory:
     push bp                                     ; 1485
     mov bp, sp                                  ; 1486
-    call far SYSTEM_0303                        ; 1488
+    call far MemoryLeft                         ; 1488
     RR mov, cx, ax                              ; 148D
     RR mov, bx, dx                              ; 148F
     mov ax, word [byte bp+0x6]                  ; 1491
@@ -2560,7 +2560,7 @@ STUDIO_14A6:
     call far System_Halt                        ; 14B6
 STUDIO_14BB:
     push word [byte bp+0x6]                     ; 14BB
-    call far SYSTEM_028A                        ; 14BE
+    call far TakeMemory                         ; 14BE
     les di, [byte bp+0x8]                       ; 14C3
     mov word [es:di], ax                        ; 14C6
     mov word [es:byte di+0x2], dx               ; 14C9
@@ -2678,7 +2678,7 @@ STUDIO_1587:
     lea di, [byte bp-0x52]                      ; 15AB
     push ss                                     ; 15AE
     push di                                     ; 15AF
-    call far SYSTEM_0BFE                        ; 15B0
+    call far TextPos                            ; 15B0
     mov byte [byte bp-0x53], al                 ; 15B5
 STUDIO_15B8:
     cmp byte [byte bp-0x53], 0x0                ; 15B8
@@ -2695,7 +2695,7 @@ STUDIO_15C1:
     mov al, byte [byte bp-0x53]                 ; 15CE
     xor ah, ah                                  ; 15D1
     push ax                                     ; 15D3
-    call far SYSTEM_0B91                        ; 15D4
+    call far CopyString                         ; 15D4
     lea di, [word bp+0xFF5A]                    ; 15D9
     push ss                                     ; 15DD
     push di                                     ; 15DE
@@ -2708,7 +2708,7 @@ STUDIO_15C1:
     mov al, byte [byte bp-0x53]                 ; 15ED
     xor ah, ah                                  ; 15F0
     push ax                                     ; 15F2
-    call far SYSTEM_0CFB                        ; 15F3
+    call far DeleteText                         ; 15F3
     cmp byte [word bp+0xFF5C], 0x3A             ; 15F8
     je short STUDIO_162B                        ; 15FD
     lea di, [word bp+0xFE5A]                    ; 15FF
@@ -2719,7 +2719,7 @@ STUDIO_15C1:
     push di                                     ; 1609
     push strict byte 0x1                        ; 160A
     push strict byte 0x2                        ; 160C
-    call far SYSTEM_0B91                        ; 160E
+    call far CopyString                         ; 160E
     lea di, [word bp+0xFF5A]                    ; 1613
     push ss                                     ; 1617
     push di                                     ; 1618
@@ -2754,7 +2754,7 @@ STUDIO_162B:
     dec ax                                      ; 1660
     dec ax                                      ; 1661
     push ax                                     ; 1662
-    call far SYSTEM_0B91                        ; 1663
+    call far CopyString                         ; 1663
     call far SYSTEM_0BD2                        ; 1668
     lea di, [word bp+0xFF5A]                    ; 166D
     push ss                                     ; 1671
@@ -2771,7 +2771,7 @@ STUDIO_167C:
     push di                                     ; 1686
     push strict byte 0x50                       ; 1687
     push strict byte 0x3                        ; 1689
-    call far SYSTEM_0C9C                        ; 168B
+    call far InsertText                         ; 168B
 STUDIO_1690:
     push strict byte 0x3A                       ; 1690
     lea di, [word bp+0xFF5A]                    ; 1692
@@ -2787,7 +2787,7 @@ STUDIO_1690:
     push di                                     ; 16A6
     push strict byte 0x50                       ; 16A7
     push strict byte 0x2                        ; 16A9
-    call far SYSTEM_0C9C                        ; 16AB
+    call far InsertText                         ; 16AB
 STUDIO_16B0:
     mov di, STUDIO_14E5                         ; 16B0
     push cs                                     ; 16B3
@@ -2795,7 +2795,7 @@ STUDIO_16B0:
     lea di, [word bp+0xFF5A]                    ; 16B5
     push ss                                     ; 16B9
     push di                                     ; 16BA
-    call far SYSTEM_0BFE                        ; 16BB
+    call far TextPos                            ; 16BB
     mov byte [byte bp-0x53], al                 ; 16C0
     cmp byte [byte bp-0x53], 0x3                ; 16C3
     jbe short STUDIO_170F                       ; 16C7
@@ -2811,7 +2811,7 @@ STUDIO_16B0:
     xor ah, ah                                  ; 16DC
     dec ax                                      ; 16DE
     push ax                                     ; 16DF
-    call far SYSTEM_0B91                        ; 16E0
+    call far CopyString                         ; 16E0
     push cs                                     ; 16E5
     call near LastPlace                         ; 16E6
     mov byte [byte bp-0x54], al                 ; 16E9
@@ -2829,7 +2829,7 @@ STUDIO_16B0:
     inc ax                                      ; 1704
     RR sub, ax, dx                              ; 1705
     push ax                                     ; 1707
-    call far SYSTEM_0CFB                        ; 1708
+    call far DeleteText                         ; 1708
     jmp short STUDIO_1724                       ; 170D
 STUDIO_170F:
     cmp byte [byte bp-0x53], 0x3                ; 170F
@@ -2839,7 +2839,7 @@ STUDIO_170F:
     push di                                     ; 171A
     push strict byte 0x3                        ; 171B
     push strict byte 0x1                        ; 171D
-    call far SYSTEM_0CFB                        ; 171F
+    call far DeleteText                         ; 171F
 STUDIO_1724:
     cmp byte [byte bp-0x53], 0x0                ; 1724
     jne short STUDIO_16B0                       ; 1728
@@ -2898,7 +2898,7 @@ STUDIO_178C:
     lea di, [byte bp-0x52]                      ; 1791
     push ss                                     ; 1794
     push di                                     ; 1795
-    call far SYSTEM_0BFE                        ; 1796
+    call far TextPos                            ; 1796
     or ax, ax                                   ; 179B
     jne short STUDIO_17D6                       ; 179D
     cmp byte [DefaultExtension], 0x0            ; 179F
@@ -2990,7 +2990,7 @@ STUDIO_185E:
     lea di, [byte bp-0x52]                      ; 1863
     push ss                                     ; 1866
     push di                                     ; 1867
-    call far SYSTEM_0BFE                        ; 1868
+    call far TextPos                            ; 1868
     mov byte [byte bp-0x53], al                 ; 186D
     cmp byte [byte bp-0x53], 0x0                ; 1870
     jne short STUDIO_1882                       ; 1874
@@ -3009,7 +3009,7 @@ STUDIO_1882:
     push di                                     ; 1892
     push strict byte 0x1                        ; 1893
     push strict byte 0x8                        ; 1895
-    call far SYSTEM_0B91                        ; 1897
+    call far CopyString                         ; 1897
     lea di, [word bp+0xFD5A]                    ; 189C
     push ss                                     ; 18A0
     push di                                     ; 18A1
@@ -3034,7 +3034,7 @@ STUDIO_1882:
     push cs                                     ; 18C3
     call near Min                               ; 18C4
     push ax                                     ; 18C7
-    call far SYSTEM_0B91                        ; 18C8
+    call far CopyString                         ; 18C8
     call far SYSTEM_0BD2                        ; 18CD
     lea di, [byte bp-0x52]                      ; 18D2
     push ss                                     ; 18D5
@@ -3109,13 +3109,13 @@ HookStudioTick:
     mov ax, seg STUDIO_BASE                     ; 195D
     push ax                                     ; 1960
     push di                                     ; 1961
-    call far DOSUNIT_0094                       ; 1962
+    call far SetIntVec                          ; 1962
     jmp short STUDIO_1978                       ; 1967
 STUDIO_1969:
     push strict byte 0x1C                       ; 1969
     push word [OldTimerTick+2]                  ; 196B
     push word [OldTimerTick]                    ; 196F
-    call far DOSUNIT_0094                       ; 1973
+    call far SetIntVec                          ; 1973
 STUDIO_1978:
     leave                                       ; 1978
     ret 0x2                                     ; 1979
@@ -3181,7 +3181,7 @@ SetTextMode:
     lea di, [byte bp-0x14]                      ; 19F8
     push ss                                     ; 19FB
     push di                                     ; 19FC
-    call far DOSUNIT_00B2                       ; 19FD
+    call far Intr                               ; 19FD
     xor ax, ax                                  ; 1A02
     mov dx, word [SegB800]                      ; 1A04
     mov word [TextPage], ax                     ; 1A08
@@ -3214,7 +3214,7 @@ SetUpColours:
     lea di, [byte bp-0x14]                      ; 1A5E
     push ss                                     ; 1A61
     push di                                     ; 1A62
-    call far DOSUNIT_00B2                       ; 1A63
+    call far Intr                               ; 1A63
     mov byte [byte bp-0x13], 0x12               ; 1A68
     mov byte [byte bp-0x12], 0x31               ; 1A6C
     mov byte [byte bp-0x14], 0x1                ; 1A70
@@ -3222,7 +3222,7 @@ SetUpColours:
     lea di, [byte bp-0x14]                      ; 1A76
     push ss                                     ; 1A79
     push di                                     ; 1A7A
-    call far DOSUNIT_00B2                       ; 1A7B
+    call far Intr                               ; 1A7B
     mov byte [byte bp-0x13], 0x10               ; 1A80
     mov byte [byte bp-0x14], 0x13               ; 1A84
     mov byte [byte bp-0x12], 0x1                ; 1A88
@@ -3231,7 +3231,7 @@ SetUpColours:
     lea di, [byte bp-0x14]                      ; 1A92
     push ss                                     ; 1A95
     push di                                     ; 1A96
-    call far DOSUNIT_00B2                       ; 1A97
+    call far Intr                               ; 1A97
     mov di, DefaultPalette                      ; 1A9C
     push ds                                     ; 1A9F
     push di                                     ; 1AA0
@@ -3258,7 +3258,7 @@ AllowPalette:
     lea di, [byte bp-0x14]                      ; 1AC9
     push ss                                     ; 1ACC
     push di                                     ; 1ACD
-    call far DOSUNIT_00B2                       ; 1ACE
+    call far Intr                               ; 1ACE
     leave                                       ; 1AD3
     retf                                        ; 1AD4
 
@@ -3278,7 +3278,7 @@ SetPalette:
     lea di, [byte bp-0x14]                      ; 1AFA
     push ss                                     ; 1AFD
     push di                                     ; 1AFE
-    call far DOSUNIT_00B2                       ; 1AFF
+    call far Intr                               ; 1AFF
     leave                                       ; 1B04
     retf 0x4                                    ; 1B05
 
@@ -3635,7 +3635,7 @@ STUDIO_1D98:
     lea di, [byte bp-0x14]                      ; 1DA1
     push ss                                     ; 1DA4
     push di                                     ; 1DA5
-    call far DOSUNIT_00B2                       ; 1DA6
+    call far Intr                               ; 1DA6
     leave                                       ; 1DAB
     retf 0x2                                    ; 1DAC
 STUDIO_1DAF:
@@ -3677,7 +3677,7 @@ STUDIO_1E09:
     lea di, [byte bp-0x14]                      ; 1E16
     push ss                                     ; 1E19
     push di                                     ; 1E1A
-    call far DOSUNIT_00B2                       ; 1E1B
+    call far Intr                               ; 1E1B
     les di, [GraphicsPage]                      ; 1E20
     mov byte [es:word di+0xFF00], 0x7A          ; 1E24
     les di, [GraphicsPage]                      ; 1E2A
@@ -3739,12 +3739,12 @@ STUDIO_1E99:
     push strict byte 0x9                        ; 1E99
     push word [OldKeyboardVector+2]             ; 1E9B
     push word [OldKeyboardVector]               ; 1E9F
-    call far DOSUNIT_0094                       ; 1EA3
+    call far SetIntVec                          ; 1EA3
     lea di, [word bp+0xFF00]                    ; 1EA8
     push ss                                     ; 1EAC
     push di                                     ; 1EAD
     push strict byte 0x1                        ; 1EAE
-    call far SYSTEM_08A4                        ; 1EB0
+    call far ParameterText                      ; 1EB0
     mov di, STUDIO_1E85                         ; 1EB5
     push cs                                     ; 1EB8
     push di                                     ; 1EB9

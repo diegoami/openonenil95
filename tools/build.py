@@ -49,7 +49,7 @@ def main():
     if mixed:
         replaced = replaced_units()
         sources = [s for s in sources if s.stem not in replaced]
-        sources += [ROOT / "src/asm/fpc_support.asm", ROOT / "src/asm/tp_glue.asm"]
+        sources += [ROOT / "src/asm/fpc_support.asm", ROOT / "src/asm/tp_glue.asm", ROOT / "src/asm/interrupts.asm"]
     sources.append(ROOT / "src/asm/stack.asm")
     exe = BUILD / f"1-095{tag}.EXE"
     exe.unlink(missing_ok=True)         # a failed build must not leave an older program to verify

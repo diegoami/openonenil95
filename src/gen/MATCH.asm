@@ -134,18 +134,18 @@ extern WaitSeconds
 extern System_Halt
 extern SYSTEM_0A12
 extern SYSTEM_0A2A
-extern SYSTEM_0A67
+extern DivideLong
 extern SYSTEM_0B53
 extern SYSTEM_0B6D
-extern SYSTEM_0B91
+extern CopyString
 extern SYSTEM_0BD2
-extern SYSTEM_0BFE
+extern TextPos
 extern SYSTEM_0C6F
 extern SYSTEM_0C81
 extern SYSTEM_0D94
 extern SYSTEM_0DAA
 extern SYSTEM_0E1F
-extern SYSTEM_1986
+extern UpperLetter
 extern SkillsLine
 extern CommentaryLast
 extern CommentaryTexts
@@ -1514,7 +1514,7 @@ MATCH_07A6:
     xor ah, ah                                  ; 07C4
     RR sub, ax, dx                              ; 07C6
     push ax                                     ; 07C8
-    call far SYSTEM_0B91                        ; 07C9
+    call far CopyString                         ; 07C9
     lea di, [word bp+0xFEF6]                    ; 07CE
     push ss                                     ; 07D2
     push di                                     ; 07D3
@@ -2446,7 +2446,7 @@ MATCH_1018:
     add di, strict word 0xFFF0                  ; 1065
     push ss                                     ; 1069
     push di                                     ; 106A
-    call far SYSTEM_0BFE                        ; 106B
+    call far TextPos                            ; 106B
     inc ax                                      ; 1070
     mov word [byte bp-0x6], ax                  ; 1071
     cmp word [byte bp-0x6], strict byte 0x1     ; 1074
@@ -3128,7 +3128,7 @@ MATCH_16D0:
     mov dx, word [byte bp-0x16]                 ; 16D9
     mov cx, 0x16                                ; 16DC
     xor bx, bx                                  ; 16DF
-    call far SYSTEM_0A67                        ; 16E1
+    call far DivideLong                         ; 16E1
     add ax, strict word 0x1                     ; 16E6
     adc dx, strict byte 0x0                     ; 16E9
     RR mov, dx, ax                              ; 16EC
@@ -5281,7 +5281,7 @@ MATCH_28C1:
     RR mov, bx, dx                              ; 28E1
     mov ax, word [Ball+11]                      ; 28E3
     xor dx, dx                                  ; 28E6
-    call far SYSTEM_0A67                        ; 28E8
+    call far DivideLong                         ; 28E8
     push dx                                     ; 28ED
     push ax                                     ; 28EE
     call far Max                                ; 28EF
@@ -14542,7 +14542,7 @@ MATCH_7922:
     call far ReadKey                            ; 7931
     mov al, byte [LastKey]                      ; 7936
     push ax                                     ; 7939
-    call far SYSTEM_1986                        ; 793A
+    call far UpperLetter                        ; 793A
     cmp al, 0x20                                ; 793F
     jne short MATCH_7949                        ; 7941
     call near BrowseCommentary                  ; 7943
@@ -15306,7 +15306,7 @@ MATCH_7FE6:
     add di, strict word 0xFFE6                  ; 8012
     push ss                                     ; 8016
     push di                                     ; 8017
-    call far SYSTEM_0BFE                        ; 8018
+    call far TextPos                            ; 8018
     or ax, ax                                   ; 801D
     jne short MATCH_803B                        ; 801F
     mov ax, word [byte bp-0x2]                  ; 8021
@@ -15406,7 +15406,7 @@ MATCH_80D7:
     add di, strict word 0xFFE6                  ; 8109
     push ss                                     ; 810D
     push di                                     ; 810E
-    call far SYSTEM_0BFE                        ; 810F
+    call far TextPos                            ; 810F
     or ax, ax                                   ; 8114
     jg short MATCH_8131                         ; 8116
     mov al, byte [byte bp-0x5]                  ; 8118
@@ -17884,7 +17884,7 @@ FindReserve:
     mov di, SidedPositions                      ; 98C7
     push ds                                     ; 98CA
     push di                                     ; 98CB
-    call far SYSTEM_0BFE                        ; 98CC
+    call far TextPos                            ; 98CC
     mov word [byte bp-0xC], ax                  ; 98D1
     cmp word [byte bp-0xC], strict byte 0x0     ; 98D4
     ja short MATCH_98DD                         ; 98D8
@@ -21293,7 +21293,7 @@ MATCH_B9CD:
 MATCH_BA05:
     mov al, byte [LastKey]                      ; BA05
     push ax                                     ; BA08
-    call far SYSTEM_1986                        ; BA09
+    call far UpperLetter                        ; BA09
     cmp al, 0x43                                ; BA0E
     jne short MATCH_BA68                        ; BA10
     cmp byte [byte bp+0x4], 0x1                 ; BA12
@@ -21792,7 +21792,7 @@ MATCH_BF22:
     mov dx, word [ss:byte di-0xA]               ; BF26
     mov cx, 0x4                                 ; BF2A
     xor bx, bx                                  ; BF2D
-    call far SYSTEM_0A67                        ; BF2F
+    call far DivideLong                         ; BF2F
     push dx                                     ; BF34
     push ax                                     ; BF35
     mov di, word [byte bp+0x4]                  ; BF36
@@ -21815,7 +21815,7 @@ MATCH_BF22:
     RR mov, bx, dx                              ; BF61
     mov ax, word [ss:byte di-0x8]               ; BF63
     mov dx, word [ss:byte di-0x6]               ; BF67
-    call far SYSTEM_0A67                        ; BF6B
+    call far DivideLong                         ; BF6B
     push dx                                     ; BF70
     push ax                                     ; BF71
     mov di, word [byte bp+0x4]                  ; BF72
@@ -22537,7 +22537,7 @@ MATCH_C622:
 MATCH_C672:
     mov al, byte [LastKey]                      ; C672
     push ax                                     ; C675
-    call far SYSTEM_1986                        ; C676
+    call far UpperLetter                        ; C676
     cmp al, 0x52                                ; C67B
     jne short MATCH_C687                        ; C67D
     push strict byte 0x1                        ; C67F
@@ -23340,7 +23340,7 @@ MATCH_CE89:
 MATCH_CEB4:
     mov al, byte [LastKey]                      ; CEB4
     push ax                                     ; CEB7
-    call far SYSTEM_1986                        ; CEB8
+    call far UpperLetter                        ; CEB8
     cmp al, 0x2                                 ; CEBD
     jne short MATCH_CF0B                        ; CEBF
     cmp byte [MatchStarted], 0x0                ; CEC1
@@ -24334,7 +24334,7 @@ MATCH_D82A:
 MATCH_D83C:
     mov al, byte [LastKey]                      ; D83C
     push ax                                     ; D83F
-    call far SYSTEM_1986                        ; D840
+    call far UpperLetter                        ; D840
     cmp al, 0x54                                ; D845
     jne short MATCH_D864                        ; D847
     mov al, byte [byte bp-0x4]                  ; D849
@@ -25332,7 +25332,7 @@ MATCH_E1AA:
     call far ReadKey                            ; E1B9
     mov al, byte [LastKey]                      ; E1BE
     push ax                                     ; E1C1
-    call far SYSTEM_1986                        ; E1C2
+    call far UpperLetter                        ; E1C2
     cmp al, 0x50                                ; E1C7
     jne short MATCH_E1D0                        ; E1C9
     call near PrintCommentary                   ; E1CB

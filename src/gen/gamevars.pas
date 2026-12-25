@@ -444,20 +444,16 @@ var
   g_A4EA: word; external name 'g_A4EA';
   g_A4EC: word; external name 'g_A4EC';
   g_A4EE: word; external name 'g_A4EE';
-  g_A4F4: word; external name 'g_A4F4';
-  g_A4F6: word; external name 'g_A4F6';
-  g_A4F8: word; external name 'g_A4F8';
-  g_A4FA: word; external name 'g_A4FA';
-  g_A4FC: word; external name 'g_A4FC';
-  g_A4FE: word; external name 'g_A4FE';
-  g_A500: pointer; external name 'g_A500';
-  g_A508: word; external name 'g_A508';
-  g_A50A: word; external name 'g_A50A';
+  HeapStart: pointer; external name 'HeapStart';
+  HeapPtr: pointer; external name 'HeapPtr';
+  HeapEnd: pointer; external name 'HeapEnd';
+  FreeList: pointer; external name 'FreeList';
+  HeapError: pointer; external name 'HeapError';
   ExitProc: pointer; external name 'ExitProc';
   ExitCode: word; external name 'ExitCode';
   ErrorAddr: pointer; external name 'ErrorAddr';
   PrefixSeg: word; external name 'PrefixSeg';
-  g_A51A: word; external name 'g_A51A';
+  InOutRes: word; external name 'InOutRes';
   RandSeed: longint; external name 'RandSeed';
   Seg0040: word; external name 'Seg0040';
   SegA000: word; external name 'SegA000';
@@ -599,11 +595,11 @@ var
   g_DE08: byte; external name 'g_DE08';
   g_DE09: byte; external name 'g_DE09';
   g_DE0A: word; external name 'g_DE0A';
-  g_DE0C: byte; external name 'g_DE0C';
-  g_DE0E: byte; external name 'g_DE0E';
-  g_DE0F: byte; external name 'g_DE0F';
-  g_DE10: byte; external name 'g_DE10';
-  g_DE11: byte; external name 'g_DE11';
+  CrtColour: byte; external name 'CrtColour';
+  WindowLeft: byte; external name 'WindowLeft';
+  WindowTop: byte; external name 'WindowTop';
+  WindowRight: byte; external name 'WindowRight';
+  WindowBottom: byte; external name 'WindowBottom';
   g_DE12: word; external name 'g_DE12';
   g_DE14: byte; external name 'g_DE14';
   g_DE15: byte; external name 'g_DE15';
@@ -651,7 +647,7 @@ var
   InputFile: array[0..255] of Byte; external name 'InputFile';
   OutputFile: array[0..255] of Byte; external name 'OutputFile';
   SavedVectors: array[0..18] of pointer; external name 'SavedVectors';
-  g_FB72: word; external name 'g_FB72';
+  HeapRequest: word; external name 'HeapRequest';
 
 implementation
 

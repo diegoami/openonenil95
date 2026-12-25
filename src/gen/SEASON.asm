@@ -104,7 +104,7 @@ extern SYSTEM_0C6F
 extern SYSTEM_0D94
 extern SYSTEM_0E1F
 extern System_Randomize
-extern SYSTEM_1986
+extern UpperLetter
 extern StaffScopeNames
 extern OtherManager
 extern ScoutMarks
@@ -6106,7 +6106,7 @@ SEASON_3A36:
     call far ReadKey                            ; 3A36
     mov al, byte [LastKey]                      ; 3A3B
     push ax                                     ; 3A3E
-    call far SYSTEM_1986                        ; 3A3F
+    call far UpperLetter                        ; 3A3F
     cmp al, 0x4E                                ; 3A44
     je short SEASON_3A4C                        ; 3A46
     cmp al, 0x59                                ; 3A48
@@ -6114,7 +6114,7 @@ SEASON_3A36:
 SEASON_3A4C:
     mov al, byte [LastKey]                      ; 3A4C
     push ax                                     ; 3A4F
-    call far SYSTEM_1986                        ; 3A50
+    call far UpperLetter                        ; 3A50
     cmp al, 0x59                                ; 3A55
     mov al, 0x0                                 ; 3A57
     jne short SEASON_3A5C                       ; 3A59
@@ -7666,7 +7666,7 @@ SEASON_4966:
     call far ReadPageKey                        ; 4966
     mov al, byte [LastKey]                      ; 496B
     push ax                                     ; 496E
-    call far SYSTEM_1986                        ; 496F
+    call far UpperLetter                        ; 496F
     cmp al, 0x4C                                ; 4974
     jne short SEASON_497E                       ; 4976
     mov byte [byte bp-0x1], 0x1                 ; 4978

@@ -392,3 +392,13 @@ def cases(world, rng, rounds):
         yield case("LoadSeason", (spare,), state() + old + [poke(0, "HeaderOnly")], keys=("y", ESC, "n"), **folder({**files, "SAVE1.95": saved_game()}))
     for drive in (0, 1, 2, 3):
         yield case("InitGameFiles", (), state(), keys=(ESC,), drive=drive)
+
+    # ---- limits the draws above seldom hit; at the end, so that those stay the same ----
+    for n in (0, 1):                        # nobody, and a fit first player
+        yield case("CannotPlay", (n,), [poke(32, "PlayerRecords", n, "Energy"), poke(0, "PlayerRecords", n, "Flags")], "byte")
+    for _ in few:
+        c, week = club(), rng.randrange(2, 57)
+        behind = world.where("Clubs", c, "Squad", 20)[1] + 2                    # the word behind the squad does not count
+        yield case("SquadSlot", (3999, ("heap", base("Clubs") + 62 * (c - 1))), [("heap", behind, struct.pack("<H", 3999))], "word")
+        for near in (week - 1, week, week + 1):
+            yield case("DrawWeekDate", (near, 5, 20), state(week=week))

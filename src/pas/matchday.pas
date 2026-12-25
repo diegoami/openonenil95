@@ -11,7 +11,7 @@ unit MatchDay;
 interface
 
 uses
-  GameData, GameVars, Borland, Studio, Helpers;
+  GameData, GameVars, RunTime, Studio, Helpers;
 
 { For the other units }
 procedure InitMatchPages;

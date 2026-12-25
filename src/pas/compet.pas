@@ -14,7 +14,7 @@ unit Compet;
 interface
 
 uses
-  GameData, GameVars, Borland, Studio, Helpers;
+  GameData, GameVars, RunTime, Studio, Helpers;
 
 { Files and the start }
 procedure GetShortYear(var S: string; Year: Word);
@@ -181,17 +181,7 @@ type
   PByteArray = ^TByteArray;
   TByteArray = array[0..32766] of Byte;
   TLine = array[1..80] of TCell;
-  { Borland's record of a directory search. }
-  TSearchRec = packed record
-    Fill: array[1..21] of Byte;
-    Attributes: Byte;
-    Time, Size: LongInt;
-    Name: string12;
-  end;
 
-{ The lower units' routines that only this unit uses. }
-procedure FindFirst(const Pattern: string; Attributes: Word; var Found: TSearchRec); external name 'DOSUNIT_0000';
-procedure FindNext(var Found: TSearchRec); external name 'DOSUNIT_003E';
 { The current drive is A or B. }
 
 procedure ShowWorkPage;

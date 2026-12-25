@@ -17,11 +17,11 @@ extern g_DE07
 extern g_DE08
 extern g_DE09
 extern g_DE0A
-extern g_DE0C
-extern g_DE0E
-extern g_DE0F
-extern g_DE10
-extern g_DE11
+extern CrtColour
+extern WindowLeft
+extern WindowTop
+extern WindowRight
+extern WindowBottom
 extern g_DE12
 extern g_DE14
 extern g_DE15
@@ -84,7 +84,7 @@ CRT_004E:
     RR mov, al, ah                              ; 0058
     and al, 0x7F                                ; 005A
     mov byte [g_DE16], al                       ; 005C
-    mov byte [g_DE0C], al                       ; 005F
+    mov byte [CrtColour], al                    ; 005F
     RR xor, ax, ax                              ; 0062
     mov byte [g_DE07], al                       ; 0064
     mov byte [g_DE17], al                       ; 0067
@@ -179,8 +179,8 @@ CRT_011E:
     mov byte [g_DE09], cl                       ; 0125
     mov byte [g_DE08], 0x1                      ; 0129
     RR xor, ax, ax                              ; 012E
-    mov word [g_DE0E], ax                       ; 0130
-    mov word [g_DE10], dx                       ; 0133
+    mov word [WindowLeft], ax                   ; 0130
+    mov word [WindowRight], dx                  ; 0133
     ret                                         ; 0137
 
 CRT_0138:
@@ -223,7 +223,7 @@ CRT_0177:
     call near CRT_00A3                          ; 017D
     call near CRT_00F0                          ; 0180
     mov al, byte [g_DE16]                       ; 0183
-    mov byte [g_DE0C], al                       ; 0186
+    mov byte [CrtColour], al                    ; 0186
     retf 0x2                                    ; 0189
 
 CRT_018C:
@@ -246,28 +246,28 @@ CRT_018C:
     dec ch                                      ; 01B6
     cmp ch, byte [g_DE15]                       ; 01B8
     ja short CRT_01C9                           ; 01BC
-    mov word [g_DE0E], dx                       ; 01BE
-    mov word [g_DE10], cx                       ; 01C2
+    mov word [WindowLeft], dx                   ; 01BE
+    mov word [WindowRight], cx                  ; 01C2
     call near CRT_050A                          ; 01C6
 CRT_01C9:
     retf 0x8                                    ; 01C9
 
 CRT_01CC:
     mov ax, 0x600                               ; 01CC
-    mov bh, byte [g_DE0C]                       ; 01CF
-    mov cx, word [g_DE0E]                       ; 01D3
-    mov dx, word [g_DE10]                       ; 01D7
+    mov bh, byte [CrtColour]                    ; 01CF
+    mov cx, word [WindowLeft]                   ; 01D3
+    mov dx, word [WindowRight]                  ; 01D7
     call near CRT_0614                          ; 01DB
-    mov dx, word [g_DE0E]                       ; 01DE
+    mov dx, word [WindowLeft]                   ; 01DE
     call near CRT_050A                          ; 01E2
     retf                                        ; 01E5
 
 CRT_01E6:
     call near CRT_0503                          ; 01E6
     mov ax, 0x600                               ; 01E9
-    mov bh, byte [g_DE0C]                       ; 01EC
+    mov bh, byte [CrtColour]                    ; 01EC
     RR mov, cx, dx                              ; 01F0
-    mov dl, byte [g_DE10]                       ; 01F2
+    mov dl, byte [WindowRight]                  ; 01F2
     call near CRT_0614                          ; 01F6
     retf                                        ; 01F9
 
@@ -281,10 +281,10 @@ CRT_0202:
     push ax                                     ; 0202
     call near CRT_0503                          ; 0203
     pop ax                                      ; 0206
-    mov bh, byte [g_DE0C]                       ; 0207
-    mov cl, byte [g_DE0E]                       ; 020B
+    mov bh, byte [CrtColour]                    ; 0207
+    mov cl, byte [WindowLeft]                   ; 020B
     RR mov, ch, dh                              ; 020F
-    mov dx, word [g_DE10]                       ; 0211
+    mov dx, word [WindowRight]                  ; 0211
     RR cmp, ch, dh                              ; 0215
     jne short CRT_021B                          ; 0217
     RR xor, al, al                              ; 0219
@@ -297,14 +297,14 @@ CRT_021F:
     mov dl, byte [ss:byte bx+0x6]               ; 0221
     mov dh, byte [ss:byte bx+0x4]               ; 0225
     dec dl                                      ; 0229
-    add dl, byte [g_DE0E]                       ; 022B
+    add dl, byte [WindowLeft]                   ; 022B
     jb short CRT_0248                           ; 022F
-    cmp dl, byte [g_DE10]                       ; 0231
+    cmp dl, byte [WindowRight]                  ; 0231
     ja short CRT_0248                           ; 0235
     dec dh                                      ; 0237
-    add dh, byte [g_DE0F]                       ; 0239
+    add dh, byte [WindowTop]                    ; 0239
     jb short CRT_0248                           ; 023D
-    cmp dh, byte [g_DE11]                       ; 023F
+    cmp dh, byte [WindowBottom]                 ; 023F
     ja short CRT_0248                           ; 0243
     call near CRT_050A                          ; 0245
 CRT_0248:
@@ -313,14 +313,14 @@ CRT_0248:
 CRT_024B:
     call near CRT_0503                          ; 024B
     RR mov, al, dl                              ; 024E
-    sub al, byte [g_DE0E]                       ; 0250
+    sub al, byte [WindowLeft]                   ; 0250
     inc al                                      ; 0254
     retf                                        ; 0256
 
 CRT_0257:
     call near CRT_0503                          ; 0257
     RR mov, al, dh                              ; 025A
-    sub al, byte [g_DE0F]                       ; 025C
+    sub al, byte [WindowTop]                    ; 025C
     inc al                                      ; 0260
     retf                                        ; 0262
 
@@ -332,8 +332,8 @@ CRT_0263:
     and al, 0xF                                 ; 026D
     or al, 0x80                                 ; 026F
 CRT_0271:
-    and byte [g_DE0C], 0x70                     ; 0271
-    or byte [g_DE0C], al                        ; 0276
+    and byte [CrtColour], 0x70                  ; 0271
+    or byte [CrtColour], al                     ; 0276
     retf 0x2                                    ; 027A
 
 CRT_027D:
@@ -342,21 +342,21 @@ CRT_027D:
     and al, 0x7                                 ; 0283
     mov cl, 0x4                                 ; 0285
     shl al, cl                                  ; 0287
-    and byte [g_DE0C], 0x8F                     ; 0289
-    or byte [g_DE0C], al                        ; 028E
+    and byte [CrtColour], 0x8F                  ; 0289
+    or byte [CrtColour], al                     ; 028E
     retf 0x2                                    ; 0292
 
 CRT_0295:
-    and byte [g_DE0C], 0xF7                     ; 0295
+    and byte [CrtColour], 0xF7                  ; 0295
     retf                                        ; 029A
 
 CRT_029B:
-    or byte [g_DE0C], 0x8                       ; 029B
+    or byte [CrtColour], 0x8                    ; 029B
     retf                                        ; 02A0
 
 CRT_02A1:
     mov al, byte [g_DE16]                       ; 02A1
-    mov byte [g_DE0C], al                       ; 02A4
+    mov byte [CrtColour], al                    ; 02A4
     retf                                        ; 02A7
 
 CRT_02A8:
@@ -613,28 +613,28 @@ CRT_0489:
     cmp al, 0xA                                 ; 049E
     je short CRT_04D7                           ; 04A0
     mov ah, 0x9                                 ; 04A2
-    mov bl, byte [g_DE0C]                       ; 04A4
+    mov bl, byte [CrtColour]                    ; 04A4
     RR xor, bh, bh                              ; 04A8
     mov cx, 0x1                                 ; 04AA
     push dx                                     ; 04AD
     call near CRT_0614                          ; 04AE
     pop dx                                      ; 04B1
     inc dl                                      ; 04B2
-    cmp dl, byte [g_DE10]                       ; 04B4
+    cmp dl, byte [WindowRight]                  ; 04B4
     jbe short CRT_04DA                          ; 04B8
-    mov dl, byte [g_DE0E]                       ; 04BA
+    mov dl, byte [WindowLeft]                   ; 04BA
     jmp short CRT_04D7                          ; 04BE
 CRT_04C0:
     mov ah, 0xE                                 ; 04C0
     call near CRT_0614                          ; 04C2
     jmp short CRT_04DA                          ; 04C5
 CRT_04C7:
-    cmp dl, byte [g_DE0E]                       ; 04C7
+    cmp dl, byte [WindowLeft]                   ; 04C7
     je short CRT_04DA                           ; 04CB
     dec dl                                      ; 04CD
     jmp short CRT_04DA                          ; 04CF
 CRT_04D1:
-    mov dl, byte [g_DE0E]                       ; 04D1
+    mov dl, byte [WindowLeft]                   ; 04D1
     jmp short CRT_04DA                          ; 04D5
 CRT_04D7:
     call near CRT_04E2                          ; 04D7
@@ -648,15 +648,15 @@ CRT_04DA:
 
 CRT_04E2:
     inc dh                                      ; 04E2
-    cmp dh, byte [g_DE11]                       ; 04E4
+    cmp dh, byte [WindowBottom]                 ; 04E4
     jbe short CRT_0502                          ; 04E8
     dec dh                                      ; 04EA
     push cx                                     ; 04EC
     push dx                                     ; 04ED
     mov ax, 0x601                               ; 04EE
-    mov bh, byte [g_DE0C]                       ; 04F1
-    mov cx, word [g_DE0E]                       ; 04F5
-    mov dx, word [g_DE10]                       ; 04F9
+    mov bh, byte [CrtColour]                    ; 04F1
+    mov cx, word [WindowLeft]                   ; 04F5
+    mov dx, word [WindowRight]                  ; 04F9
     call near CRT_0614                          ; 04FD
     pop dx                                      ; 0500
     pop cx                                      ; 0501
@@ -692,11 +692,11 @@ CRT_051F:
     je short CRT_056B                           ; 0530
     inc di                                      ; 0532
     inc dl                                      ; 0533
-    cmp dl, byte [g_DE10]                       ; 0535
+    cmp dl, byte [WindowRight]                  ; 0535
     jbe short CRT_0577                          ; 0539
     call near CRT_05AC                          ; 053B
     call near CRT_04E2                          ; 053E
-    mov dl, byte [g_DE0E]                       ; 0541
+    mov dl, byte [WindowLeft]                   ; 0541
     jmp short CRT_0573                          ; 0545
 
 CRT_0547:
@@ -711,7 +711,7 @@ CRT_0547:
 
 CRT_0556:
     call near CRT_05AC                          ; 0556
-    cmp dl, byte [g_DE0E]                       ; 0559
+    cmp dl, byte [WindowLeft]                   ; 0559
     je short CRT_0572                           ; 055D
     dec dl                                      ; 055F
     jmp short CRT_0572                          ; 0561
@@ -723,7 +723,7 @@ CRT_0563:
 
 CRT_056B:
     call near CRT_05AC                          ; 056B
-    mov dl, byte [g_DE0E]                       ; 056E
+    mov dl, byte [WindowLeft]                   ; 056E
 CRT_0572:
     inc di                                      ; 0572
 CRT_0573:
@@ -791,7 +791,7 @@ CRT_05AC:
     mov ax, word [SegB000]                      ; 05DE
 CRT_05E1:
     mov bl, byte [g_DE09]                       ; 05E1
-    mov bh, byte [g_DE0C]                       ; 05E5
+    mov bh, byte [CrtColour]                    ; 05E5
     push es                                     ; 05E9
     pop ds                                      ; 05EA
     mov es, ax                                  ; 05EB

@@ -183,10 +183,10 @@ def cases(world, rng, rounds):
 
     # ---- the start ----
     font, palette = rng.randbytes(4096), rng.randbytes(768)
-    heap = [("data", data["g_A4F4"], struct.pack(
+    heap = [("data", data["HeapStart"], struct.pack(
         "<8H", 0, block + FREE // 16, 0, block + FREE // 16, 0, block + 0x700, 0, block + FREE // 16)),
         # what the run-time installs as heap error routine: XOR AX,AX / RETF 2
-        ("data", data["g_A508"], struct.pack("<2H", OTHER, block)), raw(OTHER, bytes.fromhex("31C0CA0200"))]
+        ("data", data["HeapError"], struct.pack("<2H", OTHER, block)), raw(OTHER, bytes.fromhex("31C0CA0200"))]
     pages = [("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["MatchView"][0])),
              ("data", data["SparePage"], struct.pack("<2H", 0, world.blocks["PitchView"][0]))]
     for there in ({"1-0.TFN": font, "1-0.PAL": palette}, {"1-0.TFN": font}, {"1-0.PAL": palette}, {}):

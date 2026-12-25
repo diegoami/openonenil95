@@ -840,3 +840,20 @@
 1B51:7482	SortTeam	95-direct	read at 1B51:7482: by position, quick
 1B51:75C9	SortTeamInOrder	95-direct	read at 1B51:75C9: by position, equals stay
 1B51:7767	SortEntrants	95-direct	read at 1B51:7767: by name
+26A8:0000	FindFirst	95-direct	read at 26A8:0000: INT 21h/4Eh
+26A8:003E	FindNext	95-direct	read at 26A8:003E: INT 21h/4Fh
+26A8:007C	GetIntVec	95-direct	read at 26A8:007C: INT 21h/35h
+26A8:0094	SetIntVec	95-direct	read at 26A8:0094: INT 21h/25h
+26A8:00A7	MsDos	95-direct	read at 26A8:00A7: Intr with 21h
+26A8:00B2	Intr	95-direct	read at 26A8:00B2: an interrupt by number with a record of registers
+26B9:028A	TakeMemory	95-direct	GetMem; read at 26B9:028A
+26B9:0303	MemoryLeft	95-direct	MaxAvail; read at 26B9:0303
+26B9:08A4	ParameterText	95-direct	ParamStr; read at 26B9:08A4
+26B9:092C	GetDir	95-direct	read at 26B9:092C: INT 21h/19h and 47h
+26B9:0A67	DivideLong	95-direct	LongInt division in registers; read at 26B9:0A67
+26B9:0B91	CopyString	95-direct	Copy; read at 26B9:0B91
+26B9:0BFE	TextPos	95-direct	Pos; read at 26B9:0BFE
+26B9:0C9C	InsertText	95-direct	Insert; read at 26B9:0C9C
+26B9:0CFB	DeleteText	95-direct	Delete; read at 26B9:0CFB
+26B9:190A	StrLong	95-direct	Str of a LongInt; read at 26B9:190A
+26B9:1986	UpperLetter	95-direct	UpCase; read at 26B9:1986

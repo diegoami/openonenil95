@@ -33,11 +33,11 @@ extern BitSet
 extern FillColour
 extern KeyPressed
 extern Studio_OneIn
-extern DOSUNIT_007C
-extern DOSUNIT_0094
+extern GetIntVec
+extern SetIntVec
 extern SYSTEM_0A12
 extern SYSTEM_0A2A
-extern SYSTEM_0A67
+extern DivideLong
 extern SYSTEM_0B53
 extern SYSTEM_0BD2
 extern SYSTEM_0C6F
@@ -222,13 +222,13 @@ HookTimer:
     mov ax, seg MATCHAUX_BASE                   ; 0066
     push ax                                     ; 0069
     push di                                     ; 006A
-    call far DOSUNIT_0094                       ; 006B
+    call far SetIntVec                          ; 006B
     jmp short MATCHAUX_0081                     ; 0070
 MATCHAUX_0072:
     push strict byte 0x1C                       ; 0072
     push word [OldTimerVector+2]                ; 0074
     push word [OldTimerVector]                  ; 0078
-    call far DOSUNIT_0094                       ; 007C
+    call far SetIntVec                          ; 007C
 MATCHAUX_0081:
     leave                                       ; 0081
     ret 0x2                                     ; 0082
@@ -240,7 +240,7 @@ SaveTimerVector:
     mov di, OldTimerVector                      ; 008A
     push ds                                     ; 008D
     push di                                     ; 008E
-    call far DOSUNIT_007C                       ; 008F
+    call far GetIntVec                          ; 008F
     leave                                       ; 0094
     ret                                         ; 0095
 
@@ -317,7 +317,7 @@ PlayTone:
     RR mov, bx, dx                              ; 0116
     mov ax, 0x34DD                              ; 0118
     mov dx, 0x12                                ; 011B
-    call far SYSTEM_0A67                        ; 011E
+    call far DivideLong                         ; 011E
     mov word [byte bp+0x4], ax                  ; 0123
     mov al, byte [byte bp+0x4]                  ; 0126
     out 0x42, al                                ; 0129

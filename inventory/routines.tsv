@@ -743,23 +743,23 @@
 231A:1250	52	HELPERS	game	far	pascal	OpenNamedFile	95-direct	identical
 231A:1284	60	HELPERS	game	near	pascal	LoadFile	95-direct	identical
 231A:12C0	52	HELPERS	game	far	pascal	InitHelpers	95-direct	identical
-244A:000D	46	CRT	runtime	far	generated	Crt_Init	95-direct	identical
-244A:003B	104	CRT	runtime	near	generated			identical
-244A:00A3	77	CRT	runtime	near	generated			identical
-244A:00F0	72	CRT	runtime	near	generated			identical
-244A:014E	41	CRT	runtime	near	generated			identical
-244A:02C6	14	CRT	runtime	near	generated			identical
-244A:031A	34	CRT	runtime	near	generated			identical
-244A:033C	43	CRT	runtime	near	generated			identical
-244A:039F	173	CRT	runtime	prologue	generated			identical
-244A:0482	7	CRT	runtime	near	generated			identical
-244A:0489	89	CRT	runtime	near	generated			identical
-244A:04E2	33	CRT	runtime	near	generated			identical
-244A:0503	7	CRT	runtime	near	generated			identical
-244A:050A	7	CRT	runtime	near	generated			identical
-244A:0511	54	CRT	runtime	fragment+near	generated			identical
-244A:05AC	92	CRT	runtime	fragment+near	generated			identical
-244A:0614	11	CRT	runtime	near	generated			identical
+244A:000D	46	CRT	runtime	far	replaced	Crt_Init	95-direct	identical
+244A:003B	104	CRT	runtime	near	replaced			identical
+244A:00A3	77	CRT	runtime	near	replaced			identical
+244A:00F0	72	CRT	runtime	near	replaced			identical
+244A:014E	41	CRT	runtime	near	replaced			identical
+244A:02C6	14	CRT	runtime	near	replaced			identical
+244A:031A	34	CRT	runtime	near	replaced			identical
+244A:033C	43	CRT	runtime	near	replaced			identical
+244A:039F	173	CRT	runtime	prologue	replaced			identical
+244A:0482	7	CRT	runtime	near	replaced			identical
+244A:0489	89	CRT	runtime	near	replaced			identical
+244A:04E2	33	CRT	runtime	near	replaced			identical
+244A:0503	7	CRT	runtime	near	replaced			identical
+244A:050A	7	CRT	runtime	near	replaced			identical
+244A:0511	54	CRT	runtime	fragment+near	replaced			identical
+244A:05AC	92	CRT	runtime	fragment+near	replaced			identical
+244A:0614	11	CRT	runtime	near	replaced			identical
 24AC:0000	90	STUDIO	studio	far	pascal	UnpackScreen	95-direct	identical
 24AC:005A	62	STUDIO	studio	far+near	pascal	UpperText	95-direct	identical
 24AC:0098	74	STUDIO	studio	near	pascal	PaddedText	95-direct	identical
@@ -845,102 +845,102 @@
 24AC:1E4F	54	STUDIO	studio	near+prologue	pascal	LeaveScreen	95-direct	identical
 24AC:1E8A	75	STUDIO	studio	prologue	pascal	StudioExit	95-direct	identical
 24AC:1EEE	208	STUDIO	studio	far	pascal	Studio_Init	95-direct	identical
-26A8:0000	62	DOSUNIT	runtime	far	generated			identical
-26A8:003E	26	DOSUNIT	runtime	far	generated			identical
-26A8:0058	36	DOSUNIT	runtime	near	generated			identical
-26A8:007C	24	DOSUNIT	runtime	far	generated			identical
-26A8:0094	19	DOSUNIT	runtime	far	generated			identical
-26A8:00A7	11	DOSUNIT	runtime	far	generated			identical
-26A8:00B2	93	DOSUNIT	runtime	far	generated			identical
-26B9:0000	177	SYSTEM	runtime	far	generated	System_Init	95-direct	identical
-26B9:00B1	37	SYSTEM	runtime	near	generated			identical
-26B9:0116	218	SYSTEM	runtime	far	generated	System_Halt	95-direct	identical
-26B9:01F0	14	SYSTEM	runtime	near	generated			identical
-26B9:01FE	12	SYSTEM	runtime	near	generated			identical
-26B9:020A	14	SYSTEM	runtime	near	generated			identical
-26B9:0218	7	SYSTEM	runtime	near	generated			identical
-26B9:021F	11	SYSTEM	runtime	near	generated			identical
-26B9:022A	8	SYSTEM	runtime	near	generated			identical
-26B9:0232	7	SYSTEM	runtime	near	generated			identical
-26B9:028A	21	SYSTEM	runtime	far	generated			identical
-26B9:029F	26	SYSTEM	runtime	prologue	generated			identical
-26B9:0303	5	SYSTEM	runtime	far	generated			identical
-26B9:0353	203	SYSTEM	runtime	near	generated			identical
-26B9:041E	95	SYSTEM	runtime	near	generated			identical
-26B9:047D	95	SYSTEM	runtime	near	generated			identical
-26B9:04DC	17	SYSTEM	runtime	near	generated			identical
-26B9:04EE	83	SYSTEM	runtime	near	generated			identical
-26B9:056C	5	SYSTEM	runtime	far+near	generated			identical
-26B9:0571	5	SYSTEM	runtime	far+near	generated			identical
-26B9:05C6	60	SYSTEM	runtime	near	generated			identical
-26B9:0602	17	SYSTEM	runtime	near	generated			identical
-26B9:06A1	94	SYSTEM	runtime	near	generated			identical
-26B9:06FF	79	SYSTEM	runtime	near	generated			identical
-26B9:074E	87	SYSTEM	runtime	near	generated			identical
-26B9:07A5	30	SYSTEM	runtime	prologue	generated			identical
-26B9:07E5	33	SYSTEM	runtime	far	generated			identical
-26B9:0806	27	SYSTEM	runtime	prologue	generated			identical
-26B9:0821	14	SYSTEM	runtime	near	generated			identical
-26B9:082F	14	SYSTEM	runtime	near	generated			identical
-26B9:083D	35	SYSTEM	runtime	prologue	generated			identical
-26B9:0878	44	SYSTEM	runtime	far	generated			identical
-26B9:08A4	79	SYSTEM	runtime	far	generated			identical
-26B9:08FA	50	SYSTEM	runtime	near	generated			identical
-26B9:092C	81	SYSTEM	runtime	far	generated			identical
-26B9:097D	65	SYSTEM	runtime	prologue	generated			identical
-26B9:09BE	21	SYSTEM	runtime	prologue	generated			identical
-26B9:09D3	21	SYSTEM	runtime	prologue	generated			identical
-26B9:09E8	27	SYSTEM	runtime	near	generated			identical
-26B9:0A03	15	SYSTEM	runtime	near	generated			identical
-26B9:0A12	24	SYSTEM	runtime	far	generated			identical
-26B9:0A2A	61	SYSTEM	runtime	far	generated			identical
-26B9:0A67	166	SYSTEM	runtime	far	generated			identical
-26B9:0B53	26	SYSTEM	runtime	far	generated			identical
-26B9:0B6D	36	SYSTEM	runtime	far+near	generated			identical
-26B9:0B91	65	SYSTEM	runtime	far+near	generated			identical
-26B9:0BD2	44	SYSTEM	runtime	far+near	generated			identical
-26B9:0BFE	70	SYSTEM	runtime	far	generated			identical
-26B9:0C44	43	SYSTEM	runtime	far	generated			identical
-26B9:0C6F	18	SYSTEM	runtime	far	generated			identical
-26B9:0C81	27	SYSTEM	runtime	far	generated			identical
-26B9:0C9C	95	SYSTEM	runtime	far	generated			identical
-26B9:0CFB	111	SYSTEM	runtime	far	generated			identical
-26B9:0D94	22	SYSTEM	runtime	far	generated			identical
-26B9:0DAA	33	SYSTEM	runtime	far	generated			identical
-26B9:0E1F	32	SYSTEM	runtime	far	generated			identical
-26B9:0F57	67	SYSTEM	runtime	fragment+near	generated			identical
-26B9:0FB1	4	SYSTEM	runtime	near	generated			identical
-26B9:0FB5	195	SYSTEM	runtime	near	generated			identical
-26B9:1078	83	SYSTEM	runtime	near	generated			identical
-26B9:117B	119	SYSTEM	runtime	near	generated			identical
-26B9:11F2	23	SYSTEM	runtime	near	generated			identical
-26B9:1209	19	SYSTEM	runtime	near	generated			identical
-26B9:121C	60	SYSTEM	runtime	near	generated			identical
-26B9:1258	110	SYSTEM	runtime	near	generated			identical
-26B9:12C6	6	SYSTEM	runtime	far	generated			identical
-26B9:12D8	6	SYSTEM	runtime	far	generated			identical
-26B9:12DE	10	SYSTEM	runtime	far	generated			identical
-26B9:12EC	4	SYSTEM	runtime	far	generated			identical
-26B9:12F8	26	SYSTEM	runtime	far	generated			identical
-26B9:1312	10	SYSTEM	runtime	near	generated			identical
-26B9:131C	10	SYSTEM	runtime	near	generated			identical
-26B9:1326	10	SYSTEM	runtime	fragment+near	generated			identical
-26B9:1330	10	SYSTEM	runtime	near	generated			identical
-26B9:133A	38	SYSTEM	runtime	fragment+near	generated			identical
-26B9:138B	20	SYSTEM	runtime	fragment+near	generated			identical
-26B9:139F	95	SYSTEM	runtime	prologue	generated			identical
-26B9:149C	133	SYSTEM	runtime	far	generated			identical
-26B9:1545	115	SYSTEM	runtime	far	generated			identical
-26B9:15E8	225	SYSTEM	runtime	prologue	generated			identical
-26B9:1717	6	SYSTEM	runtime	near	generated			identical
-26B9:171D	25	SYSTEM	runtime	near	generated			identical
-26B9:1736	79	SYSTEM	runtime	near	generated			identical
-26B9:17E2	54	SYSTEM	runtime	near	generated	System_NextRandom	95-direct	identical
-26B9:181A	13	SYSTEM	runtime	far	generated	System_Randomize	95-direct	identical
-26B9:1827	28	SYSTEM	runtime	near	generated			identical
-26B9:1843	32	SYSTEM	runtime	near	generated			identical
-26B9:1863	167	SYSTEM	runtime	near	generated			identical
-26B9:190A	75	SYSTEM	runtime	far	generated			identical
-26B9:1955	49	SYSTEM	runtime	prologue	generated			identical
-26B9:1986	19	SYSTEM	runtime	far	generated			identical
-26B9:1999	18	SYSTEM	runtime	near	generated			identical
+26A8:0000	62	DOSUNIT	runtime	far	replaced	FindFirst	95-direct	identical
+26A8:003E	26	DOSUNIT	runtime	far	replaced	FindNext	95-direct	identical
+26A8:0058	36	DOSUNIT	runtime	near	replaced			identical
+26A8:007C	24	DOSUNIT	runtime	far	replaced	GetIntVec	95-direct	identical
+26A8:0094	19	DOSUNIT	runtime	far	replaced	SetIntVec	95-direct	identical
+26A8:00A7	11	DOSUNIT	runtime	far	replaced	MsDos	95-direct	identical
+26A8:00B2	93	DOSUNIT	runtime	far	replaced	Intr	95-direct	identical
+26B9:0000	177	SYSTEM	runtime	far	replaced	System_Init	95-direct	identical
+26B9:00B1	37	SYSTEM	runtime	near	replaced			identical
+26B9:0116	218	SYSTEM	runtime	far	replaced	System_Halt	95-direct	identical
+26B9:01F0	14	SYSTEM	runtime	near	replaced			identical
+26B9:01FE	12	SYSTEM	runtime	near	replaced			identical
+26B9:020A	14	SYSTEM	runtime	near	replaced			identical
+26B9:0218	7	SYSTEM	runtime	near	replaced			identical
+26B9:021F	11	SYSTEM	runtime	near	replaced			identical
+26B9:022A	8	SYSTEM	runtime	near	replaced			identical
+26B9:0232	7	SYSTEM	runtime	near	replaced			identical
+26B9:028A	21	SYSTEM	runtime	far	replaced	TakeMemory	95-direct	identical
+26B9:029F	26	SYSTEM	runtime	prologue	replaced			identical
+26B9:0303	5	SYSTEM	runtime	far	replaced	MemoryLeft	95-direct	identical
+26B9:0353	203	SYSTEM	runtime	near	replaced			identical
+26B9:041E	95	SYSTEM	runtime	near	replaced			identical
+26B9:047D	95	SYSTEM	runtime	near	replaced			identical
+26B9:04DC	17	SYSTEM	runtime	near	replaced			identical
+26B9:04EE	83	SYSTEM	runtime	near	replaced			identical
+26B9:056C	5	SYSTEM	runtime	far+near	replaced			identical
+26B9:0571	5	SYSTEM	runtime	far+near	replaced			identical
+26B9:05C6	60	SYSTEM	runtime	near	replaced			identical
+26B9:0602	17	SYSTEM	runtime	near	replaced			identical
+26B9:06A1	94	SYSTEM	runtime	near	replaced			identical
+26B9:06FF	79	SYSTEM	runtime	near	replaced			identical
+26B9:074E	87	SYSTEM	runtime	near	replaced			identical
+26B9:07A5	30	SYSTEM	runtime	prologue	replaced			identical
+26B9:07E5	33	SYSTEM	runtime	far	replaced			identical
+26B9:0806	27	SYSTEM	runtime	prologue	replaced			identical
+26B9:0821	14	SYSTEM	runtime	near	replaced			identical
+26B9:082F	14	SYSTEM	runtime	near	replaced			identical
+26B9:083D	35	SYSTEM	runtime	prologue	replaced			identical
+26B9:0878	44	SYSTEM	runtime	far	replaced			identical
+26B9:08A4	79	SYSTEM	runtime	far	replaced	ParameterText	95-direct	identical
+26B9:08FA	50	SYSTEM	runtime	near	replaced			identical
+26B9:092C	81	SYSTEM	runtime	far	replaced	GetDir	95-direct	identical
+26B9:097D	65	SYSTEM	runtime	prologue	replaced			identical
+26B9:09BE	21	SYSTEM	runtime	prologue	replaced			identical
+26B9:09D3	21	SYSTEM	runtime	prologue	replaced			identical
+26B9:09E8	27	SYSTEM	runtime	near	replaced			identical
+26B9:0A03	15	SYSTEM	runtime	near	replaced			identical
+26B9:0A12	24	SYSTEM	runtime	far	replaced			identical
+26B9:0A2A	61	SYSTEM	runtime	far	replaced			identical
+26B9:0A67	166	SYSTEM	runtime	far	replaced	DivideLong	95-direct	identical
+26B9:0B53	26	SYSTEM	runtime	far	replaced			identical
+26B9:0B6D	36	SYSTEM	runtime	far+near	replaced			identical
+26B9:0B91	65	SYSTEM	runtime	far+near	replaced	CopyString	95-direct	identical
+26B9:0BD2	44	SYSTEM	runtime	far+near	replaced			identical
+26B9:0BFE	70	SYSTEM	runtime	far	replaced	TextPos	95-direct	identical
+26B9:0C44	43	SYSTEM	runtime	far	replaced			identical
+26B9:0C6F	18	SYSTEM	runtime	far	replaced			identical
+26B9:0C81	27	SYSTEM	runtime	far	replaced			identical
+26B9:0C9C	95	SYSTEM	runtime	far	replaced	InsertText	95-direct	identical
+26B9:0CFB	111	SYSTEM	runtime	far	replaced	DeleteText	95-direct	identical
+26B9:0D94	22	SYSTEM	runtime	far	replaced			identical
+26B9:0DAA	33	SYSTEM	runtime	far	replaced			identical
+26B9:0E1F	32	SYSTEM	runtime	far	replaced			identical
+26B9:0F57	67	SYSTEM	runtime	fragment+near	replaced			identical
+26B9:0FB1	4	SYSTEM	runtime	near	replaced			identical
+26B9:0FB5	195	SYSTEM	runtime	near	replaced			identical
+26B9:1078	83	SYSTEM	runtime	near	replaced			identical
+26B9:117B	119	SYSTEM	runtime	near	replaced			identical
+26B9:11F2	23	SYSTEM	runtime	near	replaced			identical
+26B9:1209	19	SYSTEM	runtime	near	replaced			identical
+26B9:121C	60	SYSTEM	runtime	near	replaced			identical
+26B9:1258	110	SYSTEM	runtime	near	replaced			identical
+26B9:12C6	6	SYSTEM	runtime	far	replaced			identical
+26B9:12D8	6	SYSTEM	runtime	far	replaced			identical
+26B9:12DE	10	SYSTEM	runtime	far	replaced			identical
+26B9:12EC	4	SYSTEM	runtime	far	replaced			identical
+26B9:12F8	26	SYSTEM	runtime	far	replaced			identical
+26B9:1312	10	SYSTEM	runtime	near	replaced			identical
+26B9:131C	10	SYSTEM	runtime	near	replaced			identical
+26B9:1326	10	SYSTEM	runtime	fragment+near	replaced			identical
+26B9:1330	10	SYSTEM	runtime	near	replaced			identical
+26B9:133A	38	SYSTEM	runtime	fragment+near	replaced			identical
+26B9:138B	20	SYSTEM	runtime	fragment+near	replaced			identical
+26B9:139F	95	SYSTEM	runtime	prologue	replaced			identical
+26B9:149C	133	SYSTEM	runtime	far	replaced			identical
+26B9:1545	115	SYSTEM	runtime	far	replaced			identical
+26B9:15E8	225	SYSTEM	runtime	prologue	replaced			identical
+26B9:1717	6	SYSTEM	runtime	near	replaced			identical
+26B9:171D	25	SYSTEM	runtime	near	replaced			identical
+26B9:1736	79	SYSTEM	runtime	near	replaced			identical
+26B9:17E2	54	SYSTEM	runtime	near	replaced	System_NextRandom	95-direct	identical
+26B9:181A	13	SYSTEM	runtime	far	replaced	System_Randomize	95-direct	identical
+26B9:1827	28	SYSTEM	runtime	near	replaced			identical
+26B9:1843	32	SYSTEM	runtime	near	replaced			identical
+26B9:1863	167	SYSTEM	runtime	near	replaced			identical
+26B9:190A	75	SYSTEM	runtime	far	replaced	StrLong	95-direct	identical
+26B9:1955	49	SYSTEM	runtime	prologue	replaced			identical
+26B9:1986	19	SYSTEM	runtime	far	replaced	UpperLetter	95-direct	identical
+26B9:1999	18	SYSTEM	runtime	near	replaced			identical

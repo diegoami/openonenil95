@@ -15,7 +15,7 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars, Borland, Studio, Helpers, Compet;
+  GameData, GameVars, RunTime, Studio, Helpers, Compet;
 
 type
   PWord = ^Word;
@@ -59,11 +59,6 @@ implementation
 
 const
   Unplayed = $FF;
-
-{ ---- src/asm/tp_glue.asm: Real expressions of the original's run-time ---- }
-
-{ Round(Exp(Ln(2) * ((15 - Octave) + (11 - Note) / 12))) in 6-byte Reals. }
-function NoteDivisor(Octave, Note: Word): Word; external name 'NoteDivisor';
 
 { ---- Timer and speaker ---- }
 

@@ -30,20 +30,20 @@ extern OpenFile
 extern ReadWholeFile
 extern ReserveMemory
 extern SetPalette
-extern DOSUNIT_00B2
+extern Intr
 extern System_Halt
 extern SYSTEM_0A12
 extern SYSTEM_0B53
 extern SYSTEM_0B6D
-extern SYSTEM_0B91
+extern CopyString
 extern SYSTEM_0BD2
-extern SYSTEM_0BFE
+extern TextPos
 extern SYSTEM_0C6F
-extern SYSTEM_0C9C
-extern SYSTEM_0CFB
+extern InsertText
+extern DeleteText
 extern SYSTEM_0E1F
-extern SYSTEM_190A
-extern SYSTEM_1986
+extern StrLong
+extern UpperLetter
 extern g_A2A6
 extern g_A2A7
 extern YesNoKeys
@@ -146,7 +146,7 @@ LoadFont:
     lea di, [byte bp-0x14]                      ; 004A
     push ss                                     ; 004D
     push di                                     ; 004E
-    call far DOSUNIT_00B2                       ; 004F
+    call far Intr                               ; 004F
 HELPERS_0054:
     leave                                       ; 0054
     ret                                         ; 0055
@@ -860,7 +860,7 @@ HELPERS_05A1:
     lea di, [byte bp-0x52]                      ; 0625
     push ss                                     ; 0628
     push di                                     ; 0629
-    call far SYSTEM_0BFE                        ; 062A
+    call far TextPos                            ; 062A
     or ax, ax                                   ; 062F
     jne short HELPERS_064D                      ; 0631
     mov al, byte [g_A2A6]                       ; 0633
@@ -897,7 +897,7 @@ HELPERS_0663:
     lea di, [byte bp-0x52]                      ; 0668
     push ss                                     ; 066B
     push di                                     ; 066C
-    call far SYSTEM_0BFE                        ; 066D
+    call far TextPos                            ; 066D
     mov word [byte bp-0x58], ax                 ; 0672
     cmp word [byte bp-0x58], strict byte 0x0    ; 0675
     jne short HELPERS_067D                      ; 0679
@@ -996,7 +996,7 @@ HELPERS_06FD:
     call near WaitForKey                        ; 0746
     mov al, byte [LastKey]                      ; 0749
     push ax                                     ; 074C
-    call far SYSTEM_1986                        ; 074D
+    call far UpperLetter                        ; 074D
     cmp al, 0x59                                ; 0752
     mov al, 0x0                                 ; 0754
     jne short HELPERS_0759                      ; 0756
@@ -1061,7 +1061,7 @@ NumberString:
     push ss                                     ; 07D8
     push di                                     ; 07D9
     push strict byte 0x14                       ; 07DA
-    call far SYSTEM_190A                        ; 07DC
+    call far StrLong                            ; 07DC
     lea di, [byte bp-0x16]                      ; 07E1
     push ss                                     ; 07E4
     push di                                     ; 07E5
@@ -1316,7 +1316,7 @@ ShowField:
     les di, [ss:byte di+0xE]                    ; 0A6D
     mov al, byte [es:byte di+0x1]               ; 0A71
     push ax                                     ; 0A75
-    call far SYSTEM_1986                        ; 0A76
+    call far UpperLetter                        ; 0A76
     mov di, word [byte bp+0x4]                  ; 0A7B
     les di, [ss:byte di+0xE]                    ; 0A7E
     mov byte [es:byte di+0x1], al               ; 0A82
@@ -1353,7 +1353,7 @@ ShowField:
     mov al, byte [ss:byte di+0x8]               ; 0AD1
     xor ah, ah                                  ; 0AD5
     push ax                                     ; 0AD7
-    call far SYSTEM_0B91                        ; 0AD8
+    call far CopyString                         ; 0AD8
     mov di, word [byte bp+0x4]                  ; 0ADD
     mov al, byte [ss:byte di+0x6]               ; 0AE0
     push ax                                     ; 0AE4
@@ -1485,7 +1485,7 @@ HELPERS_0BE9:
     push strict word 0xFF                       ; 0C14
     mov di, word [byte bp+0x4]                  ; 0C17
     push word [ss:byte di-0x4]                  ; 0C1A
-    call far SYSTEM_0C9C                        ; 0C1E
+    call far InsertText                         ; 0C1E
     jmp short HELPERS_0C3B                      ; 0C23
 HELPERS_0C25:
     mov dl, byte [byte bp+0x6]                  ; 0C25
@@ -1564,7 +1564,7 @@ HELPERS_0C9F:
     push di                                     ; 0CDA
     mov al, byte [LastKey]                      ; 0CDB
     push ax                                     ; 0CDE
-    call far SYSTEM_1986                        ; 0CDF
+    call far UpperLetter                        ; 0CDF
     push ax                                     ; 0CE4
     call far SYSTEM_0C6F                        ; 0CE5
     les di, [byte bp+0xE]                       ; 0CEA
@@ -1582,7 +1582,7 @@ HELPERS_0CF9:
     jne short HELPERS_0D18                      ; 0D06
     mov al, byte [LastKey]                      ; 0D08
     push ax                                     ; 0D0B
-    call far SYSTEM_1986                        ; 0D0C
+    call far UpperLetter                        ; 0D0C
     push ax                                     ; 0D11
     push bp                                     ; 0D12
     call near PutCharacter                      ; 0D13
@@ -1608,7 +1608,7 @@ HELPERS_0D30:
     push di                                     ; 0D38
     push word [byte bp-0x4]                     ; 0D39
     push strict byte 0x1                        ; 0D3C
-    call far SYSTEM_0CFB                        ; 0D3E
+    call far DeleteText                         ; 0D3E
     jmp near HELPERS_0E13                       ; 0D43
 HELPERS_0D46:
     cmp al, 0xF                                 ; 0D46
@@ -1622,7 +1622,7 @@ HELPERS_0D53:
     push di                                     ; 0D57
     push word [byte bp-0x4]                     ; 0D58
     push strict byte 0x1                        ; 0D5B
-    call far SYSTEM_0CFB                        ; 0D5D
+    call far DeleteText                         ; 0D5D
     jmp near HELPERS_0E13                       ; 0D62
 HELPERS_0D65:
     cmp al, 0x1                                 ; 0D65

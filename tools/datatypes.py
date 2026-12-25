@@ -234,10 +234,10 @@ def pascal_variables(data_map):
 
 
 def whole_units(rows_, sizes):
-    """{segment: file} of the units a Pascal row of config/recovered.tsv replaces completely."""
+    """{segment: file} of the units a row of config/recovered.tsv replaces completely in the mixed build."""
     out = {}
     for start, end, file, method, *_ in rows_:
         segment, offset = (int(x, 16) for x in start.split(":"))
-        if method == "pascal" and offset == 0 and int(end, 16) == sizes[segment]:
+        if method in ("pascal", "own") and offset == 0 and int(end, 16) == sizes[segment]:
             out[segment] = file
     return out

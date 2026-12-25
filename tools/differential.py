@@ -36,6 +36,7 @@ import library_cases  # noqa: E402
 import match_cases  # noqa: E402
 import matchday_cases  # noqa: E402
 import mz  # noqa: E402
+import runtime_cases  # noqa: E402
 import savefile  # noqa: E402
 import start_cases  # noqa: E402
 import season_cases  # noqa: E402
@@ -44,7 +45,8 @@ import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x0AB5: (0xEDF0, matchday_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases), 0x24AC: (0x1FC0, library_cases)}     # segment: (size, its cases)
+RUN_TIME = 0x26B9        # Borland's Dos and Crt are compared with it; no coverage: the game uses little of the three
+UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x0AB5: (0xEDF0, matchday_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases), 0x24AC: (0x1FC0, library_cases), RUN_TIME: (0x19B0, runtime_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
 UNREACHABLE = {0x0005: {
     0x0018: "a new name longer than 12; the one caller passes an empty one",
@@ -126,6 +128,9 @@ DELAY, PAGE, LAST_KEY, PENDING_KEY = variable("MatchDelay"), variable("VisiblePa
 
 # Where the address of a handler ends up; each program has its own.
 HANDLERS = (("TimerTick", "low", 0x70), ("StudioTick", "low", 0x70), ("KeyboardTick", "low", 0x24), ("StudioExit", "data", variable("ExitProc")))
+# Borland's units note these for themselves and nothing of the game reads them: the list of free blocks, text files,
+# Crt's variables for Delay, keyboard, snow and modes. Our own run-time has no such things.
+BORLANDS_OWN = [(variable(n), size) for n, size in (("FreeList", 4), ("HeapRequest", 2), ("InputFile", 256), ("OutputFile", 256), ("g_DE06", 6), ("g_DE12", 7))]
 SEED_POINTER = variable("StudioSeedPtr")      # set to the program's own RandSeed by Studio_Init
 
 
@@ -133,6 +138,7 @@ def run(s, world, case):
     name, args, pokes, options = case
     vectors = bytearray(VECTORS.ljust(0x500, b"\0"))
     struct.pack_into("<I", vectors, 0x46C, options.get("ticks", 0x12345))
+    vectors[0x449:0x449 + len(options.get("bios", b""))] = options.get("bios", b"")      # the BIOS's data of the display
     s.reset(world, pokes, bytes(vectors))
     far = lambda space, at: (s.machine.ds, at) if space == "ds" else (worlds.HEAP + at // 16, at % 16)
     words = [w for a in args for w in (far(*a) if isinstance(a, tuple) else (a,))]
@@ -145,6 +151,9 @@ def run(s, world, case):
     forgets = options.get("forgets")                    # an address that never holds what is written to it
     if forgets:
         s.uc.ctl_flush_tb()                             # blocks translated before know nothing of the hook
+    if options.get("ticking"):                          # the clock's tick goes on each time it is read
+        s.uc.ctl_flush_tb()
+        ticking = s.uc.hook_add(emu.UC_HOOK_MEM_READ, lambda uc, *_: uc.mem_write(0x46C, bytes([(uc.mem_read(0x46C, 1)[0] + 1) & 0xFF])), None, 0x46C, 0x46C)
     hook = forgets and s.uc.hook_add(emu.UC_HOOK_MEM_READ, lambda uc, *_: uc.mem_write(forgets, b"\0"), None, forgets, forgets)
     try:
         r = s.machine.call(*s.at[name], *words, interrupt=interrupt,
@@ -153,6 +162,9 @@ def run(s, world, case):
         s.damaged()
         return dict(crashed=str(error))
     finally:
+        if options.get("ticking"):
+            s.uc.hook_del(ticking)
+            s.uc.ctl_flush_tb()
         if hook:
             s.uc.hook_del(hook)
             s.uc.ctl_flush_tb()
@@ -163,11 +175,15 @@ def run(s, world, case):
     out.update(ax=r["ax"] & low, dx=r["dx"] & high, kept=r["kept"] if interrupt else None, **s.state(world))
     if r["stopped"]:                    # Halt was reached at any depth of the stack
         out = dict(ended=True, **s.state(world))
+    for at, size in BORLANDS_OWN:
+        out["data"] = out["data"][:at] + bytes(size) + out["data"][at + size:]
     out["events"] = s.devices.log if s.devices else None
     for handler, part, at in HANDLERS:
         seg, off = s.at[handler]
         if out[part][at:at + 4] == struct.pack("<2H", off, emu.LOAD_SEGMENT + seg):
             out[part] = out[part][:at] + b"%-4s" % handler[:4].encode() + out[part][at + 4:]
+    if options.get("ticking"):          # Crt waits for the clock and takes INT 1Bh, which cannot happen under the game's keyboard handler
+        out["low"] = out["low"][:0x6C] + bytes(4) + out["low"][0x70:0x46C] + bytes(4) + out["low"][0x470:]
     if out["data"][SEED_POINTER:SEED_POINTER + 4] == struct.pack("<2H", 0xA51C, s.machine.ds):
         out["data"] = out["data"][:SEED_POINTER] + b"seed" + out["data"][SEED_POINTER + 4:]
     return out
@@ -281,9 +297,18 @@ def main():
     if bad:
         raise SystemExit(f"FIRST MISMATCH {bad}")
     if a.quick:
+        if a.unit == RUN_TIME:
+            calls, bad = runtime_cases.compare(module, built, home, at)
+            if bad:
+                raise SystemExit(f"FIRST MISMATCH {bad}")
         calls, bad = compare_unit(a.unit, stage(module, home), stage(built, at), worlds.World(0x2854), a.rounds)
         raise SystemExit(f"FIRST MISMATCH {bad}" if bad else 0)
     print(f"EQUAL: {calls} calls of the studio library's random numbers")
+    if a.unit in (None, RUN_TIME):
+        calls, bad = runtime_cases.compare(module, built, home, at)
+        if bad:
+            raise SystemExit(f"FIRST MISMATCH {bad}")
+        print(f"EQUAL: {calls} calls of the run-time's division, notes, start, end and handlers")
     sources = ["random world"]
     if a.save and a.league and a.save.exists():
         sources.append("the owner's save")
@@ -307,6 +332,8 @@ def main():
                 failed = True
             else:
                 print(f"EQUAL: {sum(calls.values())} calls of {len(calls)} routines of unit {unit:04X}, {source}")
+        if unit == RUN_TIME:
+            continue
         total, rest = missed(module, unit, seen)
         known = UNREACHABLE.get(unit, {})
         failed |= {o for o, _ in rest} != set(known)
