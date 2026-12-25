@@ -22,7 +22,7 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 | 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | 141 of 150 | match week, and 48 of 48 screens of its own |
 | 1B51 `compet.pas` | 31,568 | 181 | 14,488 each | 11,528 of 11,541 | not measured | all five scripts: 209 of 209 screens and the saves |
 | 0AB5 `match.pas`, `matchday.pas` | 60,912 | 271 | 2,969 random world, 667 save | 23,240 of 23,309 | 101 of 117 | a watched match: 36 of 36 screens and the save |
-| 24AC `studio.pas` | 7,646 | 85 | 7,971 each | 3,254 of 3,268 | MUTANTS | all five scripts |
+| 24AC `studio.pas` | 7,646 | 85 | 7,971 each | 3,254 of 3,268 | being measured | all five scripts |
 | 0000, 2306, 2307 `start.pas` | 400 | 3 | 14 each | 138 of 138 | | every run above starts here |
 
 Mutants are samples (`make mutate`). Those of 0AB5 ran on an eighth of its cases, for time; the 16 that survived stand on lines
