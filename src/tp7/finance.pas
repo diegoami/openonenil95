@@ -12,7 +12,7 @@ uses
   Dos, Crt, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match;
 
 const
-  {$CONSTANTS 02D6 0380}
+  {$CONSTANTS 02D6 037E}
 
 procedure ReadPageKey;
 function StaffSalary(Number: Word): LongInt;
@@ -85,7 +85,7 @@ begin
   with World.Staff^[Number] do
   begin
     Rating := Ability;
-    StaffSalary := StaffRates[ShortInt(Kind)] * Rating;
+    StaffSalary := StaffRates[Kind] * Rating;
   end;
 end;
 

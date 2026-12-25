@@ -34,7 +34,8 @@ UNITS = {"STUDIO": (0x24AC, (0xA334, 0xA4E2), (0xDE1A, 0xF924)),
          "COMPET": (0x1B51, (0x0D90, 0x132E), (0xD1D4, 0xD790)),
          "MATCHAUX": (0x1994, (0x0D18, 0x0D90), (0xD074, 0xD1D4))}
 # Units whose Pascal compiles but does not match yet; tools/turbo_routines.py counts what does.
-DRAFTS = {"MATCH": (0x0AB5, (0x0380, 0x0D18), (0xA530, 0xD074)), "FINANCE": (0x06E4, (0x02D6, 0x0380))}
+DRAFTS = {"MATCH": (0x0AB5, (0x037E, 0x0D18), (0xA530, 0xD074)), "FINANCE": (0x06E4, (0x02D6, 0x037E)),
+          "SEASON": (0x01EE, (0x00E4, 0x02D6)), "CAREER": (0x0005, (0x0002, 0x00E4))}
 ALL = {**UNITS, **DRAFTS}
 WORK = ROOT / "build/tp7"
 DATA = 0x2854
@@ -102,7 +103,7 @@ def wrap(text, width=110):
 
 
 # Index ranges the matching code shows; config/data.tsv has another for the Free Pascal units.
-RANGES = {"KitColours": "array[1..176, 1..3] of byte", **dict.fromkeys(("MatchView", "PitchView", "KeptView", "StatisticsPage"), "PPitch")}
+RANGES = {"StaffKind": "shortint", "KitColours": "array[1..176, 1..3] of byte", **dict.fromkeys(("MatchView", "PitchView", "KeptView", "StatisticsPage"), "PPitch")}
 
 
 def fill(source, original, item_map):

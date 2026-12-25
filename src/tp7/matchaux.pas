@@ -40,7 +40,7 @@ procedure ResetBall(var Ball: TMarker);
 procedure MoveBall(var Ball: TMarker);
 function WeightedDistance(var Marker: TMarker): Word;
 function LastUsableSlot: Word;
-procedure ShowPercentage(Plain, Part, Whole: Word; Row, Column: Byte);
+procedure ShowPercentage(Plain, Part, Whole, Row, Column: Word);
 procedure SetTeamInstructions(Club: Word; Instructions: Byte);
 procedure PrepareComputerTeams;
 function PriceStep(Step: Word): LongInt;
@@ -414,7 +414,7 @@ begin
 end;
 
 { 0B9E }
-procedure ShowPercentage(Plain, Part, Whole: Word; Row, Column: Byte);
+procedure ShowPercentage(Plain, Part, Whole, Row, Column: Word);
 begin
   if Plain = 0 then
     DrawRight('(' + PercentString(Part, Whole) + ')', Row, Column, WorkPage)

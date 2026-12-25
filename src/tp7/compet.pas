@@ -91,7 +91,7 @@ function DirectorsGift(Club: Word): LongInt;
 procedure ShowCashflow;
 
 { Games }
-procedure DrawWeekDate(Week: Word; Row: Byte; Column: Word);
+procedure DrawWeekDate(Week, Row, Column: Word);
 { Mark: the high nibble of Venue. }
 procedure SetGame(ClubA, ClubB, Week, Cup, Mark: Byte);
 procedure ArrangeFriendlies(Week: Word);
@@ -1004,7 +1004,7 @@ var
 begin
   with World.Staff^[Number] do
   begin
-    Line := Max(Kind, 1);                               { a manager is rated like an assistant }
+    Line := Max(Byte(Kind), 1);                               { a manager is rated like an assistant }
     Points := Ability;
     if Points > 176 then
       Points := 176;
@@ -1655,7 +1655,7 @@ begin
 end;
 
 { 3A62. The next week blinks. }
-procedure DrawWeekDate(Week: Word; Row: Byte; Column: Word);
+procedure DrawWeekDate(Week, Row, Column: Word);
 begin
   DrawTextIn(g_0DA2[Ord(WeekKinds[Week] = 0)] + Byte(GameState^.Week + 1 = Week) * 128,
     MonthNames[WeekMonths[Week]], Row, Column - 4, WorkPage);
