@@ -9,6 +9,8 @@ builds from this repository's source alone. No gameplay changes, no modernisatio
 
 ## Where it stands
 
+Release: [v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0).
+
 | | |
 | --- | --- |
 | Rebuilt program | `build/1-095.EXE`: the unpacked program reproduced exactly (207,472 image bytes, 2,649 relocations, entry, stack, allocation). It runs in DOSBox with the original data |

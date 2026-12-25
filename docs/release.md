@@ -1,7 +1,7 @@
-# Release candidate: the source of One-Nil 95
+# v1.0: the source of One-Nil 95
 
 The DOS game *One-Nil 95* as Pascal source that compiles to the original program, and as a second version that needs no private
-compiler. Proposed tag: `v1.0`. The tag and the release are the owner's to make.
+compiler. [Released](https://github.com/diegoami/openonenil95/releases/tag/v1.0) by the owner; no executable is attached.
 
 ## What matches, and what does not
 
