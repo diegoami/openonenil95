@@ -6,15 +6,11 @@ unit Helpers;
 interface
 
 uses
-  Dos, Crt, Studio;
+  Dos, Crt, GameData, Studio;
 
 type
   String20 = string[20];
-  TCell = record
-    Shape: Char;
-    Colour: Byte;
-  end;
-  TScreenPage = array[1..25, 1..80] of TCell;
+  TScreenPage = GameData.TScreenPage;
   PScreenPage = ^TScreenPage;
   TKeys = set of Char;
   TNibbles = array[0..1] of Byte;
@@ -36,19 +32,16 @@ const
   KeyBackspace = 15;
   KeyPrint = $CD;
 
-  PromptColour: Byte = $4F;
-  AnswerColour: Byte = $4E;
-  Unknown1: array[1..34] of Byte = (
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  YesNoKeys: TKeys = ['Y', 'N', 'y', 'n', #1];
-  SwitchMarks: array[Boolean] of Char = 'xv';
-  SoundOff: Boolean = False;
-  HangOnScreen: array[1..63] of Byte = (
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-  LineEnd: array[1..2] of Char = #13#10;
-  FormFeed: array[1..2] of Char = #12#0;
-  InsertMode: Boolean = True;
+  PromptColour: Byte = DATA($A2A6);
+  AnswerColour: Byte = DATA($A2A7);
+  Unknown1: array[1..34] of Byte = DATA($A2A8);
+  YesNoKeys: TKeys = DATA($A2CA);
+  SwitchMarks: array[Boolean] of Char = DATA($A2EA);
+  SoundOff: Boolean = DATA($A2EC);
+  HangOnScreen: array[1..63] of Byte = DATA($A2EE);
+  LineEnd: array[1..2] of Char = DATA($A32E);
+  FormFeed: array[1..2] of Char = DATA($A330);
+  InsertMode: Boolean = DATA($A332);
 
 var
   VisiblePage, WorkPage, KeptScreen: PScreenPage;
@@ -366,7 +359,7 @@ procedure PrintScreen(Left, Right, Top, Bottom: Byte); far;
 var
   Handle, Column, Row: Word;
   Unused: string[127];
-  C: Char;
+  C: Byte;
   Good: Boolean;
 begin
   if (TextRows = 200) or not PrinterReady or not Confirm('Do you want to print out this screen') then
@@ -381,8 +374,8 @@ begin
     for Column := Left to Right do
     begin
       C := WorkPage^[Row, Column].Shape;
-      if (C < ' ') or (C > #$80) then
-        C := ' ';
+      if (C < 32) or (C > $80) then
+        C := 32;
       if Good then
         Good := WriteBlock(C, 1);
     end;

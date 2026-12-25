@@ -10,7 +10,7 @@ unit Studio;
 interface
 
 uses
-  Dos, Crt;
+  Dos, Crt, GameData;
 
 type
   String3 = string[3];
@@ -25,53 +25,32 @@ type
   PLongInt = ^LongInt;
   PWord = ^Word;
   TPalette = array[1..3] of Byte;
-  TPathRecord = record
-    Folder: String68;
-    Name: String12;
-  end;
-  TMouse = record
-    Ticks: LongInt;                                     { when it moved last }
-    ButtonCount: Byte;
-    Buttons: Byte;                                      { held at the last look }
-    Delay: Byte;                                        { ticks before a held button counts again }
-    IsPresent: Boolean;
-  end;
 
 const
-  MessageColour: Byte = $1F;
-  QuestionColour: Byte = $1F;
-  KeepsBottomLine: Boolean = True;
+  MessageColour: Byte = DATA($A334);
+  QuestionColour: Byte = DATA($A335);
+  KeepsBottomLine: Boolean = DATA($A336);
   { Used by the season unit: to the other line of a pair. }
-  DownUp: array[Boolean] of ShortInt = (1, -1);
-  DisplayCleared: Word = 0;                             { never read }
-  Unknown1: LongInt = 0;
-  { Plain and shifted characters by scan code. The values of the tables are in src/gen/DATA.asm; no code depends on them. }
-  ScanCodeChars: array[Boolean, 1..86] of Byte = (
-    (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
-    (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0));
-  CapsLock: Boolean = False;
-  NumLock: Boolean = False;
-  InsertLock: Boolean = False;
-  ScrollLock: Boolean = False;
-  Unknown2: Boolean = False;
-  ReportsFiles: Boolean = True;
-  DefaultExtension: String3 = '';
-  Unknown3: Word = 0;
-  WrittenPath: TPathRecord = (Folder: ''; Name: '');    { the name is set by every write; never read }
-  RestoresTimer: Boolean = False;
-  UnknownPalette: array[0..15] of TPalette = (
-    (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0),
-    (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0));
-  DefaultPalette: array[0..15] of TPalette = (
-    (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0),
-    (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0));
-  FileNameChars: set of Char = ['0'..'9'];
-  StudioTicks: Word = 1;
-  ColourMap: array[0..16] of Byte = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0);
+  DownUp: array[Boolean] of ShortInt = DATA($A338);
+  DisplayCleared: Word = DATA($A33A);                             { never read }
+  Unknown1: LongInt = DATA($A33C);
+  { Plain and shifted characters by scan code. }
+  ScanCodeChars: array[Boolean, 1..86] of Byte = DATA($A340);
+  CapsLock: Boolean = DATA($A3EC);
+  NumLock: Boolean = DATA($A3ED);
+  InsertLock: Boolean = DATA($A3EE);
+  ScrollLock: Boolean = DATA($A3EF);
+  Unknown2: Boolean = DATA($A3F0);
+  ReportsFiles: Boolean = DATA($A3F1);
+  DefaultExtension: String3 = DATA($A3F2);
+  Unknown3: Word = DATA($A3F6);
+  WrittenPath: TPathRecord = DATA($A3F8);              { the name is set by every write; never read }
+  RestoresTimer: Boolean = DATA($A44A);
+  UnknownPalette: array[0..15] of TPalette = DATA($A44C);
+  DefaultPalette: array[0..15] of TPalette = DATA($A47C);
+  FileNameChars: set of Char = DATA($A4AC);
+  StudioTicks: Word = DATA($A4CC);
+  ColourMap: array[0..16] of Byte = DATA($A4CE);
 
 var
   TextPage, DisplayPage, SparePage: PCells;

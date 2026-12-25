@@ -24,8 +24,9 @@ class Match(unittest.TestCase):
             for file in (ROOT / "src/tp7").glob("*.pas"):
                 (Path(folder) / file.name).write_text(file.read_text())
             (Path(folder) / f"{unit.lower()}.pas").write_text(source.replace(old, new, 1) if old else source)
+            original = turbo.mz.parse((ROOT / "build/1-095.EXE").read_bytes())
             with contextlib.redirect_stdout(io.StringIO()):
-                return turbo.compare(unit, turbo.mz.parse((ROOT / "build/1-095.EXE").read_bytes()), turbo.compile_units(ROOT / ".cache/tp7/tp", Path(folder)), 5)
+                return turbo.compare(unit, original, turbo.compile_units(original, ROOT / ".cache/tp7/tp", Path(folder)), 5)
 
     def test_every_unit_is_the_original(self):
         for unit in turbo.UNITS:

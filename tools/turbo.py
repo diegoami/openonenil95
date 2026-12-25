@@ -28,7 +28,9 @@ from capstone import CS_ARCH_X86, CS_MODE_16, Cs  # noqa: E402
 
 # The unit's segment and the ranges of its constants and variables in the data segment.
 UNITS = {"STUDIO": (0x24AC, (0xA334, 0xA4E2), (0xDE1A, 0xF924)),
-         "HELPERS": (0x231A, (0xA2A6, 0xA334), (0xDD58, 0xDE06))}
+         "HELPERS": (0x231A, (0xA2A6, 0xA334), (0xDD58, 0xDE06)),
+         "WORLD": (0x2307, (0x8606, 0xA2A6), (0xD790, 0xDD58)),
+         "SCREENS": (0x2306, (0x132E, 0x8606))}
 WORK = ROOT / "build/tp7"
 DATA = 0x2854
 RUN_TIME = {"System": 0x26B9, "Dos": 0x26A8, "Crt": 0x244A}
@@ -47,14 +49,100 @@ def public_routines(source):
     return re.findall(r"\b(?:procedure|function)\s+(\w+)", part, re.I)
 
 
-def compile_units(compiler, sources=ROOT / "src/tp7"):
+# ---- Data. A source may leave it to config/data.tsv and the listing of the data segment: ----
+#   Name: type = DATA($A340);          the value the original has at that address
+#   {$CONSTANTS 8606 A2A6}             all items of that range, with their values
+#   {$VARIABLES D790 DD56}             all items of that range
+
+def initialiser(types, kind, raw):
+    """`raw` as the initialiser of a typed constant."""
+    kind = types.resolve(kind)
+    char = lambda b: f"'{chr(b)}'" if 32 < b < 127 and b != 39 else f"#{b}"
+    if kind[0] == "screen" or kind[0] == "raw":
+        return "(" + ", ".join(map(str, raw)) + ")" if len(raw) > 1 else str(raw[0])
+    if kind[0] == "ordinal" and kind[1] == "char":
+        return char(raw[0])
+    if kind[0] == "ordinal" and kind[1] == "boolean":
+        return str(bool(raw[0]))
+    if kind == ("ordinal", "pointer") or kind[0] == "pointer":
+        if any(raw):
+            raise ValueError("a pointer that is not nil")
+        return "nil"
+    if kind[0] == "ordinal":
+        return str(int.from_bytes(raw, "little", signed=kind[1] in ("shortint", "integer", "longint")))
+    if kind[0] == "string":
+        text = raw[1:raw[0] + 1]
+        return "".join(char(b) if b != 32 else "#32" for b in text).replace("''", "") or "''"
+    if kind[0] == "set":
+        return "[" + ", ".join(f"#{n}" for n in range(256) if raw[n // 8] >> n % 8 & 1) + "]"
+    parts, at = [], 0
+    fields = kind[1] if kind[0] == "record" else [("", kind[3])] * (len(raw) // types.size(kind[3]))
+    for name, field in fields:
+        n = types.size(field)
+        value = initialiser(types, field, raw[at:at + n])
+        parts.append(f"{name}: {value}" if name else value)
+        at += n
+    return "(" + ("; " if kind[0] == "record" else ", ").join(parts) + ")"
+
+
+def wrap(text, width=110):
+    """Breaks after commas and semicolons: Turbo Pascal reads lines of up to 126 characters."""
+    out = []
+    while len(text) > width:
+        cut = max(text.rfind(", ", 0, width), text.rfind("; ", 0, width)) + 1
+        cut = cut or text.rfind("'", 0, width - 1)
+        out.append(text[:cut])
+        text = "    " + text[cut:].lstrip()
+    return "\n".join([*out, text])
+
+
+def fill(source, original, item_map):
+    """A source with its data put in."""
+    types = item_map.types
+    data = original.image[16 * DATA:]
+    size = lambda i: datatypes.records.screen_end(data, i.offset) - i.offset if i.kind[0] == "screen" else types.size(i.kind)
+
+    def name(i):
+        text = re.sub(r"raw\[(\d+)\]", lambda m: f"array[1..{m[1]}] of Byte" if m[1] != "1" else "Byte", i.type_text)
+        text = f"array[1..{size(i)}] of Byte" if i.kind[0] == "screen" else text
+        return f"  {i.name}: " + re.sub(r"\bset\b", "set of Char", text)
+
+    def items(m):
+        low, high = int(m[2], 16), int(m[3], 16)
+        chosen = [i for o, i in sorted(item_map.items.items()) if low <= o < high and not i.name.startswith("pad_")]
+        if m[1] == "VARIABLES":
+            return "\n".join(name(i) + ";" for i in chosen)
+        return "\n".join(wrap(f"{name(i)} = {initialiser(types, i.kind, data[i.offset:i.offset + size(i)])};") for i in chosen)
+
+    def value(m):
+        text = m[2]
+        for alias, meaning in re.findall(r"^  (\w+) = ((?:array|string|set)\b.*?);", source, re.M):
+            text = re.sub(rf"\b{alias}\b", meaning, text)
+        for pattern, plain in ((r"\bset of Char\b", "set"), (r"\bString(\d+)\b", r"string[\1]"), (r"\[Boolean\b", "[0..1")):
+            text = re.sub(pattern, plain, text, flags=re.I)
+        kind = types.parse(text)
+        at = int(m[3], 16)
+        return wrap(f"{m[1]}: {m[2]} = {initialiser(types, kind, data[at:at + types.size(kind)])};")
+    source = re.sub(r"^ *\{\$(CONSTANTS|VARIABLES) (\w+) (\w+)\}", items, source, flags=re.M)
+    return re.sub(r"^( *\w+): (.*?) = DATA\(\$(\w+)\);", value, source, flags=re.M)
+
+
+def shared_types():
+    """The record types of src/pas/gamedata.pas for Turbo Pascal: without comments and Free Pascal's directives."""
+    text = re.sub(r"\{.*?\}", "", (ROOT / "src/pas/gamedata.pas").read_text(), flags=re.S)
+    return "\n".join(line.rstrip() for line in text.splitlines() if line.strip())
+
+
+def compile_units(original, compiler, sources=ROOT / "src/tp7"):
     """(module, {segment name: (start, length)}) of a program that keeps all of every unit."""
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True)
     for name in ("TPC.EXE", "TURBO.TPL"):
         shutil.copy(compiler / name, WORK / name)
-    for file in sources.glob("*.pas"):
-        (WORK / file.name.upper()).write_bytes(file.read_text().replace("\n", "\r\n").encode("cp437"))
+    texts = {file.stem.upper(): fill(file.read_text(), original, datatypes.DataMap(DATA)) for file in sources.glob("*.pas")}
+    texts["GAMEDATA"] = shared_types()
+    for name, text in texts.items():
+        (WORK / f"{name}.PAS").write_bytes(text.replace("\n", "\r\n").encode("latin-1"))
     keep = "".join(f"  P := @{unit}.{n};\r\n" for unit in UNITS for n in public_routines((sources / f"{unit.lower()}.pas").read_text()))
     (WORK / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {', '.join(UNITS)};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
     (WORK / "GO.BAT").write_text("TPC /B /GD KEEP.PAS > OUT.TXT\r\n")
@@ -163,6 +251,14 @@ def compare(unit, original, compiled, show=20):
                 at += 1
         elif places:
             wrong.append(f"{i.address:04X}: {a.hex()} {i.mnemonic} {i.op_str} became {b.hex()}")
+    base = segments["DATA"][0]
+    for low, high in own:                           # the values of its constants
+        shift = {(k[1] - min(v)) & 0xFFFF for k, v in data.items() if k[0] == "data" and low <= k[1] < high}
+        if len(shift) == 1 and 16 * DATA + high <= len(original.image):
+            a = original.image[16 * DATA + low:16 * DATA + high]
+            b = module.image[base + low - min(shift):base + high - min(shift)]
+            different = [low + p for p in range(high - low) if a[p] != b[p]]
+            wrong += [f"{len(different)} bytes of its constants differ, from {different[0]:04X} ({datatypes.DataMap(DATA).reference(different[0], False)[1]}) on"] if different else []
     for key, values in data.items():
         if len(values) > 1:
             wrong.append(f"{key[-1]:04X} stands for {len(values)} addresses: {sorted(map(str, values))}")
@@ -195,7 +291,7 @@ def main():
     original = mz.parse(a.original.read_bytes())
     failed = False
     try:
-        compiled = compile_units(a.compiler)
+        compiled = compile_units(original, a.compiler)
     except CompileError as error:
         raise SystemExit(str(error))
     for unit in a.units or UNITS:
