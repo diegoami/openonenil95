@@ -12,16 +12,18 @@ builds from this repository's source alone. No gameplay changes, no modernisatio
 | | |
 | --- | --- |
 | Rebuilt program | `build/1-095.EXE`: the unpacked program reproduced exactly (207,472 image bytes, 2,649 relocations, entry, stack, allocation). It runs in DOSBox with the original data |
-| How | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
-| Source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen` |
+| How, without a private compiler | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
+| Its source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen`. This row is about the build with NASM; the Pascal below has none of it |
 | Data | the whole data segment is declared and typed: screens and texts are readable, 282 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
 | High-level source | everything the game's makers wrote: ten game units and their studio library, 829 routines, 97 % of the code bytes, are Pascal. Compiled into a mixed build together with our own run-time instead of Borland's: no disassembled code is left in it. Every routine equals the original machine code in 59,694 differential calls (those of the run-time included), whole matches among them; the mixed build starts a new game, plays quick and watched matches and writes the same save. It needs no private compiler, and its bytes are not the original's |
 | Byte-matching source | **all of it**: `src/tp7`, compiled by the original's compiler, Turbo Pascal 7.0, is the original program. Its tables, texts and screens are in the source; nothing comes from the disassembly. Every one of its 207,472 bytes is equal, Borland's units included, and so are entry, stack, heap limits and relocations ([docs/r3-turbo.md](docs/r3-turbo.md)). The compiler is private and not in this repository |
+| Whole seasons | sixteen scripted managers play original and mixed build in the emulator, most for 60 weeks: every display and every saved game equal, but for one value the original never sets ([docs/release.md](docs/release.md)) |
 | Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
 Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
 Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain),
 [docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits), [docs/r2-data.md](docs/r2-data.md) (data and records),
+[docs/release.md](docs/release.md) (the release: what matches, how it was tested, known gaps), [docs/r3-turbo.md](docs/r3-turbo.md) (the exact source),
 [docs/r3-matchaux.md](docs/r3-matchaux.md), [docs/r3-helpers.md](docs/r3-helpers.md) and [docs/r3-units.md](docs/r3-units.md) (the units in Pascal).
 
 ## Build

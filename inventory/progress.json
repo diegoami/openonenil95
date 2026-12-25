@@ -12,11 +12,11 @@
     "code_segment_padding_bytes": 86,
     "data_segment": {
       "stored_screens_bytes": 29474,
-      "typed_bytes": 11967,
-      "typed_with_inferred_extent_bytes": 443,
-      "alignment_bytes": 122,
+      "typed_bytes": 12019,
+      "typed_with_inferred_extent_bytes": 391,
+      "alignment_bytes": 123,
       "items_declared": 808,
-      "items_named": 477,
+      "items_named": 639,
       "uninitialised_bytes": 22096,
       "uninitialised_not_understood_bytes": 6202
     },
@@ -25,7 +25,7 @@
   },
   "unknown": {
     "code_segment_constants_unclassified_bytes": 421,
-    "initialised_data_not_understood_bytes": 282
+    "initialised_data_not_understood_bytes": 281
   },
   "routines_identified": {
     "game": 744,
@@ -44,7 +44,8 @@
   "byte_matching": {
     "routines_from_generated_disassembly": 938,
     "routines_from_hand_written_assembly": 7,
-    "routines_from_high_level_source": 0
+    "routines_from_high_level_source": 829,
+    "load_image_bytes_equal_from_src_tp7": 207472
   },
   "high_level": {
     "routines_recovered": 829,
@@ -72,7 +73,7 @@
     "original_code_bytes_left_out_of_mixed_build": 8086
   },
   "source": {
-    "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",
+    "note": "of the build without a private compiler, build/1-095.EXE: generated source is committed, so it does not open the original; it is a mechanical transcription. src/tp7 has none of it",
     "generated_disassembly_and_code_constants_bytes": 164918,
     "generated_data_directives_bytes": 42288,
     "hand_written_bytes": 266,
@@ -80,13 +81,13 @@
     "original_needed_to_build": false,
     "raw_binary_inclusions": 0
   },
-  "packed_distribution_file": "not reproduced: no LZEXE 0.91 compressor yet",
+  "packed_distribution_file": "not reproduced, out of scope",
   "inherited_findings": {
     "95-direct": 5,
     "96-only": 4,
     "corrected": 2,
-    "shared-confirmed": 6,
-    "unverified": 4
+    "shared-confirmed": 9,
+    "unverified": 1
   },
   "edition_delta_routines": {
     "identical": 907,

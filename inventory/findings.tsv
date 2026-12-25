@@ -12,9 +12,9 @@ F02 item 4 (TP Random)	corrected	Turbo Pascal's Random is not linked	it is, at 2
 F02 (delta)	95-direct	95 and 96 differ in five routines	own alignment: 907 identical, 33 with other operands, 5 changed (inventory/edition-delta.tsv)
 F195 C2	shared-confirmed	1998:0DAE clamps a signed byte to 1..32	executed on 95 at 1994:0DAE
 F261, F355 (084B)	shared-confirmed	1998:084B tests a place against the pitch bounds	executed on 95 at 1994:084B
-F07, F11 (D983)	unverified	three contests a chance decide a goal	code identical at 0AB5:D97D; no 95 run of it alone
-F09 (ratings)	unverified	four ratings per side from player values	code correspondence only
-F12, F13 (DD02)	unverified	quick step commits at most one goal	code identical at 0AB5:DCFC; no 95 run of it alone
+F07, F11 (D983)	shared-confirmed	three contests a chance decide a goal	three draws, each against the other side's midfield, defence and goalkeeper: DrawChances in src/tp7 is the code at 0AB5:D97D byte for byte; run on 95 inside its callers' cases
+F09 (ratings)	shared-confirmed	four ratings per side from player values	AddUpTeam in src/tp7 is the code on 95 byte for byte; run on 95 by its differential cases
+F12, F13 (DD02)	shared-confirmed	quick step commits at most one goal	HasScored in PlayHiddenMinute, src/tp7: the code at 0AB5:DCFC byte for byte; run on 95 in whole matches
 F03, F05 (records, save)	shared-confirmed	save of 28 blocks, 194,426 bytes; league file blocks	block order and sizes read from 1B51:091D and 2307:0000; league blocks from 1B51:0730; checked on a 95 save
 F152, F156 (club, squad, position)	shared-confirmed	player byte 0 is the club, byte 7 a position; squad list of 20 words	176 of 176 squads agree on the 95 save (tools/savefile.py)
 F04 (DOSBox-X driver)	96-only	runs from DOSBox-X savestates	not used: plain DOSBox runs of 95 instead (tools/run_dosbox.py)

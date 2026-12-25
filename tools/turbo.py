@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,24 @@ def compile_program(compiler, sources=ROOT / "src/tp7", work=WORK):
     table = (work / "ONENIL95.MAP").read_text(errors="replace")
     segments = {m[3].upper(): (int(m[1], 16), int(m[2], 16)) for m in re.finditer(r"^ ([0-9A-F]{5})H [0-9A-F]{5}H ([0-9A-F]{5})H (\w+)", table, re.M)}
     return exe.read_bytes(), segments
+
+
+def padded(text):
+    """A unit with 7 bytes of code in its first routine, and before its first public constant and variable: what follows moves."""
+    head, body = text.split("\nimplementation\n", 1)
+    head = re.sub(r"\nconst\n", "\nconst\n  PadBytes: array[1..7] of Byte = (1, 2, 3, 4, 5, 6, 7);\n", head, count=1)
+    head = re.sub(r"\nvar\n", "\nvar\n  PadWords: array[1..5] of Word;\n", head, count=1)
+    body = re.sub(r"^begin\n", "begin\n  inline($90/$90/$90/$90/$90/$90/$90);\n", body, count=1, flags=re.M)
+    return head + "\nimplementation\n" + body
+
+
+def build_padded(compiler, work=ROOT / "build/padded"):
+    """Every unit moved: what still works does not lean on an address."""
+    with tempfile.TemporaryDirectory() as folder:
+        for file in (ROOT / "src/tp7").glob("*.pas"):
+            text = file.read_text()
+            (Path(folder) / file.name).write_text(padded(text) if "\nunit " in "\n" + text and file.stem != "gamedata" else text)
+        return compile_program(compiler, Path(folder), work)
 
 
 def listing(code):
@@ -126,9 +145,14 @@ def main():
     ap.add_argument("--original", type=Path, default=ROOT / "build/1-095.EXE")
     ap.add_argument("--compiler", type=Path, default=ROOT / ".cache/tp7/tp")
     ap.add_argument("--show", type=int, default=20)
+    ap.add_argument("--padded", action="store_true", help="build a program with padding in every unit instead, to be played")
     a = ap.parse_args()
     if not (a.compiler / "TPC.EXE").exists():
         raise SystemExit(f"Turbo Pascal 7.0 (TPC.EXE, TURBO.TPL) is not in {a.compiler}; it is not part of this repository.")
+    if a.padded:
+        size = len(build_padded(a.compiler)[0])
+        print(f"build/padded/ONENIL95.EXE: {size} bytes, every unit moved; play it with tools/run_dosbox.py")
+        return
     original = mz.parse(a.original.read_bytes())
     try:
         compiled = compile_program(a.compiler)

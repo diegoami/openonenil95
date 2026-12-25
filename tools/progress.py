@@ -7,6 +7,8 @@ verification entries come from running the comparison, not from a list. --check 
 committed files are out of date. Both files hold addresses, sizes and counts, no game bytes.
 """
 import argparse
+import contextlib
+import io
 import json
 import re
 import subprocess
@@ -20,6 +22,7 @@ import analyze  # noqa: E402
 import datatypes  # noqa: E402
 import mz  # noqa: E402
 import records  # noqa: E402
+import turbo  # noqa: E402
 import unpack  # noqa: E402
 import verify  # noqa: E402
 
@@ -82,6 +85,10 @@ def main():
                    re.finditer(r"^COVERAGE: (\d+) of (\d+) instructions of the original unit (\w+) ran", run.stdout, re.M)}
         differential_ok = len(compiled) if run.returncode == 0 else 0
 
+    exact = None                                # does src/tp7 compile to the original? Not measured without the private compiler
+    if (ROOT / ".cache/tp7/tp/TPC.EXE").exists():
+        with contextlib.redirect_stdout(io.StringIO()):
+            exact = not turbo.compare(built, turbo.compile_program(ROOT / ".cache/tp7/tp"), 0)
     lines, routines, code_bytes, gaps = [], Counter(), Counter(), Counter()
     for (s, o), ins in p.ins.items():
         code_bytes[units[s][1]] += ins.size
@@ -147,7 +154,8 @@ def main():
         "byte_matching": {
             "routines_from_generated_disassembly": 0 if wrong else sum(routines.values()) - len(recovered),
             "routines_from_hand_written_assembly": 0 if wrong else len(recovered),
-            "routines_from_high_level_source": 0,
+            "routines_from_high_level_source": None if exact is None else len(pascal) if exact and not wrong else 0,
+            "load_image_bytes_equal_from_src_tp7": None if exact is None else total if exact and not wrong else "not all",
         },
         "high_level": {
             "routines_recovered": len(pascal),
@@ -163,8 +171,8 @@ def main():
             "original_code_bytes_left_out_of_mixed_build": code_bytes["runtime"] if own else 0,
         },
         "source": {
-            "note": "generated source is committed, so building does not open the original; it is a mechanical "
-                    "transcription and still has to be replaced by recovered source",
+            "note": "of the build without a private compiler, build/1-095.EXE: generated source is committed, so it does not open "
+                    "the original; it is a mechanical transcription. src/tp7 has none of it",
             "generated_disassembly_and_code_constants_bytes": total - data - source_bytes,
             "generated_data_directives_bytes": data,
             "hand_written_bytes": source_bytes,
@@ -172,7 +180,7 @@ def main():
             "original_needed_to_build": False,
             "raw_binary_inclusions": 0,
         },
-        "packed_distribution_file": "not reproduced: no LZEXE 0.91 compressor yet",
+        "packed_distribution_file": "not reproduced, out of scope",
         "inherited_findings": dict(sorted(provenance.items())),
         "edition_delta_routines": dict(sorted(Counter(delta.values()).items())),
     }

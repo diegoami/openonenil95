@@ -5,16 +5,9 @@ record types in [src/pas/gamedata.pas](../src/pas/gamedata.pas). `make analyze` 
 declarations, and the program still has to come out byte for byte. A gap, an overlap or a value its type cannot hold stops
 the generator.
 
-| Initialised data | Bytes |
-| --- | --- |
-| 130 stored screens, as readable rows | 29,386 |
-| Typed, shape from strings or from the code's strides | 10,477 |
-| Typed, but the array's extent is inferred: it runs to the next item | 2,069 |
-| Alignment | 107 |
-| Not understood (`raw`) | 249 |
-
-Of the 22,096 uninitialised bytes 6,111 are `raw`. **A type is not a meaning**: of 841 items 97 have names, the others are
-called after their offset.
+Current figures are in [inventory/progress.json](../inventory/progress.json): of 42,288 initialised bytes 282 are not understood, and
+of 22,096 uninitialised ones 6,202. No code refers to them. The program's own source, `src/tp7`, holds the same data as Pascal
+declarations ([r3-turbo.md](r3-turbo.md)).
 
 ## How types were established
 
