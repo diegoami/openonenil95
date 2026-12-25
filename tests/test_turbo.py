@@ -17,26 +17,27 @@ class Tool(unittest.TestCase):
 
 @needs_turbo
 class Match(unittest.TestCase):
-    def check(self, unit, old="", new=""):
-        source = (ROOT / f"src/tp7/{unit.lower()}.pas").read_text()
-        self.assertIn(old, source)
-        with tempfile.TemporaryDirectory() as folder:
+    def check(self, units, unit=None, old="", new=""):
+        """The mismatches of `units`, with `old` replaced in the source of `unit`."""
+        original = turbo.mz.parse((ROOT / "build/1-095.EXE").read_bytes())
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
             for file in (ROOT / "src/tp7").glob("*.pas"):
-                (Path(folder) / file.name).write_text(file.read_text())
-            (Path(folder) / f"{unit.lower()}.pas").write_text(source.replace(old, new, 1) if old else source)
-            original = turbo.mz.parse((ROOT / "build/1-095.EXE").read_bytes())
-            with contextlib.redirect_stdout(io.StringIO()):
-                return turbo.compare(unit, original, turbo.compile_units(original, ROOT / ".cache/tp7/tp", Path(folder)), 5)
+                text = file.read_text()
+                if file.stem.upper() == unit:
+                    self.assertIn(old, text)
+                    text = text.replace(old, new, 1)
+                (Path(folder) / file.name).write_text(text)
+            compiled = turbo.compile_units(original, ROOT / ".cache/tp7/tp", Path(folder))
+            return {name: turbo.compare(name, original, compiled, 5) for name in units}
 
     def test_every_unit_is_the_original(self):
-        for unit in turbo.UNITS:
-            self.assertEqual(self.check(unit), [], unit)
+        self.assertEqual(self.check(turbo.UNITS), {name: [] for name in turbo.UNITS})
 
     def test_mistakes_are_found(self):
         """A constant, a sign, another variable of the same size, another routine of the run-time, a variable moved."""
         for old, new in (("Mouse.Delay := 5", "Mouse.Delay := 6"), ("+ Low - 1", "+ Low + 1"), ("LastKey := PendingKey", "KeyCopy := PendingKey"),
                          ("GetIntVec(9, OldKeyboardVector)", "SetIntVec(9, OldKeyboardVector)"), ("  Countdown: Word;\n", "  Countdown: LongInt;\n")):
-            self.assertTrue(self.check("STUDIO", old, new), old)
+            self.assertTrue(self.check(["STUDIO"], "STUDIO", old, new)["STUDIO"], old)
 
 
 if __name__ == "__main__":

@@ -46,7 +46,7 @@ const
 var
   VisiblePage, WorkPage, KeptScreen: PScreenPage;
   TextColour: Word;
-  KeyCode: Char absolute LastKey;
+  KeyCode: Byte absolute LastKey;
 
 procedure ShowHangOn;
 function ReportIf(Report: Boolean; S: String80): Boolean;
@@ -314,9 +314,9 @@ begin
   S := S + '? (Y/N)';
   DrawPrompt(25, S, VisiblePage);
   WaitForKey(YesNoKeys);
-  Confirm := UpCase(KeyCode) = 'Y';
+  Confirm := UpCase(Chr(KeyCode)) = 'Y';
   RestoreLine;
-  KeyCode := #0;
+  KeyCode := 0;
 end;
 
 { 076D }
@@ -336,7 +336,7 @@ procedure WaitForKey(Keys: TKeys);
 begin
   repeat
     ReadKey;
-  until KeyCode in Keys;
+  until Chr(KeyCode) in Keys;
 end;
 
 { 07C9 }
@@ -388,7 +388,7 @@ begin
     ShowMessage('something''s up with the printer');
   FileHandle := Handle;
   RestoreLine;
-  KeyCode := Chr(KeyPrint);
+  KeyCode := KeyPrint;
 end;
 
 { 099B. The print key prints the page and waits for another key. }
@@ -396,9 +396,9 @@ procedure ReadKey;
 begin
   repeat
     ReadAnyKey;
-    if KeyCode = Chr(KeyPrint) then
+    if KeyCode = KeyPrint then
       PrintScreen(1, 80, 1, 24);
-  until KeyCode <> Chr(KeyPrint);
+  until KeyCode <> KeyPrint;
 end;
 
 { 0C5C. Edits S in place between Left and Right; Enter keeps it, Escape puts the old text back and clears LastKey.
@@ -462,15 +462,15 @@ begin
     ShowField;
     BlinkCursor(Row, Left + Cursor - Start);
     ReadKey;
-    case Ord(KeyCode) of
+    case KeyCode of
       $20..$7E:
         begin
           if Fresh then
-            S := UpCase(KeyCode)
+            S := UpCase(Chr(KeyCode))
           else if S[Cursor - 1] = ' ' then
-            PutCharacter(UpCase(KeyCode))
+            PutCharacter(UpCase(Chr(KeyCode)))
           else
-            PutCharacter(KeyCode);
+            PutCharacter(Chr(KeyCode));
           if High > Cursor then
             Inc(Cursor);
         end;
@@ -507,13 +507,13 @@ begin
         Cursor := Min(Length(S) + 1, High);
     end;
     Fresh := False;
-  until Ord(KeyCode) in [KeyEscape, KeyEnter];
+  until KeyCode in [KeyEscape, KeyEnter];
   while (S[Length(S)] = ' ') and (Length(S) > 0) do
     Dec(S[0]);
   Cursor := 1;
   ShowField;
-  if KeyCode = Chr(KeyEscape) then
-    KeyCode := #0;
+  if KeyCode = KeyEscape then
+    KeyCode := 0;
 end;
 
 { 0E60 }
@@ -585,7 +585,7 @@ var
 
 begin
   Entry := Line + Top - 1;
-  case Ord(KeyCode) of
+  case KeyCode of
     KeyDown:
       if Entry < Count then
         if Line = Lines then

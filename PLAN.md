@@ -55,7 +55,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] The studio library (24AC, 7,646 bytes, 85 routines).
 - [x] Borland's run-time (8,086 bytes) replaced by our own code in the mixed build ([docs/r3-units.md](docs/r3-units.md)).
 - [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing.
-- [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
+- [ ] Every unit matches the original's bytes under Turbo Pascal 7.0 ([docs/r3-turbo.md](docs/r3-turbo.md)). *Four of twelve segments, 13,273 bytes; `COMPET` in work.*
 
 ## R4 Match, player and management routines
 
@@ -81,10 +81,12 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 **Decided 2026-12-24:** the generated disassembly, with the game's code, texts and tables, is committed in
 `src/gen`. Executables, data files, saves and screenshots stay out.
 
+**Decided 2026-12-25:** the units are rewritten for Turbo Pascal 7.0, which the owner supplied privately, until they match the
+original's bytes ([docs/r3-turbo.md](docs/r3-turbo.md)). The compiler stays out of the repository.
+
 **Decided 2026-12-25:** Borland's run-time (`CRT`, `DOSUNIT`, `SYSTEM`) is replaced by our own code. Its disassembly stays in `src/gen`
 for the exact build only.
 
 Needed:
 
-1. **Byte-matching Pascal.** The owner supplied Turbo Pascal 7.0 privately; it reproduces the original's code
-   ([docs/r0-binary.md](docs/r0-binary.md)). Rewrite the units for it until they match, unit by unit?
+None open.

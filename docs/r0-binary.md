@@ -60,6 +60,7 @@ not in this repository. Compiled with `/$G+ /$S- /$R-`:
   address of one variable. `NextRandom` is an inline assembly block; `OneIn` and `CoinFlip` call it, not `StudioRandom`.
 
 `System` was not compared to the end: the linker leaves out what a program does not use. 7.01 was not tried.
+Whole units compiled this way: [r3-turbo.md](r3-turbo.md).
 
 | Tool | Finding |
 | --- | --- |

@@ -31,6 +31,9 @@ UNITS = {"STUDIO": (0x24AC, (0xA334, 0xA4E2), (0xDE1A, 0xF924)),
          "HELPERS": (0x231A, (0xA2A6, 0xA334), (0xDD58, 0xDE06)),
          "WORLD": (0x2307, (0x8606, 0xA2A6), (0xD790, 0xDD58)),
          "SCREENS": (0x2306, (0x132E, 0x8606))}
+# Units whose Pascal compiles but does not match yet; tools/turbo_routines.py counts what does.
+DRAFTS = {"COMPET": (0x1B51, (0x0D90, 0x132E), (0xD1D4, 0xD790))}
+ALL = {**UNITS, **DRAFTS}
 WORK = ROOT / "build/tp7"
 DATA = 0x2854
 RUN_TIME = {"System": 0x26B9, "Dos": 0x26A8, "Crt": 0x244A}
@@ -143,14 +146,15 @@ def compile_units(original, compiler, sources=ROOT / "src/tp7"):
     texts["GAMEDATA"] = shared_types()
     for name, text in texts.items():
         (WORK / f"{name}.PAS").write_bytes(text.replace("\n", "\r\n").encode("latin-1"))
-    keep = "".join(f"  P := @{unit}.{n};\r\n" for unit in UNITS for n in public_routines((sources / f"{unit.lower()}.pas").read_text()))
-    (WORK / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {', '.join(UNITS)};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
+    keep = "".join(f"  P := @{unit}.{n};\r\n" for unit in ALL for n in public_routines((sources / f"{unit.lower()}.pas").read_text()))
+    (WORK / "KEEP.PAS").write_text(f"program Keep;\r\nuses Dos, Crt, {', '.join(ALL)};\r\nvar P: Pointer;\r\nbegin\r\n{keep}end.\r\n")
     (WORK / "GO.BAT").write_text("TPC /B /GD KEEP.PAS > OUT.TXT\r\n")
-    subprocess.run(["dosbox", "-c", "mount c .", "-c", "c:", "-c", "call GO.BAT", "-c", "exit"], cwd=WORK, timeout=60,
+    subprocess.run(["dosbox", "-c", "core dynamic", "-c", "cycles max", "-c", "mount c .", "-c", "c:", "-c", "call GO.BAT", "-c", "exit"], cwd=WORK, timeout=60,
                    env=dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy"), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     exe = WORK / "KEEP.EXE"
     if not exe.exists():
-        raise CompileError((WORK / "OUT.TXT").read_text(errors="replace"))
+        text = (WORK / "OUT.TXT").read_text(errors="replace")
+        raise CompileError(text[max(0, text.rfind("\n", 0, text.find("Error"))) if "Error" in text else 0:].strip())
     table = (WORK / "KEEP.MAP").read_text(errors="replace")
     segments = {m[3]: (int(m[1], 16), int(m[2], 16)) for m in re.finditer(r"^ ([0-9A-F]{5})H [0-9A-F]{5}H ([0-9A-F]{5})H (\w+)", table, re.M)}
     module = mz.parse(exe.read_bytes())
@@ -203,7 +207,7 @@ def original_code(module, cache={}):
 
 def compare(unit, original, compiled, show=20):
     """A list of mismatches; empty when the unit is the original's."""
-    segment, *own = UNITS[unit]
+    segment, *own = ALL[unit]
     size = {int(r[0], 16): None for r in datatypes.table("config/units.tsv")}
     following = min(s for s in size if s > segment)
     module, segments = compiled
@@ -219,7 +223,7 @@ def compare(unit, original, compiled, show=20):
     here, there = words(original), words(module)
     wrong, data, at = [], {}, 0
     ours = next(k for k, v in segments.items() if k.upper() == unit)
-    seg_of = {**{RUN_TIME[k]: k for k in RUN_TIME}, **{v: next((k for k in segments if k.upper() == n), None) for n, (v, *_) in UNITS.items()}, DATA: "DATA"}
+    seg_of = {**{RUN_TIME[k]: k for k in RUN_TIME}, **{v: next((k for k in segments if k.upper() == n), None) for n, (v, *_) in ALL.items()}, DATA: "DATA"}
     fixed = set()
     for p in range(length - 1):                     # segments the linker writes
         x, y = 16 * segment + p in here, start + p in there
