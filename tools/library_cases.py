@@ -6,7 +6,7 @@ unit does not use itself. SegA000 and SegB800 point there too, so what is drawn 
 import struct
 
 ESC, ENTER, UP, DOWN, LEFT, RIGHT = 1, 2, 5, 6, 7, 8
-SCANS = (0, 1, 2, 16, 28, 29, 30, 42, 50, 54, 56, 57, 58, 69, 70, 71, 72, 82, 83, 84, 86, 87, 88, 127)
+SCANS = (0, 1, 2, 28, 29, 30, 42, 44, 50, 54, 56, 57, 58, 69, 70, 71, 72, 82, 83, 84, 86, 87, 88, 127)
 
 
 def cases(world, rng, rounds):
