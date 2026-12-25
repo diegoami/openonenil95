@@ -38,7 +38,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 282 bytes; 2,069 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
 - [x] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save (`make check-records`).
 - [ ] Every record field has a meaning shown on 95, or a stated reason why not. *See `record_fields_understood` in progress.json.*
-- [x] Every run-time and studio-library routine the game calls is named, with its contract. *Replaced by our own code in the mixed build, see the decision below; the names of the studio library are complete.*
+- [ ] Every run-time and studio-library routine the game calls is named, with its contract. *The studio library's are, and what the Pascal source needs of Borland's; the compiler's own helpers (string loads, sets, Real) keep their addresses as names. Borland's run-time is replaced by our own code in the mixed build, see the decision below.*
 - [ ] `inventory/findings.tsv`: no `unverified` entry for any finding the source relies on.
 
 ## R3 Incremental high-level decompilation with mixed builds
