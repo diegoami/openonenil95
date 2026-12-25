@@ -5,7 +5,7 @@ record types in [src/pas/gamedata.pas](../src/pas/gamedata.pas). `make analyze` 
 declarations, and the program still has to come out byte for byte. A gap, an overlap or a value its type cannot hold stops
 the generator.
 
-Current figures are in [inventory/progress.json](../inventory/progress.json): of 42,288 initialised bytes 282 are not understood, and
+Current figures are in [inventory/progress.json](../inventory/progress.json): of 42,288 initialised bytes 281 are not understood, and
 of 22,096 uninitialised ones 6,202. No code refers to them. The program's own source, `src/tp7`, holds the same data as Pascal
 declarations ([r3-turbo.md](r3-turbo.md)).
 
