@@ -147,12 +147,12 @@ type
     Club: Byte;
     LastClub: Byte;                  { 0 = none, 01EE:3098 }
     Ability: Byte;                   { times a rate by Kind is the salary, 06E4:01DF }
-    Kind: Byte;                      { 0 manager, 1 assistant, 2 physio, 3 scout, 4 chairman }
+    Kind: ShortInt;                  { 0 manager, 1 assistant, 2 physio, 3 scout, 4 chairman }
   end;
 
   TRecordGame = packed record        { 4 bytes }
     Opponent: Byte;                  { 0 = none }
-    Division: Byte;
+    Division: ShortInt;
     Score: Byte;                     { two nibbles }
     Unknown03: Byte;
   end;

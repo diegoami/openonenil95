@@ -15,8 +15,8 @@ builds from this repository's source alone. No gameplay changes, no modernisatio
 | How | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
 | Source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen` |
 | Data | the whole data segment is declared and typed: screens and texts are readable, 282 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
-| High-level source | everything the game's makers wrote: ten game units and their studio library, 829 routines, 97 % of the code bytes, are Pascal. Compiled into a mixed build together with our own run-time instead of Borland's: no disassembled code is left in it. Every routine equals the original machine code in 59,694 differential calls (those of the run-time included), whole matches among them; the mixed build starts a new game, plays quick and watched matches and writes the same save. These are not the original's bytes |
-| Byte-matching source | with the original's compiler, Turbo Pascal 7.0 (private), four of the twelve segments the game's makers wrote come out identical from `src/tp7`: 13,273 bytes, 136 routines ([docs/r3-turbo.md](docs/r3-turbo.md)) |
+| High-level source | everything the game's makers wrote: ten game units and their studio library, 829 routines, 97 % of the code bytes, are Pascal. Compiled into a mixed build together with our own run-time instead of Borland's: no disassembled code is left in it. Every routine equals the original machine code in 59,694 differential calls (those of the run-time included), whole matches among them; the mixed build starts a new game, plays quick and watched matches and writes the same save. It needs no private compiler, and its bytes are not the original's |
+| Byte-matching source | **all of it**: `src/tp7`, compiled by the original's compiler, Turbo Pascal 7.0, is the original program. Every one of its 207,472 bytes is equal, Borland's units included, and so are entry, stack, heap limits and relocations ([docs/r3-turbo.md](docs/r3-turbo.md)). The compiler is private and not in this repository |
 | Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
 Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
@@ -33,6 +33,12 @@ make bootstrap        # check NASM, install capstone and unicorn at pinned versi
 make build            # source -> build/1-095.EXE
 make verify           # against the digests in target.json
 make test             # public tests; the ones on the original skip without it
+```
+
+With Turbo Pascal 7.0's own `TPC.EXE` and `TURBO.TPL` in `.cache/tp7/tp`, and DOSBox:
+
+```sh
+make turbo            # src/tp7 -> build/tp7/ONENIL95.EXE, compared byte for byte
 ```
 
 To play, copy `build/1-095.EXE` into a folder with your own One-Nil 95 data files and start it in DOSBox.
@@ -62,7 +68,8 @@ make run-compare      # matches, a new game and all screens in DOSBox: original,
 
 | Path | |
 | --- | --- |
-| `src/asm`, `src/pas` | hand-written recovered source: matching assembly, and Pascal |
+| `src/tp7` | the program in Pascal for Turbo Pascal 7.0: the original byte for byte |
+| `src/asm`, `src/pas` | hand-written recovered source: matching assembly, and the same program for Free Pascal, with our own run-time |
 | `src/gen` | generated disassembly, one module per original segment; not edited by hand |
 | `config/` | segments, the data segment item by item (`data.tsv`), names with their evidence, reviewed code addresses, recovered ranges, link order |
 | `inventory/` | measured progress, every routine, inherited findings by provenance, the 95/96 delta |

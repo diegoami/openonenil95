@@ -181,7 +181,8 @@
 0CBC	ContractSteps	array[5..12] of integer	95-direct	10	what a key adds to the money offered, 0AB5:BDEB
 0CCC	MenuRows	array[1..8] of byte	95-direct	1	0AB5:C608
 0CD4	PlayerMenuLine	byte	95-direct	0	0AB5:C4BF
-0CD5	raw_0CD5	raw[3]	95-direct	0	no reference found
+0CD5	pad_0CD5	raw[1]	95-direct	0	alignment
+0CD6	raw_0CD6	raw[2]	95-direct	0	no reference found
 0CD8	DialogRows	array[1..4] of byte	95-direct	1	0AB5:D79D
 0CDC	DialogClubRows	array[0..1] of byte	95-direct	0	0AB5:D6FA
 0CDE	PitchClubRows	array[0..1] of byte	95-direct	0	0AB5:DAAC

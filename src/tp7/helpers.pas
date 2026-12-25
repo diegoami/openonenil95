@@ -6,7 +6,7 @@ unit Helpers;
 interface
 
 uses
-  Dos, Crt, GameData, Studio;
+  Dos, GameData, Studio;
 
 type
   String20 = string[20];
@@ -46,6 +46,7 @@ const
 var
   VisiblePage, WorkPage, KeptScreen: PScreenPage;
   TextColour: Word;
+  UnusedLine: array[1..80] of Word;  { nothing refers to it }
   KeyCode: Byte absolute LastKey;
 
 procedure ShowHangOn;

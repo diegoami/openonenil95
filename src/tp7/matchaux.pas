@@ -6,13 +6,33 @@ unit MatchAux;
 interface
 
 uses
-  Dos, Crt, GameData, Studio, Helpers, World, Screens, Compet;
+  Dos, GameData, Studio, Helpers, World, Screens, Compet;
 
 type
   TPair = array[0..1] of Word;
   { The text page seen from the centre spot. }
   PPitch = ^TPitch;
   TPitch = array[-14..10, -39..40] of TCell;
+
+  { What is drawn on the pitch: a player, a linesman, the referee, the flag. The numbers are the layout of TSign and
+    TMarker in src/pas/gamedata.pas; the methods get the object as a hidden last parameter. }
+  TSign = object                     { 7 bytes }
+    Place, Shown: TPlace;            { Shown: where it was drawn last }
+    Cell: Word;                      { character and colour }
+    Pose: Byte;
+    procedure MoveMarker;
+    procedure HideMarker;
+    procedure ResetMarker;
+    procedure PlaceMarker(NewCell: Word; Spot: TPlace);
+  end;
+  TMarker = object(TSign)            { 15 bytes: the ball }
+    AcrossStep, AlongStep: Integer;  { -2..2 }
+    Steps: Word;                     { left to go }
+    IsMoving, IsHigh: Boolean;
+    procedure ResetBall;
+    procedure MoveBall;
+    function WeightedDistance: Word;
+  end;
 
 const
   {$CONSTANTS 0D18 0D90}
@@ -32,15 +52,8 @@ procedure ShowScore(var Page: PScreenPage);
 procedure ShowMatchStatistics(Wait, Keys: Boolean);
 function Within39x9(Place: TPlace): Boolean;
 function Within37x8(Place: TPlace): Boolean;
-procedure MoveMarker(var Marker: TMarker);
-procedure HideMarker(var Marker: TMarker);
-procedure ResetMarker(var Marker: TMarker);
-procedure PlaceMarker(Cell: Word; Place: TPlace; var Marker: TMarker);
-procedure ResetBall(var Ball: TMarker);
-procedure MoveBall(var Ball: TMarker);
-function WeightedDistance(var Marker: TMarker): Word;
 function LastUsableSlot: Word;
-procedure ShowPercentage(Plain, Part, Whole: Word; Row, Column: Byte);
+procedure ShowPercentage(Plain, Part, Whole, Row, Column: Word);
 procedure SetTeamInstructions(Club: Word; Instructions: Byte);
 procedure PrepareComputerTeams;
 function PriceStep(Step: Word): LongInt;
@@ -309,7 +322,7 @@ begin
             DrawRight(NumberString(Minute), Row + 11, g_0D62[Side] + 18, WorkPage)
           else
           begin
-            if SquadSlot(Player, Clubs^[MatchClubs[Side]]) <> 0 then
+            if SquadSlot(Player, Clubs^[MatchClubs[Side]].Squad) <> 0 then
               DrawText('P', Row + 11, g_0D62[Side] + 14, WorkPage)
             else
               DrawText('og', Row + 11, g_0D62[Side] + 13, WorkPage);
@@ -336,75 +349,75 @@ begin
 end;
 
 { 087B. The old cell is restored only where the display still shows a marker. }
-procedure MoveMarker(var Marker: TMarker);
+procedure TSign.MoveMarker;
 var
   Old: ^Word;
 begin
-  Old := @MatchView^[Marker.Shown.Across, Marker.Shown.Along];
-  if Word(Marker.Shown) <> Word(Marker.Place) then
+  Old := @MatchView^[Shown.Across, Shown.Along];
+  if Word(Shown) <> Word(Place) then
     if (TCell(Old^).Colour = 5) or (Old^ = $0CFE) or (Old^ = $0EFE) or (Old^ = $0EAF) or (Old^ = $0EAE) then
-      Old^ := Word(PitchView^[Marker.Shown.Across, Marker.Shown.Along]);
-  Marker.Shown := Marker.Place;
-  Word(MatchView^[Marker.Place.Across, Marker.Place.Along]) := Marker.Cell;
+      Old^ := Word(PitchView^[Shown.Across, Shown.Along]);
+  Shown := Place;
+  Word(MatchView^[Place.Across, Place.Along]) := Cell;
 end;
 
 { 093F. The parking place BenchPlace is used with its row only. }
-procedure HideMarker(var Marker: TMarker);
+procedure TSign.HideMarker;
 begin
-  Marker.Place := BenchPlace;
+  Place := BenchPlace;
   if IsHidden <> 0 then
     Exit;
-  MoveMarker(Marker);
+  MoveMarker;
   MatchView^[BenchPlace.Across, 0] := PitchView^[BenchPlace.Across, 0];
 end;
 
 { 0987 }
-procedure ResetMarker(var Marker: TMarker);
+procedure TSign.ResetMarker;
 begin
-  Marker.Place := BenchPlace;
-  Marker.Shown := Marker.Place;
-  Marker.Unknown06 := 0;
+  Place := BenchPlace;
+  Shown := Place;
+  Pose := 0;
 end;
 
 { 09A3 }
-procedure PlaceMarker(Cell: Word; Place: TPlace; var Marker: TMarker);
+procedure TSign.PlaceMarker(NewCell: Word; Spot: TPlace);
 begin
-  Marker.Cell := Cell;
-  Marker.Place.Along := Place.Along + DownUp[Marker.Cell <> $0EAE];
-  Marker.Place.Across := Place.Across;
+  Cell := NewCell;
+  Place.Along := Spot.Along + DownUp[Cell <> $0EAE];
+  Place.Across := Spot.Across;
   if IsHidden = 0 then
-    MoveMarker(Marker);
+    MoveMarker;
 end;
 
 { 09E9 }
-procedure ResetBall(var Ball: TMarker);
+procedure TMarker.ResetBall;
 begin
-  Ball.Steps := 0;
-  Ball.Cell := $0F07;
-  Ball.IsMoving := 0;
-  Ball.IsHigh := 0;
-  Ball.Place := OffPitch;
-  Ball.Shown := Ball.Place;
+  Steps := 0;
+  Cell := $0F07;
+  IsMoving := False;
+  IsHigh := False;
+  Place := OffPitch;
+  Shown := Place;
 end;
 
 { 0A16. Shapes 7 and 9 are the ball; it is drawn only on an empty cell. }
-procedure MoveBall(var Ball: TMarker);
+procedure TMarker.MoveBall;
 begin
-  if (Word(Ball.Shown) <> Word(OffPitch)) and (Word(Ball.Shown) <> Word(Ball.Place)) then
-    if MatchView^[Ball.Shown.Across, Ball.Shown.Along].Shape in [7, 9] then
-      MatchView^[Ball.Shown.Across, Ball.Shown.Along] := PitchView^[Ball.Shown.Across, Ball.Shown.Along];
-  Ball.Shown := Ball.Place;
-  TCell(Ball.Cell).Shape := g_0D70[Ord((Ball.IsHigh <> 0) and (WeightedDistance(Ball) > 2))];
-  if Word(Ball.Place) <> Word(OffPitch) then
-    if Word(MatchView^[Ball.Place.Across, Ball.Place.Along])
-      = Word(PitchView^[Ball.Place.Across, Ball.Place.Along]) then
-      Word(MatchView^[Ball.Place.Across, Ball.Place.Along]) := Ball.Cell;
+  if (Word(Shown) <> Word(OffPitch)) and (Word(Shown) <> Word(Place)) then
+    if MatchView^[Shown.Across, Shown.Along].Shape in [7, 9] then
+      MatchView^[Shown.Across, Shown.Along] := PitchView^[Shown.Across, Shown.Along];
+  Shown := Place;
+  TCell(Cell).Shape := g_0D70[Ord(IsHigh and (WeightedDistance > 2))];
+  if Word(Place) <> Word(OffPitch) then
+    if Word(MatchView^[Place.Across, Place.Along])
+      = Word(PitchView^[Place.Across, Place.Along]) then
+      Word(MatchView^[Place.Across, Place.Along]) := Cell;
 end;
 
 { 0B3F }
-function WeightedDistance(var Marker: TMarker): Word;
+function TMarker.WeightedDistance: Word;
 begin
-  WeightedDistance := Marker.Steps * (Abs(Marker.AlongStep) + Abs(Marker.AcrossStep));
+  WeightedDistance := Steps * (Abs(AlongStep) + Abs(AcrossStep));
 end;
 
 { 0B76 }
@@ -414,7 +427,7 @@ begin
 end;
 
 { 0B9E }
-procedure ShowPercentage(Plain, Part, Whole: Word; Row, Column: Byte);
+procedure ShowPercentage(Plain, Part, Whole, Row, Column: Word);
 begin
   if Plain = 0 then
     DrawRight('(' + PercentString(Part, Whole) + ')', Row, Column, WorkPage)
