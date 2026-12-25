@@ -760,91 +760,91 @@
 244A:0511	54	CRT	runtime	fragment+near	generated			identical
 244A:05AC	92	CRT	runtime	fragment+near	generated			identical
 244A:0614	11	CRT	runtime	near	generated			identical
-24AC:0000	90	STUDIO	studio	far	generated			identical
-24AC:005A	62	STUDIO	studio	far+near	generated			identical
-24AC:0098	74	STUDIO	studio	near	generated			identical
-24AC:00E4	222	STUDIO	studio	near	generated			identical
-24AC:01C2	65	STUDIO	studio	far+near	generated			identical
-24AC:0203	31	STUDIO	studio	far	generated			identical
-24AC:0222	33	STUDIO	studio	far+near	generated			identical
-24AC:0243	22	STUDIO	studio	far+near	generated			identical
-24AC:0259	30	STUDIO	studio	far+near	generated			identical
-24AC:0277	29	STUDIO	studio	far+near	generated			identical
-24AC:0294	30	STUDIO	studio	far	generated			identical
-24AC:02B2	153	STUDIO	studio	near	generated			identical
-24AC:034B	34	STUDIO	studio	far+near	generated			identical
-24AC:036D	48	STUDIO	studio	near+prologue	generated			identical
-24AC:039D	60	STUDIO	studio	near	generated			identical
-24AC:03D9	41	STUDIO	studio	far	generated			identical
-24AC:0402	41	STUDIO	studio	far	generated			identical
-24AC:042B	97	STUDIO	studio	far+near	generated			identical
-24AC:048C	52	STUDIO	studio	far	generated			identical
-24AC:04C0	58	STUDIO	studio	far	generated			identical
-24AC:04FA	58	STUDIO	studio	far+near	generated			identical
-24AC:0534	52	STUDIO	studio	near	generated			identical
-24AC:0568	48	STUDIO	studio	far+near	generated			identical
-24AC:0598	48	STUDIO	studio	far+near	generated			identical
-24AC:05C8	111	STUDIO	studio	near	generated			identical
-24AC:0637	48	STUDIO	studio	near	generated			identical
-24AC:066F	79	STUDIO	studio	near	generated			identical
-24AC:06BE	52	STUDIO	studio	far+near	generated			identical
-24AC:0702	122	STUDIO	studio	far	generated			identical
-24AC:0784	126	STUDIO	studio	near	generated			identical
-24AC:0802	45	STUDIO	studio	near	generated			identical
-24AC:082F	79	STUDIO	studio	near	generated			identical
-24AC:087E	66	STUDIO	studio	near	generated			identical
-24AC:08C0	37	STUDIO	studio	near	generated			identical
-24AC:08E5	70	STUDIO	studio	near	generated			identical
-24AC:092B	100	STUDIO	studio	near	generated			identical
-24AC:098F	321	STUDIO	studio	near	generated			identical
-24AC:0AD0	327	STUDIO	studio	handler	generated			identical
-24AC:0C17	65	STUDIO	studio	far+near	generated			identical
-24AC:0C58	41	STUDIO	studio	far+near	generated			identical
-24AC:0C81	31	STUDIO	studio	far	generated			identical
-24AC:0CA0	60	STUDIO	studio	near	generated			identical
+24AC:0000	90	STUDIO	studio	far	pascal	UnpackScreen	95-direct	identical
+24AC:005A	62	STUDIO	studio	far+near	pascal	UpperText	95-direct	identical
+24AC:0098	74	STUDIO	studio	near	pascal	PaddedText	95-direct	identical
+24AC:00E4	222	STUDIO	studio	near	pascal	CentredText	95-direct	identical
+24AC:01C2	65	STUDIO	studio	far+near	pascal	MoveBytes	95-direct	identical
+24AC:0203	31	STUDIO	studio	far	pascal	SwapBytes	95-direct	identical
+24AC:0222	33	STUDIO	studio	far+near	pascal	FillBytes	95-direct	identical
+24AC:0243	22	STUDIO	studio	far+near	pascal	FillWords	95-direct	identical
+24AC:0259	30	STUDIO	studio	far+near	pascal	BitSet	95-direct	identical
+24AC:0277	29	STUDIO	studio	far+near	pascal	PutText	95-direct	identical
+24AC:0294	30	STUDIO	studio	far	pascal	PutTextBack	95-direct	identical
+24AC:02B2	153	STUDIO	studio	near	pascal	WriteAt	95-direct	identical
+24AC:034B	34	STUDIO	studio	far+near	pascal	FillColour	95-direct	identical
+24AC:036D	48	STUDIO	studio	near+prologue	pascal	ClearDisplay	95-direct	identical
+24AC:039D	60	STUDIO	studio	near	pascal	ReportError	95-direct	identical
+24AC:03D9	41	STUDIO	studio	far	pascal	LimitInteger	95-direct	identical
+24AC:0402	41	STUDIO	studio	far	pascal	LimitByte	95-direct	identical
+24AC:042B	97	STUDIO	studio	far+near	pascal	StepWord	95-direct	identical
+24AC:048C	52	STUDIO	studio	far	pascal	StepAround	95-direct	identical
+24AC:04C0	58	STUDIO	studio	far	pascal	Max	95-direct	identical
+24AC:04FA	58	STUDIO	studio	far+near	pascal	Min	95-direct	identical
+24AC:0534	52	STUDIO	studio	near	pascal	RepeatedChar	95-direct	identical
+24AC:0568	48	STUDIO	studio	far+near	pascal	SaveLine	95-direct	identical
+24AC:0598	48	STUDIO	studio	far+near	pascal	RestoreLine	95-direct	identical
+24AC:05C8	111	STUDIO	studio	near	pascal	WriteBottomLine	95-direct	identical
+24AC:0637	48	STUDIO	studio	near	pascal	Tell	95-direct	identical
+24AC:066F	79	STUDIO	studio	near	pascal	TellError	95-direct	identical
+24AC:06BE	52	STUDIO	studio	far+near	pascal	StopProgram	95-direct	identical
+24AC:0702	122	STUDIO	studio	far	pascal	ShowMessage	95-direct	identical
+24AC:0784	126	STUDIO	studio	near	pascal	Ask	95-direct	identical
+24AC:0802	45	STUDIO	studio	near	pascal	LongText	95-direct	identical
+24AC:082F	79	STUDIO	studio	near	pascal	LastPlace	95-direct	identical
+24AC:087E	66	STUDIO	studio	near	pascal	RemoveChar	95-direct	identical
+24AC:08C0	37	STUDIO	studio	near	pascal	PlaceMouse	95-direct	identical
+24AC:08E5	70	STUDIO	studio	near	pascal	LimitMouse	95-direct	identical
+24AC:092B	100	STUDIO	studio	near	pascal	InitMouse	95-direct	identical
+24AC:098F	321	STUDIO	studio	near	pascal	ReadMouse	95-direct	identical
+24AC:0AD0	327	STUDIO	studio	handler	pascal	KeyboardTick	95-direct	identical
+24AC:0C17	65	STUDIO	studio	far+near	pascal	ReadAnyKey	95-direct	identical
+24AC:0C58	41	STUDIO	studio	far+near	pascal	KeyPressed	95-direct	identical
+24AC:0C81	31	STUDIO	studio	far	pascal	QueueKey	95-direct	identical
+24AC:0CA0	60	STUDIO	studio	near	pascal	InitKeyboard	95-direct	identical
 24AC:0CDC	37	STUDIO	studio	near	asm+pascal	Studio_NextRandom	95-revalid	identical
 24AC:0D01	27	STUDIO	studio	far	asm+pascal	Studio_Random	95-revalid	identical
 24AC:0D1C	35	STUDIO	studio	far	asm+pascal	Studio_OneIn	95-revalid	identical
 24AC:0D3F	32	STUDIO	studio	far	asm+pascal	Studio_CoinFlip	95-revalid	identical
-24AC:0D5F	40	STUDIO	studio	near	generated			identical
-24AC:0E82	340	STUDIO	studio	near	generated			identical
-24AC:0FD6	70	STUDIO	studio	near	generated			identical
-24AC:101C	56	STUDIO	studio	near	generated			identical
-24AC:1054	35	STUDIO	studio	far+near	generated	CloseFile	95-direct	identical
-24AC:10A4	196	STUDIO	studio	near	generated			identical
-24AC:116A	119	STUDIO	studio	far	generated			identical
-24AC:11E1	105	STUDIO	studio	far+near	generated			identical
-24AC:126D	96	STUDIO	studio	far	generated			identical
-24AC:12CD	55	STUDIO	studio	near	generated			identical
-24AC:1304	61	STUDIO	studio	far	generated			identical
-24AC:1341	63	STUDIO	studio	far+near	generated			identical
-24AC:1389	113	STUDIO	studio	far	generated			identical
-24AC:13FA	35	STUDIO	studio	far	generated			identical
-24AC:141F	88	STUDIO	studio	near	generated			identical
-24AC:1485	90	STUDIO	studio	far+near	generated	ReserveMemory	95-direct	identical
-24AC:14EE	1033	STUDIO	studio	far	generated			identical
-24AC:18F7	88	STUDIO	studio	handler	generated			identical
-24AC:194F	45	STUDIO	studio	near+prologue	generated			identical
-24AC:197C	21	STUDIO	studio	near+prologue	generated			identical
-24AC:1991	21	STUDIO	studio	near+prologue	generated			identical
-24AC:19A6	71	STUDIO	studio	far	generated			identical
-24AC:19ED	88	STUDIO	studio	near	generated			identical
-24AC:1A45	114	STUDIO	studio	near	generated			identical
-24AC:1AB7	30	STUDIO	studio	near+prologue	generated			identical
-24AC:1AD5	51	STUDIO	studio	far+near	generated			identical
-24AC:1B08	20	STUDIO	studio	near	generated			identical
-24AC:1B1C	20	STUDIO	studio	near	generated			identical
-24AC:1B30	83	STUDIO	studio	near	generated			identical
-24AC:1B83	20	STUDIO	studio	near	generated			identical
-24AC:1B97	81	STUDIO	studio	near	generated			identical
-24AC:1BE8	174	STUDIO	studio	near	generated			identical
-24AC:1C96	86	STUDIO	studio	near	generated			identical
-24AC:1CEC	155	STUDIO	studio	near	generated			identical
-24AC:1D87	40	STUDIO	studio	near	generated			identical
-24AC:1DDA	117	STUDIO	studio	near	generated			identical
-24AC:1E4F	54	STUDIO	studio	near+prologue	generated			identical
-24AC:1E8A	75	STUDIO	studio	prologue	generated			identical
-24AC:1EEE	208	STUDIO	studio	far	generated	Studio_Init	95-direct	identical
+24AC:0D5F	40	STUDIO	studio	near	pascal	PlaceCursor	95-direct	identical
+24AC:0E82	340	STUDIO	studio	near	pascal	TellDiskError	95-direct	identical
+24AC:0FD6	70	STUDIO	studio	near	pascal	CopyWithZero	95-direct	identical
+24AC:101C	56	STUDIO	studio	near	pascal	KeepResult	95-direct	identical
+24AC:1054	35	STUDIO	studio	far+near	pascal	CloseFile	95-direct	identical
+24AC:10A4	196	STUDIO	studio	near	pascal	AccessFile	95-direct	identical
+24AC:116A	119	STUDIO	studio	far	pascal	WriteBytes	95-direct	identical
+24AC:11E1	105	STUDIO	studio	far+near	pascal	ReadBytes	95-direct	identical
+24AC:126D	96	STUDIO	studio	far	pascal	PrinterReady	95-direct	identical
+24AC:12CD	55	STUDIO	studio	near	pascal	CreateAnyway	95-direct	identical
+24AC:1304	61	STUDIO	studio	far	pascal	CreateFile	95-direct	identical
+24AC:1341	63	STUDIO	studio	far+near	pascal	OpenFile	95-direct	identical
+24AC:1389	113	STUDIO	studio	far	pascal	ReadWholeFile	95-direct	identical
+24AC:13FA	35	STUDIO	studio	far	pascal	IsOnFloppy	95-direct	identical
+24AC:141F	88	STUDIO	studio	near	pascal	CurrentFolder	95-direct	identical
+24AC:1485	90	STUDIO	studio	far+near	pascal	ReserveMemory	95-direct	identical
+24AC:14EE	1033	STUDIO	studio	far	pascal	SplitPath	95-direct	identical
+24AC:18F7	88	STUDIO	studio	handler	pascal	StudioTick	95-direct	identical
+24AC:194F	45	STUDIO	studio	near+prologue	pascal	HookStudioTick	95-direct	identical
+24AC:197C	21	STUDIO	studio	near+prologue	pascal	SetClock	95-direct	identical
+24AC:1991	21	STUDIO	studio	near+prologue	pascal	ResetClock	95-direct	identical
+24AC:19A6	71	STUDIO	studio	far	pascal	WaitSeconds	95-direct	identical
+24AC:19ED	88	STUDIO	studio	near	pascal	SetTextMode	95-direct	identical
+24AC:1A45	114	STUDIO	studio	near	pascal	SetUpColours	95-direct	identical
+24AC:1AB7	30	STUDIO	studio	near+prologue	pascal	AllowPalette	95-direct	identical
+24AC:1AD5	51	STUDIO	studio	far+near	pascal	SetPalette	95-direct	identical
+24AC:1B08	20	STUDIO	studio	near	pascal	SetFillColour	95-direct	identical
+24AC:1B1C	20	STUDIO	studio	near	pascal	SetBitMask	95-direct	identical
+24AC:1B30	83	STUDIO	studio	near	pascal	ClearRows	95-direct	identical
+24AC:1B83	20	STUDIO	studio	near	pascal	SetWriteMode	95-direct	identical
+24AC:1B97	81	STUDIO	studio	near	pascal	DrawFontText	95-direct	identical
+24AC:1BE8	174	STUDIO	studio	near	pascal	DrawSmallText	95-direct	identical
+24AC:1C96	86	STUDIO	studio	near	pascal	DrawLowResolution	95-direct	identical
+24AC:1CEC	155	STUDIO	studio	near	pascal	DrawInGraphics	95-direct	identical
+24AC:1D87	40	STUDIO	studio	near	pascal	ShowDisplay	95-direct	identical
+24AC:1DDA	117	STUDIO	studio	near	pascal	CheckMachine	95-direct	identical
+24AC:1E4F	54	STUDIO	studio	near+prologue	pascal	LeaveScreen	95-direct	identical
+24AC:1E8A	75	STUDIO	studio	prologue	pascal	StudioExit	95-direct	identical
+24AC:1EEE	208	STUDIO	studio	far	pascal	Studio_Init	95-direct	identical
 26A8:0000	62	DOSUNIT	runtime	far	generated			identical
 26A8:003E	26	DOSUNIT	runtime	far	generated			identical
 26A8:0058	36	DOSUNIT	runtime	near	generated			identical

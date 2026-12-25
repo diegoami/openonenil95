@@ -40,7 +40,7 @@ def cases(world, rng, rounds):
         ranks = list(range(1, 177))
         rng.shuffle(ranks)
         out = staff + [
-            poke(25, "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"), poke(0, "ArchiveOpen"),
+            poke(25, "TextRows"), poke(80 * 24 + 1, "BottomLine"), poke(80, "TextColumns"), poke(0, "ReportsFiles"), poke(0, "ArchiveOpen"),
             ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0])),
             ("data", data["ClubOrder"], bytes(order)), poke(1, "LeagueNation"), poke(1994, "LeagueYear"), ("heap", base("ClubNations"), bytes(nations)),
             poke(clubs[0], "ManagerClubs", 1), poke(clubs[1], "ManagerClubs", 2), poke(rng.choice((1, 2)), "GameState", "ActiveManager"),

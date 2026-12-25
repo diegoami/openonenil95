@@ -14,7 +14,7 @@ unit Match;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers;
+  GameData, GameVars, Borland, Studio, Helpers;
 
 const
   { TMatchPlayer.Task }
@@ -2135,7 +2135,7 @@ begin
         IsStopped := 1;
       SpeakerOff;
       TellSubstitution(IsUnable, Side);
-      if (Lo(g_DE8A) <> 1) or IsUnable then
+      if (Lo(KeyCopy) <> 1) or IsUnable then
         ShowMatchDialog(True);
       IsStopped := 0;
     end

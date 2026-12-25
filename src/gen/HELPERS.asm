@@ -4,32 +4,32 @@ bits 16
 cpu 386
 %include "encoding.inc"
 %include "records.inc"
-extern STUDIO_0000
-extern STUDIO_01C2
-extern STUDIO_0222
-extern STUDIO_0243
-extern STUDIO_0277
-extern STUDIO_0294
-extern STUDIO_034B
-extern STUDIO_048C
-extern STUDIO_04C0
-extern STUDIO_04FA
-extern STUDIO_0568
-extern STUDIO_0598
-extern STUDIO_06BE
-extern STUDIO_0702
-extern STUDIO_0C17
-extern STUDIO_0C58
-extern STUDIO_0C81
+extern UnpackScreen
+extern MoveBytes
+extern FillBytes
+extern FillWords
+extern PutText
+extern PutTextBack
+extern FillColour
+extern StepAround
+extern Max
+extern Min
+extern SaveLine
+extern RestoreLine
+extern StopProgram
+extern ShowMessage
+extern ReadAnyKey
+extern KeyPressed
+extern QueueKey
 extern Studio_Random
-extern STUDIO_116A
-extern STUDIO_11E1
-extern STUDIO_126D
-extern STUDIO_1304
-extern STUDIO_1341
-extern STUDIO_1389
+extern WriteBytes
+extern ReadBytes
+extern PrinterReady
+extern CreateFile
+extern OpenFile
+extern ReadWholeFile
 extern ReserveMemory
-extern STUDIO_1AD5
+extern SetPalette
 extern DOSUNIT_00B2
 extern System_Halt
 extern SYSTEM_0A12
@@ -62,7 +62,7 @@ extern BiosTicks
 extern LastKey
 extern DiskError
 extern FileHandle
-extern g_F872
+extern TextRows
 segment HELPERS align=16 class=GAME use16
 global HELPERS_BASE
 HELPERS_BASE:
@@ -169,7 +169,7 @@ LoadPalette:
     lea di, [word bp+0xFD03]                    ; 0078
     push ss                                     ; 007C
     push di                                     ; 007D
-    call far STUDIO_1AD5                        ; 007E
+    call far SetPalette                         ; 007E
 HELPERS_0083:
     leave                                       ; 0083
     ret                                         ; 0084
@@ -213,7 +213,7 @@ HELPERS_00B0:
     lea di, [byte bp-0x52]                      ; 00C4
     push ss                                     ; 00C7
     push di                                     ; 00C8
-    call far STUDIO_0702                        ; 00C9
+    call far ShowMessage                        ; 00C9
 HELPERS_00CE:
     mov al, byte [byte bp-0x1]                  ; 00CE
     leave                                       ; 00D1
@@ -315,7 +315,7 @@ ShowMoreMarks:
     push di                                     ; 018B
     push strict byte 0xE                        ; 018C
     push strict byte 0x1                        ; 018E
-    call far STUDIO_034B                        ; 0190
+    call far FillColour                         ; 0190
 HELPERS_0195:
     mov ax, word [byte bp+0xE]                  ; 0195
     cmp ax, word [byte bp+0xA]                  ; 0198
@@ -333,7 +333,7 @@ HELPERS_0195:
     push di                                     ; 01B7
     push strict byte 0xE                        ; 01B8
     push strict byte 0x1                        ; 01BA
-    call far STUDIO_034B                        ; 01BC
+    call far FillColour                         ; 01BC
 HELPERS_01C1:
     leave                                       ; 01C1
     retf 0xA                                    ; 01C2
@@ -383,7 +383,7 @@ Highlight:
     push di                                     ; 021F
     push strict byte 0x70                       ; 0220
     push word [byte bp+0x6]                     ; 0222
-    call far STUDIO_034B                        ; 0225
+    call far FillColour                         ; 0225
     leave                                       ; 022A
     retf 0x6                                    ; 022B
 
@@ -435,7 +435,7 @@ FillCells:
     push di                                     ; 0273
     push word [byte bp+0x8]                     ; 0274
     push word [byte bp+0x6]                     ; 0277
-    call far STUDIO_0243                        ; 027A
+    call far FillWords                          ; 027A
     leave                                       ; 027F
     retf 0x8                                    ; 0280
 
@@ -477,7 +477,7 @@ DrawRight:
     mov al, byte [word bp+0xFF00]               ; 02CF
     xor ah, ah                                  ; 02D3
     push ax                                     ; 02D5
-    call far STUDIO_034B                        ; 02D6
+    call far FillColour                         ; 02D6
     lea di, [word bp+0xFF00]                    ; 02DB
     push ss                                     ; 02DF
     push di                                     ; 02E0
@@ -495,7 +495,7 @@ DrawRight:
     add di, strict word 0xFF5E                  ; 02FD
     push es                                     ; 0301
     push di                                     ; 0302
-    call far STUDIO_0294                        ; 0303
+    call far PutTextBack                        ; 0303
     leave                                       ; 0308
     retf 0xC                                    ; 0309
 
@@ -540,7 +540,7 @@ DrawRightIn:
     mov al, byte [word bp+0xFF00]               ; 0360
     xor ah, ah                                  ; 0364
     push ax                                     ; 0366
-    call far STUDIO_034B                        ; 0367
+    call far FillColour                         ; 0367
     lea di, [word bp+0xFF00]                    ; 036C
     push ss                                     ; 0370
     push di                                     ; 0371
@@ -558,7 +558,7 @@ DrawRightIn:
     add di, strict word 0xFF5E                  ; 038E
     push es                                     ; 0392
     push di                                     ; 0393
-    call far STUDIO_0294                        ; 0394
+    call far PutTextBack                        ; 0394
     leave                                       ; 0399
     retf 0xE                                    ; 039A
 
@@ -595,7 +595,7 @@ DrawText:
     mov al, byte [word bp+0xFF00]               ; 03DE
     xor ah, ah                                  ; 03E2
     push ax                                     ; 03E4
-    call far STUDIO_034B                        ; 03E5
+    call far FillColour                         ; 03E5
     lea di, [word bp+0xFF00]                    ; 03EA
     push ss                                     ; 03EE
     push di                                     ; 03EF
@@ -613,7 +613,7 @@ DrawText:
     add di, strict word 0xFF5E                  ; 040C
     push es                                     ; 0410
     push di                                     ; 0411
-    call far STUDIO_0277                        ; 0412
+    call far PutText                            ; 0412
     leave                                       ; 0417
     retf 0xC                                    ; 0418
 
@@ -653,7 +653,7 @@ DrawTextIn:
     mov al, byte [word bp+0xFF00]               ; 0464
     xor ah, ah                                  ; 0468
     push ax                                     ; 046A
-    call far STUDIO_034B                        ; 046B
+    call far FillColour                         ; 046B
     lea di, [word bp+0xFF00]                    ; 0470
     push ss                                     ; 0474
     push di                                     ; 0475
@@ -671,7 +671,7 @@ DrawTextIn:
     add di, strict word 0xFF5E                  ; 0492
     push es                                     ; 0496
     push di                                     ; 0497
-    call far STUDIO_0277                        ; 0498
+    call far PutText                            ; 0498
     leave                                       ; 049D
     retf 0xE                                    ; 049E
 
@@ -754,7 +754,7 @@ DrawScreen:
     les di, [byte bp+0xA]                       ; 053A
     push es                                     ; 053D
     push di                                     ; 053E
-    call far STUDIO_0000                        ; 053F
+    call far UnpackScreen                       ; 053F
     leave                                       ; 0544
     retf 0x8                                    ; 0545
 HELPERS_0548:
@@ -830,7 +830,7 @@ HELPERS_05A1:
     sub ax, word [byte bp-0x54]                 ; 05DD
     push ax                                     ; 05E0
     push strict word 0xFE                       ; 05E1
-    call far STUDIO_0222                        ; 05E4
+    call far FillBytes                          ; 05E4
     mov ax, 0x50                                ; 05E9
     sub ax, word [byte bp-0x54]                 ; 05EC
     shr ax, 0x1                                 ; 05EF
@@ -844,7 +844,7 @@ HELPERS_05A1:
     push ss                                     ; 0600
     push di                                     ; 0601
     push word [byte bp-0x54]                    ; 0602
-    call far STUDIO_01C2                        ; 0605
+    call far MoveBytes                          ; 0605
     lea di, [byte bp-0x51]                      ; 060A
     push ss                                     ; 060D
     push di                                     ; 060E
@@ -852,7 +852,7 @@ HELPERS_05A1:
     dec ax                                      ; 0612
     push ax                                     ; 0613
     push strict word 0xFE                       ; 0614
-    call far STUDIO_0222                        ; 0617
+    call far FillBytes                          ; 0617
     mov byte [byte bp-0x52], 0x50               ; 061C
     mov di, HELPERS_054A                        ; 0620
     push cs                                     ; 0623
@@ -920,7 +920,7 @@ HELPERS_067D:
     mov al, byte [g_A2A7]                       ; 06A0
     push ax                                     ; 06A3
     push strict byte 0x1                        ; 06A4
-    call far STUDIO_034B                        ; 06A6
+    call far FillColour                         ; 06A6
     mov ax, word [byte bp-0x58]                 ; 06AB
     add ax, strict word 0x5                     ; 06AE
     shl ax, 0x1                                 ; 06B1
@@ -938,7 +938,7 @@ HELPERS_067D:
     mov al, byte [g_A2A7]                       ; 06CE
     push ax                                     ; 06D1
     push strict byte 0x1                        ; 06D2
-    call far STUDIO_034B                        ; 06D4
+    call far FillColour                         ; 06D4
 HELPERS_06D9:
     leave                                       ; 06D9
     retf 0xA                                    ; 06DA
@@ -963,7 +963,7 @@ HELPERS_06FD:
     xor ch, ch                                  ; 06FF
     rep movsb                                   ; 0701
     mov ds, bx                                  ; 0703
-    call far STUDIO_0568                        ; 0705
+    call far SaveLine                           ; 0705
     lea di, [word bp+0xFEAE]                    ; 070A
     push ss                                     ; 070E
     push di                                     ; 070F
@@ -1003,7 +1003,7 @@ HELPERS_06FD:
     inc ax                                      ; 0758
 HELPERS_0759:
     mov byte [byte bp-0x1], al                  ; 0759
-    call far STUDIO_0598                        ; 075C
+    call far RestoreLine                        ; 075C
     mov byte [LastKey], 0x0                     ; 0761
     mov al, byte [byte bp-0x1]                  ; 0766
     leave                                       ; 0769
@@ -1024,7 +1024,7 @@ PutKey:
     mov al, byte [byte bp+0x6]                  ; 0786
     xor ah, ah                                  ; 0789
     push ax                                     ; 078B
-    call far STUDIO_0C81                        ; 078C
+    call far QueueKey                           ; 078C
     leave                                       ; 0791
     retf 0x2                                    ; 0792
 
@@ -1094,7 +1094,7 @@ HELPERS_080E:
     lea di, [byte bp-0x52]                      ; 0816
     push ss                                     ; 0819
     push di                                     ; 081A
-    call far STUDIO_06BE                        ; 081B
+    call far StopProgram                        ; 081B
     leave                                       ; 0820
     retf 0x4                                    ; 0821
 HELPERS_0824:
@@ -1104,9 +1104,9 @@ HELPERS_0849:
 
 PrintScreen:
     enter 0x8C, 0                               ; 0869
-    cmp word [g_F872], strict word 0xC8         ; 086D
+    cmp word [TextRows], strict word 0xC8       ; 086D
     je short HELPERS_088B                       ; 0873
-    call far STUDIO_126D                        ; 0875
+    call far PrinterReady                       ; 0875
     or al, al                                   ; 087A
     je short HELPERS_088B                       ; 087C
     mov di, HELPERS_0824                        ; 087E
@@ -1119,7 +1119,7 @@ PrintScreen:
 HELPERS_088B:
     jmp near HELPERS_0997                       ; 088B
 HELPERS_088E:
-    call far STUDIO_0568                        ; 088E
+    call far SaveLine                           ; 088E
     xor ax, ax                                  ; 0893
     mov word [DiskError], ax                    ; 0895
     mov ax, word [FileHandle]                   ; 0898
@@ -1218,11 +1218,11 @@ HELPERS_0976:
     mov di, HELPERS_0849                        ; 097D
     push cs                                     ; 0980
     push di                                     ; 0981
-    call far STUDIO_0702                        ; 0982
+    call far ShowMessage                        ; 0982
 HELPERS_0987:
     mov ax, word [byte bp-0x2]                  ; 0987
     mov word [FileHandle], ax                   ; 098A
-    call far STUDIO_0598                        ; 098D
+    call far RestoreLine                        ; 098D
     mov byte [LastKey], 0xCD                    ; 0992
 HELPERS_0997:
     leave                                       ; 0997
@@ -1232,7 +1232,7 @@ ReadKey:
     push bp                                     ; 099B
     mov bp, sp                                  ; 099C
 HELPERS_099E:
-    call far STUDIO_0C17                        ; 099E
+    call far ReadAnyKey                         ; 099E
     cmp byte [LastKey], 0xCD                    ; 09A3
     jne short HELPERS_09B6                      ; 09A8
     push strict byte 0x1                        ; 09AA
@@ -1259,7 +1259,7 @@ BlinkCursor:
     mov ax, word [es:word di+0xFF5E]            ; 09D7
     mov word [byte bp-0x2], ax                  ; 09DC
 HELPERS_09DF:
-    call far STUDIO_0C58                        ; 09DF
+    call far KeyPressed                         ; 09DF
     or al, al                                   ; 09E4
     jne short HELPERS_0A3E                      ; 09E6
     les di, [BiosTicks]                         ; 09E8
@@ -1332,7 +1332,7 @@ ShowField:
     push ax                                     ; 0A9A
     push strict byte 0x0                        ; 0A9B
     push strict byte 0x1                        ; 0A9D
-    call far STUDIO_04C0                        ; 0A9F
+    call far Max                                ; 0A9F
     mov di, word [byte bp+0x4]                  ; 0AA4
     mov byte [ss:byte di-0x2], al               ; 0AA7
     mov di, word [byte bp+0x4]                  ; 0AAB
@@ -1438,7 +1438,7 @@ HELPERS_0B55:
     cwd                                         ; 0BA4
     push dx                                     ; 0BA5
     push ax                                     ; 0BA6
-    call far STUDIO_04FA                        ; 0BA7
+    call far Min                                ; 0BA7
     push ax                                     ; 0BAC
     mov di, VisiblePage                         ; 0BAD
     push ds                                     ; 0BB0
@@ -1523,7 +1523,7 @@ EditLine:
     push di                                     ; 0C76
     push strict word 0xFF                       ; 0C77
     push strict word 0xB1                       ; 0C7A
-    call far STUDIO_0222                        ; 0C7D
+    call far FillBytes                          ; 0C7D
     les di, [byte bp+0xE]                       ; 0C82
     push es                                     ; 0C85
     push di                                     ; 0C86
@@ -1705,7 +1705,7 @@ HELPERS_0DF2:
     xor dx, dx                                  ; 0E07
     push dx                                     ; 0E09
     push ax                                     ; 0E0A
-    call far STUDIO_04FA                        ; 0E0B
+    call far Min                                ; 0E0B
     mov word [byte bp-0x4], ax                  ; 0E10
 HELPERS_0E13:
     mov byte [word bp+0xFDFB], 0x0              ; 0E13
@@ -1807,7 +1807,7 @@ HELPERS_0ED4:
     mov al, byte [byte bp+0x6]                  ; 0EDB
     push ax                                     ; 0EDE
     push strict byte -0x1                       ; 0EDF
-    call far STUDIO_048C                        ; 0EE1
+    call far StepAround                         ; 0EE1
     jmp short HELPERS_0F12                      ; 0EE6
 HELPERS_0EE8:
     cmp ax, strict word 0x6                     ; 0EE8
@@ -1822,7 +1822,7 @@ HELPERS_0EF2:
     mov al, byte [byte bp+0x6]                  ; 0EF9
     push ax                                     ; 0EFC
     push strict byte 0x1                        ; 0EFD
-    call far STUDIO_048C                        ; 0EFF
+    call far StepAround                         ; 0EFF
     jmp short HELPERS_0F12                      ; 0F04
 HELPERS_0F06:
     les di, [byte bp+0x8]                       ; 0F06
@@ -2089,7 +2089,7 @@ HELPERS_1111:
     xor dx, dx                                  ; 111B
     push dx                                     ; 111D
     push ax                                     ; 111E
-    call far STUDIO_04FA                        ; 111F
+    call far Min                                ; 111F
     push ax                                     ; 1124
     les di, [byte bp+0xA]                       ; 1125
     push word [es:di]                           ; 1128
@@ -2116,7 +2116,7 @@ HELPERS_113F:
     xor dx, dx                                  ; 114D
     push dx                                     ; 114F
     push ax                                     ; 1150
-    call far STUDIO_04FA                        ; 1151
+    call far Min                                ; 1151
     push ax                                     ; 1156
     push strict byte 0x0                        ; 1157
     push strict byte 0x1                        ; 1159
@@ -2135,7 +2135,7 @@ HELPERS_113F:
     RR adc, dx, bx                              ; 1178
     push dx                                     ; 117A
     push ax                                     ; 117B
-    call far STUDIO_04C0                        ; 117C
+    call far Max                                ; 117C
     push ax                                     ; 1181
     push bp                                     ; 1182
     call near SetListPlace                      ; 1183
@@ -2187,7 +2187,7 @@ WriteBlock:
     push es                                     ; 11EA
     push di                                     ; 11EB
     push word [byte bp+0x6]                     ; 11EC
-    call far STUDIO_116A                        ; 11EF
+    call far WriteBytes                         ; 11EF
     cmp word [DiskError], strict byte 0x0       ; 11F4
     mov al, 0x0                                 ; 11F9
     jne short HELPERS_11FE                      ; 11FB
@@ -2205,7 +2205,7 @@ ReadBlock:
     push es                                     ; 120E
     push di                                     ; 120F
     push word [byte bp+0x6]                     ; 1210
-    call far STUDIO_11E1                        ; 1213
+    call far ReadBytes                          ; 1213
     leave                                       ; 1218
     retf 0x6                                    ; 1219
 
@@ -2230,7 +2230,7 @@ HELPERS_1234:
     lea di, [byte bp-0x52]                      ; 123C
     push ss                                     ; 123F
     push di                                     ; 1240
-    call far STUDIO_1304                        ; 1241
+    call far CreateFile                         ; 1241
     mov byte [byte bp-0x1], al                  ; 1246
     mov al, byte [byte bp-0x1]                  ; 1249
     leave                                       ; 124C
@@ -2257,7 +2257,7 @@ HELPERS_1268:
     lea di, [byte bp-0x52]                      ; 1270
     push ss                                     ; 1273
     push di                                     ; 1274
-    call far STUDIO_1341                        ; 1275
+    call far OpenFile                           ; 1275
     mov byte [byte bp-0x1], al                  ; 127A
     mov al, byte [byte bp-0x1]                  ; 127D
     leave                                       ; 1280
@@ -2288,7 +2288,7 @@ HELPERS_129C:
     push es                                     ; 12AC
     push di                                     ; 12AD
     push word [byte bp+0x6]                     ; 12AE
-    call far STUDIO_1389                        ; 12B1
+    call far ReadWholeFile                      ; 12B1
     mov byte [byte bp-0x1], al                  ; 12B6
     mov al, byte [byte bp-0x1]                  ; 12B9
     leave                                       ; 12BC

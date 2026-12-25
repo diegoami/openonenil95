@@ -63,7 +63,7 @@ differential: $(ORIGINAL)
 
 mutate:
 	for unit in helpers matchaux start; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas || exit 1; done
-	for unit in career finance season compet; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 150 || exit 1; done
+	for unit in career finance season compet studio; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 150 || exit 1; done
 	for unit in match matchday; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas --sample 60 --rounds 3 || exit 1; done
 
 run-compare: $(ORIGINAL)

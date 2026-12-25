@@ -12,27 +12,27 @@
     "code_segment_padding_bytes": 86,
     "data_segment": {
       "stored_screens_bytes": 29474,
-      "typed_bytes": 11951,
-      "typed_with_inferred_extent_bytes": 456,
+      "typed_bytes": 11967,
+      "typed_with_inferred_extent_bytes": 443,
       "alignment_bytes": 122,
-      "items_declared": 823,
-      "items_named": 418,
+      "items_declared": 812,
+      "items_named": 465,
       "uninitialised_bytes": 22096,
-      "uninitialised_not_understood_bytes": 6121
+      "uninitialised_not_understood_bytes": 6202
     },
     "record_field_operands_named": 1491,
-    "record_fields_understood": "181 of 185"
+    "record_fields_understood": "186 of 190"
   },
   "unknown": {
     "code_segment_constants_unclassified_bytes": 421,
-    "initialised_data_not_understood_bytes": 285
+    "initialised_data_not_understood_bytes": 282
   },
   "routines_identified": {
     "game": 744,
     "runtime": 116,
     "studio": 85
   },
-  "routines_named": 758,
+  "routines_named": 836,
   "reassembly": {
     "instructions": 62335,
     "reassembled_as_plain_nasm_text": 57757,
@@ -47,10 +47,10 @@
     "routines_from_high_level_source": 0
   },
   "high_level": {
-    "routines_recovered": 748,
-    "routines_compiled_into_mixed_build": 748,
-    "routines_differentially_verified": 748,
-    "differential_calls": 36661,
+    "routines_recovered": 829,
+    "routines_compiled_into_mixed_build": 829,
+    "routines_differentially_verified": 829,
+    "differential_calls": 44632,
     "original_instructions_reached_by_unit": {
       "MAIN": "20 of 20",
       "CAREER": "2877 of 2901",
@@ -61,10 +61,11 @@
       "COMPET": "11528 of 11541",
       "EMPTYU": "4 of 4",
       "SMALLU": "114 of 114",
-      "HELPERS": "1947 of 1952"
+      "HELPERS": "1947 of 1952",
+      "STUDIO": "3254 of 3268"
     },
-    "original_code_bytes_replaced_in_mixed_build": 148771,
-    "original_code_bytes_replaced_percent_of_code": 92.01
+    "original_code_bytes_replaced_in_mixed_build": 156768,
+    "original_code_bytes_replaced_percent_of_code": 96.95
   },
   "source": {
     "note": "generated source is committed, so building does not open the original; it is a mechanical transcription and still has to be replaced by recovered source",

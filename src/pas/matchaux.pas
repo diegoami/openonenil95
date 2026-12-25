@@ -15,7 +15,7 @@ unit MatchAux;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers, Compet;
+  GameData, GameVars, Borland, Studio, Helpers, Compet;
 
 type
   PWord = ^Word;

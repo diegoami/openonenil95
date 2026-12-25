@@ -32,7 +32,8 @@ The studio's generator (24AC:0CDC NextRandom, 0D01 Random, 0D1C OneIn, 0D3F Coin
 match helpers (1994:081B and 084B pitch bounds, 0DAE clamp to 1..32). `config/recovered.tsv` lists the
 ranges. With `-DMIXED` a range is vacated: far callers link to the Pascal, near callers reach it
 through a far jump, the rest is `INT3`. The Pascal units go before the data segment, which moves data and
-stack, so the run also tests that references between segments are symbolic.
+stack, so the run also tests that references between segments are symbolic. By now whole units are Pascal and the
+ranges lie inside them, so the mixed build vacates nothing any more.
 
 The unit at 1994 has since been ported whole: [r3-matchaux.md](r3-matchaux.md). The figures here are those of the first seven.
 

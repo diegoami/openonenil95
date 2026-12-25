@@ -1,4 +1,4 @@
-# R3: the other game units in Pascal
+# R3: the other units in Pascal
 
 After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the units follow one pattern. This page keeps the results.
 
@@ -22,10 +22,12 @@ After [the match helpers](r3-matchaux.md) and [the helpers](r3-helpers.md), the 
 | 01EE `season.pas` | 20,320 | 87 | 1,163 each | 7,194 of 7,203 | 141 of 150 | match week, and 48 of 48 screens of its own |
 | 1B51 `compet.pas` | 31,568 | 181 | 14,488 each | 11,528 of 11,541 | not measured | all five scripts: 209 of 209 screens and the saves |
 | 0AB5 `match.pas`, `matchday.pas` | 60,912 | 271 | 2,969 random world, 667 save | 23,240 of 23,309 | 101 of 117 | a watched match: 36 of 36 screens and the save |
+| 24AC `studio.pas` | 7,646 | 85 | 7,971 each | 3,254 of 3,268 | 133 of 143 | all five scripts |
 | 0000, 2306, 2307 `start.pas` | 400 | 3 | 14 each | 138 of 138 | | every run above starts here |
 
 Mutants are samples (`make mutate`). Those of 0AB5 ran on an eighth of its cases, for time; the 16 that survived stand on lines
-read again against the instructions, or change nothing: a comparison with 0 that cannot be 0, a table row that is never used.
+read again against the instructions, or change nothing: a comparison with 0 that cannot be 0, a table row that is never used. The ten that survived in 24AC change nothing the original could show either:
+a sub-function byte that DOS and the BIOS ignore, a limit no value reaches, the second of two equal backslashes.
 
 ## CAREER, unit 0005
 
@@ -125,6 +127,23 @@ Quirks kept as they are:
 - The shoot-out changes `PeriodEnd` to turn both sides towards one goal (8354).
 - `FindOwner` (1D3A) never ends when nobody of a side but the goalkeeper can play. Clubs that short of men stay out of the cases.
 - `MakeContract` returns an unset result for an empty place in the squad (C0A3). Its callers ignore it.
+
+## The studio library, unit 24AC
+
+`studio.pas`: 85 routines the game shares with other programs of its makers. Stored screens, block moves, small arithmetic, messages on the bottom
+line, mouse and keyboard, random numbers, files and paths, a timer, colours, text in graphics, start and end of the program.
+`borland.pas` declares what it and the game still call of Borland's run-time.
+
+- Its interrupt handlers and start-up run too: scan codes, mouse positions, BIOS calls and the clock are scripted, and what is
+  drawn in graphics goes to memory that is compared.
+- The block moves are inline assembly, as in the original. Moving to a higher address leaves the direction flag set, and
+  callers see that, so it is compared after every call.
+- No font is ever loaded and no routine starts the library's own timer. That code is in the Pascal and has cases; the game never
+  gets there. The original's test for a missing 386 could not be made to fail in the emulator, the one for a missing VGA could.
+- The mouse is a key pad: every look moves it back to the middle, and how far it had gone counts as an arrow key (098F).
+- Reading nothing at all from a file counts as having read everything (11E1).
+- Started with the parameter `BAMI`, the game leaves the screen as it is at the end (1E8A).
+- `OneIn` and `CoinFlip` define only AL. The original leaves the draw's high byte in AH; no caller looks at it.
 
 ## The start, segments 0000, 2306 and 2307
 

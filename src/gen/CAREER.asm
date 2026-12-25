@@ -61,10 +61,10 @@ extern StepByteRound
 extern StepInteger
 extern ShowAndStep
 extern OpenNamedFile
-extern STUDIO_01C2
-extern STUDIO_034B
-extern STUDIO_04C0
-extern STUDIO_04FA
+extern MoveBytes
+extern FillColour
+extern Max
+extern Min
 extern CloseFile
 extern System_Halt
 extern SYSTEM_0A12
@@ -150,7 +150,7 @@ extern VisiblePage
 extern WorkPage
 extern TextColour
 extern LastKey
-extern g_DE8A
+extern KeyCopy
 segment CAREER align=16 class=GAME use16
 global CAREER_BASE
 CAREER_BASE:
@@ -492,7 +492,7 @@ DrawFixtureList:
     push di                                     ; 030B
     push strict byte 0xE                        ; 030C
     push strict byte 0x4                        ; 030E
-    call far STUDIO_034B                        ; 0310
+    call far FillColour                         ; 0310
 CAREER_0315:
     cmp byte [FixtureStart], 0x1                ; 0315
     jbe short CAREER_032F                       ; 031A
@@ -502,7 +502,7 @@ CAREER_0315:
     push di                                     ; 0325
     push strict byte 0xE                        ; 0326
     push strict byte 0x4                        ; 0328
-    call far STUDIO_034B                        ; 032A
+    call far FillColour                         ; 032A
 CAREER_032F:
     mov word [byte bp-0x4], strict word 0x4     ; 032F
     mov al, byte [FixtureStart]                 ; 0334
@@ -513,7 +513,7 @@ CAREER_032F:
     push ax                                     ; 033E
     push strict byte 0x0                        ; 033F
     push strict byte 0x3A                       ; 0341
-    call far STUDIO_04FA                        ; 0343
+    call far Min                                ; 0343
     mov word [byte bp-0xE], ax                  ; 0348
     mov al, byte [FixtureStart]                 ; 034B
     xor ah, ah                                  ; 034E
@@ -972,7 +972,7 @@ BrowseClubs:
     push ss                                     ; 07AE
     push di                                     ; 07AF
     push strict word 0xB0                       ; 07B0
-    call far STUDIO_01C2                        ; 07B3
+    call far MoveBytes                          ; 07B3
     call near SortForeignClubs                  ; 07B8
     mov byte [byte bp-0x3], 0x0                 ; 07BB
     push bp                                     ; 07BF
@@ -1312,7 +1312,7 @@ CAREER_0A88:
     push ds                                     ; 0A91
     push di                                     ; 0A92
     push strict word 0xB0                       ; 0A93
-    call far STUDIO_01C2                        ; 0A96
+    call far MoveBytes                          ; 0A96
     leave                                       ; 0A9B
     retf 0x2                                    ; 0A9C
 CAREER_0A9F:
@@ -1899,7 +1899,7 @@ CAREER_1018:
     cwd                                         ; 1022
     push dx                                     ; 1023
     push ax                                     ; 1024
-    call far STUDIO_04C0                        ; 1025
+    call far Max                                ; 1025
     mov word [byte bp-0x4], ax                  ; 102A
 CAREER_102D:
     jmp short CAREER_107E                       ; 102D
@@ -1918,7 +1918,7 @@ CAREER_103A:
     cwd                                         ; 1048
     push dx                                     ; 1049
     push ax                                     ; 104A
-    call far STUDIO_04C0                        ; 104B
+    call far Max                                ; 104B
     mov word [byte bp-0x4], ax                  ; 1050
     jmp short CAREER_107E                       ; 1053
 CAREER_1055:
@@ -1939,7 +1939,7 @@ CAREER_1061:
     cwd                                         ; 1070
     push dx                                     ; 1071
     push ax                                     ; 1072
-    call far STUDIO_04C0                        ; 1073
+    call far Max                                ; 1073
     push ax                                     ; 1078
     call far StepInteger                        ; 1079
 CAREER_107E:
@@ -2578,7 +2578,7 @@ CAREER_1687:
     jmp near CAREER_1553                        ; 168D
 CAREER_1690:
     mov byte [LastKey], 0x0                     ; 1690
-    mov byte [g_DE8A], 0x0                      ; 1695
+    mov byte [KeyCopy], 0x0                     ; 1695
     call far CloseFile                          ; 169A
     mov di, GamePath+69                         ; 169F
     push ds                                     ; 16A2

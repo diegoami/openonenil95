@@ -16,7 +16,7 @@ procedure MainMenu;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Season, Compet, MatchDay;
+  GameData, GameVars, Borland, Studio, Helpers, MatchAux, Finance, Season, Compet, MatchDay;
 
 type
   string12 = string[12];
@@ -622,7 +622,7 @@ begin
       end;
   until Done;
   SetKeyCode(0);
-  TNibbles(g_DE8A)[0] := 0;
+  TNibbles(KeyCopy)[0] := 0;
   CloseFile;
   LoadSeason(GamePath.Name);
   CloseFile;

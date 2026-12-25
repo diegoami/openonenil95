@@ -11,7 +11,8 @@ the BIOS clock; the ports used and the polls for a key, in order. Equal random s
 Large units are shared out to several processes. Replaced by the harness for unit 1994: reading a key returns at once,
 and the timer interrupt is one step of the delay at each poll for a key. For unit 231A: keyboard, clock, display BIOS,
 printer and DOS files are scripted (tools/devices.py), everything asked of them is compared in order with the bytes
-passed, and the display at each poll for a key; after a Halt the registers are not compared. Exempt: the address of the timer handler itself, which each program has its own.
+passed, and the display at each poll for a key; after a Halt the registers are not compared. Exempt: the addresses of the interrupt handlers and the exit
+procedure, which each program has its own.
 """
 import argparse
 import multiprocessing
@@ -31,6 +32,7 @@ import devices  # noqa: E402
 import emu  # noqa: E402
 import finance_cases  # noqa: E402
 import helper_cases  # noqa: E402
+import library_cases  # noqa: E402
 import match_cases  # noqa: E402
 import matchday_cases  # noqa: E402
 import mz  # noqa: E402
@@ -42,7 +44,7 @@ import studio_cases  # noqa: E402
 import unpack  # noqa: E402
 import world as worlds  # noqa: E402
 
-UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x0AB5: (0xEDF0, matchday_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases)}     # segment: (size, its cases)
+UNITS = {0x0000: (0x50, start_cases), 0x2306: (0x10, start_cases), 0x2307: (0x130, start_cases), 0x0005: (0x1E90, career_cases), 0x01EE: (0x4F60, season_cases), 0x06E4: (0x3D10, finance_cases), 0x0AB5: (0xEDF0, matchday_cases), 0x1994: (0x1BD0, match_cases), 0x1B51: (0x7B50, compet_cases), 0x231A: (0x1300, helper_cases), 0x24AC: (0x1FC0, library_cases)}     # segment: (size, its cases)
 # Instructions no call of the game can reach. A run that reaches one, or misses another, fails.
 UNREACHABLE = {0x0005: {
     0x0018: "a new name longer than 12; the one caller passes an empty one",
@@ -70,12 +72,14 @@ UNREACHABLE = {0x0005: {
     0x006B: "a file name longer than 20; it has 11 characters", 0x02BF: "a pattern longer than 12; it is a constant", 0x0557: "a pattern longer than 12; it is a constant",
     0x03DF: "follows Halt", 0x061F: "follows Halt", 0x0649: "the first line behind the last one of its page", 0x42D6: "the first line behind the last one of its page",
     0x2D3F: "no club; the one caller has tested it", 0x4BC3: "a sixteenth of at most 256 above 16", 0x5670: "a squad of none; SquadLimits has no zero",
-    0x6E36: "a text longer than 80", 0x75DC: "an empty range between constants", 0x75F5: "an empty range"}, 0x231A: {
+    0x6E36: "a text longer than 80", 0x75DC: "an empty range between constants", 0x75F5: "an empty range"}, 0x24AC: {
+    0x06EE: "follows Halt", 0x06EF: "follows Halt",
+    **dict.fromkeys((0x1958, 0x195A, 0x195D, 0x1960, 0x1961, 0x1962, 0x1967), "the library's timer is never started"),
+    **dict.fromkeys((0x1E00, 0x1E03, 0x1E04, 0x1E05, 0x1E06), "no 386; the emulator has one")}, 0x231A: {
     0x0820: "follows StopProgram, which ends the program", 0x0821: "follows StopProgram",
     0x08C7: "an empty range of rows; the one caller of PrintScreen passes 1..24",
     0x11D6: "follows Halt",
     0x129A: "a file name longer than 80; the two callers of LoadFile pass constants"}}
-KEY_PRESSED, READ_ANY_KEY = (0x24AC, 0x0C58), (0x24AC, 0x0C17)
 MASK = {"byte": (0xFF, 0), "word": (0xFFFF, 0), "long": (0xFFFF, 0xFFFF), None: (0, 0)}
 NOISE = random.Random(4).randbytes(emu.STACK_TOP)
 VECTORS = b"".join(struct.pack("<2H", 0x1234 + 5 * n, 0xF000 + n) for n in range(256))
@@ -85,14 +89,11 @@ def original_symbols():
     """Names and labels of the original's addresses, as the linker's map gives them for a build."""
     out = {name: analyze.address(a) for a, name, *_ in datatypes.table("config/symbols.tsv")}
     out["DATA_BASE"] = (0x2854, 0)
-    out["KeyPressed"], out["ReadAnyKey"] = KEY_PRESSED, READ_ANY_KEY
     return out
 
 
 def built_symbols(path):
-    out = emu.symbols(path)
-    out["KeyPressed"], out["ReadAnyKey"] = out["STUDIO_0C58"], out["STUDIO_0C17"]
-    return out
+    return emu.symbols(path)
 
 
 def stage(module, symbols):
@@ -102,7 +103,9 @@ def stage(module, symbols):
     stubs.attach(s, symbols, sorted(names), worlds.HEAP, LAST_KEY)
 
     def tick(machine):
-        if s.devices is not None:
+        if s.devices is not None and not s.devices.keyboard:
+            s.devices.real_poll(machine, PENDING_KEY)
+        elif s.devices is not None:
             s.devices.key_pressed(machine, PAGE)
         else:
             s.polls += 1
@@ -118,7 +121,12 @@ def variable(name):
     return next(i.offset for i in datatypes.DataMap(0x2854).items.values() if i.name == name)
 
 
-DELAY, PAGE, LAST_KEY = variable("MatchDelay"), variable("VisiblePage"), variable("LastKey")
+DELAY, PAGE, LAST_KEY, PENDING_KEY = variable("MatchDelay"), variable("VisiblePage"), variable("LastKey"), variable("PendingKey")
+
+
+# Where the address of a handler ends up; each program has its own.
+HANDLERS = (("TimerTick", "low", 0x70), ("StudioTick", "low", 0x70), ("KeyboardTick", "low", 0x24), ("StudioExit", "data", variable("ExitProc")))
+SEED_POINTER = variable("StudioSeedPtr")      # set to the program's own RandSeed by Studio_Init
 
 
 def run(s, world, case):
@@ -132,13 +140,22 @@ def run(s, world, case):
     s.devices = None if script is None else devices.Devices(**script)
     s.stubbed, s.answers = options.get("stubs", {}), random.Random(options.get("answers"))
     interrupt = options.get("interrupt", False)
+    s.machine.inputs = options.get("inputs", {})
     s.uc.mem_write(16 * s.machine.ss, NOISE)            # no routine may lean on what an earlier call left there
+    forgets = options.get("forgets")                    # an address that never holds what is written to it
+    if forgets:
+        s.uc.ctl_flush_tb()                             # blocks translated before know nothing of the hook
+    hook = forgets and s.uc.hook_add(emu.UC_HOOK_MEM_READ, lambda uc, *_: uc.mem_write(forgets, b"\0"), None, forgets, forgets)
     try:
         r = s.machine.call(*s.at[name], *words, interrupt=interrupt,
                            flags=0x602 if options.get("df") else 0x202, limit=options.get("limit", emu.LIMIT))
     except (RuntimeError, emu.UcError) as error:
         s.damaged()
         return dict(crashed=str(error))
+    finally:
+        if hook:
+            s.uc.hook_del(hook)
+            s.uc.ctl_flush_tb()
     if s.damaged():
         return dict(crashed="It wrote over its own code")
     low, high = MASK[options.get("result")]
@@ -147,10 +164,12 @@ def run(s, world, case):
     if r["stopped"]:                    # Halt was reached at any depth of the stack
         out = dict(ended=True, **s.state(world))
     out["events"] = s.devices.log if s.devices else None
-    seg, off = s.at["TimerTick"]
-    own = struct.pack("<2H", off, emu.LOAD_SEGMENT + seg)
-    if out["low"][0x70:0x74] == own:
-        out["low"] = out["low"][:0x70] + b"tick" + out["low"][0x74:]
+    for handler, part, at in HANDLERS:
+        seg, off = s.at[handler]
+        if out[part][at:at + 4] == struct.pack("<2H", off, emu.LOAD_SEGMENT + seg):
+            out[part] = out[part][:at] + b"%-4s" % handler[:4].encode() + out[part][at + 4:]
+    if out["data"][SEED_POINTER:SEED_POINTER + 4] == struct.pack("<2H", 0xA51C, s.machine.ds):
+        out["data"] = out["data"][:SEED_POINTER] + b"seed" + out["data"][SEED_POINTER + 4:]
     return out
 
 
@@ -222,7 +241,7 @@ def load(path):
     return unpack.recover(data) if data[28:32] == b"LZ91" else mz.parse(data)
 
 
-PARTS = {0x0AB5: 8, 0x1B51: 4, 0x01EE: 3, 0x06E4: 2, 0x1994: 2, 0x231A: 2}         # processes a large unit's calls are shared out to
+PARTS = {0x0AB5: 8, 0x1B51: 4, 0x01EE: 3, 0x06E4: 2, 0x1994: 2, 0x231A: 2, 0x24AC: 2}         # processes a large unit's calls are shared out to
 
 
 ROUNDS_ON_THE_SAVE = {0x0AB5: 5}           # whole matches take long; the random world has them all

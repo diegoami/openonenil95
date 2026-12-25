@@ -24,7 +24,7 @@ def cases(world, rng, rounds):
         for i, club in enumerate(order):
             nations[club - 1] = 1 if i < 96 and rng.random() < 0.95 or rng.random() < 0.1 else rng.randrange(2, 40)
         clubs = clubs or (order[rng.randrange(80)], rng.choice((0, order[rng.randrange(80)])))
-        out = [poke(25, "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"), poke(0, "ArchiveOpen"),
+        out = [poke(25, "TextRows"), poke(80 * 24 + 1, "BottomLine"), poke(80, "TextColumns"), poke(0, "ReportsFiles"), poke(0, "ArchiveOpen"),
                ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0])),
                ("data", data["KeptScreen"], struct.pack("<2H", 0, world.blocks["MatchView"][0])),
                ("data", data["ClubOrder"], bytes(order)), poke(1, "LeagueNation"), poke(1994, "LeagueYear"),

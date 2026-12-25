@@ -545,28 +545,28 @@ A32E	g_A32E	array[0..1] of byte	95-direct	0	indexed at 231A:08A4; extent to the 
 A330	g_A330	array[0..1] of byte	95-direct	0	indexed at 231A:0967; extent to the next item
 A332	InsertMode	byte	95-direct	0	toggled by Insert in the line editor, 231A:0D83
 A333	pad_A333	raw[1]	95-direct	0	alignment
-A334	g_A334	byte	95-direct	0	byte access at 24AC:0657
-A335	g_A335	byte	95-direct	0	byte access at 24AC:07A8
-A336	g_A336	byte	95-direct	0	byte access at 24AC:056B
+A334	MessageColour	byte	95-direct	0	of a message on the bottom line, 24AC:0657
+A335	QuestionColour	byte	95-direct	0	of a question on the bottom line, 24AC:07A8
+A336	KeepsBottomLine	byte	95-direct	0	nonzero: the bottom line comes back after a message, 24AC:056B
 A337	pad_A337	raw[1]	95-direct	0	alignment
 A338	DownUp	array[0..1] of shortint	95-direct	0	to the other line of a pair, 01EE:18C5; extent to the next item
-A33A	g_A33A	word	95-direct	0	word access at 24AC:0395
+A33A	g_A33A	word	95-direct	0	set to 1 when the display is cleared, 24AC:0395; never read
 A33C	raw_A33C	raw[4]	95-direct	0	no reference found
 A340	ScanCodeChars	array[0..1, 1..86] of byte	95-direct	1	plain and shifted characters by scan code
-A3EC	g_A3EC	byte	95-direct	0	byte access at 24AC:0B2B
-A3ED	g_A3ED	byte	95-direct	0	byte access at 24AC:0B3F
-A3EE	g_A3EE	byte	95-direct	0	byte access at 24AC:0B67
-A3EF	g_A3EF	byte	95-direct	0	byte access at 24AC:0B53
+A3EC	CapsLock	byte	95-direct	0	turned over by scan code 3Ah, 24AC:0B35
+A3ED	NumLock	byte	95-direct	0	turned over by scan code 45h, 24AC:0B49
+A3EE	InsertLock	byte	95-direct	0	turned over by scan code 52h, 24AC:0B71
+A3EF	ScrollLock	byte	95-direct	0	turned over by scan code 46h, 24AC:0B5D
 A3F0	raw_A3F0	raw[1]	95-direct	0	no reference found
-A3F1	g_A3F1	byte	95-direct	0	byte access at 24AC:0EA2
-A3F2	g_A3F2	byte	95-direct	0	byte access at 24AC:179F
-A3F3	raw_A3F3	raw[74]	95-direct	0	no reference found
-A43D	g_A43D	array[0..12] of byte	95-direct	0	indexed at 24AC:11D1; extent to the next item
-A44A	g_A44A	byte	95-direct	0	byte access at 24AC:1E8E
+A3F1	ReportsFiles	byte	95-direct	0	nonzero: file routines tell what they do and what went wrong, 24AC:0EA2
+A3F2	DefaultExtension	string[3]	95-direct	0	added to a file name without one, 24AC:179F; the length is inferred
+A3F6	raw_A3F6	raw[71]	95-direct	0	no reference found
+A43D	AfterWrite	string[12]	95-direct	0	set to a backslash by every write, 24AC:11D1; never read
+A44A	RestoresTimer	byte	95-direct	0	nonzero: the timer is put back when the program ends, 24AC:1E8E
 A44B	raw_A44B	raw[49]	95-direct	0	no reference found
 A47C	DefaultPalette	array[0..15, 0..2] of byte	95-direct	0	16 RGB triples
-A4AC	g_A4AC	set	95-direct	0	size and stride in the code
-A4CC	g_A4CC	word	95-direct	0	word access at 24AC:1912
+A4AC	FileNameChars	set	95-direct	0	what a path may contain, 24AC:156A
+A4CC	StudioTicks	word	95-direct	0	1..64, counts interrupts of the library's timer, 24AC:1912
 A4CE	ColourMap	array[0..16] of byte	95-direct	0	passed to INT 10h/1002h: 16 palette registers and the border
 A4DF	raw_A4DF	raw[3]	95-direct	0	no reference found
 A4E2	g_A4E2	word	95-direct	0	word access at 26B9:0024
@@ -594,10 +594,10 @@ A518	raw_A518	raw[2]	95-direct	0	no reference found
 A51A	g_A51A	word	95-direct	0	word access at 26B9:0180
 A51C	RandSeed	longint	95-direct	0	written by System_Randomize and stepped by System_NextRandom
 A520	raw_A520	raw[2]	95-direct	0	no reference found
-A522	g_A522	word	95-direct	0	word access at 244A:0071
-A524	g_A524	word	95-direct	0	word access at 24AC:1F00
-A526	g_A526	word	95-direct	0	word access at 244A:05DE
-A528	g_A528	word	95-direct	0	word access at 244A:05D9
+A522	Seg0040	word	95-direct	0	40h, the BIOS data; Turbo Pascal's variable, 24AC:1F08
+A524	SegA000	word	95-direct	0	A000h, the graphics page, 24AC:1F00
+A526	SegB000	word	95-direct	0	B000h, the monochrome text page, 244A:05DE
+A528	SegB800	word	95-direct	0	B800h, the text page, 24AC:1A05
 A52A	Test8086	byte	95-direct	0	processor test result stored at 26B9:00D2
 A52B	raw_A52B	raw[5]	95-direct	0	no reference found
 A530	Commentary	array[1..1700] of TComment	95-direct	6	0AB5:0EA7; filled with FFh at 0AB5:8703
@@ -761,65 +761,54 @@ DE16	g_DE16	byte	95-direct	0	byte access at 244A:005C
 DE17	g_DE17	byte	95-direct	0	byte access at 244A:0067
 DE18	g_DE18	byte	95-direct	0	byte access at 244A:006A
 DE19	pad_DE19	raw[1]	95-direct	0	alignment
-DE1A	g_DE1A	word	95-direct	0	word access at 24AC:1A08
-DE1C	g_DE1C	word	95-direct	0	word access at 24AC:1A0B
+DE1A	TextPage	pointer	95-direct	0	B800:0000, copied to DisplayPage, 24AC:1A08
 DE1E	DisplayPage	pointer	95-direct	0	B800:0000 or its like; VisiblePage is set to it at 231A:12C3
 DE22	SparePage	pointer	95-direct	0	reserved at 24AC:1EFB; WorkPage is set to it at 231A:12D1
 DE26	BiosTicks	pointer	95-direct	0	set to Seg0040:006C at 24AC:1F0B; the BIOS clock
 DE2A	raw_DE2A	raw[6]	95-direct	0	no reference found
-DE30	g_DE30	byte	95-direct	0	byte access at 24AC:1E66
-DE31	raw_DE31	raw[81]	95-direct	0	no reference found
-DE82	g_DE82	word	95-direct	0	word access at 24AC:0579
+DE30	Copyright	string[80]	95-direct	0	written when the program ends, 24AC:1E66
+DE81	pad_DE81	raw[1]	95-direct	0	alignment
+DE82	BottomLine	word	95-direct	0	number of its first cell, 24AC:0579
 DE84	StudioSeedPtr	pointer	95-revalid	0	F02 item 4; set to RandSeed at 24AC:1F1F and loaded by Studio_Random
 DE88	LastKey	word	95-direct	0	set by the key readers of 24AC and compared with key codes, 231A:09A3; cleared at 1994:0812
-DE8A	g_DE8A	word	95-direct	0	word access at 0005:1695
-DE8C	g_DE8C	word	95-direct	0	word access at 24AC:0A31
-DE8E	g_DE8E	word	95-direct	0	word access at 24AC:0C1A
-DE90	g_DE90	word	95-direct	0	word access at 24AC:0C21
-DE92	g_DE92	array[0..17] of byte	95-direct	0	indexed at 24AC:0C27; extent to the next item
-DEA4	g_DEA4	array[1..28] of byte	95-direct	1	indexed at 24AC:0CB2; extent to the next item
-DEC0	g_DEC0	byte	95-direct	0	byte access at 24AC:0BED
-DEC1	raw_DEC1	raw[12]	95-direct	0	no reference found
-DECD	g_DECD	byte	95-direct	0	byte access at 24AC:0B74
-DECE	raw_DECE	raw[11]	95-direct	0	no reference found
-DED9	g_DED9	byte	95-direct	0	byte access at 24AC:0B7B
-DEDA	raw_DEDA	raw[1]	95-direct	0	no reference found
-DEDB	g_DEDB	byte	95-direct	0	byte access at 24AC:0BE0
-DEDC	raw_DEDC	raw[30]	95-direct	0	no reference found
-DEFA	g_DEFA	word	95-direct	0	word access at 24AC:0CC1
-DEFC	g_DEFC	word	95-direct	0	word access at 24AC:1E9B
-DEFE	g_DEFE	word	95-direct	0	word access at 24AC:0B00
-DF00	g_DF00	word	95-direct	0	word access at 24AC:121E
+DE8A	KeyCopy	word	95-direct	0	the key read last, 24AC:0C53; the game stores its own codes there too
+DE8C	PendingKey	word	95-direct	0	set by keyboard and mouse, taken by ReadAnyKey, 24AC:0A31
+DE8E	QueuedKeys	word	95-direct	0	how many wait in KeyQueue, 24AC:0C1A
+DE90	KeyQueue	array[1..10] of word	95-direct	2	keys the program gave itself, 24AC:0C81
+DEA4	KeysDown	array[1..86] of byte	95-direct	1	by scan code, 24AC:0B1E
+DEFA	OldKeyboardVector	pointer	95-direct	0	24AC:0CC1
+DEFE	ScanCode	word	95-direct	0	the last byte of the keyboard, 24AC:0B00
+DF00	BytesRead	word	95-direct	0	of the last read, 24AC:121E
 DF02	DiskError	word	95-direct	0	DOS error code; 0 is success, 231A:11F4
 DF04	FileHandle	word	95-direct	0	handle of the open file, 24AC:117D; 4 while printing, 231A:089E
 DF06	raw_DF06	raw[2]	95-direct	0	no reference found
-DF08	g_DF08	array[0..211] of byte	95-direct	0	indexed at 24AC:10FC; extent to the next item
-DFDC	g_DFDC	array[0..163] of byte	95-direct	0	indexed at 24AC:1F5C; extent to the next item
-E080	g_E080	string[68]	95-direct	0	text and stride
-E0C5	g_E0C5	string[14]	95-direct	0	text and stride
-E0D4	g_E0D4	word	95-direct	0	word access at 24AC:196F
-E0D6	g_E0D6	word	95-direct	0	word access at 24AC:196B
-E0D8	g_E0D8	word	95-direct	0	word access at 24AC:1907
-E0DA	g_E0DA	byte	95-direct	0	byte access at 24AC:09BF
+DF08	FileName	string[80]	95-direct	0	of the last file opened, 24AC:10FC
+DF59	raw_DF59	raw[131]	95-direct	0	no reference found
+DFDC	StartPath	TPathRecord	95-direct	0	copy of CurrentPath, 24AC:1F5C; never read
+E02E	raw_E02E	raw[82]	95-direct	0	no reference found
+E080	CurrentPath	TPathRecord	95-direct	0	folder the program started in, and *.*, 24AC:1F38
+E0D2	pad_E0D2	raw[2]	95-direct	0	no reference found
+E0D4	OldTimerTick	pointer	95-direct	0	INT 1Ch before the library's own, 24AC:196B; never set
+E0D8	Countdown	word	95-direct	0	one less at every timer interrupt, 24AC:1907
+E0DA	ClockRate	byte	95-direct	0	BiosTicks counts so many times faster, 24AC:09BF; always 1
 E0DB	pad_E0DB	raw[1]	95-direct	0	alignment
-E0DC	g_E0DC	word	95-direct	0	word access at 24AC:02F4
-E0DE	g_E0DE	byte	95-direct	0	byte access at 24AC:05E8
+E0DC	TextColumns	word	95-direct	0	24AC:02F4
+E0DE	IsLowResolution	byte	95-direct	0	nonzero: 320 columns of a byte for each dot, 24AC:05E8; never set
 E0DF	pad_E0DF	raw[1]	95-direct	0	alignment
-E0E0	g_E0E0	pointer	95-direct	0	LES at 24AC:1B3F
+E0E0	GraphicsPage	pointer	95-direct	0	A000:0000, 24AC:1B3F
 E0E4	raw_E0E4	raw[4]	95-direct	0	no reference found
-E0E8	g_E0E8	byte	95-direct	0	byte access at 24AC:02E8
+E0E8	FontHeight	byte	95-direct	0	lines of a character in FontRows, 24AC:02E8; never set
 E0E9	pad_E0E9	raw[1]	95-direct	0	alignment
-E0EA	g_E0EA	pointer	95-direct	0	LES at 24AC:1D3F
-E0EE	g_E0EE	pointer	95-direct	0	LES at 24AC:1CB6
+E0EA	FontRows	pointer	95-direct	0	a character's rows of 8 dots, 24AC:1D3F; nil
+E0EE	SmallFont	pointer	95-direct	0	a width and 8 rows for each character, 24AC:1CB6; nil
 E0F2	raw_E0F2	raw[5251]	95-direct	0	no reference found
-F575	g_F575	array[0..764] of byte	95-direct	0	indexed at 24AC:1AA1; extent to the next item
-F872	g_F872	word	95-direct	0	word access at 231A:086D
-F874	g_F874	word	95-direct	0	word access at 24AC:1A37
-F876	g_F876	word	95-direct	0	word access at 24AC:1A3D
-F878	g_F878	array[0..159] of byte	95-direct	0	indexed at 24AC:058A; extent to the next item
-F918	g_F918	array[0..7] of byte	95-direct	0	indexed at 24AC:0C5C; extent to the next item
-F920	g_F920	word	95-direct	0	word access at 24AC:1EC5
-F922	g_F922	word	95-direct	0	word access at 24AC:1EC8
+F575	Palette	array[0..254, 0..2] of byte	95-direct	0	starts as DefaultPalette, 24AC:1AA1; extent to the next item
+F872	TextRows	word	95-direct	0	24AC:0572; above 25 the text is drawn in graphics
+F874	StartRows	word	95-direct	0	24AC:1A37; never read
+F876	StartColumns	word	95-direct	0	24AC:1A3D; never read
+F878	KeptLine	array[1..80] of TCell	95-direct	0	the bottom line while a message uses it, 24AC:058A
+F918	Mouse	TMouse	95-direct	0	24AC:0C5C
+F920	NextExit	pointer	95-direct	0	ExitProc before the library's own, 24AC:1EC5
 F924	DosError	word	95-direct	0	set by FindFirst and FindNext, 1B51:02DE
 F926	InputFile	raw[256]	95-direct	0	opened at 26B9:0088 with 26B9:0263
 FA26	OutputFile	raw[256]	95-direct	0	opened at 26B9:009C with 26B9:0263

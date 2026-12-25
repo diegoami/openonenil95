@@ -30,130 +30,154 @@ extern SYSTEM_0E1F
 extern System_Randomize
 extern SYSTEM_190A
 extern SYSTEM_1986
-extern g_A334
-extern g_A335
-extern g_A336
+extern MessageColour
+extern QuestionColour
+extern KeepsBottomLine
 extern g_A33A
 extern ScanCodeChars
-extern g_A3EC
-extern g_A3ED
-extern g_A3EE
-extern g_A3EF
-extern g_A3F1
-extern g_A3F2
-extern g_A43D
-extern g_A44A
+extern CapsLock
+extern NumLock
+extern InsertLock
+extern ScrollLock
+extern ReportsFiles
+extern DefaultExtension
+extern AfterWrite
+extern RestoresTimer
 extern DefaultPalette
-extern g_A4AC
-extern g_A4CC
+extern FileNameChars
+extern StudioTicks
 extern ExitProc
-extern g_A522
-extern g_A524
-extern g_A528
-extern g_DE1A
-extern g_DE1C
+extern Seg0040
+extern SegA000
+extern SegB800
+extern TextPage
 extern DisplayPage
 extern SparePage
 extern BiosTicks
-extern g_DE30
-extern g_DE82
+extern Copyright
+extern BottomLine
 extern StudioSeedPtr
 extern LastKey
-extern g_DE8A
-extern g_DE8C
-extern g_DE8E
-extern g_DE90
-extern g_DE92
-extern g_DEA4
-extern g_DEC0
-extern g_DECD
-extern g_DED9
-extern g_DEDB
-extern g_DEFA
-extern g_DEFC
-extern g_DEFE
-extern g_DF00
+extern KeyCopy
+extern PendingKey
+extern QueuedKeys
+extern KeyQueue
+extern KeysDown
+extern OldKeyboardVector
+extern ScanCode
+extern BytesRead
 extern DiskError
 extern FileHandle
-extern g_DF08
-extern g_DFDC
-extern g_E080
-extern g_E0C5
-extern g_E0D4
-extern g_E0D6
-extern g_E0D8
-extern g_E0DA
-extern g_E0DC
-extern g_E0DE
-extern g_E0E0
-extern g_E0E8
-extern g_E0EA
-extern g_E0EE
-extern g_F575
-extern g_F872
-extern g_F874
-extern g_F876
-extern g_F878
-extern g_F918
-extern g_F920
-extern g_F922
+extern FileName
+extern StartPath
+extern CurrentPath
+extern OldTimerTick
+extern Countdown
+extern ClockRate
+extern TextColumns
+extern IsLowResolution
+extern GraphicsPage
+extern FontHeight
+extern FontRows
+extern SmallFont
+extern Palette
+extern TextRows
+extern StartRows
+extern StartColumns
+extern KeptLine
+extern Mouse
+extern NextExit
 extern OutputFile
 segment STUDIO align=16 class=STUDIO use16
 global STUDIO_BASE
 STUDIO_BASE:
-global STUDIO_0000
-global STUDIO_005A
-global STUDIO_01C2
-global STUDIO_0203
-global STUDIO_0222
-global STUDIO_0243
-global STUDIO_0259
-global STUDIO_0277
-global STUDIO_0294
-global STUDIO_034B
-global STUDIO_03D9
-global STUDIO_0402
-global STUDIO_042B
-global STUDIO_048C
-global STUDIO_04C0
-global STUDIO_04FA
-global STUDIO_0568
-global STUDIO_0598
-global STUDIO_06BE
-global STUDIO_0702
-global STUDIO_0C17
-global STUDIO_0C58
-global STUDIO_0C81
-global CloseFile
-global STUDIO_116A
-global STUDIO_11E1
-global STUDIO_126D
-global STUDIO_1304
-global STUDIO_1341
-global STUDIO_1389
-global STUDIO_13FA
-global ReserveMemory
-global STUDIO_14EE
-global STUDIO_19A6
-global STUDIO_1AD5
-global Studio_Init
-%ifdef MIXED
-extern Studio_NextRandom
-extern Studio_Random
-extern Studio_OneIn
-extern Studio_CoinFlip
-%else
+global UnpackScreen
+global UpperText
+global PaddedText
+global CentredText
+global MoveBytes
+global SwapBytes
+global FillBytes
+global FillWords
+global BitSet
+global PutText
+global PutTextBack
+global WriteAt
+global FillColour
+global ClearDisplay
+global ReportError
+global LimitInteger
+global LimitByte
+global StepWord
+global StepAround
+global Max
+global Min
+global RepeatedChar
+global SaveLine
+global RestoreLine
+global WriteBottomLine
+global Tell
+global TellError
+global StopProgram
+global ShowMessage
+global Ask
+global LongText
+global LastPlace
+global RemoveChar
+global PlaceMouse
+global LimitMouse
+global InitMouse
+global ReadMouse
+global KeyboardTick
+global ReadAnyKey
+global KeyPressed
+global QueueKey
+global InitKeyboard
 global Studio_NextRandom
-%define Studio_NextRandom_near Studio_NextRandom
 global Studio_Random
-%define Studio_Random_near Studio_Random
 global Studio_OneIn
-%define Studio_OneIn_near Studio_OneIn
 global Studio_CoinFlip
-%define Studio_CoinFlip_near Studio_CoinFlip
-%endif
+global PlaceCursor
+global TellDiskError
+global CopyWithZero
+global KeepResult
+global CloseFile
+global AccessFile
+global WriteBytes
+global ReadBytes
+global PrinterReady
+global CreateAnyway
+global CreateFile
+global OpenFile
+global ReadWholeFile
+global IsOnFloppy
+global CurrentFolder
+global ReserveMemory
+global SplitPath
+global StudioTick
+global HookStudioTick
+global SetClock
+global ResetClock
+global WaitSeconds
+global SetTextMode
+global SetUpColours
+global AllowPalette
+global SetPalette
+global SetFillColour
+global SetBitMask
+global ClearRows
+global SetWriteMode
+global DrawFontText
+global DrawSmallText
+global DrawLowResolution
+global DrawInGraphics
+global ShowDisplay
+global CheckMachine
+global LeaveScreen
+global StudioExit
+global Studio_Init
 
-STUDIO_0000:
+UnpackScreen:
     push bp                                     ; 0000
     mov bp, sp                                  ; 0001
     push ds                                     ; 0003
@@ -213,7 +237,7 @@ STUDIO_0054:
     leave                                       ; 0056
     retf 0x8                                    ; 0057
 
-STUDIO_005A:
+UpperText:
     enter 0x100, 0                              ; 005A
     mov bx, ss                                  ; 005E
     mov es, bx                                  ; 0060
@@ -251,7 +275,7 @@ STUDIO_0093:
     leave                                       ; 0094
     retf 0x4                                    ; 0095
 
-STUDIO_0098:
+PaddedText:
     enter 0x52, 0                               ; 0098
     mov bx, ss                                  ; 009C
     mov es, bx                                  ; 009E
@@ -295,7 +319,7 @@ STUDIO_00D5:
 STUDIO_00E2:
     db 0x01,' '  ; 00E2
 
-STUDIO_00E4:
+CentredText:
     enter 0x1A4, 0                              ; 00E4
     mov bx, ss                                  ; 00E8
     mov es, bx                                  ; 00EA
@@ -337,7 +361,7 @@ STUDIO_011E:
     shr ax, 0x1                                 ; 0134
     push ax                                     ; 0136
     push cs                                     ; 0137
-    call near STUDIO_0534                       ; 0138
+    call near RepeatedChar                      ; 0138
     lea di, [word bp+0xFF5C]                    ; 013B
     push ss                                     ; 013F
     push di                                     ; 0140
@@ -395,7 +419,7 @@ STUDIO_01AC:
     leave                                       ; 01BE
     retf 0x6                                    ; 01BF
 
-STUDIO_01C2:
+MoveBytes:
     push bp                                     ; 01C2
     mov bp, sp                                  ; 01C3
     push ds                                     ; 01C5
@@ -432,7 +456,7 @@ STUDIO_01FC:
     leave                                       ; 01FF
     retf 0xA                                    ; 0200
 
-STUDIO_0203:
+SwapBytes:
     push bp                                     ; 0203
     mov bp, sp                                  ; 0204
     push ds                                     ; 0206
@@ -450,7 +474,7 @@ STUDIO_0214:
     leave                                       ; 021E
     retf 0xA                                    ; 021F
 
-STUDIO_0222:
+FillBytes:
     push bp                                     ; 0222
     mov bp, sp                                  ; 0223
     mov cx, word [word bp+0x0008]               ; 0225
@@ -467,7 +491,7 @@ STUDIO_0222:
     leave                                       ; 023F
     retf 0x8                                    ; 0240
 
-STUDIO_0243:
+FillWords:
     push bp                                     ; 0243
     mov bp, sp                                  ; 0244
     les di, [word bp+0x000A]                    ; 0246
@@ -478,7 +502,7 @@ STUDIO_0243:
     leave                                       ; 0255
     retf 0x8                                    ; 0256
 
-STUDIO_0259:
+BitSet:
     enter 0x2, 0                                ; 0259
     mov ax, word [byte bp+0x8]                  ; 025D
     dec ax                                      ; 0260
@@ -492,7 +516,7 @@ STUDIO_0259:
     leave                                       ; 0273
     retf 0x4                                    ; 0274
 
-STUDIO_0277:
+PutText:
     push bp                                     ; 0277
     mov bp, sp                                  ; 0278
     push ds                                     ; 027A
@@ -512,7 +536,7 @@ STUDIO_028F:
     leave                                       ; 0290
     retf 0x8                                    ; 0291
 
-STUDIO_0294:
+PutTextBack:
     push bp                                     ; 0294
     mov bp, sp                                  ; 0295
     push ds                                     ; 0297
@@ -532,7 +556,7 @@ STUDIO_02AD:
     leave                                       ; 02AE
     retf 0x8                                    ; 02AF
 
-STUDIO_02B2:
+WriteAt:
     enter 0x100, 0                              ; 02B2
     mov bx, ss                                  ; 02B6
     mov es, bx                                  ; 02B8
@@ -546,7 +570,7 @@ STUDIO_02B2:
     xor ch, ch                                  ; 02C7
     rep movsb                                   ; 02C9
     mov ds, bx                                  ; 02CB
-    cmp word [g_F872], strict byte 0x19         ; 02CD
+    cmp word [TextRows], strict byte 0x19       ; 02CD
     jbe short STUDIO_030C                       ; 02D2
     lea di, [word bp+0xFF00]                    ; 02D4
     push ss                                     ; 02D8
@@ -557,21 +581,21 @@ STUDIO_02B2:
     mov ax, word [byte bp+0x8]                  ; 02E1
     shr ax, 0x4                                 ; 02E4
     push ax                                     ; 02E7
-    mov al, byte [g_E0E8]                       ; 02E8
+    mov al, byte [FontHeight]                   ; 02E8
     xor ah, ah                                  ; 02EB
     RR mov, cx, ax                              ; 02ED
     mov ax, word [byte bp+0x6]                  ; 02EF
     xor dx, dx                                  ; 02F2
-    div word [g_E0DC]                           ; 02F4
+    div word [TextColumns]                      ; 02F4
     mul cx                                      ; 02F8
     push ax                                     ; 02FA
     mov ax, word [byte bp+0x6]                  ; 02FB
     xor dx, dx                                  ; 02FE
-    div word [g_E0DC]                           ; 0300
+    div word [TextColumns]                      ; 0300
     xchg dx, ax                                 ; 0304
     push ax                                     ; 0305
     push cs                                     ; 0306
-    call near STUDIO_1CEC                       ; 0307
+    call near DrawInGraphics                    ; 0307
     jmp short STUDIO_0347                       ; 030A
 STUDIO_030C:
     mov ax, word [byte bp+0x6]                  ; 030C
@@ -587,7 +611,7 @@ STUDIO_030C:
     xor ah, ah                                  ; 0325
     push ax                                     ; 0327
     push cs                                     ; 0328
-    call near STUDIO_034B                       ; 0329
+    call near FillColour                        ; 0329
     lea di, [word bp+0xFF00]                    ; 032C
     push ss                                     ; 0330
     push di                                     ; 0331
@@ -599,12 +623,12 @@ STUDIO_030C:
     push es                                     ; 0341
     push di                                     ; 0342
     push cs                                     ; 0343
-    call near STUDIO_0277                       ; 0344
+    call near PutText                           ; 0344
 STUDIO_0347:
     leave                                       ; 0347
     retf 0x8                                    ; 0348
 
-STUDIO_034B:
+FillColour:
     push bp                                     ; 034B
     mov bp, sp                                  ; 034C
     cmp word [byte bp+0x6], strict byte 0x0     ; 034E
@@ -625,16 +649,16 @@ STUDIO_0369:
     leave                                       ; 0369
     retf 0x8                                    ; 036A
 
-STUDIO_036D:
+ClearDisplay:
     push bp                                     ; 036D
     mov bp, sp                                  ; 036E
-    cmp word [g_F872], strict byte 0x19         ; 0370
+    cmp word [TextRows], strict byte 0x19       ; 0370
     jbe short STUDIO_0385                       ; 0375
     push strict byte 0x0                        ; 0377
-    push word [g_F872]                          ; 0379
+    push word [TextRows]                        ; 0379
     push strict byte 0x0                        ; 037D
     push cs                                     ; 037F
-    call near STUDIO_1B30                       ; 0380
+    call near ClearRows                         ; 0380
     jmp short STUDIO_0395                       ; 0383
 STUDIO_0385:
     les di, [DisplayPage]                       ; 0385
@@ -643,13 +667,13 @@ STUDIO_0385:
     push strict word 0x7D0                      ; 038B
     push strict word 0x200                      ; 038E
     push cs                                     ; 0391
-    call near STUDIO_0243                       ; 0392
+    call near FillWords                         ; 0392
 STUDIO_0395:
     mov word [g_A33A], strict word 0x1          ; 0395
     leave                                       ; 039B
     retf                                        ; 039C
 
-STUDIO_039D:
+ReportError:
     enter 0x52, 0                               ; 039D
     mov bx, ss                                  ; 03A1
     mov es, bx                                  ; 03A3
@@ -673,7 +697,7 @@ STUDIO_03B5:
     push ss                                     ; 03C6
     push di                                     ; 03C7
     push cs                                     ; 03C8
-    call near STUDIO_066F                       ; 03C9
+    call near TellError                         ; 03C9
 STUDIO_03CC:
     mov al, byte [byte bp+0xA]                  ; 03CC
     mov byte [byte bp-0x1], al                  ; 03CF
@@ -681,7 +705,7 @@ STUDIO_03CC:
     leave                                       ; 03D5
     retf 0x6                                    ; 03D6
 
-STUDIO_03D9:
+LimitInteger:
     push bp                                     ; 03D9
     mov bp, sp                                  ; 03DA
     les di, [byte bp+0xA]                       ; 03DC
@@ -701,7 +725,7 @@ STUDIO_03FE:
     leave                                       ; 03FE
     retf 0x8                                    ; 03FF
 
-STUDIO_0402:
+LimitByte:
     push bp                                     ; 0402
     mov bp, sp                                  ; 0403
     les di, [byte bp+0xA]                       ; 0405
@@ -721,7 +745,7 @@ STUDIO_0427:
     leave                                       ; 0427
     retf 0x8                                    ; 0428
 
-STUDIO_042B:
+StepWord:
     push bp                                     ; 042B
     mov bp, sp                                  ; 042C
     cmp word [byte bp+0x6], strict byte 0x0     ; 042E
@@ -765,7 +789,7 @@ STUDIO_0488:
     leave                                       ; 0488
     retf 0xA                                    ; 0489
 
-STUDIO_048C:
+StepAround:
     enter 0x2, 0                                ; 048C
     les di, [byte bp+0xC]                       ; 0490
     mov al, byte [es:di]                        ; 0493
@@ -782,14 +806,14 @@ STUDIO_048C:
     push ax                                     ; 04AB
     push word [byte bp+0x6]                     ; 04AC
     push cs                                     ; 04AF
-    call near STUDIO_042B                       ; 04B0
+    call near StepWord                          ; 04B0
     mov al, byte [byte bp-0x2]                  ; 04B3
     les di, [byte bp+0xC]                       ; 04B6
     mov byte [es:di], al                        ; 04B9
     leave                                       ; 04BC
     retf 0xA                                    ; 04BD
 
-STUDIO_04C0:
+Max:
     enter 0x4, 0                                ; 04C0
     mov ax, word [byte bp+0xA]                  ; 04C4
     mov dx, word [byte bp+0xC]                  ; 04C7
@@ -815,7 +839,7 @@ STUDIO_04F0:
     leave                                       ; 04F6
     retf 0x8                                    ; 04F7
 
-STUDIO_04FA:
+Min:
     enter 0x4, 0                                ; 04FA
     mov ax, word [byte bp+0xA]                  ; 04FE
     mov dx, word [byte bp+0xC]                  ; 0501
@@ -841,7 +865,7 @@ STUDIO_052A:
     leave                                       ; 0530
     retf 0x8                                    ; 0531
 
-STUDIO_0534:
+RepeatedChar:
     enter 0x52, 0                               ; 0534
     mov al, byte [byte bp+0x6]                  ; 0538
     mov byte [byte bp-0x52], al                 ; 053B
@@ -855,7 +879,7 @@ STUDIO_0534:
     xor ah, ah                                  ; 054C
     push ax                                     ; 054E
     push cs                                     ; 054F
-    call near STUDIO_0222                       ; 0550
+    call near FillBytes                         ; 0550
     lea di, [byte bp-0x52]                      ; 0553
     push ss                                     ; 0556
     push di                                     ; 0557
@@ -867,41 +891,41 @@ STUDIO_0534:
     leave                                       ; 0564
     retf 0x4                                    ; 0565
 
-STUDIO_0568:
+SaveLine:
     push bp                                     ; 0568
     mov bp, sp                                  ; 0569
-    cmp byte [g_A336], 0x0                      ; 056B
+    cmp byte [KeepsBottomLine], 0x0             ; 056B
     je short STUDIO_0596                        ; 0570
-    cmp word [g_F872], strict byte 0x19         ; 0572
+    cmp word [TextRows], strict byte 0x19       ; 0572
     jne short STUDIO_0596                       ; 0577
-    mov ax, word [g_DE82]                       ; 0579
+    mov ax, word [BottomLine]                   ; 0579
     shl ax, 0x1                                 ; 057C
     les di, [DisplayPage]                       ; 057E
     RR add, di, ax                              ; 0582
     add di, strict word 0xFFFE                  ; 0584
     push es                                     ; 0588
     push di                                     ; 0589
-    mov di, g_F878                              ; 058A
+    mov di, KeptLine                            ; 058A
     push ds                                     ; 058D
     push di                                     ; 058E
     push strict word 0xA0                       ; 058F
     push cs                                     ; 0592
-    call near STUDIO_01C2                       ; 0593
+    call near MoveBytes                         ; 0593
 STUDIO_0596:
     leave                                       ; 0596
     retf                                        ; 0597
 
-STUDIO_0598:
+RestoreLine:
     push bp                                     ; 0598
     mov bp, sp                                  ; 0599
-    cmp byte [g_A336], 0x0                      ; 059B
+    cmp byte [KeepsBottomLine], 0x0             ; 059B
     je short STUDIO_05C6                        ; 05A0
-    cmp word [g_F872], strict byte 0x19         ; 05A2
+    cmp word [TextRows], strict byte 0x19       ; 05A2
     jne short STUDIO_05C6                       ; 05A7
-    mov di, g_F878                              ; 05A9
+    mov di, KeptLine                            ; 05A9
     push ds                                     ; 05AC
     push di                                     ; 05AD
-    mov ax, word [g_DE82]                       ; 05AE
+    mov ax, word [BottomLine]                   ; 05AE
     shl ax, 0x1                                 ; 05B1
     les di, [DisplayPage]                       ; 05B3
     RR add, di, ax                              ; 05B7
@@ -910,12 +934,12 @@ STUDIO_0598:
     push di                                     ; 05BE
     push strict word 0xA0                       ; 05BF
     push cs                                     ; 05C2
-    call near STUDIO_01C2                       ; 05C3
+    call near MoveBytes                         ; 05C3
 STUDIO_05C6:
     leave                                       ; 05C6
     retf                                        ; 05C7
 
-STUDIO_05C8:
+WriteBottomLine:
     enter 0x152, 0                              ; 05C8
     mov bx, ss                                  ; 05CC
     mov es, bx                                  ; 05CE
@@ -933,7 +957,7 @@ STUDIO_05E0:
     xor ch, ch                                  ; 05E2
     rep movsb                                   ; 05E4
     mov ds, bx                                  ; 05E6
-    cmp byte [g_E0DE], 0x0                      ; 05E8
+    cmp byte [IsLowResolution], 0x0             ; 05E8
     je short STUDIO_0612                        ; 05ED
     lea di, [word bp+0xFEAE]                    ; 05EF
     push ss                                     ; 05F3
@@ -941,16 +965,16 @@ STUDIO_05E0:
     lea di, [byte bp-0x52]                      ; 05F5
     push ss                                     ; 05F8
     push di                                     ; 05F9
-    mov al, byte [g_E0DC]                       ; 05FA
+    mov al, byte [TextColumns]                  ; 05FA
     push ax                                     ; 05FD
     push cs                                     ; 05FE
-    call near STUDIO_0098                       ; 05FF
+    call near PaddedText                        ; 05FF
     mov al, byte [byte bp+0x8]                  ; 0602
     xor ah, ah                                  ; 0605
     push ax                                     ; 0607
-    push word [g_DE82]                          ; 0608
+    push word [BottomLine]                      ; 0608
     push cs                                     ; 060C
-    call near STUDIO_02B2                       ; 060D
+    call near WriteAt                           ; 060D
     jmp short STUDIO_0633                       ; 0610
 STUDIO_0612:
     lea di, [word bp+0xFEAE]                    ; 0612
@@ -959,21 +983,21 @@ STUDIO_0612:
     lea di, [byte bp-0x52]                      ; 0618
     push ss                                     ; 061B
     push di                                     ; 061C
-    mov al, byte [g_E0DC]                       ; 061D
+    mov al, byte [TextColumns]                  ; 061D
     push ax                                     ; 0620
     push cs                                     ; 0621
-    call near STUDIO_00E4                       ; 0622
+    call near CentredText                       ; 0622
     mov al, byte [byte bp+0x8]                  ; 0625
     xor ah, ah                                  ; 0628
     push ax                                     ; 062A
-    push word [g_DE82]                          ; 062B
+    push word [BottomLine]                      ; 062B
     push cs                                     ; 062F
-    call near STUDIO_02B2                       ; 0630
+    call near WriteAt                           ; 0630
 STUDIO_0633:
     leave                                       ; 0633
     ret 0x6                                     ; 0634
 
-STUDIO_0637:
+Tell:
     enter 0x52, 0                               ; 0637
     mov bx, ss                                  ; 063B
     mov es, bx                                  ; 063D
@@ -991,18 +1015,18 @@ STUDIO_064F:
     xor ch, ch                                  ; 0651
     rep movsb                                   ; 0653
     mov ds, bx                                  ; 0655
-    mov al, byte [g_A334]                       ; 0657
+    mov al, byte [MessageColour]                ; 0657
     push ax                                     ; 065A
     lea di, [byte bp-0x52]                      ; 065B
     push ss                                     ; 065E
     push di                                     ; 065F
-    call near STUDIO_05C8                       ; 0660
+    call near WriteBottomLine                   ; 0660
     leave                                       ; 0663
     retf 0x4                                    ; 0664
 STUDIO_0667:
     db 0x07,'ERROR: '  ; 0667
 
-STUDIO_066F:
+TellError:
     enter 0x152, 0                              ; 066F
     mov bx, ss                                  ; 0673
     mov es, bx                                  ; 0675
@@ -1021,7 +1045,7 @@ STUDIO_0687:
     rep movsb                                   ; 068B
     mov ds, bx                                  ; 068D
     push cs                                     ; 068F
-    call near STUDIO_0568                       ; 0690
+    call near SaveLine                          ; 0690
     push strict byte 0x4F                       ; 0693
     lea di, [word bp+0xFEAE]                    ; 0695
     push ss                                     ; 0699
@@ -1034,15 +1058,15 @@ STUDIO_0687:
     push ss                                     ; 06A8
     push di                                     ; 06A9
     call far SYSTEM_0BD2                        ; 06AA
-    call near STUDIO_05C8                       ; 06AF
+    call near WriteBottomLine                   ; 06AF
     push cs                                     ; 06B2
-    call near STUDIO_0C17                       ; 06B3
+    call near ReadAnyKey                        ; 06B3
     push cs                                     ; 06B6
-    call near STUDIO_0598                       ; 06B7
+    call near RestoreLine                       ; 06B7
     leave                                       ; 06BA
     retf 0x4                                    ; 06BB
 
-STUDIO_06BE:
+StopProgram:
     enter 0x52, 0                               ; 06BE
     mov bx, ss                                  ; 06C2
     mov es, bx                                  ; 06C4
@@ -1064,7 +1088,7 @@ STUDIO_06D6:
     push ss                                     ; 06E1
     push di                                     ; 06E2
     push cs                                     ; 06E3
-    call near STUDIO_066F                       ; 06E4
+    call near TellError                         ; 06E4
     xor ax, ax                                  ; 06E7
     call far System_Halt                        ; 06E9
     leave                                       ; 06EE
@@ -1074,7 +1098,7 @@ STUDIO_06F2:
 STUDIO_06F6:
     db 0x0B,'hit any key'  ; 06F6
 
-STUDIO_0702:
+ShowMessage:
     enter 0x152, 0                              ; 0702
     mov bx, ss                                  ; 0706
     mov es, bx                                  ; 0708
@@ -1093,7 +1117,7 @@ STUDIO_071A:
     rep movsb                                   ; 071E
     mov ds, bx                                  ; 0720
     push cs                                     ; 0722
-    call near STUDIO_0568                       ; 0723
+    call near SaveLine                          ; 0723
     cmp byte [byte bp-0x52], 0x0                ; 0726
     je short STUDIO_0752                        ; 072A
     lea di, [word bp+0xFEAE]                    ; 072C
@@ -1125,17 +1149,17 @@ STUDIO_0752:
     push di                                     ; 0766
     call far SYSTEM_0BD2                        ; 0767
     push cs                                     ; 076C
-    call near STUDIO_0637                       ; 076D
+    call near Tell                              ; 076D
     push cs                                     ; 0770
-    call near STUDIO_0C17                       ; 0771
+    call near ReadAnyKey                        ; 0771
     push cs                                     ; 0774
-    call near STUDIO_0598                       ; 0775
+    call near RestoreLine                       ; 0775
     leave                                       ; 0778
     retf 0x4                                    ; 0779
 STUDIO_077C:
     db 0x07,'? (Y/N)'  ; 077C
 
-STUDIO_0784:
+Ask:
     enter 0x152, 0                              ; 0784
     mov bx, ss                                  ; 0788
     mov es, bx                                  ; 078A
@@ -1154,8 +1178,8 @@ STUDIO_079C:
     rep movsb                                   ; 07A0
     mov ds, bx                                  ; 07A2
     push cs                                     ; 07A4
-    call near STUDIO_0568                       ; 07A5
-    mov al, byte [g_A335]                       ; 07A8
+    call near SaveLine                          ; 07A5
+    mov al, byte [QuestionColour]               ; 07A8
     push ax                                     ; 07AB
     lea di, [word bp+0xFEAE]                    ; 07AC
     push ss                                     ; 07B0
@@ -1168,10 +1192,10 @@ STUDIO_079C:
     push cs                                     ; 07BF
     push di                                     ; 07C0
     call far SYSTEM_0BD2                        ; 07C1
-    call near STUDIO_05C8                       ; 07C6
+    call near WriteBottomLine                   ; 07C6
 STUDIO_07C9:
     push cs                                     ; 07C9
-    call near STUDIO_0C17                       ; 07CA
+    call near ReadAnyKey                        ; 07CA
     mov al, byte [LastKey]                      ; 07CD
     cmp al, 0x1                                 ; 07D0
     je short STUDIO_07E4                        ; 07D2
@@ -1194,12 +1218,12 @@ STUDIO_07E4:
 STUDIO_07F4:
     mov byte [byte bp-0x1], al                  ; 07F4
     push cs                                     ; 07F7
-    call near STUDIO_0598                       ; 07F8
+    call near RestoreLine                       ; 07F8
     mov al, byte [byte bp-0x1]                  ; 07FB
     leave                                       ; 07FE
     retf 0x4                                    ; 07FF
 
-STUDIO_0802:
+LongText:
     enter 0x10, 0                               ; 0802
     push word [byte bp+0x8]                     ; 0806
     push word [byte bp+0x6]                     ; 0809
@@ -1220,7 +1244,7 @@ STUDIO_0802:
     leave                                       ; 082B
     retf 0x4                                    ; 082C
 
-STUDIO_082F:
+LastPlace:
     enter 0x104, 0                              ; 082F
     mov bx, ss                                  ; 0833
     mov es, bx                                  ; 0835
@@ -1254,7 +1278,7 @@ STUDIO_0870:
     leave                                       ; 087A
     retf 0x6                                    ; 087B
 
-STUDIO_087E:
+RemoveChar:
     enter 0x102, 0                              ; 087E
 STUDIO_0882:
     lea di, [word bp+0xFEFE]                    ; 0882
@@ -1284,7 +1308,7 @@ STUDIO_08B6:
     leave                                       ; 08BC
     retf 0x6                                    ; 08BD
 
-STUDIO_08C0:
+PlaceMouse:
     enter 0x14, 0                               ; 08C0
     mov word [byte bp-0x14], strict word 0x4    ; 08C4
     mov ax, word [byte bp+0xA]                  ; 08C9
@@ -1299,7 +1323,7 @@ STUDIO_08C0:
     leave                                       ; 08E1
     retf 0x8                                    ; 08E2
 
-STUDIO_08E5:
+LimitMouse:
     enter 0x14, 0                               ; 08E5
     mov word [byte bp-0x14], strict word 0x7    ; 08E9
     mov ax, word [byte bp+0x6]                  ; 08EE
@@ -1326,7 +1350,7 @@ STUDIO_08E5:
     leave                                       ; 0927
     ret 0x8                                     ; 0928
 
-STUDIO_092B:
+InitMouse:
     enter 0x14, 0                               ; 092B
     xor ax, ax                                  ; 092F
     mov word [byte bp-0x14], ax                 ; 0931
@@ -1348,14 +1372,14 @@ STUDIO_0949:
     push strict word 0x1DF                      ; 0959
     push strict byte 0x0                        ; 095C
     push strict word 0x27F                      ; 095E
-    call near STUDIO_08E5                       ; 0961
+    call near LimitMouse                        ; 0961
     push strict byte 0x64                       ; 0964
     push strict byte 0x64                       ; 0966
     les di, [byte bp+0x6]                       ; 0968
     push es                                     ; 096B
     push di                                     ; 096C
     push cs                                     ; 096D
-    call near STUDIO_08C0                       ; 096E
+    call near PlaceMouse                        ; 096E
     les di, [BiosTicks]                         ; 0971
     mov ax, word [es:di]                        ; 0975
     mov dx, word [es:byte di+0x2]               ; 0978
@@ -1366,7 +1390,7 @@ STUDIO_0949:
     leave                                       ; 098B
     retf 0x4                                    ; 098C
 
-STUDIO_098F:
+ReadMouse:
     enter 0x18, 0                               ; 098F
     les di, [byte bp+0x6]                       ; 0993
     cmp byte [es:byte di+0x7], 0x0              ; 0996
@@ -1384,7 +1408,7 @@ STUDIO_09A0:
     xor ah, ah                                  ; 09B8
     cmp ax, word [byte bp-0x12]                 ; 09BA
     jne short STUDIO_0A0B                       ; 09BD
-    mov al, byte [g_E0DA]                       ; 09BF
+    mov al, byte [ClockRate]                    ; 09BF
     xor ah, ah                                  ; 09C2
     RR mov, dx, ax                              ; 09C4
     mov al, byte [es:byte di+0x6]               ; 09C6
@@ -1427,54 +1451,54 @@ STUDIO_0A1E:
     push strict byte 0x1                        ; 0A1E
     push word [byte bp-0x12]                    ; 0A20
     push cs                                     ; 0A23
-    call near STUDIO_0259                       ; 0A24
+    call near BitSet                            ; 0A24
     or al, al                                   ; 0A27
     je short STUDIO_0A39                        ; 0A29
     cmp byte [byte bp-0x17], 0x0                ; 0A2B
     je short STUDIO_0A39                        ; 0A2F
-    mov word [g_DE8C], strict word 0x2          ; 0A31
+    mov word [PendingKey], strict word 0x2      ; 0A31
     jmp short STUDIO_0AAA                       ; 0A37
 STUDIO_0A39:
     push strict byte 0x2                        ; 0A39
     push word [byte bp-0x12]                    ; 0A3B
     push cs                                     ; 0A3E
-    call near STUDIO_0259                       ; 0A3F
+    call near BitSet                            ; 0A3F
     or al, al                                   ; 0A42
     je short STUDIO_0A54                        ; 0A44
     cmp byte [byte bp-0x17], 0x0                ; 0A46
     je short STUDIO_0A54                        ; 0A4A
-    mov word [g_DE8C], strict word 0x1          ; 0A4C
+    mov word [PendingKey], strict word 0x1      ; 0A4C
     jmp short STUDIO_0AAA                       ; 0A52
 STUDIO_0A54:
     push strict byte 0x3                        ; 0A54
     push word [byte bp-0x12]                    ; 0A56
     push cs                                     ; 0A59
-    call near STUDIO_0259                       ; 0A5A
+    call near BitSet                            ; 0A5A
     or al, al                                   ; 0A5D
     je short STUDIO_0A6F                        ; 0A5F
     cmp byte [byte bp-0x17], 0x0                ; 0A61
     je short STUDIO_0A6F                        ; 0A65
-    mov word [g_DE8C], strict word 0x20         ; 0A67
+    mov word [PendingKey], strict word 0x20     ; 0A67
     jmp short STUDIO_0AAA                       ; 0A6D
 STUDIO_0A6F:
     cmp word [byte bp-0x10], strict byte 0x46   ; 0A6F
     jae short STUDIO_0A7D                       ; 0A73
-    mov word [g_DE8C], strict word 0x7          ; 0A75
+    mov word [PendingKey], strict word 0x7      ; 0A75
     jmp short STUDIO_0AAA                       ; 0A7B
 STUDIO_0A7D:
     cmp word [byte bp-0x10], strict word 0x82   ; 0A7D
     jbe short STUDIO_0A8C                       ; 0A82
-    mov word [g_DE8C], strict word 0x8          ; 0A84
+    mov word [PendingKey], strict word 0x8      ; 0A84
     jmp short STUDIO_0AAA                       ; 0A8A
 STUDIO_0A8C:
     cmp word [byte bp-0xE], strict byte 0x50    ; 0A8C
     jae short STUDIO_0A9A                       ; 0A90
-    mov word [g_DE8C], strict word 0x5          ; 0A92
+    mov word [PendingKey], strict word 0x5      ; 0A92
     jmp short STUDIO_0AAA                       ; 0A98
 STUDIO_0A9A:
     cmp word [byte bp-0xE], strict byte 0x78    ; 0A9A
     jbe short STUDIO_0AA8                       ; 0A9E
-    mov word [g_DE8C], strict word 0x6          ; 0AA0
+    mov word [PendingKey], strict word 0x6      ; 0AA0
     jmp short STUDIO_0AAA                       ; 0AA6
 STUDIO_0AA8:
     jmp short STUDIO_0ACC                       ; 0AA8
@@ -1485,7 +1509,7 @@ STUDIO_0AAA:
     push es                                     ; 0AB1
     push di                                     ; 0AB2
     push cs                                     ; 0AB3
-    call near STUDIO_08C0                       ; 0AB4
+    call near PlaceMouse                        ; 0AB4
     les di, [BiosTicks]                         ; 0AB7
     mov ax, word [es:di]                        ; 0ABB
     mov dx, word [es:byte di+0x2]               ; 0ABE
@@ -1496,7 +1520,7 @@ STUDIO_0ACC:
     leave                                       ; 0ACC
     retf 0x4                                    ; 0ACD
 
-STUDIO_0AD0:
+KeyboardTick:
     push ax                                     ; 0AD0
     push bx                                     ; 0AD1
     push cx                                     ; 0AD2
@@ -1521,7 +1545,7 @@ STUDIO_0AD0:
     mov al, byte [byte bp-0x4]                  ; 0AF8
     out 0x61, al                                ; 0AFB
     mov ax, word [byte bp-0x2]                  ; 0AFD
-    mov word [g_DEFE], ax                       ; 0B00
+    mov word [ScanCode], ax                     ; 0B00
     mov ax, word [byte bp-0x2]                  ; 0B03
     and ax, strict word 0x7F                    ; 0B06
     cmp ax, strict word 0x56                    ; 0B09
@@ -1533,50 +1557,50 @@ STUDIO_0B11:
     jmp near STUDIO_0BFC                        ; 0B18
 STUDIO_0B1B:
     mov di, word [byte bp-0x2]                  ; 0B1B
-    mov byte [word di+g_DEA4-1], 0x1            ; 0B1E
+    mov byte [word di+KeysDown-1], 0x1          ; 0B1E
     mov ax, word [byte bp-0x2]                  ; 0B23
     cmp ax, strict word 0x3A                    ; 0B26
     jne short STUDIO_0B3A                       ; 0B29
-    cmp byte [g_A3EC], 0x0                      ; 0B2B
+    cmp byte [CapsLock], 0x0                    ; 0B2B
     mov al, 0x0                                 ; 0B30
     jne short STUDIO_0B35                       ; 0B32
     inc ax                                      ; 0B34
 STUDIO_0B35:
-    mov byte [g_A3EC], al                       ; 0B35
+    mov byte [CapsLock], al                     ; 0B35
     jmp short STUDIO_0B74                       ; 0B38
 STUDIO_0B3A:
     cmp ax, strict word 0x45                    ; 0B3A
     jne short STUDIO_0B4E                       ; 0B3D
-    cmp byte [g_A3ED], 0x0                      ; 0B3F
+    cmp byte [NumLock], 0x0                     ; 0B3F
     mov al, 0x0                                 ; 0B44
     jne short STUDIO_0B49                       ; 0B46
     inc ax                                      ; 0B48
 STUDIO_0B49:
-    mov byte [g_A3ED], al                       ; 0B49
+    mov byte [NumLock], al                      ; 0B49
     jmp short STUDIO_0B74                       ; 0B4C
 STUDIO_0B4E:
     cmp ax, strict word 0x46                    ; 0B4E
     jne short STUDIO_0B62                       ; 0B51
-    cmp byte [g_A3EF], 0x0                      ; 0B53
+    cmp byte [ScrollLock], 0x0                  ; 0B53
     mov al, 0x0                                 ; 0B58
     jne short STUDIO_0B5D                       ; 0B5A
     inc ax                                      ; 0B5C
 STUDIO_0B5D:
-    mov byte [g_A3EF], al                       ; 0B5D
+    mov byte [ScrollLock], al                   ; 0B5D
     jmp short STUDIO_0B74                       ; 0B60
 STUDIO_0B62:
     cmp ax, strict word 0x52                    ; 0B62
     jne short STUDIO_0B74                       ; 0B65
-    cmp byte [g_A3EE], 0x0                      ; 0B67
+    cmp byte [InsertLock], 0x0                  ; 0B67
     mov al, 0x0                                 ; 0B6C
     jne short STUDIO_0B71                       ; 0B6E
     inc ax                                      ; 0B70
 STUDIO_0B71:
-    mov byte [g_A3EE], al                       ; 0B71
+    mov byte [InsertLock], al                   ; 0B71
 STUDIO_0B74:
-    cmp byte [g_DECD], 0x0                      ; 0B74
+    cmp byte [KeysDown+41], 0x0                 ; 0B74
     jne short STUDIO_0B86                       ; 0B79
-    cmp byte [g_DED9], 0x0                      ; 0B7B
+    cmp byte [KeysDown+53], 0x0                 ; 0B7B
     jne short STUDIO_0B86                       ; 0B80
     mov al, 0x0                                 ; 0B82
     jmp short STUDIO_0B88                       ; 0B84
@@ -1591,7 +1615,7 @@ STUDIO_0B88:
     mov byte [byte bp-0x5], 0x0                 ; 0B97
     jmp short STUDIO_0BBF                       ; 0B9B
 STUDIO_0B9D:
-    cmp byte [g_A3EC], 0x0                      ; 0B9D
+    cmp byte [CapsLock], 0x0                    ; 0B9D
     je short STUDIO_0BBF                        ; 0BA2
     mov di, word [byte bp-0x2]                  ; 0BA4
     mov al, byte [word di+ScanCodeChars-1]      ; 0BA7
@@ -1617,21 +1641,21 @@ STUDIO_0BBF:
     cmp word [byte bp-0x2], strict byte 0x0     ; 0BD4
     je short STUDIO_0BFA                        ; 0BD8
     mov ax, word [byte bp-0x2]                  ; 0BDA
-    mov word [g_DE8C], ax                       ; 0BDD
-    cmp byte [g_DEDB], 0x0                      ; 0BE0
+    mov word [PendingKey], ax                   ; 0BDD
+    cmp byte [KeysDown+55], 0x0                 ; 0BE0
     je short STUDIO_0BED                        ; 0BE5
-    add word [g_DE8C], strict word 0x200        ; 0BE7
+    add word [PendingKey], strict word 0x200    ; 0BE7
 STUDIO_0BED:
-    cmp byte [g_DEC0], 0x0                      ; 0BED
+    cmp byte [KeysDown+28], 0x0                 ; 0BED
     je short STUDIO_0BFA                        ; 0BF2
-    add word [g_DE8C], strict word 0x100        ; 0BF4
+    add word [PendingKey], strict word 0x100    ; 0BF4
 STUDIO_0BFA:
     jmp short STUDIO_0C09                       ; 0BFA
 STUDIO_0BFC:
     mov ax, word [byte bp-0x2]                  ; 0BFC
     and ax, strict word 0x7F                    ; 0BFF
     RR mov, di, ax                              ; 0C02
-    mov byte [word di+g_DEA4-1], 0x0            ; 0C04
+    mov byte [word di+KeysDown-1], 0x0          ; 0C04
 STUDIO_0C09:
     mov al, 0x20                                ; 0C09
     out 0x20, al                                ; 0C0B
@@ -1646,49 +1670,49 @@ STUDIO_0C09:
     pop ax                                      ; 0C15
     iret                                        ; 0C16
 
-STUDIO_0C17:
+ReadAnyKey:
     push bp                                     ; 0C17
     mov bp, sp                                  ; 0C18
-    cmp word [g_DE8E], strict byte 0x0          ; 0C1A
+    cmp word [QueuedKeys], strict byte 0x0      ; 0C1A
     jbe short STUDIO_0C3D                       ; 0C1F
-    mov ax, word [g_DE90]                       ; 0C21
+    mov ax, word [KeyQueue]                     ; 0C21
     mov word [LastKey], ax                      ; 0C24
-    mov di, g_DE92                              ; 0C27
+    mov di, KeyQueue+2                          ; 0C27
     push ds                                     ; 0C2A
     push di                                     ; 0C2B
-    mov di, g_DE90                              ; 0C2C
+    mov di, KeyQueue                            ; 0C2C
     push ds                                     ; 0C2F
     push di                                     ; 0C30
     push strict byte 0x12                       ; 0C31
     push cs                                     ; 0C33
-    call near STUDIO_01C2                       ; 0C34
-    dec word [g_DE8E]                           ; 0C37
+    call near MoveBytes                         ; 0C34
+    dec word [QueuedKeys]                       ; 0C37
     jmp short STUDIO_0C50                       ; 0C3B
 STUDIO_0C3D:
     push cs                                     ; 0C3D
-    call near STUDIO_0C58                       ; 0C3E
+    call near KeyPressed                        ; 0C3E
     or al, al                                   ; 0C41
     je short STUDIO_0C3D                        ; 0C43
-    mov ax, word [g_DE8C]                       ; 0C45
+    mov ax, word [PendingKey]                   ; 0C45
     mov word [LastKey], ax                      ; 0C48
     xor ax, ax                                  ; 0C4B
-    mov word [g_DE8C], ax                       ; 0C4D
+    mov word [PendingKey], ax                   ; 0C4D
 STUDIO_0C50:
     mov ax, word [LastKey]                      ; 0C50
-    mov word [g_DE8A], ax                       ; 0C53
+    mov word [KeyCopy], ax                      ; 0C53
     leave                                       ; 0C56
     retf                                        ; 0C57
 
-STUDIO_0C58:
+KeyPressed:
     enter 0x2, 0                                ; 0C58
-    mov di, g_F918                              ; 0C5C
+    mov di, Mouse                               ; 0C5C
     push ds                                     ; 0C5F
     push di                                     ; 0C60
     push cs                                     ; 0C61
-    call near STUDIO_098F                       ; 0C62
-    cmp word [g_DE8C], strict byte 0x0          ; 0C65
+    call near ReadMouse                         ; 0C62
+    cmp word [PendingKey], strict byte 0x0      ; 0C65
     ja short STUDIO_0C77                        ; 0C6A
-    cmp word [g_DE8E], strict byte 0x0          ; 0C6C
+    cmp word [QueuedKeys], strict byte 0x0      ; 0C6C
     ja short STUDIO_0C77                        ; 0C71
     mov al, 0x0                                 ; 0C73
     jmp short STUDIO_0C79                       ; 0C75
@@ -1700,38 +1724,38 @@ STUDIO_0C79:
     leave                                       ; 0C7F
     retf                                        ; 0C80
 
-STUDIO_0C81:
+QueueKey:
     push bp                                     ; 0C81
     mov bp, sp                                  ; 0C82
-    cmp word [g_DE8E], strict byte 0xA          ; 0C84
+    cmp word [QueuedKeys], strict byte 0xA      ; 0C84
     jae short STUDIO_0C9C                       ; 0C89
-    inc word [g_DE8E]                           ; 0C8B
+    inc word [QueuedKeys]                       ; 0C8B
     mov ax, word [byte bp+0x6]                  ; 0C8F
-    mov di, word [g_DE8E]                       ; 0C92
+    mov di, word [QueuedKeys]                   ; 0C92
     shl di, 0x1                                 ; 0C96
-    mov word [word di+g_DE8E], ax               ; 0C98
+    mov word [word di+KeyQueue-2], ax           ; 0C98
 STUDIO_0C9C:
     leave                                       ; 0C9C
     retf 0x2                                    ; 0C9D
 
-STUDIO_0CA0:
+InitKeyboard:
     push bp                                     ; 0CA0
     mov bp, sp                                  ; 0CA1
     xor ax, ax                                  ; 0CA3
-    mov word [g_DE8E], ax                       ; 0CA5
+    mov word [QueuedKeys], ax                   ; 0CA5
     xor ax, ax                                  ; 0CA8
-    mov word [g_DE8C], ax                       ; 0CAA
+    mov word [PendingKey], ax                   ; 0CAA
     xor ax, ax                                  ; 0CAD
     mov word [LastKey], ax                      ; 0CAF
-    mov di, g_DEA4                              ; 0CB2
+    mov di, KeysDown                            ; 0CB2
     push ds                                     ; 0CB5
     push di                                     ; 0CB6
     push strict byte 0x56                       ; 0CB7
     push strict byte 0x0                        ; 0CB9
     push cs                                     ; 0CBB
-    call near STUDIO_0222                       ; 0CBC
+    call near FillBytes                         ; 0CBC
     push strict byte 0x9                        ; 0CBF
-    mov di, g_DEFA                              ; 0CC1
+    mov di, OldKeyboardVector                   ; 0CC1
     push ds                                     ; 0CC4
     push di                                     ; 0CC5
     call far DOSUNIT_007C                       ; 0CC6
@@ -1744,21 +1768,10 @@ STUDIO_0CA0:
     leave                                       ; 0CDA
     ret                                         ; 0CDB
 
-%ifdef MIXED
-Studio_NextRandom_near: jmp far Studio_NextRandom
-    times 37-($-Studio_NextRandom_near) int3
-Studio_Random_near: jmp far Studio_Random
-    times 27-($-Studio_Random_near) int3
-Studio_OneIn_near: jmp far Studio_OneIn
-    times 35-($-Studio_OneIn_near) int3
-Studio_CoinFlip_near: jmp far Studio_CoinFlip
-    times 32-($-Studio_CoinFlip_near) int3
-%else
 %include "studio_random.asm"  ; 24AC:0CDC-0D5F, hand-written
-%endif
 
 
-STUDIO_0D5F:
+PlaceCursor:
     enter 0x14, 0                               ; 0D5F
     mov byte [byte bp-0x13], 0x2                ; 0D63
     mov byte [byte bp-0x11], 0x0                ; 0D67
@@ -1802,7 +1815,7 @@ STUDIO_0E65:
 STUDIO_0E77:
     db 0x0A,'Dos error '  ; 0E77
 
-STUDIO_0E82:
+TellDiskError:
     enter 0x252, 0                              ; 0E82
     mov bx, ss                                  ; 0E86
     mov es, bx                                  ; 0E88
@@ -1820,7 +1833,7 @@ STUDIO_0E9A:
     xor ch, ch                                  ; 0E9C
     rep movsb                                   ; 0E9E
     mov ds, bx                                  ; 0EA0
-    cmp byte [g_A3F1], 0x0                      ; 0EA2
+    cmp byte [ReportsFiles], 0x0                ; 0EA2
     jne short STUDIO_0EAC                       ; 0EA7
     jmp near STUDIO_0FD2                        ; 0EA9
 STUDIO_0EAC:
@@ -1846,7 +1859,7 @@ STUDIO_0EBC:
     push di                                     ; 0ED5
     call far SYSTEM_0BD2                        ; 0ED6
     push cs                                     ; 0EDB
-    call near STUDIO_066F                       ; 0EDC
+    call near TellError                         ; 0EDC
     jmp near STUDIO_0FD2                        ; 0EDF
 STUDIO_0EE2:
     cmp ax, strict word 0x3                     ; 0EE2
@@ -1855,7 +1868,7 @@ STUDIO_0EE2:
     push cs                                     ; 0EEA
     push di                                     ; 0EEB
     push cs                                     ; 0EEC
-    call near STUDIO_066F                       ; 0EED
+    call near TellError                         ; 0EED
     jmp near STUDIO_0FD2                        ; 0EF0
 STUDIO_0EF3:
     cmp ax, strict word 0x5                     ; 0EF3
@@ -1864,7 +1877,7 @@ STUDIO_0EF3:
     push cs                                     ; 0EFB
     push di                                     ; 0EFC
     push cs                                     ; 0EFD
-    call near STUDIO_066F                       ; 0EFE
+    call near TellError                         ; 0EFE
     jmp near STUDIO_0FD2                        ; 0F01
 STUDIO_0F04:
     cmp ax, strict word 0x8                     ; 0F04
@@ -1873,7 +1886,7 @@ STUDIO_0F04:
     push cs                                     ; 0F0C
     push di                                     ; 0F0D
     push cs                                     ; 0F0E
-    call near STUDIO_066F                       ; 0F0F
+    call near TellError                         ; 0F0F
     jmp near STUDIO_0FD2                        ; 0F12
 STUDIO_0F15:
     cmp ax, strict word 0x25                    ; 0F15
@@ -1882,7 +1895,7 @@ STUDIO_0F15:
     push cs                                     ; 0F1D
     push di                                     ; 0F1E
     push cs                                     ; 0F1F
-    call near STUDIO_066F                       ; 0F20
+    call near TellError                         ; 0F20
     jmp near STUDIO_0FD2                        ; 0F23
 STUDIO_0F26:
     cmp ax, strict word 0x64                    ; 0F26
@@ -1891,7 +1904,7 @@ STUDIO_0F26:
     push cs                                     ; 0F2E
     push di                                     ; 0F2F
     push cs                                     ; 0F30
-    call near STUDIO_066F                       ; 0F31
+    call near TellError                         ; 0F31
     jmp near STUDIO_0FD2                        ; 0F34
 STUDIO_0F37:
     cmp ax, strict word 0x65                    ; 0F37
@@ -1900,7 +1913,7 @@ STUDIO_0F37:
     push cs                                     ; 0F3F
     push di                                     ; 0F40
     push cs                                     ; 0F41
-    call near STUDIO_066F                       ; 0F42
+    call near TellError                         ; 0F42
     jmp near STUDIO_0FD2                        ; 0F45
 STUDIO_0F48:
     cmp ax, strict word 0x96                    ; 0F48
@@ -1909,7 +1922,7 @@ STUDIO_0F48:
     push cs                                     ; 0F50
     push di                                     ; 0F51
     push cs                                     ; 0F52
-    call near STUDIO_066F                       ; 0F53
+    call near TellError                         ; 0F53
     jmp short STUDIO_0FD2                       ; 0F56
 STUDIO_0F58:
     cmp ax, strict word 0x98                    ; 0F58
@@ -1918,7 +1931,7 @@ STUDIO_0F58:
     push cs                                     ; 0F60
     push di                                     ; 0F61
     push cs                                     ; 0F62
-    call near STUDIO_066F                       ; 0F63
+    call near TellError                         ; 0F63
     jmp short STUDIO_0FD2                       ; 0F66
 STUDIO_0F68:
     cmp ax, strict word 0x99                    ; 0F68
@@ -1927,7 +1940,7 @@ STUDIO_0F68:
     push cs                                     ; 0F70
     push di                                     ; 0F71
     push cs                                     ; 0F72
-    call near STUDIO_066F                       ; 0F73
+    call near TellError                         ; 0F73
     jmp short STUDIO_0FD2                       ; 0F76
 STUDIO_0F78:
     cmp ax, strict word 0x9C                    ; 0F78
@@ -1936,7 +1949,7 @@ STUDIO_0F78:
     push cs                                     ; 0F80
     push di                                     ; 0F81
     push cs                                     ; 0F82
-    call near STUDIO_066F                       ; 0F83
+    call near TellError                         ; 0F83
     jmp short STUDIO_0FD2                       ; 0F86
 STUDIO_0F88:
     cmp ax, strict word 0xA0                    ; 0F88
@@ -1945,7 +1958,7 @@ STUDIO_0F88:
     push cs                                     ; 0F90
     push di                                     ; 0F91
     push cs                                     ; 0F92
-    call near STUDIO_066F                       ; 0F93
+    call near TellError                         ; 0F93
     jmp short STUDIO_0FD2                       ; 0F96
 STUDIO_0F98:
     cmp ax, strict word 0xA1                    ; 0F98
@@ -1954,7 +1967,7 @@ STUDIO_0F98:
     push cs                                     ; 0FA0
     push di                                     ; 0FA1
     push cs                                     ; 0FA2
-    call near STUDIO_066F                       ; 0FA3
+    call near TellError                         ; 0FA3
     jmp short STUDIO_0FD2                       ; 0FA6
 STUDIO_0FA8:
     lea di, [word bp+0xFDAE]                    ; 0FA8
@@ -1972,15 +1985,15 @@ STUDIO_0FA8:
     push dx                                     ; 0FC3
     push ax                                     ; 0FC4
     push cs                                     ; 0FC5
-    call near STUDIO_0802                       ; 0FC6
+    call near LongText                          ; 0FC6
     call far SYSTEM_0BD2                        ; 0FC9
     push cs                                     ; 0FCE
-    call near STUDIO_066F                       ; 0FCF
+    call near TellError                         ; 0FCF
 STUDIO_0FD2:
     leave                                       ; 0FD2
     retf 0x6                                    ; 0FD3
 
-STUDIO_0FD6:
+CopyWithZero:
     enter 0x52, 0                               ; 0FD6
     mov bx, ss                                  ; 0FDA
     mov es, bx                                  ; 0FDC
@@ -2008,7 +2021,7 @@ STUDIO_0FEE:
     xor ah, ah                                  ; 1003
     push ax                                     ; 1005
     push cs                                     ; 1006
-    call near STUDIO_01C2                       ; 1007
+    call near MoveBytes                         ; 1007
     mov al, byte [byte bp-0x52]                 ; 100A
     xor ah, ah                                  ; 100D
     les di, [byte bp+0x4]                       ; 100F
@@ -2017,7 +2030,7 @@ STUDIO_0FEE:
     leave                                       ; 1018
     ret 0x8                                     ; 1019
 
-STUDIO_101C:
+KeepResult:
     enter 0x4, 0                                ; 101C
     les di, [byte bp+0x4]                       ; 1020
     mov word [byte bp-0x4], di                  ; 1023
@@ -2062,7 +2075,7 @@ STUDIO_1077:
 STUDIO_1080:
     db '#Drive not ready : Retry disk access'  ; 1080
 
-STUDIO_10A4:
+AccessFile:
     enter 0x266, 0                              ; 10A4
     mov bx, ss                                  ; 10A8
     mov es, bx                                  ; 10AA
@@ -2080,7 +2093,7 @@ STUDIO_10BC:
     xor ch, ch                                  ; 10BE
     rep movsb                                   ; 10C0
     mov ds, bx                                  ; 10C2
-    cmp byte [g_A3F1], 0x0                      ; 10C4
+    cmp byte [ReportsFiles], 0x0                ; 10C4
     je short STUDIO_10E9                        ; 10C9
     lea di, [word bp+0xFD9A]                    ; 10CB
     push ss                                     ; 10CF
@@ -2094,7 +2107,7 @@ STUDIO_10BC:
     push di                                     ; 10DF
     call far SYSTEM_0BD2                        ; 10E0
     push cs                                     ; 10E5
-    call near STUDIO_0637                       ; 10E6
+    call near Tell                              ; 10E6
 STUDIO_10E9:
     lea di, [byte bp-0x52]                      ; 10E9
     push ss                                     ; 10EC
@@ -2102,11 +2115,11 @@ STUDIO_10E9:
     lea di, [word bp+0xFE9A]                    ; 10EE
     push ss                                     ; 10F2
     push di                                     ; 10F3
-    call near STUDIO_0FD6                       ; 10F4
+    call near CopyWithZero                      ; 10F4
     lea di, [byte bp-0x52]                      ; 10F7
     push ss                                     ; 10FA
     push di                                     ; 10FB
-    mov di, g_DF08                              ; 10FC
+    mov di, FileName                            ; 10FC
     push ds                                     ; 10FF
     push di                                     ; 1100
     push strict byte 0x50                       ; 1101
@@ -2127,19 +2140,19 @@ STUDIO_1108:
     lea di, [byte bp-0x66]                      ; 1129
     push ss                                     ; 112C
     push di                                     ; 112D
-    call near STUDIO_101C                       ; 112E
-    cmp byte [g_A3F1], 0x0                      ; 1131
+    call near KeepResult                        ; 112E
+    cmp byte [ReportsFiles], 0x0                ; 1131
     jne short STUDIO_113A                       ; 1136
     jmp short STUDIO_1164                       ; 1138
 STUDIO_113A:
     cmp word [DiskError], strict word 0x98      ; 113A
     je short STUDIO_114F                        ; 1140
-    mov di, g_DF08                              ; 1142
+    mov di, FileName                            ; 1142
     push ds                                     ; 1145
     push di                                     ; 1146
     push word [DiskError]                       ; 1147
     push cs                                     ; 114B
-    call near STUDIO_0E82                       ; 114C
+    call near TellDiskError                     ; 114C
 STUDIO_114F:
     cmp word [DiskError], strict word 0x98      ; 114F
     jne short STUDIO_1164                       ; 1155
@@ -2147,7 +2160,7 @@ STUDIO_114F:
     push cs                                     ; 115A
     push di                                     ; 115B
     push cs                                     ; 115C
-    call near STUDIO_0784                       ; 115D
+    call near Ask                               ; 115D
     or al, al                                   ; 1160
     jne short STUDIO_1108                       ; 1162
 STUDIO_1164:
@@ -2156,7 +2169,7 @@ STUDIO_1164:
 STUDIO_1168:
     db 0x01,'\'  ; 1168
 
-STUDIO_116A:
+WriteBytes:
     enter 0x14, 0                               ; 116A
     cmp word [byte bp+0x6], strict byte 0x0     ; 116E
     je short STUDIO_117B                        ; 1172
@@ -2197,7 +2210,7 @@ STUDIO_11CC:
     mov di, STUDIO_1168                         ; 11CC
     push cs                                     ; 11CF
     push di                                     ; 11D0
-    mov di, g_A43D                              ; 11D1
+    mov di, AfterWrite                          ; 11D1
     push ds                                     ; 11D4
     push di                                     ; 11D5
     push strict byte 0xC                        ; 11D6
@@ -2206,7 +2219,7 @@ STUDIO_11DD:
     leave                                       ; 11DD
     retf 0x6                                    ; 11DE
 
-STUDIO_11E1:
+ReadBytes:
     enter 0x14, 0                               ; 11E1
     cmp word [byte bp+0x6], strict byte 0x0     ; 11E5
     je short STUDIO_11F2                        ; 11E9
@@ -2230,7 +2243,7 @@ STUDIO_11F4:
     push di                                     ; 1215
     call far DOSUNIT_00A7                       ; 1216
     mov ax, word [byte bp-0x10]                 ; 121B
-    mov word [g_DF00], ax                       ; 121E
+    mov word [BytesRead], ax                    ; 121E
     mov ax, word [byte bp-0x2]                  ; 1221
     and ax, strict word 0x1                     ; 1224
     cmp ax, strict word 0x1                     ; 1227
@@ -2244,7 +2257,7 @@ STUDIO_1232:
     cmp ax, word [byte bp-0x10]                 ; 123B
     jae short STUDIO_1246                       ; 123E
     mov ax, word [byte bp-0x14]                 ; 1240
-    mov word [g_DF00], ax                       ; 1243
+    mov word [BytesRead], ax                    ; 1243
 STUDIO_1246:
     leave                                       ; 1246
     retf 0x6                                    ; 1247
@@ -2253,7 +2266,7 @@ STUDIO_124A:
 STUDIO_125C:
     db 0x10,'printer off line'  ; 125C
 
-STUDIO_126D:
+PrinterReady:
     enter 0x16, 0                               ; 126D
     mov byte [byte bp-0x1], 0x0                 ; 1271
     mov byte [byte bp-0x15], 0x2                ; 1275
@@ -2281,7 +2294,7 @@ STUDIO_12A5:
     push cs                                     ; 12A8
     push di                                     ; 12A9
     push cs                                     ; 12AA
-    call near STUDIO_066F                       ; 12AB
+    call near TellError                         ; 12AB
     jmp short STUDIO_12C8                       ; 12AE
 STUDIO_12B0:
     mov al, byte [byte bp-0x15]                 ; 12B0
@@ -2292,7 +2305,7 @@ STUDIO_12B0:
     push cs                                     ; 12BC
     push di                                     ; 12BD
     push cs                                     ; 12BE
-    call near STUDIO_066F                       ; 12BF
+    call near TellError                         ; 12BF
     jmp short STUDIO_12C8                       ; 12C2
 STUDIO_12C4:
     mov byte [byte bp-0x1], 0x1                 ; 12C4
@@ -2301,7 +2314,7 @@ STUDIO_12C8:
     leave                                       ; 12CB
     retf                                        ; 12CC
 
-STUDIO_12CD:
+CreateAnyway:
     enter 0x52, 0                               ; 12CD
     mov bx, ss                                  ; 12D1
     mov es, bx                                  ; 12D3
@@ -2324,13 +2337,13 @@ STUDIO_12ED:
     push ss                                     ; 12F0
     push di                                     ; 12F1
     push strict word 0x3C00                     ; 12F2
-    call near STUDIO_10A4                       ; 12F5
+    call near AccessFile                        ; 12F5
     cmp word [DiskError], strict word 0x98      ; 12F8
     je short STUDIO_12ED                        ; 12FE
     leave                                       ; 1300
     retf 0x4                                    ; 1301
 
-STUDIO_1304:
+CreateFile:
     enter 0x52, 0                               ; 1304
     mov bx, ss                                  ; 1308
     mov es, bx                                  ; 130A
@@ -2352,7 +2365,7 @@ STUDIO_131C:
     push ss                                     ; 1327
     push di                                     ; 1328
     push cs                                     ; 1329
-    call near STUDIO_12CD                       ; 132A
+    call near CreateAnyway                      ; 132A
     cmp word [DiskError], strict byte 0x0       ; 132D
     mov al, 0x0                                 ; 1332
     jne short STUDIO_1337                       ; 1334
@@ -2363,7 +2376,7 @@ STUDIO_1337:
     leave                                       ; 133D
     retf 0x4                                    ; 133E
 
-STUDIO_1341:
+OpenFile:
     enter 0x52, 0                               ; 1341
     mov bx, ss                                  ; 1345
     mov es, bx                                  ; 1347
@@ -2385,7 +2398,7 @@ STUDIO_1359:
     push ss                                     ; 1364
     push di                                     ; 1365
     push strict word 0x3D02                     ; 1366
-    call near STUDIO_10A4                       ; 1369
+    call near AccessFile                        ; 1369
     cmp word [DiskError], strict byte 0x0       ; 136C
     mov al, 0x0                                 ; 1371
     jne short STUDIO_1376                       ; 1373
@@ -2398,7 +2411,7 @@ STUDIO_1376:
 STUDIO_1380:
     db 0x08,'loading '  ; 1380
 
-STUDIO_1389:
+ReadWholeFile:
     enter 0x152, 0                              ; 1389
     mov bx, ss                                  ; 138D
     mov es, bx                                  ; 138F
@@ -2421,10 +2434,10 @@ STUDIO_13A1:
     push ss                                     ; 13B0
     push di                                     ; 13B1
     push cs                                     ; 13B2
-    call near STUDIO_1341                       ; 13B3
+    call near OpenFile                          ; 13B3
     or al, al                                   ; 13B6
     je short STUDIO_13F3                        ; 13B8
-    cmp byte [g_A3F1], 0x0                      ; 13BA
+    cmp byte [ReportsFiles], 0x0                ; 13BA
     je short STUDIO_13DF                        ; 13BF
     lea di, [word bp+0xFEAE]                    ; 13C1
     push ss                                     ; 13C5
@@ -2438,14 +2451,14 @@ STUDIO_13A1:
     push di                                     ; 13D5
     call far SYSTEM_0BD2                        ; 13D6
     push cs                                     ; 13DB
-    call near STUDIO_0637                       ; 13DC
+    call near Tell                              ; 13DC
 STUDIO_13DF:
     les di, [byte bp+0x8]                       ; 13DF
     push es                                     ; 13E2
     push di                                     ; 13E3
     push word [byte bp+0x6]                     ; 13E4
     push cs                                     ; 13E7
-    call near STUDIO_11E1                       ; 13E8
+    call near ReadBytes                         ; 13E8
     mov byte [byte bp-0x1], 0x1                 ; 13EB
     push cs                                     ; 13EF
     call near CloseFile                         ; 13F0
@@ -2454,7 +2467,7 @@ STUDIO_13F3:
     leave                                       ; 13F6
     retf 0xA                                    ; 13F7
 
-STUDIO_13FA:
+IsOnFloppy:
     enter 0x16, 0                               ; 13FA
     mov byte [byte bp-0x15], 0x19               ; 13FE
     lea di, [byte bp-0x16]                      ; 1402
@@ -2473,7 +2486,7 @@ STUDIO_1415:
 STUDIO_141D:
     db 0x01,'\'  ; 141D
 
-STUDIO_141F:
+CurrentFolder:
     enter 0x146, 0                              ; 141F
     push strict byte 0x0                        ; 1423
     lea di, [byte bp-0x46]                      ; 1425
@@ -2540,7 +2553,7 @@ STUDIO_14A6:
     push cs                                     ; 14AA
     push di                                     ; 14AB
     push cs                                     ; 14AC
-    call near STUDIO_039D                       ; 14AD
+    call near ReportError                       ; 14AD
     or al, al                                   ; 14B0
     je short STUDIO_14BB                        ; 14B2
     xor ax, ax                                  ; 14B4
@@ -2557,7 +2570,7 @@ STUDIO_14BB:
     push word [byte bp+0x6]                     ; 14D2
     push strict byte 0x0                        ; 14D5
     push cs                                     ; 14D7
-    call near STUDIO_0222                       ; 14D8
+    call near FillBytes                         ; 14D8
     leave                                       ; 14DB
     retf 0x6                                    ; 14DC
 STUDIO_14DF:
@@ -2573,7 +2586,7 @@ STUDIO_14E8:
 STUDIO_14EA:
     db 0x03,'*.*'  ; 14EA
 
-STUDIO_14EE:
+SplitPath:
     enter 0x2A6, 0                              ; 14EE
     mov bx, ss                                  ; 14F2
     mov es, bx                                  ; 14F4
@@ -2609,7 +2622,7 @@ STUDIO_1525:
     push ss                                     ; 152E
     push di                                     ; 152F
     push cs                                     ; 1530
-    call near STUDIO_005A                       ; 1531
+    call near UpperText                         ; 1531
     lea di, [byte bp-0x52]                      ; 1534
     push ss                                     ; 1537
     push di                                     ; 1538
@@ -2633,7 +2646,7 @@ STUDIO_1557:
     mov dx, 0x20                                ; 1563
     call far SYSTEM_0E1F                        ; 1566
     RR mov, di, dx                              ; 156B
-    test byte [word di+g_A4AC], al              ; 156D
+    test byte [word di+FileNameChars], al       ; 156D
     jne short STUDIO_157E                       ; 1571
     mov al, byte [byte bp-0x53]                 ; 1573
     xor ah, ah                                  ; 1576
@@ -2649,13 +2662,13 @@ STUDIO_1587:
     push ss                                     ; 158C
     push di                                     ; 158D
     push cs                                     ; 158E
-    call near STUDIO_087E                       ; 158F
+    call near RemoveChar                        ; 158F
     push strict byte 0x5C                       ; 1592
     lea di, [byte bp-0x52]                      ; 1594
     push ss                                     ; 1597
     push di                                     ; 1598
     push cs                                     ; 1599
-    call near STUDIO_082F                       ; 159A
+    call near LastPlace                         ; 159A
     mov byte [byte bp-0x53], al                 ; 159D
     cmp byte [byte bp-0x53], 0x0                ; 15A0
     jne short STUDIO_15B8                       ; 15A4
@@ -2701,7 +2714,7 @@ STUDIO_15C1:
     lea di, [word bp+0xFE5A]                    ; 15FF
     push ss                                     ; 1603
     push di                                     ; 1604
-    mov di, g_E080                              ; 1605
+    mov di, CurrentPath                         ; 1605
     push ds                                     ; 1608
     push di                                     ; 1609
     push strict byte 0x1                        ; 160A
@@ -2720,12 +2733,12 @@ STUDIO_162B:
     cmp byte [word bp+0xFF5D], 0x5C             ; 162B
     je short STUDIO_1690                        ; 1630
     mov al, byte [word bp+0xFF5B]               ; 1632
-    cmp al, byte [g_E080+1]                     ; 1636
+    cmp al, byte [CurrentPath+1]                ; 1636
     jne short STUDIO_167C                       ; 163A
     lea di, [word bp+0xFD5A]                    ; 163C
     push ss                                     ; 1640
     push di                                     ; 1641
-    mov di, g_E080                              ; 1642
+    mov di, CurrentPath                         ; 1642
     push ds                                     ; 1645
     push di                                     ; 1646
     call far SYSTEM_0B53                        ; 1647
@@ -2765,7 +2778,7 @@ STUDIO_1690:
     push ss                                     ; 1696
     push di                                     ; 1697
     push cs                                     ; 1698
-    call near STUDIO_087E                       ; 1699
+    call near RemoveChar                        ; 1699
     mov di, STUDIO_14E1                         ; 169C
     push cs                                     ; 169F
     push di                                     ; 16A0
@@ -2800,7 +2813,7 @@ STUDIO_16B0:
     push ax                                     ; 16DF
     call far SYSTEM_0B91                        ; 16E0
     push cs                                     ; 16E5
-    call near STUDIO_082F                       ; 16E6
+    call near LastPlace                         ; 16E6
     mov byte [byte bp-0x54], al                 ; 16E9
     lea di, [word bp+0xFF5A]                    ; 16EC
     push ss                                     ; 16F0
@@ -2835,13 +2848,13 @@ STUDIO_1724:
     push ss                                     ; 1730
     push di                                     ; 1731
     push cs                                     ; 1732
-    call near STUDIO_087E                       ; 1733
+    call near RemoveChar                        ; 1733
     push strict byte 0x3F                       ; 1736
     lea di, [word bp+0xFF5A]                    ; 1738
     push ss                                     ; 173C
     push di                                     ; 173D
     push cs                                     ; 173E
-    call near STUDIO_087E                       ; 173F
+    call near RemoveChar                        ; 173F
     lea di, [word bp+0xFF5A]                    ; 1742
     push ss                                     ; 1746
     push di                                     ; 1747
@@ -2852,7 +2865,7 @@ STUDIO_1724:
     call far SYSTEM_0B6D                        ; 174F
     jmp short STUDIO_1767                       ; 1754
 STUDIO_1756:
-    mov di, g_E080                              ; 1756
+    mov di, CurrentPath                         ; 1756
     push ds                                     ; 1759
     push di                                     ; 175A
     les di, [byte bp+0x6]                       ; 175B
@@ -2866,10 +2879,10 @@ STUDIO_1767:
     push ss                                     ; 176C
     push di                                     ; 176D
     push cs                                     ; 176E
-    call near STUDIO_087E                       ; 176F
+    call near RemoveChar                        ; 176F
     cmp byte [byte bp-0x52], 0x0                ; 1772
     jne short STUDIO_178C                       ; 1776
-    mov di, g_E0C5                              ; 1778
+    mov di, CurrentPath+69                      ; 1778
     push ds                                     ; 177B
     push di                                     ; 177C
     lea di, [byte bp-0x52]                      ; 177D
@@ -2888,7 +2901,7 @@ STUDIO_178C:
     call far SYSTEM_0BFE                        ; 1796
     or ax, ax                                   ; 179B
     jne short STUDIO_17D6                       ; 179D
-    cmp byte [g_A3F2], 0x0                      ; 179F
+    cmp byte [DefaultExtension], 0x0            ; 179F
     je short STUDIO_17D6                        ; 17A4
     lea di, [word bp+0xFE5A]                    ; 17A6
     push ss                                     ; 17AA
@@ -2901,7 +2914,7 @@ STUDIO_178C:
     push cs                                     ; 17B9
     push di                                     ; 17BA
     call far SYSTEM_0BD2                        ; 17BB
-    mov di, g_A3F2                              ; 17C0
+    mov di, DefaultExtension                    ; 17C0
     push ds                                     ; 17C3
     push di                                     ; 17C4
     call far SYSTEM_0BD2                        ; 17C5
@@ -2952,7 +2965,7 @@ STUDIO_1824:
     RR mov, di, ax                              ; 1829
     cmp byte [byte bp+di-0x52], 0x2E            ; 182B
     jne short STUDIO_185E                       ; 182F
-    cmp byte [g_A3F2], 0x0                      ; 1831
+    cmp byte [DefaultExtension], 0x0            ; 1831
     jne short STUDIO_185E                       ; 1836
     lea di, [word bp+0xFE5A]                    ; 1838
     push ss                                     ; 183C
@@ -3019,7 +3032,7 @@ STUDIO_1882:
     push dx                                     ; 18C1
     push ax                                     ; 18C2
     push cs                                     ; 18C3
-    call near STUDIO_04FA                       ; 18C4
+    call near Min                               ; 18C4
     push ax                                     ; 18C7
     call far SYSTEM_0B91                        ; 18C8
     call far SYSTEM_0BD2                        ; 18CD
@@ -3041,7 +3054,7 @@ STUDIO_18DE:
     leave                                       ; 18F3
     retf 0x8                                    ; 18F4
 
-STUDIO_18F7:
+StudioTick:
     push ax                                     ; 18F7
     push bx                                     ; 18F8
     push cx                                     ; 18F9
@@ -3054,16 +3067,16 @@ STUDIO_18F7:
     mov bp, sp                                  ; 1900
     mov ax, seg DATA_BASE                       ; 1902
     mov ds, ax                                  ; 1905
-    cmp word [g_E0D8], strict byte 0x0          ; 1907
+    cmp word [Countdown], strict byte 0x0       ; 1907
     jbe short STUDIO_1912                       ; 190C
-    dec word [g_E0D8]                           ; 190E
+    dec word [Countdown]                        ; 190E
 STUDIO_1912:
-    cmp word [g_A4CC], strict byte 0x40         ; 1912
+    cmp word [StudioTicks], strict byte 0x40    ; 1912
     jne short STUDIO_1921                       ; 1917
-    mov word [g_A4CC], strict word 0x1          ; 1919
+    mov word [StudioTicks], strict word 0x1     ; 1919
     jmp short STUDIO_1945                       ; 191F
 STUDIO_1921:
-    inc word [g_A4CC]                           ; 1921
+    inc word [StudioTicks]                      ; 1921
     les di, [BiosTicks]                         ; 1925
     cmp word [es:byte di+0x2], strict byte 0x0  ; 1929
     jg short STUDIO_1938                        ; 192E
@@ -3086,7 +3099,7 @@ STUDIO_1945:
     pop ax                                      ; 194D
     iret                                        ; 194E
 
-STUDIO_194F:
+HookStudioTick:
     push bp                                     ; 194F
     mov bp, sp                                  ; 1950
     cmp byte [byte bp+0x4], 0x0                 ; 1952
@@ -3100,14 +3113,14 @@ STUDIO_194F:
     jmp short STUDIO_1978                       ; 1967
 STUDIO_1969:
     push strict byte 0x1C                       ; 1969
-    push word [g_E0D6]                          ; 196B
-    push word [g_E0D4]                          ; 196F
+    push word [OldTimerTick+2]                  ; 196B
+    push word [OldTimerTick]                    ; 196F
     call far DOSUNIT_0094                       ; 1973
 STUDIO_1978:
     leave                                       ; 1978
     ret 0x2                                     ; 1979
 
-STUDIO_197C:
+SetClock:
     push bp                                     ; 197C
     mov bp, sp                                  ; 197D
     mov al, 0x36                                ; 197F
@@ -3119,21 +3132,21 @@ STUDIO_197C:
     leave                                       ; 198D
     retf 0x2                                    ; 198E
 
-STUDIO_1991:
+ResetClock:
     push bp                                     ; 1991
     mov bp, sp                                  ; 1992
     push strict byte -0x1                       ; 1994
     push cs                                     ; 1996
-    call near STUDIO_197C                       ; 1997
+    call near SetClock                          ; 1997
     push strict byte 0x0                        ; 199A
-    call near STUDIO_194F                       ; 199C
-    mov byte [g_E0DA], 0x1                      ; 199F
+    call near HookStudioTick                    ; 199C
+    mov byte [ClockRate], 0x1                   ; 199F
     leave                                       ; 19A4
     retf                                        ; 19A5
 
-STUDIO_19A6:
+WaitSeconds:
     enter 0x4, 0                                ; 19A6
-    mov al, byte [g_E0DA]                       ; 19AA
+    mov al, byte [ClockRate]                    ; 19AA
     xor ah, ah                                  ; 19AD
     RR mov, dx, ax                              ; 19AF
     imul ax, word [byte bp+0x6], strict byte 0x12; 19B1
@@ -3146,7 +3159,7 @@ STUDIO_19A6:
     mov word [byte bp-0x2], dx                  ; 19C7
 STUDIO_19CA:
     push cs                                     ; 19CA
-    call near STUDIO_0C58                       ; 19CB
+    call near KeyPressed                        ; 19CB
     or al, al                                   ; 19CE
     jne short STUDIO_19E9                       ; 19D0
     les di, [BiosTicks]                         ; 19D2
@@ -3161,7 +3174,7 @@ STUDIO_19E9:
     leave                                       ; 19E9
     retf 0x2                                    ; 19EA
 
-STUDIO_19ED:
+SetTextMode:
     enter 0x14, 0                               ; 19ED
     mov word [byte bp-0x14], strict word 0x3    ; 19F1
     push strict byte 0x10                       ; 19F6
@@ -3170,26 +3183,26 @@ STUDIO_19ED:
     push di                                     ; 19FC
     call far DOSUNIT_00B2                       ; 19FD
     xor ax, ax                                  ; 1A02
-    mov dx, word [g_A528]                       ; 1A04
-    mov word [g_DE1A], ax                       ; 1A08
-    mov word [g_DE1C], dx                       ; 1A0B
-    mov ax, word [g_DE1A]                       ; 1A0F
-    mov dx, word [g_DE1C]                       ; 1A12
+    mov dx, word [SegB800]                      ; 1A04
+    mov word [TextPage], ax                     ; 1A08
+    mov word [TextPage+2], dx                   ; 1A0B
+    mov ax, word [TextPage]                     ; 1A0F
+    mov dx, word [TextPage+2]                   ; 1A12
     mov word [DisplayPage], ax                  ; 1A16
     mov word [DisplayPage+2], dx                ; 1A19
     push strict byte 0x1A                       ; 1A1D
     push strict byte 0x1                        ; 1A1F
     push cs                                     ; 1A21
-    call near STUDIO_0D5F                       ; 1A22
-    mov word [g_F872], strict word 0x19         ; 1A25
-    mov word [g_DE82], strict word 0x781        ; 1A2B
-    mov word [g_E0DC], strict word 0x50         ; 1A31
-    mov word [g_F874], strict word 0x19         ; 1A37
-    mov word [g_F876], strict word 0x50         ; 1A3D
+    call near PlaceCursor                       ; 1A22
+    mov word [TextRows], strict word 0x19       ; 1A25
+    mov word [BottomLine], strict word 0x781    ; 1A2B
+    mov word [TextColumns], strict word 0x50    ; 1A31
+    mov word [StartRows], strict word 0x19      ; 1A37
+    mov word [StartColumns], strict word 0x50   ; 1A3D
     leave                                       ; 1A43
     retf                                        ; 1A44
 
-STUDIO_1A45:
+SetUpColours:
     enter 0x14, 0                               ; 1A45
     mov byte [byte bp-0x13], 0x10               ; 1A49
     mov byte [byte bp-0x14], 0x2                ; 1A4D
@@ -3222,21 +3235,21 @@ STUDIO_1A45:
     mov di, DefaultPalette                      ; 1A9C
     push ds                                     ; 1A9F
     push di                                     ; 1AA0
-    mov di, g_F575                              ; 1AA1
+    mov di, Palette                             ; 1AA1
     push ds                                     ; 1AA4
     push di                                     ; 1AA5
     push strict byte 0x30                       ; 1AA6
     push cs                                     ; 1AA8
-    call near STUDIO_01C2                       ; 1AA9
-    mov di, g_F575                              ; 1AAC
+    call near MoveBytes                         ; 1AA9
+    mov di, Palette                             ; 1AAC
     push ds                                     ; 1AAF
     push di                                     ; 1AB0
     push cs                                     ; 1AB1
-    call near STUDIO_1AD5                       ; 1AB2
+    call near SetPalette                        ; 1AB2
     leave                                       ; 1AB5
     retf                                        ; 1AB6
 
-STUDIO_1AB7:
+AllowPalette:
     enter 0x14, 0                               ; 1AB7
     mov byte [byte bp-0x13], 0x12               ; 1ABB
     mov byte [byte bp-0x12], 0x31               ; 1ABF
@@ -3249,7 +3262,7 @@ STUDIO_1AB7:
     leave                                       ; 1AD3
     retf                                        ; 1AD4
 
-STUDIO_1AD5:
+SetPalette:
     enter 0x14, 0                               ; 1AD5
     mov byte [byte bp-0x13], 0x10               ; 1AD9
     mov byte [byte bp-0x14], 0x12               ; 1ADD
@@ -3269,7 +3282,7 @@ STUDIO_1AD5:
     leave                                       ; 1B04
     retf 0x4                                    ; 1B05
 
-STUDIO_1B08:
+SetFillColour:
     push bp                                     ; 1B08
     mov bp, sp                                  ; 1B09
     mov al, 0x0                                 ; 1B0B
@@ -3281,7 +3294,7 @@ STUDIO_1B08:
     leave                                       ; 1B18
     retf 0x2                                    ; 1B19
 
-STUDIO_1B1C:
+SetBitMask:
     push bp                                     ; 1B1C
     mov bp, sp                                  ; 1B1D
     mov al, 0x8                                 ; 1B1F
@@ -3293,13 +3306,13 @@ STUDIO_1B1C:
     leave                                       ; 1B2C
     retf 0x2                                    ; 1B2D
 
-STUDIO_1B30:
+ClearRows:
     push bp                                     ; 1B30
     mov bp, sp                                  ; 1B31
-    cmp byte [g_E0DE], 0x0                      ; 1B33
+    cmp byte [IsLowResolution], 0x0             ; 1B33
     je short STUDIO_1B56                        ; 1B38
     imul ax, word [byte bp+0xA], strict word 0x140; 1B3A
-    les di, [g_E0E0]                            ; 1B3F
+    les di, [GraphicsPage]                      ; 1B3F
     RR add, di, ax                              ; 1B43
     push es                                     ; 1B45
     push di                                     ; 1B46
@@ -3307,33 +3320,33 @@ STUDIO_1B30:
     push ax                                     ; 1B4C
     push word [byte bp+0x6]                     ; 1B4D
     push cs                                     ; 1B50
-    call near STUDIO_0222                       ; 1B51
+    call near FillBytes                         ; 1B51
     jmp short STUDIO_1B7F                       ; 1B54
 STUDIO_1B56:
     push strict byte -0x1                       ; 1B56
     push cs                                     ; 1B58
-    call near STUDIO_1B1C                       ; 1B59
+    call near SetBitMask                        ; 1B59
     mov al, byte [byte bp+0x6]                  ; 1B5C
     push ax                                     ; 1B5F
     push cs                                     ; 1B60
-    call near STUDIO_1B08                       ; 1B61
-    mov ax, word [g_E0DC]                       ; 1B64
+    call near SetFillColour                     ; 1B61
+    mov ax, word [TextColumns]                  ; 1B64
     mul word [byte bp+0xA]                      ; 1B67
-    les di, [g_E0E0]                            ; 1B6A
+    les di, [GraphicsPage]                      ; 1B6A
     RR add, di, ax                              ; 1B6E
     push es                                     ; 1B70
     push di                                     ; 1B71
-    mov ax, word [g_E0DC]                       ; 1B72
+    mov ax, word [TextColumns]                  ; 1B72
     mul word [byte bp+0x8]                      ; 1B75
     push ax                                     ; 1B78
     push strict byte 0x0                        ; 1B79
     push cs                                     ; 1B7B
-    call near STUDIO_0222                       ; 1B7C
+    call near FillBytes                         ; 1B7C
 STUDIO_1B7F:
     leave                                       ; 1B7F
     retf 0x6                                    ; 1B80
 
-STUDIO_1B83:
+SetWriteMode:
     push bp                                     ; 1B83
     mov bp, sp                                  ; 1B84
     mov al, 0x5                                 ; 1B86
@@ -3345,7 +3358,7 @@ STUDIO_1B83:
     leave                                       ; 1B93
     retf 0x2                                    ; 1B94
 
-STUDIO_1B97:
+DrawFontText:
     push bp                                     ; 1B97
     mov bp, sp                                  ; 1B98
     push ds                                     ; 1B9A
@@ -3394,7 +3407,7 @@ STUDIO_1BE3:
     leave                                       ; 1BE4
     ret 0x14                                    ; 1BE5
 
-STUDIO_1BE8:
+DrawSmallText:
     enter 0x6, 0                                ; 1BE8
     xor ax, ax                                  ; 1BEC
     mov word [byte bp-0x2], ax                  ; 1BEE
@@ -3482,7 +3495,7 @@ STUDIO_1C69:
     xor ah, ah                                  ; 1C80
     push ax                                     ; 1C82
     push cs                                     ; 1C83
-    call near STUDIO_0222                       ; 1C84
+    call near FillBytes                         ; 1C84
     add word [byte bp-0x4], strict word 0x140   ; 1C87
     cmp word [byte bp-0x6], strict byte 0x9     ; 1C8C
     jne short STUDIO_1C66                       ; 1C90
@@ -3490,7 +3503,7 @@ STUDIO_1C92:
     leave                                       ; 1C92
     ret 0x12                                    ; 1C93
 
-STUDIO_1C96:
+DrawLowResolution:
     enter 0x52, 0                               ; 1C96
     mov bx, ss                                  ; 1C9A
     mov es, bx                                  ; 1C9C
@@ -3508,10 +3521,10 @@ STUDIO_1CAE:
     xor ch, ch                                  ; 1CB0
     rep movsb                                   ; 1CB2
     mov ds, bx                                  ; 1CB4
-    mov ax, word [g_E0EE]                       ; 1CB6
-    or ax, word [g_E0EE+2]                      ; 1CB9
+    mov ax, word [SmallFont]                    ; 1CB6
+    or ax, word [SmallFont+2]                   ; 1CB9
     je short STUDIO_1CE8                        ; 1CBD
-    les di, [g_E0EE]                            ; 1CBF
+    les di, [SmallFont]                         ; 1CBF
     push es                                     ; 1CC3
     push di                                     ; 1CC4
     lea di, [byte bp-0x52]                      ; 1CC5
@@ -3524,16 +3537,16 @@ STUDIO_1CAE:
     push word [byte bp+0x6]                     ; 1CD2
     imul ax, word [byte bp+0xA], strict word 0x140; 1CD5
     add ax, word [byte bp+0x8]                  ; 1CDA
-    les di, [g_E0E0]                            ; 1CDD
+    les di, [GraphicsPage]                      ; 1CDD
     RR add, di, ax                              ; 1CE1
     push es                                     ; 1CE3
     push di                                     ; 1CE4
-    call near STUDIO_1BE8                       ; 1CE5
+    call near DrawSmallText                     ; 1CE5
 STUDIO_1CE8:
     leave                                       ; 1CE8
     retf 0xE                                    ; 1CE9
 
-STUDIO_1CEC:
+DrawInGraphics:
     enter 0x52, 0                               ; 1CEC
     mov bx, ss                                  ; 1CF0
     mov es, bx                                  ; 1CF2
@@ -3553,7 +3566,7 @@ STUDIO_1D04:
     mov ds, bx                                  ; 1D0A
     cmp byte [byte bp-0x52], 0x0                ; 1D0C
     jbe short STUDIO_1D83                       ; 1D10
-    cmp byte [g_E0DE], 0x0                      ; 1D12
+    cmp byte [IsLowResolution], 0x0             ; 1D12
     je short STUDIO_1D3F                        ; 1D17
     lea di, [byte bp-0x52]                      ; 1D19
     push ss                                     ; 1D1C
@@ -3571,44 +3584,44 @@ STUDIO_1D04:
     shl ax, 0x3                                 ; 1D35
     push ax                                     ; 1D38
     push cs                                     ; 1D39
-    call near STUDIO_1C96                       ; 1D3A
+    call near DrawLowResolution                 ; 1D3A
     jmp short STUDIO_1D83                       ; 1D3D
 STUDIO_1D3F:
-    mov ax, word [g_E0EA]                       ; 1D3F
-    or ax, word [g_E0EA+2]                      ; 1D42
+    mov ax, word [FontRows]                     ; 1D3F
+    or ax, word [FontRows+2]                    ; 1D42
     je short STUDIO_1D83                        ; 1D46
     push strict byte 0x2                        ; 1D48
     push cs                                     ; 1D4A
-    call near STUDIO_1B83                       ; 1D4B
+    call near SetWriteMode                      ; 1D4B
     lea di, [byte bp-0x52]                      ; 1D4E
     push ss                                     ; 1D51
     push di                                     ; 1D52
-    les di, [g_E0EA]                            ; 1D53
+    les di, [FontRows]                          ; 1D53
     push es                                     ; 1D57
     push di                                     ; 1D58
-    mov ax, word [g_E0DC]                       ; 1D59
+    mov ax, word [TextColumns]                  ; 1D59
     mul word [byte bp+0x8]                      ; 1D5C
     add ax, word [byte bp+0x6]                  ; 1D5F
-    les di, [g_E0E0]                            ; 1D62
+    les di, [GraphicsPage]                      ; 1D62
     RR add, di, ax                              ; 1D66
     push es                                     ; 1D68
     push di                                     ; 1D69
-    push word [g_E0DC]                          ; 1D6A
-    mov al, byte [g_E0E8]                       ; 1D6E
+    push word [TextColumns]                     ; 1D6A
+    mov al, byte [FontHeight]                   ; 1D6E
     push ax                                     ; 1D71
     mov al, byte [byte bp+0xC]                  ; 1D72
     push ax                                     ; 1D75
     mov al, byte [byte bp+0xA]                  ; 1D76
     push ax                                     ; 1D79
-    call near STUDIO_1B97                       ; 1D7A
+    call near DrawFontText                      ; 1D7A
     push strict byte 0x0                        ; 1D7D
     push cs                                     ; 1D7F
-    call near STUDIO_1B83                       ; 1D80
+    call near SetWriteMode                      ; 1D80
 STUDIO_1D83:
     leave                                       ; 1D83
     retf 0xC                                    ; 1D84
 
-STUDIO_1D87:
+ShowDisplay:
     enter 0x14, 0                               ; 1D87
     mov byte [byte bp-0x13], 0x12               ; 1D8B
     cmp byte [byte bp+0x6], 0x0                 ; 1D8F
@@ -3630,7 +3643,7 @@ STUDIO_1DAF:
 STUDIO_1DCD:
     db 0x0C,'VGA required'  ; 1DCD
 
-STUDIO_1DDA:
+CheckMachine:
     enter 0x16, 0                               ; 1DDA
     mov byte [byte bp-0x15], 0x0                ; 1DDE
     push sp                                     ; 1DE2
@@ -3654,57 +3667,57 @@ STUDIO_1DFA:
     push cs                                     ; 1E03
     push di                                     ; 1E04
     push cs                                     ; 1E05
-    call near STUDIO_06BE                       ; 1E06
+    call near StopProgram                       ; 1E06
 STUDIO_1E09:
     push strict byte 0x0                        ; 1E09
     push cs                                     ; 1E0B
-    call near STUDIO_1D87                       ; 1E0C
+    call near ShowDisplay                       ; 1E0C
     mov word [byte bp-0x14], strict word 0x13   ; 1E0F
     push strict byte 0x10                       ; 1E14
     lea di, [byte bp-0x14]                      ; 1E16
     push ss                                     ; 1E19
     push di                                     ; 1E1A
     call far DOSUNIT_00B2                       ; 1E1B
-    les di, [g_E0E0]                            ; 1E20
+    les di, [GraphicsPage]                      ; 1E20
     mov byte [es:word di+0xFF00], 0x7A          ; 1E24
-    les di, [g_E0E0]                            ; 1E2A
+    les di, [GraphicsPage]                      ; 1E2A
     cmp byte [es:word di+0xFF00], 0x7A          ; 1E2E
     je short STUDIO_1E43                        ; 1E34
     push cs                                     ; 1E36
-    call near STUDIO_19ED                       ; 1E37
+    call near SetTextMode                       ; 1E37
     mov di, STUDIO_1DCD                         ; 1E3A
     push cs                                     ; 1E3D
     push di                                     ; 1E3E
     push cs                                     ; 1E3F
-    call near STUDIO_06BE                       ; 1E40
+    call near StopProgram                       ; 1E40
 STUDIO_1E43:
     push strict byte 0x1                        ; 1E43
     push cs                                     ; 1E45
-    call near STUDIO_1D87                       ; 1E46
+    call near ShowDisplay                       ; 1E46
     push cs                                     ; 1E49
-    call near STUDIO_19ED                       ; 1E4A
+    call near SetTextMode                       ; 1E4A
     leave                                       ; 1E4D
     ret                                         ; 1E4E
 
-STUDIO_1E4F:
+LeaveScreen:
     push bp                                     ; 1E4F
     mov bp, sp                                  ; 1E50
     push cs                                     ; 1E52
-    call near STUDIO_1AB7                       ; 1E53
+    call near AllowPalette                      ; 1E53
     push cs                                     ; 1E56
-    call near STUDIO_19ED                       ; 1E57
+    call near SetTextMode                       ; 1E57
     push cs                                     ; 1E5A
-    call near STUDIO_036D                       ; 1E5B
+    call near ClearDisplay                      ; 1E5B
     push strict byte 0x1                        ; 1E5E
     push strict byte 0x1                        ; 1E60
     push cs                                     ; 1E62
-    call near STUDIO_0D5F                       ; 1E63
-    cmp byte [g_DE30], 0x0                      ; 1E66
+    call near PlaceCursor                       ; 1E63
+    cmp byte [Copyright], 0x0                   ; 1E66
     je short STUDIO_1E83                        ; 1E6B
     mov di, OutputFile                          ; 1E6D
     push ds                                     ; 1E70
     push di                                     ; 1E71
-    mov di, g_DE30                              ; 1E72
+    mov di, Copyright                           ; 1E72
     push ds                                     ; 1E75
     push di                                     ; 1E76
     push strict byte 0x0                        ; 1E77
@@ -3716,16 +3729,16 @@ STUDIO_1E83:
 STUDIO_1E85:
     db 0x04,'BAMI'  ; 1E85
 
-STUDIO_1E8A:
+StudioExit:
     enter 0x100, 0                              ; 1E8A
-    cmp byte [g_A44A], 0x0                      ; 1E8E
+    cmp byte [RestoresTimer], 0x0               ; 1E8E
     je short STUDIO_1E99                        ; 1E93
     push cs                                     ; 1E95
-    call near STUDIO_1991                       ; 1E96
+    call near ResetClock                        ; 1E96
 STUDIO_1E99:
     push strict byte 0x9                        ; 1E99
-    push word [g_DEFC]                          ; 1E9B
-    push word [g_DEFA]                          ; 1E9F
+    push word [OldKeyboardVector+2]             ; 1E9B
+    push word [OldKeyboardVector]               ; 1E9F
     call far DOSUNIT_0094                       ; 1EA3
     lea di, [word bp+0xFF00]                    ; 1EA8
     push ss                                     ; 1EAC
@@ -3738,10 +3751,10 @@ STUDIO_1E99:
     call far SYSTEM_0C44                        ; 1EBA
     je short STUDIO_1EC5                        ; 1EBF
     push cs                                     ; 1EC1
-    call near STUDIO_1E4F                       ; 1EC2
+    call near LeaveScreen                       ; 1EC2
 STUDIO_1EC5:
-    mov ax, word [g_F920]                       ; 1EC5
-    mov dx, word [g_F922]                       ; 1EC8
+    mov ax, word [NextExit]                     ; 1EC5
+    mov dx, word [NextExit+2]                   ; 1EC8
     mov word [ExitProc], ax                     ; 1ECC
     mov word [ExitProc+2], dx                   ; 1ECF
     leave                                       ; 1ED3
@@ -3760,14 +3773,14 @@ Studio_Init:
     push cs                                     ; 1EFA
     call near ReserveMemory                     ; 1EFB
     xor ax, ax                                  ; 1EFE
-    mov dx, word [g_A524]                       ; 1F00
-    mov word [g_E0E0], ax                       ; 1F04
-    mov word [g_E0E0+2], dx                     ; 1F07
+    mov dx, word [SegA000]                      ; 1F00
+    mov word [GraphicsPage], ax                 ; 1F04
+    mov word [GraphicsPage+2], dx               ; 1F07
     mov ax, 0x6C                                ; 1F0B
-    mov dx, word [g_A522]                       ; 1F0E
+    mov dx, word [Seg0040]                      ; 1F0E
     mov word [BiosTicks], ax                    ; 1F12
     mov word [BiosTicks+2], dx                  ; 1F15
-    mov word [g_E0DC], strict word 0x50         ; 1F19
+    mov word [TextColumns], strict word 0x50    ; 1F19
     mov ax, 0xA51C                              ; 1F1F
     mov dx, ds                                  ; 1F22
     mov word [StudioSeedPtr], ax                ; 1F24
@@ -3777,8 +3790,8 @@ Studio_Init:
     push ss                                     ; 1F34
     push di                                     ; 1F35
     push cs                                     ; 1F36
-    call near STUDIO_141F                       ; 1F37
-    mov di, g_E080                              ; 1F3A
+    call near CurrentFolder                     ; 1F37
+    mov di, CurrentPath                         ; 1F3A
     push ds                                     ; 1F3D
     push di                                     ; 1F3E
     push strict byte 0x44                       ; 1F3F
@@ -3786,15 +3799,15 @@ Studio_Init:
     mov di, STUDIO_1ED5                         ; 1F46
     push cs                                     ; 1F49
     push di                                     ; 1F4A
-    mov di, g_E0C5                              ; 1F4B
+    mov di, CurrentPath+69                      ; 1F4B
     push ds                                     ; 1F4E
     push di                                     ; 1F4F
     push strict byte 0xC                        ; 1F50
     call far SYSTEM_0B6D                        ; 1F52
-    mov di, g_E080                              ; 1F57
+    mov di, CurrentPath                         ; 1F57
     push ds                                     ; 1F5A
     push di                                     ; 1F5B
-    mov di, g_DFDC                              ; 1F5C
+    mov di, StartPath                           ; 1F5C
     push ds                                     ; 1F5F
     push di                                     ; 1F60
     push strict byte 0x52                       ; 1F61
@@ -3802,35 +3815,35 @@ Studio_Init:
     mov di, STUDIO_1ED9                         ; 1F68
     push cs                                     ; 1F6B
     push di                                     ; 1F6C
-    mov di, g_DE30                              ; 1F6D
+    mov di, Copyright                           ; 1F6D
     push ds                                     ; 1F70
     push di                                     ; 1F71
     push strict byte 0x50                       ; 1F72
     call far SYSTEM_0B6D                        ; 1F74
     mov ax, word [ExitProc]                     ; 1F79
     mov dx, word [ExitProc+2]                   ; 1F7C
-    mov word [g_F920], ax                       ; 1F80
-    mov word [g_F922], dx                       ; 1F83
+    mov word [NextExit], ax                     ; 1F80
+    mov word [NextExit+2], dx                   ; 1F83
     mov ax, 0x1E8A                              ; 1F87
     mov dx, seg STUDIO_BASE                     ; 1F8A
     mov word [ExitProc], ax                     ; 1F8D
     mov word [ExitProc+2], dx                   ; 1F90
-    call near STUDIO_1DDA                       ; 1F94
-    mov di, g_F918                              ; 1F97
+    call near CheckMachine                      ; 1F94
+    mov di, Mouse                               ; 1F97
     push ds                                     ; 1F9A
     push di                                     ; 1F9B
     push cs                                     ; 1F9C
-    call near STUDIO_092B                       ; 1F9D
-    call near STUDIO_0CA0                       ; 1FA0
+    call near InitMouse                         ; 1F9D
+    call near InitKeyboard                      ; 1FA0
     push cs                                     ; 1FA3
-    call near STUDIO_1A45                       ; 1FA4
+    call near SetUpColours                      ; 1FA4
     xor ax, ax                                  ; 1FA7
-    mov word [g_E0EA], ax                       ; 1FA9
-    mov word [g_E0EA+2], ax                     ; 1FAC
+    mov word [FontRows], ax                     ; 1FA9
+    mov word [FontRows+2], ax                   ; 1FAC
     xor ax, ax                                  ; 1FAF
-    mov word [g_E0EE], ax                       ; 1FB1
-    mov word [g_E0EE+2], ax                     ; 1FB4
-    mov byte [g_E0DA], 0x1                      ; 1FB7
+    mov word [SmallFont], ax                    ; 1FB1
+    mov word [SmallFont+2], ax                  ; 1FB4
+    mov byte [ClockRate], 0x1                   ; 1FB7
     leave                                       ; 1FBC
     retf                                        ; 1FBD
     db 0x00,0x00  ; 1FBE

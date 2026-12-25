@@ -5,7 +5,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from tests.support import LAYOUT, ROOT, STACK, assemble, needs_fpc, needs_nasm, temporary
+from tests.support import LAYOUT, ROOT, STACK, assemble, needs_nasm, temporary
 import emu
 import generate
 import mz
@@ -207,21 +207,6 @@ class AssemblySource(Routines, unittest.TestCase):
         includes = "".join(f'%include "{f}"\n' for f in ("studio_random.asm", "match_bounds.asm", "match_clamp.asm"))
         return [assemble(folder, "two", "bits 16\nextern StudioSeedPtr\nsegment TWO align=16 class=CODE\n"
                          + "".join(f"global {n}\n" for n in names.split()) + includes)]
-
-
-@needs_nasm
-@needs_fpc
-class PascalSource(Routines, unittest.TestCase):
-    @staticmethod
-    def objects(folder, names):
-        fpc = ROOT / ".cache/fpc"
-        out = [assemble(folder, "two", "segment TWO align=16 class=CODE\nnop\n"),
-               assemble(folder, "support", (ROOT / "src/asm/fpc_support.asm").read_text())]
-        for unit in [ROOT / "src/pas/studran.pas"]:     # the unit at 1994 needs the whole game: tests/test_match.py
-            subprocess.run([fpc / "ppcross8086", "-n", "-Tmsdos", "-Cp80286", "-WmLarge", "-O2", f"-Fu{fpc / 'units'}",
-                            f"-FE{folder}", unit], check=True, capture_output=True)
-            out.append(Path(folder) / f"{unit.stem}.o")
-        return out
 
 
 if __name__ == "__main__":

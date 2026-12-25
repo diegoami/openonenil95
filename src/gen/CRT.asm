@@ -9,9 +9,9 @@ extern System_Halt
 extern SYSTEM_056C
 extern SYSTEM_0571
 extern CupStageNames
-extern g_A522
-extern g_A526
-extern g_A528
+extern Seg0040
+extern SegB000
+extern SegB800
 extern g_DE06
 extern g_DE07
 extern g_DE08
@@ -91,7 +91,7 @@ CRT_004E:
     mov byte [g_DE18], al                       ; 006A
     inc ax                                      ; 006D
     mov byte [g_DE06], al                       ; 006E
-    mov es, word [g_A522]                       ; 0071
+    mov es, word [Seg0040]                      ; 0071
     mov di, 0x6C                                ; 0075
     mov bl, byte [es:di]                        ; 0078
 CRT_007B:
@@ -116,7 +116,7 @@ CRT_007B:
     ret                                         ; 00A2
 
 CRT_00A3:
-    mov es, word [g_A522]                       ; 00A3
+    mov es, word [Seg0040]                      ; 00A3
     and byte [es:word 0x0087], 0xFE             ; 00A7
     cmp al, 0x7                                 ; 00AD
     je short CRT_00B7                           ; 00AF
@@ -363,7 +363,7 @@ CRT_02A8:
     RR mov, bx, sp                              ; 02A8
     mov cx, word [ss:byte bx+0x4]               ; 02AA
     jcxz CRT_02C3                               ; 02AE
-    mov es, word [g_A522]                       ; 02B0
+    mov es, word [Seg0040]                      ; 02B0
     RR xor, di, di                              ; 02B4
     mov bl, byte [es:di]                        ; 02B6
 CRT_02B9:
@@ -675,7 +675,7 @@ CRT_050A:
 
 CRT_0511:
     push ds                                     ; 0511
-    mov ds, word [g_A522]                       ; 0512
+    mov ds, word [Seg0040]                      ; 0512
     mov dx, word [CupStageNames+30]             ; 0516
     pop ds                                      ; 051A
     RR mov, bx, dx                              ; 051B
@@ -733,7 +733,7 @@ CRT_0577:
     loop CRT_051F                               ; 0577
     call near CRT_05AC                          ; 0579
     push ds                                     ; 057C
-    mov ds, word [g_A522]                       ; 057D
+    mov ds, word [Seg0040]                      ; 057D
     mov word [CupStageNames+30], dx             ; 0581
     RR mov, al, dh                              ; 0585
     mul byte [CupStageNames+24]                 ; 0587
@@ -775,7 +775,7 @@ CRT_05AC:
     RR mov, cx, di                              ; 05B5
     RR sub, cx, si                              ; 05B7
     push ds                                     ; 05B9
-    mov ds, word [g_A522]                       ; 05BA
+    mov ds, word [Seg0040]                      ; 05BA
     RR mov, al, bh                              ; 05BE
     mul byte [CupStageNames+24]                 ; 05C0
     RR xor, bh, bh                              ; 05C4
@@ -786,9 +786,9 @@ CRT_05AC:
     add dx, strict byte 0x6                     ; 05D0
     cmp byte [CupStageNames+23], 0x7            ; 05D3
     pop ds                                      ; 05D8
-    mov ax, word [g_A528]                       ; 05D9
+    mov ax, word [SegB800]                      ; 05D9
     jne short CRT_05E1                          ; 05DC
-    mov ax, word [g_A526]                       ; 05DE
+    mov ax, word [SegB000]                      ; 05DE
 CRT_05E1:
     mov bl, byte [g_DE09]                       ; 05E1
     mov bh, byte [g_DE0C]                       ; 05E5

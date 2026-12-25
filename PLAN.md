@@ -35,7 +35,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 
 ## R2 Symbol, type, record and run-time recovery
 
-- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 249 bytes; 2,069 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
+- [ ] The 42,288 bytes of initialised data become typed declarations; strings and tables regenerate byte for byte. *All but 282 bytes; 2,069 bytes have an inferred extent ([docs/r2-data.md](docs/r2-data.md)).*
 - [x] Player, team, competition and save records declared once, sizes and offsets checked against 95 code and a 95 save (`make check-records`).
 - [ ] Every record field has a meaning shown on 95, or a stated reason why not. *See `record_fields_understood` in progress.json.*
 - [ ] Every run-time and studio-library routine the game calls is named, with its contract. Borland's run-time is replaced by Free Pascal's or by own code, or linked from a compiler the owner supplies: an owner decision, recorded here.
@@ -46,13 +46,13 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] First routines compiled from Pascal, linked at another address and equal to the original in register, memory and side-effect comparisons, with a failing control.
 - [x] The first whole unit, `MATCHAUX` (7,120 bytes, 51 routines), in Pascal, its generated source removed from the mixed build ([docs/r3-matchaux.md](docs/r3-matchaux.md)).
 - [x] The second, `HELPERS` (4,864 bytes, 49 routines), called by every other game unit ([docs/r3-helpers.md](docs/r3-helpers.md)).
-- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration. *True of all 748; the units and their cases are still named in the tool. Every original instruction that can run must run, and `make mutate` tests the cases.*
+- [ ] Every routine moved to Pascal has a differential case set; `make differential` finds them from the configuration. *True of all 829; the units and their cases are still named in the tool. Every original instruction that can run must run, and `make mutate` tests the cases.*
 - [x] `CAREER` (7,824 bytes, 25 routines): the main menu and the manager's desk ([docs/r3-units.md](docs/r3-units.md)).
 - [x] `FINANCE` (15,632 bytes, 77 routines), the main program, `EMPTYU` and `SMALLU`.
 - [x] `SEASON` (20,320 bytes, 87 routines).
 - [x] `COMPET` (31,568 bytes, 181 routines).
 - [x] The last game unit: `MATCH` (60,912 bytes, 271 routines), in two Pascal units.
-- [ ] The studio library (24AC, 7,646 bytes, 85 routines) in Pascal; it has no differential cases of its own but for the random numbers.
+- [x] The studio library (24AC, 7,646 bytes, 85 routines).
 - [ ] A skill of an over-confident player in a side that is not boastful: the original reads an uninitialised variable (0AB5:1B34); decide whether its value is worth reproducing.
 - [ ] Matching rate against Turbo Pascal 7 measured on that unit, if the owner supplies the compiler privately.
 

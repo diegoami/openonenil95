@@ -10,7 +10,7 @@ page, files, the speaker, bits and nibbles, and the font and palette loaded at t
 
 As the [first unit](r3-matchaux.md), with these additions:
 
-- The studio library, Dos and System are declared once, in `src/pas/studiolib.pas`. They are still the original's machine code.
+- Borland's Dos and System units are declared once, in `src/pas/borland.pas`. They are still the original's machine code.
 - Strings are value parameters where the original copies them. The comparison showed the difference: the copy clears the
   direction flag, which the text routine leaves alone for an empty string.
 - Three routines of the original's run-time need wrappers in `src/asm/tp_glue.asm`: `Copy`, `Halt`, and `NumberString`, a string function
@@ -45,5 +45,5 @@ gaps in the harness, not in the Pascal: port reads that never varied, and stack 
 
 - Printing on a real or emulated printer, and disk errors in DOSBox: scripted in the emulator only.
 - `DrawPrompt` with an empty text tests a byte its stack held. The four outside callers pass texts, and `Confirm` always adds one.
-- The studio library was run on 25 lines or fewer. Its other branch, for more lines, belongs to unit 24AC.
+- The studio library was run on 25 lines or fewer. Its other branch, for more lines, has cases of its own ([r3-units.md](r3-units.md)).
 - The keyboard routines of 24AC are replaced by the script in the emulator; DOSBox ran the real ones.

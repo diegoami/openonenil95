@@ -281,6 +281,15 @@ type
     Name: string[12];
   end;
 
+  { What the studio library remembers of the mouse. }
+  TMouse = packed record             { 8 bytes }
+    Ticks: LongInt;                  { when it moved last, 24AC:0AB3 }
+    ButtonCount: Byte;
+    Buttons: Byte;                   { held at the last look }
+    Delay: Byte;                     { ticks before a held button counts again }
+    IsPresent: Boolean;
+  end;
+
   { The blocks Allocate_World reserves and the save writes; sizes checked in both places. }
   TPlayers = array[0..PlayerCount] of TPlayer;
   TPlayerRecords = array[0..PlayerCount] of TPlayerRecord;
@@ -320,6 +329,7 @@ implementation
 {$if SizeOf(TSeasonRecord) <> 59} {$fatal TSeasonRecord} {$endif}
 {$if SizeOf(TManagerLog) <> 232} {$fatal TManagerLog} {$endif}
 {$if SizeOf(TManagerBlock) <> 9018} {$fatal TManagerBlock} {$endif}
+{$if SizeOf(TMouse) <> 8} {$fatal TMouse} {$endif}
 {$if SizeOf(TStaff) <> 4} {$fatal TStaff} {$endif}
 
 end.

@@ -14,7 +14,7 @@ unit Compet;
 interface
 
 uses
-  GameData, GameVars, StudioLib, Helpers;
+  GameData, GameVars, Borland, Studio, Helpers;
 
 { Files and the start }
 procedure GetShortYear(var S: string; Year: Word);
@@ -193,8 +193,6 @@ type
 procedure FindFirst(const Pattern: string; Attributes: Word; var Found: TSearchRec); external name 'DOSUNIT_0000';
 procedure FindNext(var Found: TSearchRec); external name 'DOSUNIT_003E';
 { The current drive is A or B. }
-function IsOnFloppy: Boolean; external name 'STUDIO_13FA';
-procedure SplitPath(const Path: string; var Parts: TPathRecord); external name 'STUDIO_14EE';
 
 procedure ShowWorkPage;
 begin
@@ -581,7 +579,7 @@ begin
   if Choose then
     ChooseSavedGame;
   Done := False;
-  if Lo(g_DE8A) = 1 then
+  if Lo(KeyCopy) = 1 then
     DiskError := 255
   else if Load then
     Done := OpenNamedFile(SavePath)

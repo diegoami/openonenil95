@@ -68,7 +68,7 @@ def cases(world, rng, rounds):
         return out
 
     sound = lambda: [poke(rng.choice((0, 1, 1, 1)), "GameState", "MatchDelay"), poke(rng.choice((0, 0, 1)), "SoundOff"),
-                     poke(rng.choice((0, 0, 0, 1)), "g_DE8C")]
+                     poke(rng.choice((0, 0, 0, 1)), "PendingKey")]
     here = ("ds", marker)
     # every limit of the pure routines, once
     for week in (*range(1, 59), 256 + 12, 256 + 53):
