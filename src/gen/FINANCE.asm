@@ -140,7 +140,7 @@ extern ManagerBlocks
 extern DivisionNames
 extern VisiblePage
 extern WorkPage
-extern g_DD60
+extern KeptScreen
 extern TextColour
 extern LastKey
 segment FINANCE align=16 class=GAME use16
@@ -5905,7 +5905,7 @@ AskOffer:
     les di, [WorkPage]                          ; 3710
     push es                                     ; 3714
     push di                                     ; 3715
-    les di, [g_DD60]                            ; 3716
+    les di, [KeptScreen]                        ; 3716
     push es                                     ; 371A
     push di                                     ; 371B
     push strict word 0xFA0                      ; 371C
@@ -6105,7 +6105,7 @@ FINANCE_38ED:
     jne short FINANCE_38F6                      ; 38F1
     jmp near FINANCE_3798                       ; 38F3
 FINANCE_38F6:
-    les di, [g_DD60]                            ; 38F6
+    les di, [KeptScreen]                        ; 38F6
     push es                                     ; 38FA
     push di                                     ; 38FB
     les di, [WorkPage]                          ; 38FC

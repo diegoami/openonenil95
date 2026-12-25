@@ -16,7 +16,7 @@ procedure MainMenu;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Season, Compet, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Season, Compet, MatchDay;
 
 type
   string12 = string[12];

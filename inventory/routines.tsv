@@ -189,277 +189,277 @@
 06E4:36EA	819	FINANCE	game	near	pascal	AskOffer	95-direct	identical
 06E4:3A1D	323	FINANCE	game	far	pascal	SellListed	95-direct	identical
 06E4:3B6B	415	FINANCE	game	far	pascal	OfferTrialContract	95-direct	identical
-0AB5:0000	32	MATCH	game	near	generated			identical
-0AB5:0020	64	MATCH	game	near	generated			identical
-0AB5:0060	118	MATCH	game	near	generated			identical
-0AB5:00D6	109	MATCH	game	near	generated			identical
-0AB5:0143	196	MATCH	game	near	generated			identical
-0AB5:0207	208	MATCH	game	near	generated			identical
-0AB5:02D7	103	MATCH	game	near	generated			identical
-0AB5:033E	125	MATCH	game	near	generated			identical
-0AB5:03BB	39	MATCH	game	near	generated			identical
-0AB5:03E4	286	MATCH	game	near	generated			identical
-0AB5:0577	1092	MATCH	game	near	generated			identical
-0AB5:09BD	406	MATCH	game	near	generated			identical
-0AB5:0B53	555	MATCH	game	near	generated			identical
-0AB5:0D7E	199	MATCH	game	near	generated			identical
-0AB5:0E45	253	MATCH	game	near	generated			identical
-0AB5:0F42	82	MATCH	game	near	generated			identical
-0AB5:0F94	108	MATCH	game	near	generated			identical
-0AB5:1000	185	MATCH	game	near	generated			identical
-0AB5:10B9	767	MATCH	game	near	generated			identical
-0AB5:13B8	157	MATCH	game	near	generated			identical
-0AB5:1455	228	MATCH	game	near	generated			identical
-0AB5:1539	278	MATCH	game	near	generated			identical
-0AB5:164F	849	MATCH	game	near	generated			identical
-0AB5:19A0	42	MATCH	game	near	generated			identical
-0AB5:19CA	78	MATCH	game	near	generated			identical
-0AB5:1A18	32	MATCH	game	near	generated			identical
-0AB5:1A38	20	MATCH	game	near	generated			identical
-0AB5:1A4C	150	MATCH	game	near	generated			identical
-0AB5:1AE2	244	MATCH	game	near	generated			identical
-0AB5:1BD6	72	MATCH	game	near	generated			identical
-0AB5:1C1E	96	MATCH	game	near	generated			identical
-0AB5:1C7E	35	MATCH	game	near	generated			identical
-0AB5:1CA1	26	MATCH	game	near	generated			identical
-0AB5:1CBB	27	MATCH	game	near	generated			identical
-0AB5:1CD6	22	MATCH	game	near	generated			identical
-0AB5:1CEC	78	MATCH	game	near	generated			identical
-0AB5:1D3A	79	MATCH	game	near	generated			identical
-0AB5:1D89	46	MATCH	game	near	generated			identical
-0AB5:1DB7	43	MATCH	game	near	generated			identical
-0AB5:1DE2	50	MATCH	game	near	generated			identical
-0AB5:1E14	20	MATCH	game	near	generated			identical
-0AB5:1E28	38	MATCH	game	near	generated			identical
-0AB5:1E4E	35	MATCH	game	near	generated			identical
-0AB5:1E71	46	MATCH	game	near	generated			identical
-0AB5:1E9F	45	MATCH	game	near	generated			identical
-0AB5:1ECC	64	MATCH	game	near	generated			identical
-0AB5:1F0C	39	MATCH	game	near	generated			identical
-0AB5:1F33	43	MATCH	game	near	generated			identical
-0AB5:1F5E	59	MATCH	game	near	generated			identical
-0AB5:1F99	29	MATCH	game	near	generated			identical
-0AB5:1FB6	29	MATCH	game	near	generated			identical
-0AB5:1FD3	86	MATCH	game	near	generated			identical
-0AB5:2029	86	MATCH	game	near	generated			identical
-0AB5:207F	70	MATCH	game	near	generated			identical
-0AB5:20C5	48	MATCH	game	near	generated			identical
-0AB5:20F5	52	MATCH	game	near	generated			identical
-0AB5:2129	52	MATCH	game	near	generated			identical
-0AB5:215D	122	MATCH	game	near	generated			identical
-0AB5:21D7	301	MATCH	game	near	generated			identical
-0AB5:2304	35	MATCH	game	near	generated			identical
-0AB5:2327	452	MATCH	game	near	generated			identical
-0AB5:24EB	26	MATCH	game	near	generated			identical
-0AB5:2505	288	MATCH	game	near	generated			identical
-0AB5:2625	789	MATCH	game	near	generated			identical
-0AB5:293A	652	MATCH	game	near	generated			identical
-0AB5:2BC6	119	MATCH	game	near	generated			identical
-0AB5:2C3D	71	MATCH	game	near	generated			identical
-0AB5:2C84	48	MATCH	game	near	generated			identical
-0AB5:2CB4	25	MATCH	game	near	generated			identical
-0AB5:2CCD	231	MATCH	game	near	generated			identical
-0AB5:2DB4	159	MATCH	game	near	generated			identical
-0AB5:2E53	129	MATCH	game	near	generated			identical
-0AB5:2ED4	22	MATCH	game	near	generated			identical
-0AB5:2EEA	20	MATCH	game	near	generated			identical
-0AB5:2EFE	172	MATCH	game	near	generated			identical
-0AB5:2FAA	198	MATCH	game	near	generated			identical
-0AB5:3070	40	MATCH	game	near	generated			identical
-0AB5:3098	106	MATCH	game	near	generated			identical
-0AB5:3102	83	MATCH	game	near	generated			identical
-0AB5:3155	266	MATCH	game	near	generated			identical
-0AB5:325F	123	MATCH	game	near	generated			identical
-0AB5:32DA	191	MATCH	game	near	generated			identical
-0AB5:3399	116	MATCH	game	near	generated			identical
-0AB5:340D	255	MATCH	game	near	generated			identical
-0AB5:350C	236	MATCH	game	near	generated			identical
-0AB5:35F8	107	MATCH	game	near	generated			identical
-0AB5:3663	483	MATCH	game	near	generated			identical
-0AB5:3846	305	MATCH	game	near	generated			identical
-0AB5:3977	426	MATCH	game	near	generated			identical
-0AB5:3B21	57	MATCH	game	near	generated			identical
-0AB5:3B5A	117	MATCH	game	near	generated			identical
-0AB5:3BCF	360	MATCH	game	near	generated			identical
-0AB5:3D37	47	MATCH	game	near	generated			identical
-0AB5:3D66	772	MATCH	game	near	generated			identical
-0AB5:406A	89	MATCH	game	near	generated			identical
-0AB5:40C3	189	MATCH	game	near	generated			identical
-0AB5:4180	152	MATCH	game	near	generated			identical
-0AB5:4218	79	MATCH	game	near	generated			identical
-0AB5:4267	363	MATCH	game	near	generated			identical
-0AB5:43D2	68	MATCH	game	near	generated			identical
-0AB5:4416	118	MATCH	game	near	generated			identical
-0AB5:448C	391	MATCH	game	near	generated			identical
-0AB5:4613	82	MATCH	game	near	generated			identical
-0AB5:4665	111	MATCH	game	near	generated			identical
-0AB5:46D4	119	MATCH	game	near	generated			identical
-0AB5:474B	73	MATCH	game	near	generated			identical
-0AB5:4794	93	MATCH	game	near	generated			identical
-0AB5:47F1	704	MATCH	game	near	generated			identical
-0AB5:4AB1	99	MATCH	game	near	generated			identical
-0AB5:4B14	56	MATCH	game	near	generated			identical
-0AB5:4B4C	31	MATCH	game	near	generated			identical
-0AB5:4B6B	122	MATCH	game	near	generated			identical
-0AB5:4BE5	538	MATCH	game	near	generated			identical
-0AB5:4DFF	93	MATCH	game	near	generated			identical
-0AB5:4E5C	78	MATCH	game	near	generated			identical
-0AB5:4EAA	235	MATCH	game	near	generated			identical
-0AB5:4F95	238	MATCH	game	near	generated			identical
-0AB5:5083	484	MATCH	game	near	generated			identical
-0AB5:5267	79	MATCH	game	near	generated			identical
-0AB5:52B6	198	MATCH	game	near	generated			identical
-0AB5:537C	91	MATCH	game	near	generated			identical
-0AB5:53D7	267	MATCH	game	near	generated			identical
-0AB5:54E2	269	MATCH	game	near	generated			identical
-0AB5:55EF	47	MATCH	game	near	generated			identical
-0AB5:561E	208	MATCH	game	near	generated			identical
-0AB5:56EE	58	MATCH	game	near	generated			identical
-0AB5:5728	87	MATCH	game	near	generated			identical
-0AB5:577F	100	MATCH	game	near	generated			identical
-0AB5:57E3	287	MATCH	game	near	generated			identical
-0AB5:5902	148	MATCH	game	near	generated			identical
-0AB5:5996	33	MATCH	game	near	generated			identical
-0AB5:59B7	79	MATCH	game	near	generated			identical
-0AB5:5A06	80	MATCH	game	near	generated			identical
-0AB5:5A56	43	MATCH	game	near	generated			identical
-0AB5:5A81	53	MATCH	game	near	generated			identical
-0AB5:5AB6	107	MATCH	game	near	generated			identical
-0AB5:5B21	49	MATCH	game	near	generated			identical
-0AB5:5B52	112	MATCH	game	near	generated			identical
-0AB5:5BC2	134	MATCH	game	near	generated			identical
-0AB5:5C48	89	MATCH	game	near	generated			identical
-0AB5:5CA1	35	MATCH	game	near	generated			identical
-0AB5:5CC4	91	MATCH	game	near	generated			identical
-0AB5:5D1F	132	MATCH	game	near	generated			identical
-0AB5:5DA3	102	MATCH	game	near	generated			identical
-0AB5:5E09	170	MATCH	game	near	generated			identical
-0AB5:5EB3	248	MATCH	game	near	generated			identical
-0AB5:5FAB	287	MATCH	game	near	generated			identical
-0AB5:60CA	571	MATCH	game	near	generated			identical
-0AB5:6305	222	MATCH	game	near	generated			identical
-0AB5:63E3	166	MATCH	game	near	generated			identical
-0AB5:6489	192	MATCH	game	near	generated			identical
-0AB5:6549	64	MATCH	game	near	generated			identical
-0AB5:6589	583	MATCH	game	near	generated			identical
-0AB5:67D0	121	MATCH	game	near	generated			identical
-0AB5:6849	236	MATCH	game	near	generated			identical
-0AB5:6935	131	MATCH	game	near	generated			identical
-0AB5:69B8	194	MATCH	game	near	generated			identical
-0AB5:6A7A	181	MATCH	game	near	generated			identical
-0AB5:6B2F	415	MATCH	game	near	generated			identical
-0AB5:6CCE	181	MATCH	game	near	generated			identical
-0AB5:6D83	61	MATCH	game	near	generated			identical
-0AB5:6DC0	104	MATCH	game	near	generated			identical
-0AB5:6E28	326	MATCH	game	near	generated			identical
-0AB5:6F6E	42	MATCH	game	near	generated			identical
-0AB5:6F98	317	MATCH	game	near	generated			identical
-0AB5:70D5	486	MATCH	game	near	generated			identical
-0AB5:72BB	360	MATCH	game	near	generated			identical
-0AB5:7423	375	MATCH	game	near	generated			identical
-0AB5:759A	75	MATCH	game	near	generated			identical
-0AB5:75E5	39	MATCH	game	near	generated			identical
-0AB5:760C	258	MATCH	game	near	generated			identical
-0AB5:770E	414	MATCH	game	near	generated			identical
-0AB5:78B7	310	MATCH	game	near	generated			identical
-0AB5:79ED	21	MATCH	game	near	generated			identical
-0AB5:7A02	377	MATCH	game	near	generated			identical
-0AB5:7B7B	196	MATCH	game	near	generated			identical
-0AB5:7C3F	149	MATCH	game	near	generated			identical
-0AB5:7CD4	127	MATCH	game	near	generated			identical
-0AB5:7D53	51	MATCH	game	near	generated			identical
-0AB5:7D86	77	MATCH	game	near	generated			identical
-0AB5:7DD3	160	MATCH	game	near	generated			identical
-0AB5:7E73	75	MATCH	game	near	generated			identical
-0AB5:7EBE	50	MATCH	game	near	generated			identical
-0AB5:7EF0	870	MATCH	game	near	generated			identical
-0AB5:8256	254	MATCH	game	near	generated			identical
-0AB5:8354	206	MATCH	game	near	generated			identical
-0AB5:8434	357	MATCH	game	near	generated			identical
-0AB5:8599	202	MATCH	game	near	generated			identical
-0AB5:8663	134	MATCH	game	near	generated			identical
-0AB5:86E9	497	MATCH	game	near	generated			identical
-0AB5:88DA	153	MATCH	game	near	generated			identical
-0AB5:8973	143	MATCH	game	near	generated			identical
-0AB5:8A0F	68	MATCH	game	near	generated			identical
-0AB5:8A62	167	MATCH	game	near	generated			identical
-0AB5:8B0B	585	MATCH	game	near	generated			identical
-0AB5:8D6F	2116	MATCH	game	near	generated			operands
-0AB5:95B3	30	MATCH	game	far+near	generated	DrawPlayerPanel	95-direct	identical
-0AB5:95D1	158	MATCH	game	near	generated			identical
-0AB5:966F	147	MATCH	game	far+near	generated	EditTactics	95-direct	identical
-0AB5:9702	60	MATCH	game	far+near	generated	DrawTeamSheet	95-direct	identical
-0AB5:973E	168	MATCH	game	near	generated			identical
-0AB5:97E6	30	MATCH	game	near	generated			identical
-0AB5:9804	60	MATCH	game	near	generated			identical
-0AB5:9840	66	MATCH	game	near	generated			identical
-0AB5:9882	322	MATCH	game	far+near	generated	FindReserve	95-direct	identical
-0AB5:99C4	163	MATCH	game	near	generated			identical
-0AB5:9A67	219	MATCH	game	near	generated			identical
-0AB5:9B42	362	MATCH	game	near	generated			identical
-0AB5:9CAC	583	MATCH	game	near	generated			identical
-0AB5:9EF3	123	MATCH	game	near	generated			identical
-0AB5:9F6E	98	MATCH	game	near	generated			identical
-0AB5:9FD0	152	MATCH	game	near	generated			identical
-0AB5:A0A4	408	MATCH	game	near	generated			identical
-0AB5:A23C	273	MATCH	game	near	generated			identical
-0AB5:A34D	137	MATCH	game	near	generated			identical
-0AB5:A3D6	142	MATCH	game	near	generated			identical
-0AB5:A464	142	MATCH	game	near	generated			identical
-0AB5:A4F2	204	MATCH	game	near	generated			identical
-0AB5:A5BE	85	MATCH	game	near	generated			identical
-0AB5:A613	302	MATCH	game	near	generated			identical
-0AB5:A741	122	MATCH	game	near	generated			identical
-0AB5:A7BB	124	MATCH	game	near	generated			identical
-0AB5:A837	105	MATCH	game	near	generated			identical
-0AB5:A8A0	171	MATCH	game	near	generated			identical
-0AB5:A94B	619	MATCH	game	near	generated			identical
-0AB5:ABD9	121	MATCH	game	near	generated			identical
-0AB5:AC52	53	MATCH	game	near	generated			identical
-0AB5:AC87	187	MATCH	game	near	generated			identical
-0AB5:AD43	141	MATCH	game	far+near	generated	ShowSkills	95-direct	identical
-0AB5:ADD0	232	MATCH	game	near	generated			identical
-0AB5:AEB8	573	MATCH	game	near	generated			identical
-0AB5:B0F5	380	MATCH	game	near	generated			identical
-0AB5:B271	445	MATCH	game	near	generated			identical
-0AB5:B42E	254	MATCH	game	near	generated			identical
-0AB5:B52C	68	MATCH	game	near	generated			identical
-0AB5:B570	325	MATCH	game	near	generated			identical
-0AB5:B6BD	1054	MATCH	game	near	generated			identical
-0AB5:BAF6	131	MATCH	game	near	generated			identical
-0AB5:BB79	47	MATCH	game	near	generated			identical
-0AB5:BBA8	56	MATCH	game	near	generated			identical
-0AB5:BBE2	377	MATCH	game	near	generated			identical
-0AB5:BD5B	242	MATCH	game	near	generated			identical
-0AB5:BEA4	434	MATCH	game	near	generated			identical
-0AB5:C056	62	MATCH	game	near	generated			identical
-0AB5:C0A3	665	MATCH	game	far+near	generated	MakeContract	95-direct	identical
-0AB5:C358	110	MATCH	game	near	generated			identical
-0AB5:C3C6	237	MATCH	game	near	generated			identical
-0AB5:C4B3	24	MATCH	game	near	generated			identical
-0AB5:C4CD	760	MATCH	game	near	generated			unmatched
-0AB5:C860	775	MATCH	game	near	generated			operands
-0AB5:CBEA	1517	MATCH	game	far+near	generated	ManageSquad	95-direct	operands
-0AB5:D1D7	97	MATCH	game	near	generated			identical
-0AB5:D298	814	MATCH	game	near	generated			operands
-0AB5:D5D0	814	MATCH	game	near	generated			operands
-0AB5:D8FE	127	MATCH	game	near	generated			identical
-0AB5:D97D	190	MATCH	game	near	generated			identical
-0AB5:DA3B	286	MATCH	game	near	generated			identical
-0AB5:DB62	94	MATCH	game	near	generated			operands
-0AB5:DBC0	316	MATCH	game	near	generated			identical
-0AB5:DCFC	774	MATCH	game	near	generated			identical
-0AB5:E002	490	MATCH	game	near	generated			identical
-0AB5:E1EC	647	MATCH	game	near	generated			identical
-0AB5:E473	81	MATCH	game	near	generated			identical
-0AB5:E4C4	104	MATCH	game	near	generated			identical
-0AB5:E52C	189	MATCH	game	near	generated			identical
-0AB5:E5E9	138	MATCH	game	near	generated			identical
-0AB5:E673	513	MATCH	game	near	generated			identical
-0AB5:E874	121	MATCH	game	near	generated			identical
-0AB5:E8ED	451	MATCH	game	near	generated			identical
-0AB5:EAB0	729	MATCH	game	far	generated	PlayGames	95-direct	identical
-0AB5:ED89	88	MATCH	game	far	generated	InitMatchPages	95-direct	identical
+0AB5:0000	32	MATCH	game	near	pascal	IsKeeper	95-direct	identical
+0AB5:0020	64	MATCH	game	near	pascal	DrawUpright	95-direct	identical
+0AB5:0060	118	MATCH	game	near	pascal	DrawDigit	95-direct	identical
+0AB5:00D6	109	MATCH	game	near	pascal	DrawClock	95-direct	identical
+0AB5:0143	196	MATCH	game	near	pascal	PoseOf	95-direct	identical
+0AB5:0207	208	MATCH	game	near	pascal	LabelFor	95-direct	identical
+0AB5:02D7	103	MATCH	game	near	pascal	SetCell	95-direct	identical
+0AB5:033E	125	MATCH	game	near	pascal	SetOfficialCells	95-direct	identical
+0AB5:03BB	39	MATCH	game	near	pascal	SetCells	95-direct	identical
+0AB5:03E4	286	MATCH	game	near	pascal	GetCommentText	95-direct	identical
+0AB5:0577	1092	MATCH	game	near	pascal	PrintCommentary	95-direct	identical
+0AB5:09BD	406	MATCH	game	near	pascal	DrawComment	95-direct	identical
+0AB5:0B53	555	MATCH	game	near	pascal	BrowseCommentary	95-direct	identical
+0AB5:0D7E	199	MATCH	game	near	pascal	IsNewComment	95-direct	identical
+0AB5:0E45	253	MATCH	game	near	pascal	AddComment	95-direct	identical
+0AB5:0F42	82	MATCH	game	near	pascal	ChangeMark	95-direct	identical
+0AB5:0F94	108	MATCH	game	near	pascal	Comment	95-direct	identical
+0AB5:1000	185	MATCH	game	near	pascal	ChooseMarkers	95-direct	identical
+0AB5:10B9	767	MATCH	game	near	pascal	FindMarks	95-direct	identical
+0AB5:13B8	157	MATCH	game	near	pascal	BestCaptain	95-direct	identical
+0AB5:1455	228	MATCH	game	near	pascal	ChooseTaker	95-direct	identical
+0AB5:1539	278	MATCH	game	near	pascal	ChooseTakers	95-direct	identical
+0AB5:164F	849	MATCH	game	near	pascal	SortTeams	95-direct	identical
+0AB5:19A0	42	MATCH	game	near	pascal	RollDice	95-direct	identical
+0AB5:19CA	78	MATCH	game	near	pascal	FillDice	95-direct	identical
+0AB5:1A18	32	MATCH	game	near	pascal	RaiseFlag	95-direct	identical
+0AB5:1A38	20	MATCH	game	near	pascal	LowerFlag	95-direct	identical
+0AB5:1A4C	150	MATCH	game	near	pascal	HasOrder	95-direct	identical
+0AB5:1AE2	244	MATCH	game	near	pascal	SkillOf	95-direct	identical
+0AB5:1BD6	72	MATCH	game	near	pascal	Succeeds	95-direct	identical
+0AB5:1C1E	96	MATCH	game	near	pascal	AllHaveTask	95-direct	identical
+0AB5:1C7E	35	MATCH	game	near	pascal	GiveTask	95-direct	identical
+0AB5:1CA1	26	MATCH	game	near	pascal	IsGone	95-direct	identical
+0AB5:1CBB	27	MATCH	game	near	pascal	SideOf	95-direct	identical
+0AB5:1CD6	22	MATCH	game	near	pascal	OwnerSide	95-direct	identical
+0AB5:1CEC	78	MATCH	game	near	pascal	IsPastKeeper	95-direct	identical
+0AB5:1D3A	79	MATCH	game	near	pascal	FindOwner	95-direct	identical
+0AB5:1D89	46	MATCH	game	near	pascal	ReceiverSlot	95-direct	identical
+0AB5:1DB7	43	MATCH	game	near	pascal	Say	95-direct	identical
+0AB5:1DE2	50	MATCH	game	near	pascal	SayOfReceiver	95-direct	identical
+0AB5:1E14	20	MATCH	game	near	pascal	Announce	95-direct	identical
+0AB5:1E28	38	MATCH	game	near	pascal	SayOf	95-direct	identical
+0AB5:1E4E	35	MATCH	game	near	pascal	IsWithOwner	95-direct	identical
+0AB5:1E71	46	MATCH	game	near	pascal	IsFresh	95-direct	identical
+0AB5:1E9F	45	MATCH	game	near	pascal	SlotOf	95-direct	identical
+0AB5:1ECC	64	MATCH	game	near	pascal	Direction	95-direct	identical
+0AB5:1F0C	39	MATCH	game	near	pascal	HasBall	95-direct	identical
+0AB5:1F33	43	MATCH	game	near	pascal	IsInOwnHalf	95-direct	identical
+0AB5:1F5E	59	MATCH	game	near	pascal	Turned	95-direct	identical
+0AB5:1F99	29	MATCH	game	near	pascal	HasArrived	95-direct	identical
+0AB5:1FB6	29	MATCH	game	near	pascal	IsAtBall	95-direct	identical
+0AB5:1FD3	86	MATCH	game	near	pascal	IsBallAhead	95-direct	identical
+0AB5:2029	86	MATCH	game	near	pascal	IsAheadOfBall	95-direct	identical
+0AB5:207F	70	MATCH	game	near	pascal	IsInGoalmouth	95-direct	identical
+0AB5:20C5	48	MATCH	game	near	pascal	IsInArea	95-direct	identical
+0AB5:20F5	52	MATCH	game	near	pascal	IsInOwnArea	95-direct	identical
+0AB5:2129	52	MATCH	game	near	pascal	IsInTheirArea	95-direct	identical
+0AB5:215D	122	MATCH	game	near	pascal	CanShoot	95-direct	identical
+0AB5:21D7	301	MATCH	game	near	pascal	FindNearest	95-direct	identical
+0AB5:2304	35	MATCH	game	near	pascal	NumberAt	95-direct	identical
+0AB5:2327	452	MATCH	game	near	pascal	FindReceiver	95-direct	identical
+0AB5:24EB	26	MATCH	game	near	pascal	Pass	95-direct	identical
+0AB5:2505	288	MATCH	game	near	pascal	CheckOffside	95-direct	identical
+0AB5:2625	789	MATCH	game	near	pascal	Kick	95-direct	identical
+0AB5:293A	652	MATCH	game	near	pascal	PassTo	95-direct	identical
+0AB5:2BC6	119	MATCH	game	near	pascal	KickLong	95-direct	identical
+0AB5:2C3D	71	MATCH	game	near	pascal	ThrowTo	95-direct	identical
+0AB5:2C84	48	MATCH	game	near	pascal	KickOut	95-direct	identical
+0AB5:2CB4	25	MATCH	game	near	pascal	CountOnTarget	95-direct	identical
+0AB5:2CCD	231	MATCH	game	near	pascal	Shoot	95-direct	identical
+0AB5:2DB4	159	MATCH	game	near	pascal	FindInArea	95-direct	identical
+0AB5:2E53	129	MATCH	game	near	pascal	Cross	95-direct	identical
+0AB5:2ED4	22	MATCH	game	near	pascal	ShootWith	95-direct	identical
+0AB5:2EEA	20	MATCH	game	near	pascal	HeadAtGoal	95-direct	identical
+0AB5:2EFE	172	MATCH	game	near	pascal	ClearFar	95-direct	identical
+0AB5:2FAA	198	MATCH	game	near	pascal	ClearOut	95-direct	identical
+0AB5:3070	40	MATCH	game	near	pascal	HeadAway	95-direct	identical
+0AB5:3098	106	MATCH	game	near	pascal	IsThrough	95-direct	identical
+0AB5:3102	83	MATCH	game	near	pascal	OwnerClears	95-direct	identical
+0AB5:3155	266	MATCH	game	near	pascal	SetHomePlaces	95-direct	identical
+0AB5:325F	123	MATCH	game	near	pascal	LineOf	95-direct	identical
+0AB5:32DA	191	MATCH	game	near	pascal	SetTarget	95-direct	identical
+0AB5:3399	116	MATCH	game	near	pascal	IsNearHome	95-direct	identical
+0AB5:340D	255	MATCH	game	near	pascal	MovesUp	95-direct	identical
+0AB5:350C	236	MATCH	game	near	pascal	DropsBack	95-direct	identical
+0AB5:35F8	107	MATCH	game	near	pascal	StepOffset	95-direct	identical
+0AB5:3663	483	MATCH	game	near	pascal	FindMarked	95-direct	identical
+0AB5:3846	305	MATCH	game	near	pascal	MoveFreely	95-direct	identical
+0AB5:3977	426	MATCH	game	near	pascal	TakePosition	95-direct	identical
+0AB5:3B21	57	MATCH	game	near	pascal	FallDown	95-direct	identical
+0AB5:3B5A	117	MATCH	game	near	pascal	CommitsFoul	95-direct	identical
+0AB5:3BCF	360	MATCH	game	near	pascal	PlayBall	95-direct	identical
+0AB5:3D37	47	MATCH	game	near	pascal	IsKeeperDown	95-direct	identical
+0AB5:3D66	772	MATCH	game	near	pascal	ActWithBall	95-direct	identical
+0AB5:406A	89	MATCH	game	near	pascal	GoesToBall	95-direct	identical
+0AB5:40C3	189	MATCH	game	near	pascal	WinBall	95-direct	identical
+0AB5:4180	152	MATCH	game	near	pascal	Tackles	95-direct	identical
+0AB5:4218	79	MATCH	game	near	pascal	TacklesUnfairly	95-direct	identical
+0AB5:4267	363	MATCH	game	near	pascal	Challenges	95-direct	identical
+0AB5:43D2	68	MATCH	game	near	pascal	StopsForFlag	95-direct	identical
+0AB5:4416	118	MATCH	game	near	pascal	DefendsArea	95-direct	identical
+0AB5:448C	391	MATCH	game	near	pascal	Play	95-direct	identical
+0AB5:4613	82	MATCH	game	near	pascal	GetUp	95-direct	identical
+0AB5:4665	111	MATCH	game	near	pascal	IsFrameHit	95-direct	identical
+0AB5:46D4	119	MATCH	game	near	pascal	HitsFrame	95-direct	identical
+0AB5:474B	73	MATCH	game	near	pascal	KeepOut	95-direct	identical
+0AB5:4794	93	MATCH	game	near	pascal	SaveBall	95-direct	identical
+0AB5:47F1	704	MATCH	game	near	pascal	ActKeeper	95-direct	identical
+0AB5:4AB1	99	MATCH	game	near	pascal	LoseControl	95-direct	identical
+0AB5:4B14	56	MATCH	game	near	pascal	HeadOn	95-direct	identical
+0AB5:4B4C	31	MATCH	game	near	pascal	IsShot	95-direct	identical
+0AB5:4B6B	122	MATCH	game	near	pascal	KnockOn	95-direct	identical
+0AB5:4BE5	538	MATCH	game	near	pascal	MeetBall	95-direct	identical
+0AB5:4DFF	93	MATCH	game	near	pascal	ReachBall	95-direct	identical
+0AB5:4E5C	78	MATCH	game	near	pascal	RestartAfterGoal	95-direct	identical
+0AB5:4EAA	235	MATCH	game	near	pascal	Celebrate	95-direct	identical
+0AB5:4F95	238	MATCH	game	near	pascal	SendScorer	95-direct	identical
+0AB5:5083	484	MATCH	game	near	pascal	AddGoal	95-direct	identical
+0AB5:5267	79	MATCH	game	near	pascal	CelebrateGoal	95-direct	identical
+0AB5:52B6	198	MATCH	game	near	pascal	FinishGoal	95-direct	identical
+0AB5:537C	91	MATCH	game	near	pascal	MissGoal	95-direct	identical
+0AB5:53D7	267	MATCH	game	near	pascal	ScoreGoal	95-direct	identical
+0AB5:54E2	269	MATCH	game	near	pascal	DecideGoal	95-direct	identical
+0AB5:55EF	47	MATCH	game	near	pascal	DecideOwnGoal	95-direct	identical
+0AB5:561E	208	MATCH	game	near	pascal	TakeStartPlace	95-direct	identical
+0AB5:56EE	58	MATCH	game	near	pascal	KickOff	95-direct	identical
+0AB5:5728	87	MATCH	game	near	pascal	WalkOff	95-direct	identical
+0AB5:577F	100	MATCH	game	near	pascal	TakerSlot	95-direct	identical
+0AB5:57E3	287	MATCH	game	near	pascal	GiveSetPiece	95-direct	identical
+0AB5:5902	148	MATCH	game	near	pascal	GiveToTaker	95-direct	identical
+0AB5:5996	33	MATCH	game	near	pascal	SayAndCount	95-direct	identical
+0AB5:59B7	79	MATCH	game	near	pascal	GiveThrowIn	95-direct	identical
+0AB5:5A06	80	MATCH	game	near	pascal	GiveCorner	95-direct	identical
+0AB5:5A56	43	MATCH	game	near	pascal	GivePenalty	95-direct	identical
+0AB5:5A81	53	MATCH	game	near	pascal	GiveGoalKick	95-direct	identical
+0AB5:5AB6	107	MATCH	game	near	pascal	GiveFreeKick	95-direct	identical
+0AB5:5B21	49	MATCH	game	near	pascal	FreeKickForOwner	95-direct	identical
+0AB5:5B52	112	MATCH	game	near	pascal	TakeThrowIn	95-direct	identical
+0AB5:5BC2	134	MATCH	game	near	pascal	ActAtThrowIn	95-direct	identical
+0AB5:5C48	89	MATCH	game	near	pascal	TakeCorner	95-direct	identical
+0AB5:5CA1	35	MATCH	game	near	pascal	ActAtCorner	95-direct	identical
+0AB5:5CC4	91	MATCH	game	near	pascal	IsAreaClear	95-direct	identical
+0AB5:5D1F	132	MATCH	game	near	pascal	TakeGoalKick	95-direct	identical
+0AB5:5DA3	102	MATCH	game	near	pascal	ActAtGoalKick	95-direct	identical
+0AB5:5E09	170	MATCH	game	near	pascal	TakePenaltyKick	95-direct	identical
+0AB5:5EB3	248	MATCH	game	near	pascal	ActAtPenalty	95-direct	identical
+0AB5:5FAB	287	MATCH	game	near	pascal	TakeFreeKick	95-direct	identical
+0AB5:60CA	571	MATCH	game	near	pascal	ActAtFreeKick	95-direct	identical
+0AB5:6305	222	MATCH	game	near	pascal	LeaveField	95-direct	identical
+0AB5:63E3	166	MATCH	game	near	pascal	Book	95-direct	identical
+0AB5:6489	192	MATCH	game	near	pascal	CanLosePlayer	95-direct	identical
+0AB5:6549	64	MATCH	game	near	pascal	MarkSentOff	95-direct	identical
+0AB5:6589	583	MATCH	game	near	pascal	SendOff	95-direct	identical
+0AB5:67D0	121	MATCH	game	near	pascal	ChangeConfidence	95-direct	identical
+0AB5:6849	236	MATCH	game	near	pascal	InjureNumber	95-direct	identical
+0AB5:6935	131	MATCH	game	near	pascal	StopForFoul	95-direct	identical
+0AB5:69B8	194	MATCH	game	near	pascal	PunishFoul	95-direct	identical
+0AB5:6A7A	181	MATCH	game	near	pascal	TellSubstitution	95-direct	identical
+0AB5:6B2F	415	MATCH	game	near	pascal	CheckSubstitutes	95-direct	identical
+0AB5:6CCE	181	MATCH	game	near	pascal	Foul	95-direct	identical
+0AB5:6D83	61	MATCH	game	near	pascal	PlaysAdvantage	95-direct	identical
+0AB5:6DC0	104	MATCH	game	near	pascal	CallOffside	95-direct	identical
+0AB5:6E28	326	MATCH	game	near	pascal	DrawPlayer	95-direct	identical
+0AB5:6F6E	42	MATCH	game	near	pascal	TakeBall	95-direct	identical
+0AB5:6F98	317	MATCH	game	near	pascal	TryStep	95-direct	identical
+0AB5:70D5	486	MATCH	game	near	pascal	StepPlayer	95-direct	identical
+0AB5:72BB	360	MATCH	game	near	pascal	ActPlayer	95-direct	identical
+0AB5:7423	375	MATCH	game	near	pascal	FlyBall	95-direct	identical
+0AB5:759A	75	MATCH	game	near	pascal	PlaceLinesmen	95-direct	identical
+0AB5:75E5	39	MATCH	game	near	pascal	PlaceOfficials	95-direct	identical
+0AB5:760C	258	MATCH	game	near	pascal	MoveLinesmen	95-direct	identical
+0AB5:770E	414	MATCH	game	near	pascal	MoveReferee	95-direct	identical
+0AB5:78B7	310	MATCH	game	near	pascal	ReadMatchKeys	95-direct	identical
+0AB5:79ED	21	MATCH	game	near	pascal	WaitForStep	95-direct	identical
+0AB5:7A02	377	MATCH	game	near	pascal	PlayRound	95-direct	identical
+0AB5:7B7B	196	MATCH	game	near	pascal	EndsPeriod	95-direct	identical
+0AB5:7C3F	149	MATCH	game	near	pascal	PlayPeriod	95-direct	identical
+0AB5:7CD4	127	MATCH	game	near	pascal	CelebrateWin	95-direct	identical
+0AB5:7D53	51	MATCH	game	near	pascal	LeaveThePitch	95-direct	identical
+0AB5:7D86	77	MATCH	game	near	pascal	PlayFirstHalf	95-direct	identical
+0AB5:7DD3	160	MATCH	game	near	pascal	PlaySecondHalf	95-direct	identical
+0AB5:7E73	75	MATCH	game	near	pascal	PlayExtraTime	95-direct	identical
+0AB5:7EBE	50	MATCH	game	near	pascal	PlaySecondExtraTime	95-direct	identical
+0AB5:7EF0	870	MATCH	game	near	pascal	AskTakers	95-direct	identical
+0AB5:8256	254	MATCH	game	near	pascal	ChooseTakersInOrder	95-direct	identical
+0AB5:8354	206	MATCH	game	near	pascal	TakePenalty	95-direct	identical
+0AB5:8434	357	MATCH	game	near	pascal	ShootOut	95-direct	identical
+0AB5:8599	202	MATCH	game	near	pascal	SetUpPlayer	95-direct	identical
+0AB5:8663	134	MATCH	game	near	pascal	SetUpNumber	95-direct	identical
+0AB5:86E9	497	MATCH	game	near	pascal	ResetMatch	95-direct	identical
+0AB5:88DA	153	MATCH	game	near	pascal	ChooseColours	95-direct	identical
+0AB5:8973	143	MATCH	game	near	pascal	NumberOfPlayer	95-direct	identical
+0AB5:8A0F	68	MATCH	game	near	pascal	DrawMarking	95-direct	identical
+0AB5:8A62	167	MATCH	game	near	pascal	DrawZone	95-direct	identical
+0AB5:8B0B	585	MATCH	game	near	pascal	DrawOrders	95-direct	identical
+0AB5:8D6F	2116	MATCH	game	near	pascal	DrawDetails	95-direct	operands
+0AB5:95B3	30	MATCH	game	far+near	pascal	DrawPlayerPanel	95-direct	identical
+0AB5:95D1	158	MATCH	game	near	pascal	SetTrialLength	95-direct	identical
+0AB5:966F	147	MATCH	game	far+near	pascal	EditTactics	95-direct	identical
+0AB5:9702	60	MATCH	game	far+near	pascal	DrawTeamSheet	95-direct	identical
+0AB5:973E	168	MATCH	game	near	pascal	FindVictim	95-direct	identical
+0AB5:97E6	30	MATCH	game	near	pascal	GiveInjury	95-direct	identical
+0AB5:9804	60	MATCH	game	near	pascal	GiveCard	95-direct	identical
+0AB5:9840	66	MATCH	game	near	pascal	DrawIncidents	95-direct	identical
+0AB5:9882	322	MATCH	game	far+near	pascal	FindReserve	95-direct	identical
+0AB5:99C4	163	MATCH	game	near	pascal	NoteReserve	95-direct	identical
+0AB5:9A67	219	MATCH	game	near	pascal	BringIn	95-direct	identical
+0AB5:9B42	362	MATCH	game	near	pascal	ImproveEleven	95-direct	identical
+0AB5:9CAC	583	MATCH	game	near	pascal	PickComputerTeam	95-direct	identical
+0AB5:9EF3	123	MATCH	game	near	pascal	ResetOrders	95-direct	identical
+0AB5:9F6E	98	MATCH	game	near	pascal	RawSkill	95-direct	identical
+0AB5:9FD0	152	MATCH	game	near	pascal	DrawSquadList	95-direct	identical
+0AB5:A0A4	408	MATCH	game	near	pascal	SackPlayer	95-direct	identical
+0AB5:A23C	273	MATCH	game	near	pascal	SetComputerTactics	95-direct	identical
+0AB5:A34D	137	MATCH	game	near	pascal	ChangeSome	95-direct	identical
+0AB5:A3D6	142	MATCH	game	near	pascal	GoForward	95-direct	identical
+0AB5:A464	142	MATCH	game	near	pascal	HoldBack	95-direct	identical
+0AB5:A4F2	204	MATCH	game	near	pascal	ChangeTactics	95-direct	identical
+0AB5:A5BE	85	MATCH	game	near	pascal	MoveKeeper	95-direct	identical
+0AB5:A613	302	MATCH	game	near	pascal	MoveSpare	95-direct	identical
+0AB5:A741	122	MATCH	game	near	pascal	MoveBacks	95-direct	identical
+0AB5:A7BB	124	MATCH	game	near	pascal	MoveMidfielder	95-direct	identical
+0AB5:A837	105	MATCH	game	near	pascal	FillGap	95-direct	identical
+0AB5:A8A0	171	MATCH	game	near	pascal	FindSubstitutes	95-direct	identical
+0AB5:A94B	619	MATCH	game	near	pascal	Substitute	95-direct	identical
+0AB5:ABD9	121	MATCH	game	near	pascal	StepPosition	95-direct	identical
+0AB5:AC52	53	MATCH	game	near	pascal	ResetPosition	95-direct	identical
+0AB5:AC87	187	MATCH	game	near	pascal	DrawSkills	95-direct	identical
+0AB5:AD43	141	MATCH	game	far+near	pascal	ShowSkills	95-direct	identical
+0AB5:ADD0	232	MATCH	game	near	pascal	TellComing	95-direct	identical
+0AB5:AEB8	573	MATCH	game	near	pascal	BringOn	95-direct	identical
+0AB5:B0F5	380	MATCH	game	near	pascal	StepMarked	95-direct	identical
+0AB5:B271	445	MATCH	game	near	pascal	EditOrders	95-direct	identical
+0AB5:B42E	254	MATCH	game	near	pascal	FindManOfTheMatch	95-direct	identical
+0AB5:B52C	68	MATCH	game	near	pascal	HasNotScored	95-direct	identical
+0AB5:B570	325	MATCH	game	near	pascal	StoreConfidence	95-direct	identical
+0AB5:B6BD	1054	MATCH	game	near	pascal	AskTaker	95-direct	identical
+0AB5:BAF6	131	MATCH	game	near	pascal	WantsToLeave	95-direct	identical
+0AB5:BB79	47	MATCH	game	near	pascal	MarkYears	95-direct	identical
+0AB5:BBA8	56	MATCH	game	near	pascal	MarkClass	95-direct	identical
+0AB5:BBE2	377	MATCH	game	near	pascal	DrawContractOffer	95-direct	identical
+0AB5:BD5B	242	MATCH	game	near	pascal	ChangeOffer	95-direct	identical
+0AB5:BEA4	434	MATCH	game	near	pascal	AnswerOffer	95-direct	identical
+0AB5:C056	62	MATCH	game	near	pascal	ShowAnswer	95-direct	identical
+0AB5:C0A3	665	MATCH	game	far+near	pascal	MakeContract	95-direct	identical
+0AB5:C358	110	MATCH	game	near	pascal	TakeOffList	95-direct	identical
+0AB5:C3C6	237	MATCH	game	near	pascal	ExchangePlayers	95-direct	identical
+0AB5:C4B3	24	MATCH	game	near	pascal	ChooseLine	95-direct	identical
+0AB5:C4CD	760	MATCH	game	near	pascal	ShowPlayerMenu	95-direct	unmatched
+0AB5:C860	775	MATCH	game	near	pascal	ExchangeInMatch	95-direct	operands
+0AB5:CBEA	1517	MATCH	game	far+near	pascal	ManageSquad	95-direct	operands
+0AB5:D1D7	97	MATCH	game	near	pascal	ShowOneSquad	95-direct	identical
+0AB5:D298	814	MATCH	game	near	pascal	CanStart	95-direct	operands
+0AB5:D5D0	814	MATCH	game	near	pascal	ShowMatchDialog	95-direct	operands
+0AB5:D8FE	127	MATCH	game	near	pascal	IsUndecided	95-direct	identical
+0AB5:D97D	190	MATCH	game	near	pascal	DrawChances	95-direct	identical
+0AB5:DA3B	286	MATCH	game	near	pascal	DrawPitch	95-direct	identical
+0AB5:DB62	94	MATCH	game	near	pascal	AskResult	95-direct	operands
+0AB5:DBC0	316	MATCH	game	near	pascal	DrawFoul	95-direct	identical
+0AB5:DCFC	774	MATCH	game	near	pascal	PlayHiddenMinute	95-direct	identical
+0AB5:E002	490	MATCH	game	near	pascal	PlayParts	95-direct	identical
+0AB5:E1EC	647	MATCH	game	near	pascal	PlayManagersMatch	95-direct	identical
+0AB5:E473	81	MATCH	game	near	pascal	IsGameOpen	95-direct	identical
+0AB5:E4C4	104	MATCH	game	near	pascal	KeepRecordGame	95-direct	identical
+0AB5:E52C	189	MATCH	game	near	pascal	CheckResult	95-direct	identical
+0AB5:E5E9	138	MATCH	game	near	pascal	PrepareGame	95-direct	identical
+0AB5:E673	513	MATCH	game	near	pascal	FinishGame	95-direct	identical
+0AB5:E874	121	MATCH	game	near	pascal	AwardCups	95-direct	identical
+0AB5:E8ED	451	MATCH	game	near	pascal	DrawResultOnly	95-direct	identical
+0AB5:EAB0	729	MATCH	game	far	pascal	PlayGames	95-direct	identical
+0AB5:ED89	88	MATCH	game	far	pascal	InitMatchPages	95-direct	identical
 1994:0000	88	MATCHAUX	game	handler	pascal	TimerTick	95-direct	identical
 1994:0058	45	MATCHAUX	game	near	pascal	HookTimer	95-direct	identical
 1994:0085	17	MATCHAUX	game	near	pascal	SaveTimerVector	95-direct	identical

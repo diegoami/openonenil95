@@ -14,8 +14,8 @@ builds from this repository's source alone. No gameplay changes, no modernisatio
 | Rebuilt program | `build/1-095.EXE`: the unpacked program reproduced exactly (207,472 image bytes, 2,649 relocations, entry, stack, allocation). It runs in DOSBox with the original data |
 | How | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
 | Source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen` |
-| Data | the whole data segment is declared and typed: screens and texts are readable, 249 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
-| High-level source | 477 routines in Pascal, 54.3 % of the code bytes, among them nine of the ten game units. Compiled into a mixed build whose entry point is Pascal; it starts a new game, plays a match week and writes the same save as the original; none matches the original byte for byte |
+| Data | the whole data segment is declared and typed: screens and texts are readable, 285 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
+| High-level source | the whole game: all ten game units, 748 routines, 92 % of the code bytes, are Pascal. Compiled into a mixed build with Borland's run-time and the studio library still as disassembly. Every routine equals the original machine code in 36,661 differential calls, whole matches among them; the mixed build starts a new game, plays quick and watched matches and writes the same save. None matches the original byte for byte |
 | Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
 Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
@@ -50,9 +50,9 @@ The mixed build with compiled Pascal, and its comparison with the original:
 sudo apt install fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-source-3.2.2 \
     dosbox xvfb xdotool imagemagick
 make bootstrap-pascal build-mixed
-make differential     # original machine code against compiled Pascal, under Unicorn
-make mutate           # would the comparison notice a mistake? about half an hour
-make run-compare      # a match week and a new game in DOSBox: original, rebuilt, mixed
+make differential     # original machine code against compiled Pascal, under Unicorn; ten minutes
+make mutate           # would the comparison notice a mistake? takes hours
+make run-compare      # matches, a new game and all screens in DOSBox: original, rebuilt, mixed
 ```
 
 `make progress` measures the figures above again; `make check-private` refuses tracked game bytes.

@@ -59,6 +59,5 @@ missing name says nothing.
 
 ## Not done
 
-- The meaning of most small tables and match variables.
-- `TMatchPlayer` has a size, not fields.
+- The meaning of some small tables.
 - The types are Pascal; the initial values are still generated assembler. Compiling them from Pascal belongs to R3.

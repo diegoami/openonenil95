@@ -29,7 +29,7 @@ procedure PlayWeek;
 implementation
 
 uses
-  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Compet, GameUnits;
+  GameData, GameVars, StudioLib, Helpers, MatchAux, Finance, Compet, MatchDay;
 
 const
   Listed = 2;                        { TPlayerRecord.ContractStatus }
@@ -1729,7 +1729,7 @@ begin
   ManagerClubs[1] := 0;
   ManagerClubs[2] := 0;
   GameState^.ActiveManager := 1;
-  GameState^.Unknown02 := 7;
+  GameState^.MatchDelay := 7;
   for I := 17 to 20 do
   begin
     C := ClubAt(I);

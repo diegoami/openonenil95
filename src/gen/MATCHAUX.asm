@@ -48,11 +48,11 @@ extern SYSTEM_12EC
 extern SYSTEM_12F8
 extern SYSTEM_149C
 extern SYSTEM_1545
-extern g_0D18
-extern g_0D1A
-extern g_0D2E
-extern g_0D32
-extern g_0D58
+extern MatchStarted
+extern ScorerGains
+extern OffPitch
+extern BenchPlace
+extern SubstitutesAllowed
 extern TimerDivider
 extern NoteTicks
 extern NoteShift
@@ -77,21 +77,20 @@ extern FormationPositions
 extern MoneySteps
 extern SoundOff
 extern DownUp
-extern g_D074
-extern g_D075
-extern g_D086
-extern g_D087
+extern IsHidden
+extern IsQuickResult
+extern Score
 extern MatchDelay
 extern MatchView
-extern g_D08E
+extern StatisticsPage
 extern PitchView
-extern g_D096
+extern KeptView
 extern MatchGoals
 extern HalfTimeGoals
 extern SideColours
 extern MatchCounts
 extern ManOfTheMatch
-extern g_D148
+extern Marks
 extern Possession
 extern Territory
 extern OldTimerVector
@@ -290,7 +289,7 @@ WaitTicks:
     push bp                                     ; 00D6
     mov bp, sp                                  ; 00D7
     les di, [GameState]                         ; 00D9
-    cmp byte [es:byte di+TGameState.Unknown02], 0x0; 00DD
+    cmp byte [es:byte di+TGameState.MatchDelay], 0x0; 00DD
     jne short MATCHAUX_00E6                     ; 00E2
     jmp short MATCHAUX_00FC                     ; 00E4
 MATCHAUX_00E6:
@@ -332,7 +331,7 @@ Beep:
     push bp                                     ; 0134
     mov bp, sp                                  ; 0135
     les di, [GameState]                         ; 0137
-    cmp byte [es:byte di+TGameState.Unknown02], 0x0; 013B
+    cmp byte [es:byte di+TGameState.MatchDelay], 0x0; 013B
     jne short MATCHAUX_0144                     ; 0140
     jmp short MATCHAUX_0156                     ; 0142
 MATCHAUX_0144:
@@ -404,7 +403,7 @@ MATCHAUX_01DC:
 PlayWhistle:
     enter 0x6, 0                                ; 01E0
     les di, [GameState]                         ; 01E4
-    cmp byte [es:byte di+TGameState.Unknown02], 0x0; 01E8
+    cmp byte [es:byte di+TGameState.MatchDelay], 0x0; 01E8
     jne short MATCHAUX_01F1                     ; 01ED
     jmp short MATCHAUX_0227                     ; 01EF
 MATCHAUX_01F1:
@@ -685,12 +684,12 @@ MATCHAUX_0459:
 
 ShowMatchStatistics:
     enter 0x208, 0                              ; 045C
-    cmp byte [g_0D18], 0x0                      ; 0460
+    cmp byte [MatchStarted], 0x0                ; 0460
     je short MATCHAUX_047D                      ; 0465
-    les di, [g_D096]                            ; 0467
+    les di, [KeptView]                          ; 0467
     push es                                     ; 046B
     push di                                     ; 046C
-    les di, [g_D08E]                            ; 046D
+    les di, [StatisticsPage]                    ; 046D
     push es                                     ; 0471
     push di                                     ; 0472
     push strict word 0xFA0                      ; 0473
@@ -700,7 +699,7 @@ MATCHAUX_047D:
     les di, [PitchView]                         ; 047D
     push es                                     ; 0481
     push di                                     ; 0482
-    les di, [g_D08E]                            ; 0483
+    les di, [StatisticsPage]                    ; 0483
     push es                                     ; 0487
     push di                                     ; 0488
     push strict word 0xFA0                      ; 0489
@@ -737,7 +736,7 @@ MATCHAUX_04B7:
     push di                                     ; 04CA
     push cs                                     ; 04CB
     call near ShowScore                         ; 04CC
-    cmp byte [g_D075], 0x0                      ; 04CF
+    cmp byte [IsQuickResult], 0x0               ; 04CF
     je short MATCHAUX_04E8                      ; 04D4
     mov di, Screen_6188                         ; 04D6
     push ds                                     ; 04D9
@@ -1171,10 +1170,10 @@ MATCHAUX_090F:
 HideMarker:
     push bp                                     ; 093F
     mov bp, sp                                  ; 0940
-    mov ax, word [g_0D32]                       ; 0942
+    mov ax, word [BenchPlace]                   ; 0942
     les di, [byte bp+0x6]                       ; 0945
     mov word [es:di], ax                        ; 0948
-    cmp byte [g_D074], 0x0                      ; 094B
+    cmp byte [IsHidden], 0x0                    ; 094B
     je short MATCHAUX_0954                      ; 0950
     jmp short MATCHAUX_0983                     ; 0952
 MATCHAUX_0954:
@@ -1183,13 +1182,13 @@ MATCHAUX_0954:
     push di                                     ; 0958
     push cs                                     ; 0959
     call near MoveMarker                        ; 095A
-    mov al, byte [g_0D32]                       ; 095D
+    mov al, byte [BenchPlace]                   ; 095D
     cbw                                         ; 0960
     imul ax, ax, strict word 0xA0               ; 0961
     les di, [PitchView]                         ; 0965
     RR add, di, ax                              ; 0969
     mov dx, word [es:word di+0x090E]            ; 096B
-    mov al, byte [g_0D32]                       ; 0970
+    mov al, byte [BenchPlace]                   ; 0970
     cbw                                         ; 0973
     imul ax, ax, strict word 0xA0               ; 0974
     les di, [MatchView]                         ; 0978
@@ -1202,7 +1201,7 @@ MATCHAUX_0983:
 ResetMarker:
     push bp                                     ; 0987
     mov bp, sp                                  ; 0988
-    mov ax, word [g_0D32]                       ; 098A
+    mov ax, word [BenchPlace]                   ; 098A
     les di, [byte bp+0x6]                       ; 098D
     mov word [es:di], ax                        ; 0990
     mov ax, word [es:di]                        ; 0993
@@ -1234,7 +1233,7 @@ MATCHAUX_09BB:
     mov byte [es:byte di+0x1], al               ; 09CE
     mov al, byte [byte bp+0xA]                  ; 09D2
     mov byte [es:di], al                        ; 09D5
-    cmp byte [g_D074], 0x0                      ; 09D8
+    cmp byte [IsHidden], 0x0                    ; 09D8
     jne short MATCHAUX_09E5                     ; 09DD
     push es                                     ; 09DF
     push di                                     ; 09E0
@@ -1253,7 +1252,7 @@ ResetBall:
     mov word [es:byte di+0x4], strict word 0xF07; 09F5
     mov byte [es:byte di+0xD], 0x0              ; 09FB
     mov byte [es:byte di+0xE], 0x0              ; 0A00
-    mov ax, word [g_0D2E]                       ; 0A05
+    mov ax, word [OffPitch]                     ; 0A05
     mov word [es:di], ax                        ; 0A08
     mov ax, word [es:di]                        ; 0A0B
     mov word [es:byte di+0x2], ax               ; 0A0E
@@ -1265,7 +1264,7 @@ MoveBall:
     mov bp, sp                                  ; 0A17
     les di, [byte bp+0x6]                       ; 0A19
     mov ax, word [es:byte di+0x2]               ; 0A1C
-    cmp ax, word [g_0D2E]                       ; 0A20
+    cmp ax, word [OffPitch]                     ; 0A20
     je short MATCHAUX_0A9A                      ; 0A24
     mov ax, word [es:byte di+0x2]               ; 0A26
     cmp ax, word [es:di]                        ; 0A2A
@@ -1334,7 +1333,7 @@ MATCHAUX_0ABC:
     les di, [byte bp+0x6]                       ; 0AC3
     mov byte [es:byte di+0x4], al               ; 0AC6
     mov ax, word [es:di]                        ; 0ACA
-    cmp ax, word [g_0D2E]                       ; 0ACD
+    cmp ax, word [OffPitch]                     ; 0ACD
     je short MATCHAUX_0B3B                      ; 0AD1
     mov al, byte [es:byte di+0x1]               ; 0AD3
     cbw                                         ; 0AD7
@@ -1410,7 +1409,7 @@ LastUsableSlot:
     mov al, byte [Competitive]                  ; 0B81
     cbw                                         ; 0B84
     RR mov, di, ax                              ; 0B85
-    mov al, byte [word di+g_0D58]               ; 0B87
+    mov al, byte [word di+SubstitutesAllowed]   ; 0B87
     xor ah, ah                                  ; 0B8B
     add ax, strict word 0xB                     ; 0B8D
     RR add, ax, dx                              ; 0B90
@@ -1887,7 +1886,7 @@ MATCHAUX_100F:
     cbw                                         ; 100F
     imul di, ax, strict byte 0x28               ; 1010
     RR add, di, dx                              ; 1013
-    mov ax, word [word di+g_D148-2]             ; 1015
+    mov ax, word [word di+Marks-2]              ; 1015
     sub ax, strict word 0x37                    ; 1019
     mov word [byte bp-0x4], ax                  ; 101C
 MATCHAUX_101F:
@@ -1996,10 +1995,10 @@ MATCHAUX_10D8:
 
 AfterMatchForm:
     enter 0x8, 0                                ; 1126
-    mov al, byte [g_D087]                       ; 112A
+    mov al, byte [Score+1]                      ; 112A
     xor ah, ah                                  ; 112D
     RR mov, dx, ax                              ; 112F
-    mov al, byte [g_D086]                       ; 1131
+    mov al, byte [Score]                        ; 1131
     xor ah, ah                                  ; 1134
     RR sub, ax, dx                              ; 1136
     cwd                                         ; 1138
@@ -2017,8 +2016,8 @@ AfterMatchForm:
     mov cx, 0x20                                ; 1155
     idiv cx                                     ; 1158
     mov word [byte bp-0x2], ax                  ; 115A
-    mov al, byte [g_D086]                       ; 115D
-    cmp al, byte [g_D087]                       ; 1160
+    mov al, byte [Score]                        ; 115D
+    cmp al, byte [Score+1]                      ; 1160
     jbe short MATCHAUX_116E                     ; 1164
     mov ax, word [byte bp-0x8]                  ; 1166
     add word [byte bp-0x2], ax                  ; 1169
@@ -2039,8 +2038,8 @@ MATCHAUX_1176:
     mov cx, 0x20                                ; 118B
     idiv cx                                     ; 118E
     mov word [byte bp-0x4], ax                  ; 1190
-    mov al, byte [g_D087]                       ; 1193
-    cmp al, byte [g_D086]                       ; 1196
+    mov al, byte [Score+1]                      ; 1193
+    cmp al, byte [Score]                        ; 1196
     jbe short MATCHAUX_11A6                     ; 119A
     mov ax, word [byte bp-0x8]                  ; 119C
     shl ax, 0x1                                 ; 119F
@@ -2065,7 +2064,7 @@ MATCHAUX_11C9:
     call near EitherManaged                     ; 11D0
     or al, al                                   ; 11D3
     je short MATCHAUX_11E4                      ; 11D5
-    cmp byte [g_D075], 0x0                      ; 11D7
+    cmp byte [IsQuickResult], 0x0               ; 11D7
     jne short MATCHAUX_11E4                     ; 11DC
     push bp                                     ; 11DE
     call near RateTeams                         ; 11DF
@@ -3020,7 +3019,7 @@ MATCHAUX_1AF8:
     mov al, byte [es:byte di+0x6]               ; 1B6A
     xor ah, ah                                  ; 1B6E
     RR mov, di, ax                              ; 1B70
-    mov al, byte [word di+g_0D1A]               ; 1B72
+    mov al, byte [word di+ScorerGains]          ; 1B72
     cbw                                         ; 1B76
     RR mov, dx, ax                              ; 1B77
     les di, [byte bp-0x12]                      ; 1B79

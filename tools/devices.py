@@ -16,13 +16,16 @@ class Devices:
     """keys: [(polls before it is there, code)], then Escape for ever. files: {name: contents}.
     faults: {DOS function: error code}. printer: status in AH of INT 17h/2. short: bytes missing from each
     write. break_at: this write and all later ones fail. end: stop the program when the keys are used up. drive: 0 = A.
-    opens: later attempts to open a file fail."""
+    opens: later attempts to open a file fail. polls: the program is lost after so many polls. looks: the display is
+    compared at every so many polls. idle: when the keys are used up no poll finds one, and a read gets Escape."""
 
-    def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False, drive=2, opens=99):
+    def __init__(self, keys=(), files=None, faults=None, printer=0x90, step=1, short=0, break_at=0, end=False, drive=2, opens=99,
+                 polls=MOST_POLLS, looks=1, idle=False):
         self.keys, self.files, self.faults = list(keys), dict(files or {}), dict(faults or {})
         self.printer, self.step, self.short, self.break_at = printer, step, short, break_at
         self.written, self.end, self.drive, self.opens = 0, end, drive, opens
         self.log, self.open, self.polls, self.taken = [], {}, 0, 0
+        self.most_polls, self.looks, self.idle = polls, looks, idle
         self.wait = self.keys[0][0] if self.keys else 0
         self.lost = False
 
@@ -34,8 +37,9 @@ class Devices:
 
     def key_pressed(self, m, page):
         self.polls += 1
-        self.log.append(("poll", self.display(m, page)))
-        ready = self.wait <= 0
+        if self.polls % self.looks == 0:
+            self.log.append(("poll", self.display(m, page)))
+        ready = self.wait <= 0 and not (self.idle and not self.keys)
         self.wait -= 1
         ticks = int.from_bytes(m.uc.mem_read(0x46C, 4), "little") + self.step
         m.uc.mem_write(0x46C, (ticks & 0xFFFFFFFF).to_bytes(4, "little"))
@@ -57,7 +61,7 @@ class Devices:
         self.check(m)
 
     def check(self, m):
-        if self.taken > MOST_KEYS or self.polls > MOST_POLLS:
+        if self.taken > MOST_KEYS or self.polls > self.most_polls:
             self.log.append(("lost",))
             m.stop()
 

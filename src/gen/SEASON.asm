@@ -6384,7 +6384,7 @@ SetUpNewGame:
     les di, [GameState]                         ; 3CE8
     mov byte [es:byte di+TGameState.ActiveManager], 0x1; 3CEC
     les di, [GameState]                         ; 3CF1
-    mov byte [es:byte di+TGameState.Unknown02], 0x7; 3CF5
+    mov byte [es:byte di+TGameState.MatchDelay], 0x7; 3CF5
     mov word [byte bp-0x2], strict word 0x11    ; 3CFA
     jmp short SEASON_3D04                       ; 3CFF
 SEASON_3D01:

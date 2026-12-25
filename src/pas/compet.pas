@@ -195,7 +195,6 @@ procedure FindNext(var Found: TSearchRec); external name 'DOSUNIT_003E';
 { The current drive is A or B. }
 function IsOnFloppy: Boolean; external name 'STUDIO_13FA';
 procedure SplitPath(const Path: string; var Parts: TPathRecord); external name 'STUDIO_14EE';
-procedure GetUpperText(var S: string; const Text: string); external name 'GetUpperText';
 
 procedure ShowWorkPage;
 begin

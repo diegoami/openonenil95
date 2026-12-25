@@ -26,7 +26,7 @@ def cases(world, rng, rounds):
         clubs = clubs or (order[rng.randrange(80)], rng.choice((0, order[rng.randrange(80)])))
         out = [poke(25, "g_F872"), poke(80 * 24 + 1, "g_DE82"), poke(80, "g_E0DC"), poke(0, "g_A3F1"), poke(0, "ArchiveOpen"),
                ("data", data["DisplayPage"], struct.pack("<2H", 0, world.blocks["VisiblePage"][0])),
-               ("data", data["g_DD60"], struct.pack("<2H", 0, world.blocks["MatchView"][0])),
+               ("data", data["KeptScreen"], struct.pack("<2H", 0, world.blocks["MatchView"][0])),
                ("data", data["ClubOrder"], bytes(order)), poke(1, "LeagueNation"), poke(1994, "LeagueYear"),
                ("heap", 16 * (world.blocks["ClubNations"][0] - worlds.HEAP), bytes(nations)),
                poke(clubs[0], "ManagerClubs", 1), poke(clubs[1], "ManagerClubs", 2),
@@ -219,3 +219,8 @@ def cases(world, rng, rounds):
             n = 20 * (4 * i + 1) + 13
             s += [poke(n, "TransferList", i), poke(4 * i + 1, "Players", n, "Club"), poke(rng.choice((9, 0)), "Players", n, "OwnPosition"), poke(150, "Players", n, "Skill")]
         yield case("SellListed", (), s, *("y" * 30))
+    for _ in range(3):                                      # the contracts of a whole squad run out, some are not renewed
+        s = state((17, 33))
+        for n in range(341, 361):
+            s += [poke(n, "Clubs", 17, "Squad", n - 340), poke(17, "Players", n, "Club"), poke(30, "Players", n, "PeakAge"), poke(24, "Players", n, "Age"), poke(1, "PlayerRecords", n, "ContractStatus")]
+        yield case("AgePlayers", (), s, *[rng.choice(("y", "y", "n", ESC)) for _ in range(250)])

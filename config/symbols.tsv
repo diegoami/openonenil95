@@ -404,6 +404,268 @@
 1B51:78D2	SaveSeason	95-direct	read at 1B51:78D2: the file of a finished season
 1B51:7AA4	IsTooGood	95-direct	read at 1B51:7AA4: a player for his club
 0AB5:EAB0	PlayGames	95-direct	read at 0AB5:EAB0: all games of a week
+0AB5:0000	IsKeeper	95-direct	read at 0AB5:0000: number 1 or 12
+0AB5:0020	DrawUpright	95-direct	read at 0AB5:0020: two cells of a digit
+0AB5:0060	DrawDigit	95-direct	read at 0AB5:0060: seven strokes
+0AB5:00D6	DrawClock	95-direct	read at 0AB5:00D6: the minutes left in large digits
+0AB5:0143	PoseOf	95-direct	read at 0AB5:0143: the figure of a moving man: by the way he faces, and the other leg at each step
+0AB5:0207	LabelFor	95-direct	read at 0AB5:0207: what stands for a player on the pitch
+0AB5:02D7	SetCell	95-direct	read at 0AB5:02D7: set cell
+0AB5:033E	SetOfficialCells	95-direct	read at 0AB5:033E: they take their figure from a goalkeeper, and with it his step
+0AB5:03BB	SetCells	95-direct	read at 0AB5:03BB: set cells
+0AB5:03E4	GetCommentText	95-direct	read at 0AB5:03E4: a comment with its names: #1 stands for the first player, #2 at the end for the second
+0AB5:0577	PrintCommentary	95-direct	read at 0AB5:0577: print commentary
+0AB5:09BD	DrawComment	95-direct	read at 0AB5:09BD: draw comment
+0AB5:0B53	BrowseCommentary	95-direct	read at 0AB5:0B53: the comments since the kick-off, in the half of the page the ball is not in
+0AB5:0D7E	IsNewComment	95-direct	read at 0AB5:0D7E: not the last one again
+0AB5:0E45	AddComment	95-direct	read at 0AB5:0E45: one more in the ring of 1700
+0AB5:0F42	ChangeMark	95-direct	read at 0AB5:0F42: what a comment does to a player's mark
+0AB5:0F94	Comment	95-direct	read at 0AB5:0F94: first and Second are slots of the side's squad, 0 = nobody
+0AB5:1000	ChooseMarkers	95-direct	read at 0AB5:1000: a line of opponents for man to man marking
+0AB5:10B9	FindMarks	95-direct	read at 0AB5:10B9: man to man: each side's players choose opponents, line by line from the attack back
+0AB5:13B8	BestCaptain	95-direct	read at 0AB5:13B8: best captain
+0AB5:1455	ChooseTaker	95-direct	read at 0AB5:1455: kind 5, the goal kick, may be the goalkeeper's
+0AB5:1539	ChooseTakers	95-direct	read at 0AB5:1539: a manager's own choice stands once the match has begun
+0AB5:164F	SortTeams	95-direct	read at 0AB5:164F: the eleven in the order of their positions, with everything that hangs on the order
+0AB5:19A0	RollDice	95-direct	read at 0AB5:19A0: roll dice
+0AB5:19CA	FillDice	95-direct	read at 0AB5:19CA: small numbers from 0 to 15 for the whole match
+0AB5:1A18	RaiseFlag	95-direct	read at 0AB5:1A18: raise flag
+0AB5:1A38	LowerFlag	95-direct	read at 0AB5:1A38: lower flag
+0AB5:1A4C	HasOrder	95-direct	read at 0AB5:1A4C: a player's own instruction, or the team's
+0AB5:1AE2	SkillOf	95-direct	read at 0AB5:1AE2: a skill on the day
+0AB5:1BD6	Succeeds	95-direct	read at 0AB5:1BD6: against the strength of the other side
+0AB5:1C1E	AllHaveTask	95-direct	read at 0AB5:1C1E: everybody but the one with the ball, the one it goes to and those who are gone
+0AB5:1C7E	GiveTask	95-direct	read at 0AB5:1C7E: give task
+0AB5:1CA1	IsGone	95-direct	read at 0AB5:1CA1: is gone
+0AB5:1CBB	SideOf	95-direct	read at 0AB5:1CBB: side of
+0AB5:1CD6	OwnerSide	95-direct	read at 0AB5:1CD6: owner side
+0AB5:1CEC	IsPastKeeper	95-direct	read at 0AB5:1CEC: the one with the ball is behind the goalkeeper
+0AB5:1D3A	FindOwner	95-direct	read at 0AB5:1D3A: find owner
+0AB5:1D89	ReceiverSlot	95-direct	read at 0AB5:1D89: receiver slot
+0AB5:1DB7	Say	95-direct	read at 0AB5:1DB7: about the player on the ball and the one it goes to
+0AB5:1DE2	SayOfReceiver	95-direct	read at 0AB5:1DE2: say of receiver
+0AB5:1E14	Announce	95-direct	read at 0AB5:1E14: announce
+0AB5:1E28	SayOf	95-direct	read at 0AB5:1E28: say of
+0AB5:1E4E	IsWithOwner	95-direct	read at 0AB5:1E4E: is with owner
+0AB5:1E71	IsFresh	95-direct	read at 0AB5:1E71: is fresh
+0AB5:1E9F	SlotOf	95-direct	read at 0AB5:1E9F: slot of
+0AB5:1ECC	Direction	95-direct	read at 0AB5:1ECC: the sides change ends at each period
+0AB5:1F0C	HasBall	95-direct	read at 0AB5:1F0C: has ball
+0AB5:1F33	IsInOwnHalf	95-direct	read at 0AB5:1F33: is in own half
+0AB5:1F5E	Turned	95-direct	read at 0AB5:1F5E: turned
+0AB5:1F99	HasArrived	95-direct	read at 0AB5:1F99: has arrived
+0AB5:1FB6	IsAtBall	95-direct	read at 0AB5:1FB6: is at ball
+0AB5:1FD3	IsBallAhead	95-direct	read at 0AB5:1FD3: is ball ahead
+0AB5:2029	IsAheadOfBall	95-direct	read at 0AB5:2029: is ahead of ball
+0AB5:207F	IsInGoalmouth	95-direct	read at 0AB5:207F: is in goalmouth
+0AB5:20C5	IsInArea	95-direct	read at 0AB5:20C5: is in area
+0AB5:20F5	IsInOwnArea	95-direct	read at 0AB5:20F5: is in own area
+0AB5:2129	IsInTheirArea	95-direct	read at 0AB5:2129: is in their area
+0AB5:215D	CanShoot	95-direct	read at 0AB5:215D: the higher the position's number, the nearer he must be
+0AB5:21D7	FindNearest	95-direct	read at 0AB5:21D7: of each side: who is nearest to the ball, and who of those between it and their goal
+0AB5:2304	NumberAt	95-direct	read at 0AB5:2304: number at
+0AB5:2327	FindReceiver	95-direct	read at 0AB5:2327: the best of the team-mates not too far behind the ball: near ones for a careful side, far ones for long balls or from the own half
+0AB5:24EB	Pass	95-direct	read at 0AB5:24EB: pass
+0AB5:2505	CheckOffside	95-direct	read at 0AB5:2505: looks at every kick for a team-mate behind the last defender
+0AB5:2625	Kick	95-direct	read at 0AB5:2625: kinds: 1 shot, 2 header at goal, 3 penalty, 4 free kick at goal, 5 cross, 6 pass, 7 long pass, 8 throw, 9 clearance, 10 long kick, 11 header
+0AB5:293A	PassTo	95-direct	read at 0AB5:293A: to himself: he runs with the ball
+0AB5:2BC6	KickLong	95-direct	read at 0AB5:2BC6: kick long
+0AB5:2C3D	ThrowTo	95-direct	read at 0AB5:2C3D: throw to
+0AB5:2C84	KickOut	95-direct	read at 0AB5:2C84: kick out
+0AB5:2CB4	CountOnTarget	95-direct	read at 0AB5:2CB4: count on target
+0AB5:2CCD	Shoot	95-direct	read at 0AB5:2CCD: shoot
+0AB5:2DB4	FindInArea	95-direct	read at 0AB5:2DB4: a team-mate for a cross
+0AB5:2E53	Cross	95-direct	read at 0AB5:2E53: to the last team-mate in the area, or the first who is a defender (2) or forward (12)
+0AB5:2ED4	ShootWith	95-direct	read at 0AB5:2ED4: shoot with
+0AB5:2EEA	HeadAtGoal	95-direct	read at 0AB5:2EEA: head at goal
+0AB5:2EFE	ClearFar	95-direct	read at 0AB5:2EFE: clear far
+0AB5:2FAA	ClearOut	95-direct	read at 0AB5:2FAA: out over the side line, or over the goal line
+0AB5:3070	HeadAway	95-direct	read at 0AB5:3070: head away
+0AB5:3098	IsThrough	95-direct	read at 0AB5:3098: behind the last defender, but not at the goal line
+0AB5:3102	OwnerClears	95-direct	read at 0AB5:3102: owner clears
+0AB5:3155	SetHomePlaces	95-direct	read at 0AB5:3155: two neighbours of the same position stand apart
+0AB5:325F	LineOf	95-direct	read at 0AB5:325F: 1 forwards, 2 midfield, 3 defence, 4 goalkeeper
+0AB5:32DA	SetTarget	95-direct	read at 0AB5:32DA: his place in the formation, not quite
+0AB5:3399	IsNearHome	95-direct	read at 0AB5:3399: is near home
+0AB5:340D	MovesUp	95-direct	read at 0AB5:340D: moves up
+0AB5:350C	DropsBack	95-direct	read at 0AB5:350C: drops back
+0AB5:35F8	StepOffset	95-direct	read at 0AB5:35F8: step offset
+0AB5:3663	FindMarked	95-direct	read at 0AB5:3663: find marked
+0AB5:3846	MoveFreely	95-direct	read at 0AB5:3846: to his place, or after the man he marks
+0AB5:3977	TakePosition	95-direct	read at 0AB5:3977: take position
+0AB5:3B21	FallDown	95-direct	read at 0AB5:3B21: fall down
+0AB5:3B5A	CommitsFoul	95-direct	read at 0AB5:3B5A: commits foul
+0AB5:3BCF	PlayBall	95-direct	read at 0AB5:3BCF: play ball
+0AB5:3D37	IsKeeperDown	95-direct	read at 0AB5:3D37: is keeper down
+0AB5:3D66	ActWithBall	95-direct	read at 0AB5:3D66: act with ball
+0AB5:406A	GoesToBall	95-direct	read at 0AB5:406A: goes to ball
+0AB5:40C3	WinBall	95-direct	read at 0AB5:40C3: win ball
+0AB5:4180	Tackles	95-direct	read at 0AB5:4180: from behind it is four times as hard
+0AB5:4218	TacklesUnfairly	95-direct	read at 0AB5:4218: tackles unfairly
+0AB5:4267	Challenges	95-direct	read at 0AB5:4267: an opponent at the ball or its owner
+0AB5:43D2	StopsForFlag	95-direct	read at 0AB5:43D2: stops for flag
+0AB5:4416	DefendsArea	95-direct	read at 0AB5:4416: defends area
+0AB5:448C	Play	95-direct	read at 0AB5:448C: the usual play
+0AB5:4613	GetUp	95-direct	read at 0AB5:4613: get up
+0AB5:4665	IsFrameHit	95-direct	read at 0AB5:4665: chance of post or bar
+0AB5:46D4	HitsFrame	95-direct	read at 0AB5:46D4: post or bar
+0AB5:474B	KeepOut	95-direct	read at 0AB5:474B: keep out
+0AB5:4794	SaveBall	95-direct	read at 0AB5:4794: the goalkeeper has it
+0AB5:47F1	ActKeeper	95-direct	read at 0AB5:47F1: act keeper
+0AB5:4AB1	LoseControl	95-direct	read at 0AB5:4AB1: the ball springs off
+0AB5:4B14	HeadOn	95-direct	read at 0AB5:4B14: head on
+0AB5:4B4C	IsShot	95-direct	read at 0AB5:4B4C: is shot
+0AB5:4B6B	KnockOn	95-direct	read at 0AB5:4B6B: knock on
+0AB5:4BE5	MeetBall	95-direct	read at 0AB5:4BE5: meet ball
+0AB5:4DFF	ReachBall	95-direct	read at 0AB5:4DFF: reach ball
+0AB5:4E5C	RestartAfterGoal	95-direct	read at 0AB5:4E5C: restart after goal
+0AB5:4EAA	Celebrate	95-direct	read at 0AB5:4EAA: celebrate
+0AB5:4F95	SendScorer	95-direct	read at 0AB5:4F95: send scorer
+0AB5:5083	AddGoal	95-direct	read at 0AB5:5083: add goal
+0AB5:5267	CelebrateGoal	95-direct	read at 0AB5:5267: tasks after a goal
+0AB5:52B6	FinishGoal	95-direct	read at 0AB5:52B6: whistle, tasks and confidence
+0AB5:537C	MissGoal	95-direct	read at 0AB5:537C: miss goal
+0AB5:53D7	ScoreGoal	95-direct	read at 0AB5:53D7: score goal
+0AB5:54E2	DecideGoal	95-direct	read at 0AB5:54E2: the ball is over the goal line between the posts
+0AB5:55EF	DecideOwnGoal	95-direct	read at 0AB5:55EF: over his own line
+0AB5:561E	TakeStartPlace	95-direct	read at 0AB5:561E: take start place
+0AB5:56EE	KickOff	95-direct	read at 0AB5:56EE: kick off
+0AB5:5728	WalkOff	95-direct	read at 0AB5:5728: walk off
+0AB5:577F	TakerSlot	95-direct	read at 0AB5:577F: 12 = not among the eleven
+0AB5:57E3	GiveSetPiece	95-direct	read at 0AB5:57E3: give set piece
+0AB5:5902	GiveToTaker	95-direct	read at 0AB5:5902: give to taker
+0AB5:5996	SayAndCount	95-direct	read at 0AB5:5996: say and count
+0AB5:59B7	GiveThrowIn	95-direct	read at 0AB5:59B7: give throw in
+0AB5:5A06	GiveCorner	95-direct	read at 0AB5:5A06: give corner
+0AB5:5A56	GivePenalty	95-direct	read at 0AB5:5A56: give penalty
+0AB5:5A81	GiveGoalKick	95-direct	read at 0AB5:5A81: also a free kick in front of the own goal
+0AB5:5AB6	GiveFreeKick	95-direct	read at 0AB5:5AB6: give free kick
+0AB5:5B21	FreeKickForOwner	95-direct	read at 0AB5:5B21: free kick for owner
+0AB5:5B52	TakeThrowIn	95-direct	read at 0AB5:5B52: the taker at a throw-in
+0AB5:5BC2	ActAtThrowIn	95-direct	read at 0AB5:5BC2: act at throw in
+0AB5:5C48	TakeCorner	95-direct	read at 0AB5:5C48: the taker at a corner
+0AB5:5CA1	ActAtCorner	95-direct	read at 0AB5:5CA1: act at corner
+0AB5:5CC4	IsAreaClear	95-direct	read at 0AB5:5CC4: is area clear
+0AB5:5D1F	TakeGoalKick	95-direct	read at 0AB5:5D1F: the taker at a goal kick
+0AB5:5DA3	ActAtGoalKick	95-direct	read at 0AB5:5DA3: act at goal kick
+0AB5:5E09	TakePenaltyKick	95-direct	read at 0AB5:5E09: the taker at a penalty
+0AB5:5EB3	ActAtPenalty	95-direct	read at 0AB5:5EB3: act at penalty
+0AB5:5FAB	TakeFreeKick	95-direct	read at 0AB5:5FAB: the taker at a free kick
+0AB5:60CA	ActAtFreeKick	95-direct	read at 0AB5:60CA: five men of the other side make a wall near the goal
+0AB5:6305	LeaveField	95-direct	read at 0AB5:6305: off through the tunnel, while the others wait
+0AB5:63E3	Book	95-direct	read at 0AB5:63E3: book
+0AB5:6489	CanLosePlayer	95-direct	read at 0AB5:6489: no side loses more than three men, and a computer side only while it has twelve
+0AB5:6549	MarkSentOff	95-direct	read at 0AB5:6549: flags of a player sent off
+0AB5:6589	SendOff	95-direct	read at 0AB5:6589: send off
+0AB5:67D0	ChangeConfidence	95-direct	read at 0AB5:67D0: keep: also in the value he has after the match
+0AB5:6849	InjureNumber	95-direct	read at 0AB5:6849: injure number
+0AB5:6935	StopForFoul	95-direct	read at 0AB5:6935: stop for foul
+0AB5:69B8	PunishFoul	95-direct	read at 0AB5:69B8: receiver is the one who fouled the owner of the ball
+0AB5:6A7A	TellSubstitution	95-direct	read at 0AB5:6A7A: a key opens the dialog, ten seconds without one do not (four for a goalkeeper's injury)
+0AB5:6B2F	CheckSubstitutes	95-direct	read at 0AB5:6B2F: at every stop: the managers' wishes, and the computer sides' weak players from the second half on
+0AB5:6CCE	Foul	95-direct	read at 0AB5:6CCE: foul
+0AB5:6D83	PlaysAdvantage	95-direct	read at 0AB5:6D83: plays advantage
+0AB5:6DC0	CallOffside	95-direct	read at 0AB5:6DC0: call offside
+0AB5:6E28	DrawPlayer	95-direct	read at 0AB5:6E28: a player on the ball takes it with him, one cell ahead
+0AB5:6F6E	TakeBall	95-direct	read at 0AB5:6F6E: take ball
+0AB5:6F98	TryStep	95-direct	read at 0AB5:6F98: try step
+0AB5:70D5	StepPlayer	95-direct	read at 0AB5:70D5: one cell towards the target
+0AB5:72BB	ActPlayer	95-direct	read at 0AB5:72BB: a player's turn
+0AB5:7423	FlyBall	95-direct	read at 0AB5:7423: fly ball
+0AB5:759A	PlaceLinesmen	95-direct	read at 0AB5:759A: at the start of a period
+0AB5:75E5	PlaceOfficials	95-direct	read at 0AB5:75E5: place officials
+0AB5:760C	MoveLinesmen	95-direct	read at 0AB5:760C: each linesman stays level with the last defender of a side, in its half
+0AB5:770E	MoveReferee	95-direct	read at 0AB5:770E: the referee follows play from a distance, or IsNear runs to it
+0AB5:78B7	ReadMatchKeys	95-direct	read at 0AB5:78B7: the speed at the bottom, and the keys of a running match
+0AB5:79ED	WaitForStep	95-direct	read at 0AB5:79ED: the match delay
+0AB5:7A02	PlayRound	95-direct	read at 0AB5:7A02: everybody's turn once
+0AB5:7B7B	EndsPeriod	95-direct	read at 0AB5:7B7B: counts the rounds and minutes
+0AB5:7C3F	PlayPeriod	95-direct	read at 0AB5:7C3F: play period
+0AB5:7CD4	CelebrateWin	95-direct	read at 0AB5:7CD4: celebrate win
+0AB5:7D53	LeaveThePitch	95-direct	read at 0AB5:7D53: leave the pitch
+0AB5:7D86	PlayFirstHalf	95-direct	read at 0AB5:7D86: play first half
+0AB5:7DD3	PlaySecondHalf	95-direct	read at 0AB5:7DD3: play second half
+0AB5:7E73	PlayExtraTime	95-direct	read at 0AB5:7E73: two times fifteen minutes
+0AB5:7EBE	PlaySecondExtraTime	95-direct	read at 0AB5:7EBE: play second extra time
+0AB5:7EF0	AskTakers	95-direct	read at 0AB5:7EF0: ask takers
+0AB5:8256	ChooseTakersInOrder	95-direct	read at 0AB5:8256: the best first
+0AB5:8354	TakePenalty	95-direct	read at 0AB5:8354: take penalty
+0AB5:8434	ShootOut	95-direct	read at 0AB5:8434: five each, then one each until it is decided
+0AB5:8599	SetUpPlayer	95-direct	read at 0AB5:8599: set up player
+0AB5:8663	SetUpNumber	95-direct	read at 0AB5:8663: set up number
+0AB5:86E9	ResetMatch	95-direct	read at 0AB5:86E9: reset match
+0AB5:88DA	ChooseColours	95-direct	read at 0AB5:88DA: another colour when two would be the same
+0AB5:8973	NumberOfPlayer	95-direct	read at 0AB5:8973: a player's number on the pitch, 0 = not among the eleven
+0AB5:8A0F	DrawMarking	95-direct	read at 0AB5:8A0F: draw marking
+0AB5:8A62	DrawZone	95-direct	read at 0AB5:8A62: draw zone
+0AB5:8B0B	DrawOrders	95-direct	read at 0AB5:8B0B: his four instructions, P for his own ones, and whom he marks
+0AB5:8D6F	DrawDetails	95-direct	read at 0AB5:8D6F: draw details
+0AB5:95D1	SetTrialLength	95-direct	read at 0AB5:95D1: how many games the new trialist gets
+0AB5:973E	FindVictim	95-direct	read at 0AB5:973E: a player of a computer club
+0AB5:97E6	GiveInjury	95-direct	read at 0AB5:97E6: an injury in a game nobody sees
+0AB5:9804	GiveCard	95-direct	read at 0AB5:9804: a card in a game nobody sees
+0AB5:9840	DrawIncidents	95-direct	read at 0AB5:9840: cards and injuries in the games nobody sees
+0AB5:99C4	NoteReserve	95-direct	read at 0AB5:99C4: note reserve
+0AB5:9A67	BringIn	95-direct	read at 0AB5:9A67: bring in
+0AB5:9B42	ImproveEleven	95-direct	read at 0AB5:9B42: improve eleven
+0AB5:9CAC	PickComputerTeam	95-direct	read at 0AB5:9CAC: the best eleven: reserves come in for those who cannot play, stand wrong or are weaker
+0AB5:9EF3	ResetOrders	95-direct	read at 0AB5:9EF3: reset orders
+0AB5:9F6E	RawSkill	95-direct	read at 0AB5:9F6E: one of 22 skills: Skill in the shape of position and Nature
+0AB5:9FD0	DrawSquadList	95-direct	read at 0AB5:9FD0: draw squad list
+0AB5:A0A4	SackPlayer	95-direct	read at 0AB5:A0A4: sack player
+0AB5:A23C	SetComputerTactics	95-direct	read at 0AB5:A23C: the formation's own
+0AB5:A34D	ChangeSome	95-direct	read at 0AB5:A34D: three orders at random
+0AB5:A3D6	GoForward	95-direct	read at 0AB5:A3D6: five orders for the attack
+0AB5:A464	HoldBack	95-direct	read at 0AB5:A464: five orders for the defence
+0AB5:A4F2	ChangeTactics	95-direct	read at 0AB5:A4F2: after a goal the computer sides think again: two goals apart a little, more than two altogether
+0AB5:A5BE	MoveKeeper	95-direct	read at 0AB5:A5BE: another player in goal
+0AB5:A613	MoveSpare	95-direct	read at 0AB5:A613: move spare
+0AB5:A741	MoveBacks	95-direct	read at 0AB5:A741: move backs
+0AB5:A7BB	MoveMidfielder	95-direct	read at 0AB5:A7BB: a midfielder in attack
+0AB5:A837	FillGap	95-direct	read at 0AB5:A837: without a substitute somebody else on the pitch takes over: the goal, the middle of the defence, or the attack
+0AB5:A8A0	FindSubstitutes	95-direct	read at 0AB5:A8A0: reserves by position
+0AB5:A94B	Substitute	95-direct	read at 0AB5:A94B: the computer's substitution
+0AB5:ABD9	StepPosition	95-direct	read at 0AB5:ABD9: step position
+0AB5:AC52	ResetPosition	95-direct	read at 0AB5:AC52: reset position
+0AB5:AC87	DrawSkills	95-direct	read at 0AB5:AC87: draw skills
+0AB5:ADD0	TellComing	95-direct	read at 0AB5:ADD0: tell coming
+0AB5:AEB8	BringOn	95-direct	read at 0AB5:AEB8: the squad has changed already: Slot is where the man who goes sits now
+0AB5:B0F5	StepMarked	95-direct	read at 0AB5:B0F5: the next opponent, after the last one nobody
+0AB5:B271	EditOrders	95-direct	read at 0AB5:B271: a player's own instructions
+0AB5:B42E	FindManOfTheMatch	95-direct	read at 0AB5:B42E: find man of the match
+0AB5:B52C	HasNotScored	95-direct	read at 0AB5:B52C: has not scored
+0AB5:B570	StoreConfidence	95-direct	read at 0AB5:B570: the confidence of the match becomes the players' own
+0AB5:B6BD	AskTaker	95-direct	read at 0AB5:B6BD: ask taker
+0AB5:BAF6	WantsToLeave	95-direct	read at 0AB5:BAF6: a player above his club
+0AB5:BB79	MarkYears	95-direct	read at 0AB5:BB79: chosen length of a contract
+0AB5:BBA8	MarkClass	95-direct	read at 0AB5:BBA8: chosen class of a contract
+0AB5:BBE2	DrawContractOffer	95-direct	read at 0AB5:BBE2: the four lines of an offer
+0AB5:BD5B	ChangeOffer	95-direct	read at 0AB5:BD5B: keys on an offer
+0AB5:BEA4	AnswerOffer	95-direct	read at 0AB5:BEA4: what a player says to an offer
+0AB5:C056	ShowAnswer	95-direct	read at 0AB5:C056: accepted or not
+0AB5:C358	TakeOffList	95-direct	read at 0AB5:C358: take off list
+0AB5:C3C6	ExchangePlayers	95-direct	read at 0AB5:C3C6: two places of the squads
+0AB5:C4B3	ChooseLine	95-direct	read at 0AB5:C4B3: a letter for a line of the menu
+0AB5:C4CD	ShowPlayerMenu	95-direct	read at 0AB5:C4CD: the menu of one player
+0AB5:C860	ExchangeInMatch	95-direct	read at 0AB5:C860: the same during a match: one from the pitch, one from the bench
+0AB5:D1D7	ShowOneSquad	95-direct	read at 0AB5:D1D7: show one squad
+0AB5:D298	CanStart	95-direct	read at 0AB5:D298: a manager's eleven: complete and able before the start, one goalkeeper, at most three of a kind
+0AB5:D5D0	ShowMatchDialog	95-direct	read at 0AB5:D5D0: team views, squads, tactics and statistics until both teams can play
+0AB5:D8FE	IsUndecided	95-direct	read at 0AB5:D8FE: a tie without a winner: by the match, or by both legs
+0AB5:D97D	DrawChances	95-direct	read at 0AB5:D97D: each chance of a side has to pass the other's midfield, defence and goalkeeper
+0AB5:DA3B	DrawPitch	95-direct	read at 0AB5:DA3B: draw pitch
+0AB5:DB62	AskResult	95-direct	read at 0AB5:DB62: r: the rest of the match as a result, from the next moment the ball is in play
+0AB5:DBC0	DrawFoul	95-direct	read at 0AB5:DBC0: one of ten pairs of opponents may meet in a foul
+0AB5:DCFC	PlayHiddenMinute	95-direct	read at 0AB5:DCFC: every minute the whole result is drawn anew
+0AB5:E002	PlayParts	95-direct	read at 0AB5:E002: play parts
+0AB5:E1EC	PlayManagersMatch	95-direct	read at 0AB5:E1EC: a manager's match from the dialog to the last statistics
+0AB5:E473	IsGameOpen	95-direct	read at 0AB5:E473: a home game not played yet
+0AB5:E4C4	KeepRecordGame	95-direct	read at 0AB5:E4C4: a result in the club history
+0AB5:E52C	CheckResult	95-direct	read at 0AB5:E52C: the club's highest win and defeat
+0AB5:E5E9	PrepareGame	95-direct	read at 0AB5:E5E9: prepare game
+0AB5:E673	FinishGame	95-direct	read at 0AB5:E673: finish game
+0AB5:E874	AwardCups	95-direct	read at 0AB5:E874: after a final
+0AB5:E8ED	DrawResultOnly	95-direct	read at 0AB5:E8ED: draw result only
 1B51:1722	IsDraw	95-direct	read at 1B51:1722: a draw
 1B51:1759	AddLegs	95-direct	read at 1B51:1759: goals of both legs
 1B51:197C	IsLevelOnAwayGoals	95-direct	read at 1B51:197C: level over two legs, away goals too
