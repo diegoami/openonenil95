@@ -5,7 +5,7 @@ ORIGINAL ?= .cache/orig/1-095.EXE
 GAMEDIR  ?= $(dir $(ORIGINAL))
 ORIGINAL96 ?= .cache/ref96/1-0.EXE
 
-.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify turbo differential mutate \
+.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify turbo season differential mutate \
         run-compare edition-delta check-records progress test check-private clean
 
 help:
@@ -19,6 +19,7 @@ help:
 	@echo "verify            compare build/1-095.EXE with the pinned digests"
 	@echo "turbo             compile src/tp7 with the private Turbo Pascal 7.0 and compare every byte"
 	@echo "differential  (*) run original and Pascal routines side by side under Unicorn"
+	@echo "season        (*) play whole seasons in the emulator: original against the mixed build"
 	@echo "mutate            change the Pascal in one place at a time; list changes the comparison misses"
 	@echo "run-compare   (*) play one match week in DOSBox: original, rebuilt, mixed"
 	@echo "edition-delta (*) refresh inventory/edition-delta.tsv (also needs the 96 executable)"
@@ -64,6 +65,9 @@ turbo: build
 
 differential: $(ORIGINAL)
 	$(PYTHON) tools/differential.py $(ORIGINAL) --save $(GAMEDIR)SAVE1.1-0 --league $(GAMEDIR)ENGL-94.DAT
+
+season: $(ORIGINAL)
+	$(PYTHON) tools/season.py $(ORIGINAL) $(GAMEDIR) --players 2
 
 mutate:
 	for unit in helpers matchaux start; do $(PYTHON) tools/mutate.py build/1-095.EXE src/pas/$$unit.pas || exit 1; done

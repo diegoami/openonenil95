@@ -173,6 +173,29 @@ Different on purpose, none of it visible in the game:
 - No handler for Ctrl-Break: the game's own keyboard handler never calls the BIOS, which would raise it.
 - No numeric coprocessor and overlay vectors: only the interrupts 0, 23h and 24h are taken over and put back.
 
+## Whole seasons
+
+`make season`, or `python3 tools/season.py 1-095.EXE GAMEDIR --players N --weeks W`, starts the original and the mixed build at their entry points in the
+emulator, as DOS starts them, and lets the same scripted manager play both. He loads the owner's saved game or begins a new one,
+saves after every week, changes teams, contracts and tactics, visits screens of the menu, moves and answers
+at random from a seed, takes other clubs' offers, and asks for the result of most matches and watches some. Everything runs: the start, the library's keyboard, the
+matches, the files. Only the interrupts behind them are stand-ins: a key arrives in `PendingKey`, the clock goes on at each look at the
+keyboard, files are in memory. Compared are all 4,000 bytes of the display at every key, everything asked of DOS and the BIOS, and
+every byte of every file written.
+
+**Result: eight managers, seeds 1 to 8, 60 weeks each, past the end of the first season. All equal.** Six went on from the
+owner's save, two began a new game (3 and 6). Together 553,872 keys with their displays and 743 saved games.
+
+Found on the way:
+
+- **The unset variable of 1B34 decides matches.** Five of the eight managers met it, up to 2,855 times, and it was never 0. Left alone, two of three seasons
+  went another way after it (seeds 1 and 4, first in week 21 of seed 1), one did not (seed 2). So the comparison sets it to 0 in the original too, at that one instruction;
+  `--wild` leaves it. The program from `src/tp7` has the original's code and so its behaviour.
+- A manager who lets too many players go cannot field eleven, and the dialog before a match has no way out: the game can only
+  be switched off. Both programs do this. A run that comes to it ends there, and the report says so.
+
+`tests/test_season.py` plays seven weeks and shows that one changed byte of a table is found.
+
 ## What the comparison itself got wrong
 
 Found while adding units, and fixed for all of them:
