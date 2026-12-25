@@ -109,12 +109,179 @@ type
   String7 = string[7];
 
 const
-  {$CONSTANTS 037E 0C74}
+  SkillsLine: Byte = 1;              { line of the skills screen }
+  CommentaryLast: Integer = 0;       { the entry of Commentary written last }
+  CommentaryTexts: array[0..67] of string[20] =
+    (#1'on for'#2, 'pass by'#1, #1'makes a pass', #1'throws the ball', 'kick by'#1, 'long kick from'#1,
+    #1'makes a run', 'poor touch from'#1, 'good ball for'#2, 'long pass to'#2, 'high ball for'#2, 'tackle by'#1,
+    'dodged by'#1, #1'dives', #1'wins the ball', 'cross from'#1, 'cross from'#1, 'shot from'#1, 'volley from'#1,
+    'snap-shot from'#1, 'header from'#1, 'cleared by'#1, 'headed clear by'#1, 'punted away by'#1,
+    'headed away by'#1, #1'on the ball', #1'hits the post', #1'hits the bar', #1'has the ball', 'saved by'#1,
+    'blocked by'#1, 'deflected by'#1, 'headed on by'#1, 'knocked on by'#1, #1'intercepts', #1'collects',
+    #1'beaten', #1'has no chance', '**** GOAL **** by'#1, '** OWN GOAL ** by'#1, 'over the bar',
+    'just wide of post', #1'to take throw in', '*** THROW IN ***', #1'to take corner', '*** CORNER ***',
+    #1'to take goal kick', #1'to take penalty', #1'to take free kick', #1'to take kick off', #1'BOOKED',
+    #1'SENT OFF', #1'INJURED', 'FOUL by'#1, #1'is OFFSIDE', #1'is brought down', '*** GOAL KICK ***',
+    '*** PENALTY ***', '*** FREE KICK ***', #1'wins the toss', #1'to shoot', '---- PENALTIES ----',
+    '---- EXTRA TIME ----', '---- FULL TIME ----', '---- HALF TIME ----', 'challenge by'#1,
+    '* ADVANTAGE PLAYED *', '** LINESMAN FLAGS **');
+  { which strokes a large digit has, by the digit's character }
+  DigitSegments: array[1..7, '0'..'9'] of Byte = (
+    (1, 0, 1, 1, 0, 1, 0, 1, 1, 1),
+    (0, 0, 1, 1, 1, 1, 1, 0, 1, 1),
+    (1, 0, 1, 1, 0, 1, 1, 0, 1, 0),
+    (1, 0, 0, 0, 1, 1, 1, 0, 1, 1),
+    (1, 0, 1, 0, 0, 0, 1, 0, 1, 0),
+    (1, 1, 1, 1, 1, 0, 0, 1, 1, 1),
+    (1, 1, 0, 1, 1, 1, 1, 1, 1, 1));
+  SegmentPlaces: array[1..7] of Word = (0, 160, 320, 0, 160, 4, 164);  { cells from the digit's corner }
+  PoseBases: array[0..1] of Byte = (150, 140);  { characters of a player by the way he faces }
+  TeamLetters: array[0..1] of Byte = (65, 72);  { A and H }
+  TeamArrows: array[0..1] of Byte = (17, 16);
+  LineEnd: array[1..2] of Char = (#13, #10);  { for the printer }
+  FormFeed: array[0..1] of Byte = (12, 0);
+  CommentarySteps: array[0..1] of Byte = (1, 17);  { lines a key moves }
+  CommentaryPlaces: array[0..1] of Word = (401, 444);  { where the list opens, by the ball's half }
+  { a comment's effect on the player's mark }
+  MarkChanges: array[0..67] of ShortInt =
+    (0, -10, -10, 0, 0, -1, 0, -10, 10, 10, 10, -10, 20, 0, 20, 20, 0, 0, 0, 0, 0, 2, 16, 2, 16, 1, 8, 8, 1, 35,
+    10, 0, 0, 0, 4, 1, 0, 0, 40, -50, -10, -10, 0, 0, 0, 0, 0, -20, 0, 0, -20, -100, 0, 0, -2, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, -10, 0, 0);
+  { first to fourth choice to mark a position }
+  Markers: array[1..4, 0..13] of Byte = (
+    (13, 9, 12, 11, 10, 6, 5, 4, 3, 2, 4, 3, 2, 2),
+    (13, 13, 13, 8, 7, 9, 6, 8, 7, 5, 2, 2, 3, 4),
+    (13, 12, 9, 13, 13, 7, 8, 11, 10, 4, 5, 5, 4, 3),
+    (13, 11, 10, 9, 9, 8, 7, 5, 5, 3, 8, 7, 5, 5));
+  FirstTakers: array[0..1] of Byte = (1, 0);
+  TakerSkills: array[2..5] of Byte = (13, 21, 22, 4);  { skill for corner, penalty, free kick and goal kick }
+  { skills that experience helps }
+  BonusSkills: array[1..22] of Byte = (0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1);
+  ShotWidths: array[0..1] of Byte = (2, 4);
+  PassBiases: array[0..1] of Byte = (2, 24);
+  KickSkills: array[1..11] of Byte = (17, 19, 21, 22, 13, 11, 12, 1, 9, 4, 19);  { the skill for each kind of kick }
+  AimlessTexts: array[0..1] of Byte = (2, 1);
+  RunTexts: array[0..1] of Byte = (7, 6);
+  LongTexts: array[0..1] of Byte = (5, 4);
+  ThrowKinds: array[0..1] of Byte = (6, 8);
+  ShotSkills: array[0..1] of Byte = (18, 20);
+  raw_0A2C: array[1..4] of Byte = (253, 38, 3, 38);  { no reference found }
+  CrossTexts: array[0..1] of Byte = (15, 16);
+  ClearSkills: array[0..1] of Byte = (19, 9);
+  ClearDivisors: array[0..1] of Byte = (6, 4);
+  ClearKinds: array[0..1] of Byte = (11, 10);
+  ClearLeast: array[0..1] of Byte = (20, 30);
+  { by position }
+  HomePlaces: array[0..13] of TPlace =
+    ((Across: 0; Along: -37), (Across: 0; Along: -36), (Across: 0; Along: -35), (Across: -6; Along: -33),
+    (Across: 6; Along: -33), (Across: 0; Along: -31), (Across: 0; Along: -28), (Across: -5; Along: -27),
+    (Across: 5; Along: -27), (Across: 0; Along: -24), (Across: -7; Along: -22), (Across: 7; Along: -22),
+    (Across: 0; Along: -21), (Across: 0; Along: -18));
+  LineOfPosition: array[0..1, 0..1] of Byte = (
+    (3, 2),
+    (2, 1));
+  MarkingDepths: array[0..13] of Byte = (0, 5, 7, 5, 5, 14, 16, 15, 15, 17, 18, 18, 19, 14);
+  { by two tactics and the line }
+  DefenceDepths: array[0..1, 0..1, 1..4] of Byte = (
+    (
+    (0, 0, 0, 0),
+    (15, 10, 2, 0)),
+    (
+    (10, 5, 0, 0),
+    (45, 25, 5, 0)));
+  { by a tactic and the line }
+  AttackDepths: array[0..1, 1..4] of Byte = (
+    (60, 45, 25, 0),
+    (60, 50, 35, 0));
+  ForwardOdds: array[0..1] of Byte = (4, 3);
+  ShotOdds: array[1..14] of Byte = (2, 1, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 0);  { by position }
+  TackleSkills: array[0..1] of Byte = (6, 10);
+  DodgeSkills: array[0..1] of Byte = (14, 10);
+  TackleFactors: array[0..1] of Byte = (4, 1);
+  FrameTexts: array[0..1] of Byte = (26, 27);  { post and bar }
+  FrameOdds: array[0..1] of Byte = (12, 24);
+  SaveSkills: array[0..1] of Byte = (1, 3);
+  TouchSteps: array[0..1] of Byte = (4, 8);
+  ControlSkills: array[0..1] of Byte = (7, 15);
+  SnapTexts: array[0..1] of Byte = (19, 18);
+  KnockTexts: array[0..1] of Byte = (31, 33);
+  GoalSkills: array[0..5] of Byte = (14, 18, 20, 21, 22, 0);
+  StartDepths: array[0..13] of Byte = (0, 5, 7, 10, 10, 14, 16, 15, 15, 17, 18, 18, 19, 14);
+  KickOffPlace: TPlace = (Across: 0; Along: -1);
+  PartnerPlace: TPlace = (Across: -2; Along: -1);
+  FirstPassPlace: TPlace = (Across: -2; Along: 0);
+  { defenders and attackers at a corner }
+  CornerPlaces: array[0..1, 2..11] of TPlace = (
+    ((Across: -5; Along: 32), (Across: 5; Along: 31), (Across: -5; Along: 30), (Across: 5; Along: 29),
+      (Across: -5; Along: 29), (Across: 5; Along: 26), (Across: -4; Along: 25), (Across: 4; Along: 25),
+      (Across: -1; Along: 25), (Across: -2; Along: 25)),
+    ((Across: -3; Along: 9), (Across: 3; Along: 9), (Across: -1; Along: 15), (Across: 2; Along: 14),
+      (Across: -5; Along: 26), (Across: 5; Along: 28), (Across: -3; Along: 25), (Across: 3; Along: 25),
+      (Across: -5; Along: 31), (Across: 5; Along: 30)));
+  KeeperPlace: TPlace = (Across: 0; Along: -36);  { while others wait for a penalty }
+  { at a penalty shoot-out }
+  CirclePlaces: array[1..22] of TPlace =
+    ((Across: 2; Along: 1), (Across: 1; Along: 0), (Across: 1; Along: -1), (Across: 2; Along: -2), (Across: 2;
+    Along: -3), (Across: 1; Along: 2), (Across: 2; Along: 3), (Across: 3; Along: 0), (Across: 3; Along: 2),
+    (Across: 3; Along: -1), (Across: 2; Along: 2), (Across: -2; Along: 1), (Across: -1; Along: 0), (Across: -1;
+    Along: -1), (Across: -2; Along: -2), (Across: -2; Along: -3), (Across: -1; Along: 2), (Across: -2;
+    Along: 3), (Across: -3; Along: 0), (Across: -3; Along: 2), (Across: -3; Along: -1), (Across: -2; Along: 2));
+  MessageSeconds: array[0..1] of Word = (4, 10);
+  { the order in which the players move }
+  TurnOrder: array[1..22] of Byte = (22, 11, 1, 12, 6, 17, 2, 13, 21, 10, 18, 7, 3, 20, 9, 14, 5, 16, 4, 15, 8, 19);
+  { steps needed for the ball to move at a turn }
+  BallTurns: array[0..1, 1..22] of Byte = (
+    (1, 90, 90, 90, 10, 90, 90, 90, 20, 90, 90, 4, 90, 90, 15, 90, 90, 90, 7, 90, 90, 90),
+    (1, 90, 90, 90, 20, 90, 90, 90, 40, 90, 90, 6, 90, 90, 30, 90, 90, 90, 12, 90, 90, 90));
+  MarkingWords: array[0..1] of string[10] = ('zonal', 'man to man');
+  KeeperRangeWords: array[0..1] of string[15] = ('stay in box', 'come out of box');
+  KeeperReleaseWords: array[0..1] of string[15] = ('throw the ball', 'kick from hand');
+  FootWords: array[0..1] of string[5] = ('left', 'right');
+  ContractStatusNames: array[0..3] of string[10] = ('contracted', 'none', 'listed', 'on trial');
+  TrialLine: Byte = 1;               { seasons for a trialist }
+  TrialColumns: array[1..4] of Byte = (59, 61, 63, 65);
+  TacticsLine: Byte = 1;
+  LeagueParts: array[1..5] of Byte = (0, 16, 32, 48, 64);  { places before each division }
+  { positions that can stand in for one }
+  ReservePositions: array[0..13] of string[7] =
+    (#0, #5#1, #2, #1#3, #1#4, #1#3#4#7#8#6#5, #7#8#5#6, #1#3#5#6#7, #1#4#5#6#8, #13#10#11#9, #3#7#9#13#10,
+    #4#8#9#13#11, #12, #12#10#11#9#13);
+  StrengthMargins: array[0..1] of Byte = (6, 4);
+  SpareLines: array[1..5] of Byte = (2, 5, 6, 7, 8);  { positions that give up a player }
+  SpareLimits: array[1..5] of Byte = (1, 0, 0, 0, 0);
 const
-  {$CONSTANTS 0C74 0D18}
+  OrdersLine: Byte = 1;
+  SetPieceNames: array[1..5] of string[10] = (' CAPTAIN', ' CORNER', 'PENALTY', 'FREE KICK', 'GOAL KICK');
+  YearColumns: array[1..4] of Byte = (59, 61, 63, 65);
+  ChosenColours: array[0..1] of Byte = (5, 14);
+  ClassColumns: array[0..1] of Byte = (63, 59);
+  OfferRows: array[1..5] of Byte = (6, 9, 12, 15, 18);
+  { what a key adds to the money offered }
+  ContractSteps: array[5..12] of Integer = (10, -10, 10, -10, 1000, -1000, 100, -100);
+  MenuRows: array[1..8] of Byte = (6, 8, 10, 12, 14, 16, 18, 20);
+  PlayerMenuLine: Byte = 1;
+  raw_0CD6: array[1..2] of Byte = (19, 6);  { no reference found }
+  DialogRows: array[1..4] of Byte = (13, 15, 17, 19);
+  DialogClubRows: array[0..1] of Byte = (7, 5);
+  PitchClubRows: array[0..1] of Byte = (4, 2);
+  { who scores in a quick result }
+  ScorerSlots: array[1..30] of Byte =
+    (2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11);
+  ChanceCounts: array[0..1] of Byte = (8, 11);
+  LastMinutes: array[0..1] of Byte = (90, 120);
+  Opposites: array[2..11] of Byte = (11, 10, 9, 8, 7, 6, 5, 4, 3, 2);  { the opponent a player meets }
+  FinalWeeks: array[0..10] of Byte = (255, 255, 255, 37, 51, 255, 57, 48, 53, 255, 255);  { by competition }
 
 var
-  {$VARIABLES A530 D074}
+  Commentary: array[1..1700] of TComment;  { filled with FFh }
+  MatchPlayers: array[1..22] of TMatchPlayer;  { size and stride in the code }
+  Linesmen: array[0..1] of TSign;
+  Referee: TReferee;
+  Ball: TBall;
+  SignalFlag: TSign;                 { a linesman's flag, or a card }
+  SetPieceTakers: array[0..1, 1..5] of Word;  { captain, corner, penalty, free kick, goal kick }
+  Dice: array[1..256] of Byte;       { 0..15, drawn before the match }
+  DiceNext: Word;
 
 procedure DrawPlayerPanel(Player: Word);
 procedure EditTactics(Club: Word);

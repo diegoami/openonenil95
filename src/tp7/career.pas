@@ -10,9 +10,26 @@ uses
   Dos, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match, Finance, Season;
 
 const
-  {$CONSTANTS 0002 00E2}
+  LastClubPage: array[0..1] of Byte = (65, 161);  { first line of the last page, without and with foreign clubs }
+  SaleWords: array[0..1] of string[6] = ('bought', 'sold');
+  SaleColours: array[0..1] of Byte = (2, 4);  { by TTransfer.Kind }
+  FromToWords: array[0..1] of string[4] = ('from', 'to');
+  PercentColumns: array[0..1] of Byte = (47, 49);  { goalkeeper last }
+  SwitchLine: Byte = 1;              { line of the Game configuration menu }
+  SwitchRows: array[1..6] of Byte = (8, 10, 12, 14, 16, 18);  { rows of its lines }
+  ArchiveLine: Byte = 1;             { line of the stored season menu }
+  ArchiveRows: array[1..7] of Byte = (7, 9, 11, 13, 15, 17, 19);  { rows of its lines }
+  CupStageNames: array[1..10] of string[13] =
+    ('Round 1', 'Round 2', 'Round 1', 'Round 2', 'Round 3', 'Quarter Final', 'Semi Final', 'Runners-up',
+    'Group Stage', 'WINNERS');
+  CupStages: array[1..10] of Byte = (1, 1, 2, 2, 6, 6, 7, 7, 8, 8);  { index of CupStageNames by round }
+  CupStages6: array[1..10] of Byte = (1, 1, 2, 2, 9, 9, 9, 9, 9, 9);  { the same for competition 6 }
+  CupRows: array[1..8] of Byte = (8, 0, 13, 12, 0, 6, 7, 8);  { rows of the season history by competition }
+  FinalistColumns: array[0..1] of Byte = (41, 23);  { runner-up and winner }
+  TopThreeColumns: array[1..4] of Byte = (23, 41, 59, 0);
+  MenuLine: Byte = 1;                { line of the main menu }
 const
-  {$CONSTANTS 00E2 00E4}
+  FixtureStart: Byte = 1;            { first week of the fixture list }
 
 { Mode 0 chooses a manager's own club, 2 shows fixtures, 3 histories, 4 the next opponent, 5 the clubs with a job. }
 procedure BrowseClubs(Mode: Byte);

@@ -32,16 +32,26 @@ const
   KeyBackspace = 15;
   KeyPrint = $CD;
 
-  PromptColour: Byte = DATA($A2A6);
-  AnswerColour: Byte = DATA($A2A7);
-  Unknown1: array[1..34] of Byte = DATA($A2A8);
-  YesNoKeys: TKeys = DATA($A2CA);
-  SwitchMarks: array[Boolean] of Char = DATA($A2EA);
-  SoundOff: Boolean = DATA($A2EC);
-  HangOnScreen: array[1..63] of Byte = DATA($A2EE);
-  LineEnd: array[1..2] of Char = DATA($A32E);
-  FormFeed: array[1..2] of Char = DATA($A330);
-  InsertMode: Boolean = DATA($A332);
+  PromptColour: Byte = 3;
+  AnswerColour: Byte = 135;
+  Unknown1: array[1..34] of Byte =
+    (2, 0, 224, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+  YesNoKeys: TKeys = [#1, 'N', 'Y', 'n', 'y'];
+  SwitchMarks: array[Boolean] of Char = ('x', '√');
+  SoundOff: Boolean = True;
+  HangOnScreen: record           { 5 rows 11, columns 30..50 }
+    Cell: Word; Rows, Columns: Byte;
+    A: array[1..59] of Char;
+  end = (Cell: 830; Rows: 5; Columns: 21;
+    A:
+      #255#4'┌─'#0#18'┐' +
+      '│'#255#142' '#0#18#255#4'│' +
+      '│'#255#142' '#255#14' '#255#142'HANG ON A TICK '#0#2#255#4'│' +
+      '│'#255#142' '#0#18#255#4'│' +
+      '└─'#0#18'┘');
+  LineEnd: array[1..2] of Char = (#13, #10);
+  FormFeed: array[1..2] of Char = (#12, #0);
+  InsertMode: Boolean = True;
 
 var
   VisiblePage, WorkPage, KeptScreen: PScreenPage;

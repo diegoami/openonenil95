@@ -27,30 +27,70 @@ type
   TPalette = array[1..3] of Byte;
 
 const
-  MessageColour: Byte = DATA($A334);
-  QuestionColour: Byte = DATA($A335);
-  KeepsBottomLine: Boolean = DATA($A336);
+  MessageColour: Byte = 3;
+  QuestionColour: Byte = 14;
+  KeepsBottomLine: Boolean = True;
   { Used by the season unit: to the other line of a pair. }
-  DownUp: array[Boolean] of ShortInt = DATA($A338);
-  DisplayCleared: Word = DATA($A33A);                             { never read }
-  Unknown1: LongInt = DATA($A33C);
+  DownUp: array[Boolean] of ShortInt = (-1, 1);
+  DisplayCleared: Word = 1;          { never read }
+  Unknown1: LongInt = 235012176;
   { Plain and shifted characters by scan code. }
-  ScanCodeChars: array[Boolean, 1..86] of Byte = DATA($A340);
-  CapsLock: Boolean = DATA($A3EC);
-  NumLock: Boolean = DATA($A3ED);
-  InsertLock: Boolean = DATA($A3EE);
-  ScrollLock: Boolean = DATA($A3EF);
-  Unknown2: Boolean = DATA($A3F0);
-  ReportsFiles: Boolean = DATA($A3F1);
-  DefaultExtension: String3 = DATA($A3F2);
-  Unknown3: Word = DATA($A3F6);
-  WrittenPath: TPathRecord = DATA($A3F8);              { the name is set by every write; never read }
-  RestoresTimer: Boolean = DATA($A44A);
-  UnknownPalette: array[0..15] of TPalette = DATA($A44C);
-  DefaultPalette: array[0..15] of TPalette = DATA($A47C);
-  FileNameChars: set of Char = DATA($A4AC);
-  StudioTicks: Word = DATA($A4CC);
-  ColourMap: array[0..16] of Byte = DATA($A4CE);
+  ScanCodeChars: array[Boolean, 1..86] of Byte = (
+    (1, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 45, 61, 15, 4, 113, 119, 101, 114, 116, 121, 117, 105, 111,
+      112, 91, 93, 2, 0, 97, 115, 100, 102, 103, 104, 106, 107, 108, 59, 39, 96, 0, 35, 122, 120, 99, 118, 98,
+      110, 109, 44, 46, 47, 0, 42, 0, 32, 0, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 0, 0, 9, 5, 11,
+      45, 7, 6, 8, 43, 10, 6, 12, 13, 14, 0, 0, 92),
+    (1, 33, 34, 156, 36, 37, 94, 38, 42, 40, 41, 95, 43, 15, 3, 81, 87, 69, 82, 84, 89, 85, 73, 79, 80, 123,
+      125, 2, 0, 65, 83, 68, 70, 71, 72, 74, 75, 76, 58, 64, 170, 0, 126, 90, 88, 67, 86, 66, 78, 77, 60, 62,
+      63, 0, 42, 0, 32, 0, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 0, 0, 55, 56, 57, 45, 52, 53, 54,
+      43, 49, 50, 51, 48, 46, 0, 0, 124));
+  CapsLock: Boolean = False;
+  NumLock: Boolean = False;
+  InsertLock: Boolean = False;
+  ScrollLock: Boolean = False;
+  Unknown2: Boolean = False;
+  ReportsFiles: Boolean = True;
+  DefaultExtension: String3 = '';
+  Unknown3: Word = 0;
+  WrittenPath: TPathRecord = (Folder: '\'; Name: '\');  { the name is set by every write; never read }
+  RestoresTimer: Boolean = False;
+  UnknownPalette: array[0..15] of TPalette = (
+    (0, 0, 0),
+    (12, 12, 12),
+    (32, 32, 32),
+    (63, 63, 63),
+    (63, 0, 0),
+    (63, 31, 0),
+    (63, 63, 0),
+    (31, 63, 0),
+    (0, 63, 0),
+    (0, 63, 31),
+    (0, 63, 63),
+    (0, 31, 63),
+    (0, 0, 63),
+    (31, 0, 63),
+    (63, 0, 63),
+    (63, 0, 31));
+  DefaultPalette: array[0..15] of TPalette = (
+    (0, 0, 0),
+    (0, 0, 42),
+    (0, 42, 0),
+    (0, 42, 42),
+    (42, 0, 0),
+    (42, 0, 42),
+    (42, 21, 0),
+    (42, 42, 42),
+    (21, 21, 21),
+    (0, 0, 63),
+    (0, 63, 0),
+    (0, 63, 63),
+    (63, 0, 0),
+    (63, 0, 63),
+    (63, 63, 0),
+    (63, 63, 63));
+  FileNameChars: set of Char = ['!', '#'..'*', '-', '.', '0'..':', '?'..'Z', '\', '^'..'{', '}', '~'];
+  StudioTicks: Word = 0;
+  ColourMap: array[0..16] of Byte = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 0);
 
 var
   TextPage, DisplayPage, SparePage: PCells;

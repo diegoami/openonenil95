@@ -1,6 +1,7 @@
 """The Pascal of src/tp7 against the rebuilt original. The compiler is private; the first test needs none."""
 import contextlib
 import io
+import re
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +18,21 @@ class Tool(unittest.TestCase):
         changed = turbo.mz.Mz(data, original.image[:-1] + b"\0", [(0, 6)])
         self.assertEqual(turbo.differences(original, original), [])
         self.assertEqual(turbo.differences(original, changed), ["ss", "relocations"])
+
+
+class Sources(unittest.TestCase):
+    def test_the_compiler_can_read_them(self):
+        for file in (ROOT / "src/tp7").glob("*.pas"):
+            text = file.read_text()
+            text.encode("cp437")
+            self.assertLessEqual(max(map(len, text.splitlines())), 126, file.name)
+            self.assertNotRegex(text, r"= DATA\(|\{\$(CONSTANTS|VARIABLES|I |INCLUDE|L )", file.name)
+
+    def test_the_records_are_those_of_free_pascal(self):
+        def declarations(path):
+            text = re.sub(r"\{.*?\}", "", (ROOT / path).read_text(), flags=re.S)
+            return re.sub(r"\bpacked\b", "", re.split(r"\bimplementation\b", text)[0]).split()
+        self.assertEqual(declarations("src/tp7/gamedata.pas"), declarations("src/pas/gamedata.pas"))
 
 
 @needs_turbo
@@ -36,7 +52,7 @@ class Match(unittest.TestCase):
                     self.assertIn(old, text)
                     text = text.replace(old, new, 1)
                 (Path(folder) / file.name).write_text(text)
-            return turbo.compare(original, turbo.compile_program(original, ROOT / ".cache/tp7/tp", Path(folder), Path(folder) / "work"), 5)
+            return turbo.compare(original, turbo.compile_program(ROOT / ".cache/tp7/tp", Path(folder), Path(folder) / "work"), 5)
 
     def test_the_program_is_the_original(self):
         self.assertEqual(self.check(), [])
@@ -52,7 +68,9 @@ class Match(unittest.TestCase):
         ("match", "Ball.AlongStep := DownUp[CoinFlip]", "Ball.AcrossStep := DownUp[CoinFlip]", "MATCH"),        # the other direction
         ("match", "GameData, Studio, Helpers,", "GameData, Studio, Crt, Helpers,", "MATCH"),            # KeyPressed of Crt
         ("onenil95", "if not OpenGame", "if OpenGame", "MAIN"),                                         # a condition
-        ("compet", "{$CONSTANTS 0D90 132E}", "{$CONSTANTS 0D90 0E6A}\n  Extra: Word = 1;\n  {$CONSTANTS 0E6A 132E}", "DATA"))
+        ("compet", "  NationRatings: ", "  Extra: Word = 1;\n  NationRatings: ", "DATA"),                 # a table moved
+        ("world", "'below par'", "'below bar'", "DATA"),                                                # a text
+        ("screens", "'WHICH POSITION ? '", "'WHICH POSITION ! '", "DATA"))                              # a screen
 
     def test_mistakes_are_found(self):
         with ThreadPoolExecutor(4) as pool:                     # each compiles in a folder of its own

@@ -10,7 +10,53 @@ uses
   Dos, GameData, Studio, Helpers, World, Screens, Compet, MatchAux, Match, Finance;
 
 const
-  {$CONSTANTS 00E4 02D6}
+  StaffScopeNames: array[0..2] of string[8] = ('FOREIGN', 'DOMESTIC', 'SCOUT');
+  OfferSteps: array[5..12] of LongInt = (1000, -1000, 1000, -1000, 100000, -100000, 10000, -10000);  { by key code }
+  OtherManager: array[1..2] of Byte = (2, 1);  { 2 for 1 and 1 for 2 }
+  ScoutMarks: array[0..1] of Byte = (120, 251);  { a cross and a tick }
+  ScoutColours: array[0..1] of Byte = (4, 14);
+  { by line of the scout screen }
+  ScoutRows: array[1..38] of Byte =
+    (6, 8, 10, 12, 14, 16, 18, 20, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 6, 8, 10, 12, 14, 16, 21,
+    6, 7, 11, 12, 16, 17, 21, 22, 0);
+  { line to the left }
+  ScoutLeft: array[1..38] of Byte =
+    (30, 31, 32, 33, 34, 35, 36, 37, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9, 11, 13, 15, 17, 19, 22, 23,
+    24, 25, 26, 28, 28, 29, 29, 0);
+  { line to the right }
+  ScoutRight: array[1..38] of Byte =
+    (9, 11, 13, 15, 17, 19, 21, 22, 23, 23, 24, 24, 25, 25, 26, 26, 27, 27, 28, 28, 29, 29, 30, 31, 32, 33, 34,
+    34, 37, 1, 2, 3, 4, 5, 6, 7, 8, 0);
+  ScoutColumns: array[1..38] of Byte =
+    (3, 3, 3, 3, 3, 3, 3, 3, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 51, 51, 51, 51, 51, 51, 53,
+    63, 63, 63, 63, 63, 63, 63, 63, 0);
+  ScoutWidths: array[1..37] of Byte =
+    (22, 22, 22, 22, 22, 22, 22, 22, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 9, 9, 9, 9, 9, 9,
+    6, 14, 14, 14, 14, 14, 14, 14, 14);
+  ScoutLine: Byte = 1;               { line of the scout screen, then of the list }
+  AgeLimits: array[1..8] of Byte = (18, 21, 24, 27, 30, 33, 255, 0);
+  PriceLimits: array[1..9] of LongInt = (0, 150000, 300000, 500000, 750000, 1000000, 2000000, 4000000, 100000000);
+  ManagerBeside: array[1..2] of Byte = (2, 1);
+  MoveRows: array[0..1] of Byte = (5, 16);
+  MoveColumns: array[0..5] of Byte = (6, 33, 60, 6, 33, 0);  { by division }
+  SupportBase: array[0..7] of Byte = (220, 200, 185, 180, 178, 178, 200, 0);  { by division }
+  RatingSteps: array[1..16] of Byte = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 0);
+  RaisedPlaces: set of Char = [#30..' ', '.'..'0', '>'..'@'];  { a set of places in ClubOrder }
+  LoweredPlaces: set of Char = ['!'..'#', '1'..'3', 'A'..'C'];  { a set of places in ClubOrder }
+  FirstStaff: array[0..4] of Word = (1, 201, 401, 601, 801);  { by kind }
+  StaffTop: Word = 1;
+  StaffLine: Byte = 1;
+  StaffKind: ShortInt = 1;           { 1 assistant, 2 physio, 3 scout }
+  StaffBefore: array[1..3] of Word = (200, 400, 600);  { number before the first of a kind }
+  StaffGroupTitles: array[1..3] of string[12] = (' Assistants ', ' Physios ', ' Scouts ');
+  StaffSwapPlaces: array[1..4] of Byte = (16, 32, 48, 0);  { before sixteen clubs whose staff may change }
+  FirstEuropeanCups: array[17..20] of Byte = (6, 7, 8, 8);  { by place in ClubOrder at the start of a game }
+  DivisionFirst: array[1..6] of Byte = (1, 9, 17, 25, 33, 0);  { first line of a division in Entrants }
+  GroupTableRows: array[0..1] of Byte = (17, 8);
+  { first week a page of the cup results is there }
+  CupPageWeeks: array[1..12] of Byte = (0, 8, 0, 23, 0, 12, 0, 12, 0, 12, 22, 0);
+  CupPageCups: array[1..10] of Byte = (3, 3, 4, 4, 8, 8, 7, 7, 6, 6);
+  FirstRoundWeeks: array[0..1] of Byte = (8, 23);  { cups 3 and 4 }
 
 procedure ShowTransferMarket;
 procedure ShowSquad(Club: Word);
