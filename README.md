@@ -82,3 +82,8 @@ make run-compare      # matches, a new game and all screens in DOSBox: original,
 | `build/`, `.cache/` | ignored: executables, screenshots and the private originals |
 
 Addresses are `SEGMENT:OFFSET`, SEGMENT being the paragraph in the unrelocated module.
+
+## Licence
+
+[LICENSE.md](LICENSE.md). The game is its makers', and no licence to it is given here. The tools, the tests, the documentation, our own run-time, and the names and
+comments added to the source are under the MIT licence. No executable is included, and none may be added.

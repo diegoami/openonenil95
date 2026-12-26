@@ -27,7 +27,8 @@ Three things are often called "matching". They are kept apart here:
 
 - The game's data files, saved games and executables. To play, the player's own files are needed: league files, palette, font.
 - Turbo Pascal 7.0. Without it `make turbo` cannot run; everything else can.
-- A licence. The repository has none, and the game's code, texts and screens are its makers' work. Both are for the owner to settle.
+- A licence to the game: its code, texts and screens are its makers' work. This project's own work is under the MIT licence since 2026-12-26, after the tag
+  ([LICENSE.md](../LICENSE.md)).
 
 ## How behaviour was compared
 
