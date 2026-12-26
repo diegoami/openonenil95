@@ -3,6 +3,18 @@
 The DOS game *One-Nil 95* as Pascal source that compiles to the original program, and as a second version that needs no private
 compiler. [Released](https://github.com/diegoami/openonenil95/releases/tag/v1.0) by the owner; no executable is attached.
 
+## v1.0.1
+
+The program is that of v1.0. In `src/tp7` one comment is corrected; `src/pas`, `src/asm` and `src/gen` are the same files. What is said below about v1.0 holds for it too. New:
+
+- a licence for this project's own work ([LICENSE.md](../LICENSE.md)); none is claimed for the game;
+- [how the game works](architecture.md);
+- `make compiler SOURCE=...`, which takes Turbo Pascal 7.0 from the user's own copy;
+- the public tests on GitHub, for every pull request;
+- a shorter README.
+
+Corrected: the notes on the very confident player at 0AB5:1B34 had the condition the wrong way round, and named the wrong division.
+
 ## What matches, and what does not
 
 Three things are often called "matching". They are kept apart here:
@@ -27,7 +39,7 @@ Three things are often called "matching". They are kept apart here:
 
 - The game's data files, saved games and executables. To play, the player's own files are needed: league files, palette, font.
 - Turbo Pascal 7.0. Without it `make turbo` cannot run; everything else can.
-- A licence to the game: its code, texts and screens are its makers' work. This project's own work is under the MIT licence since 2026-12-26, after the tag
+- A licence to the game: its code, texts and screens are its makers' work. This project's own work is under the MIT licence since v1.0.1
   ([LICENSE.md](../LICENSE.md)).
 
 ## How behaviour was compared
