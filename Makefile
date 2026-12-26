@@ -5,7 +5,7 @@ ORIGINAL ?= .cache/orig/1-095.EXE
 GAMEDIR  ?= $(dir $(ORIGINAL))
 ORIGINAL96 ?= .cache/ref96/1-0.EXE
 
-.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify turbo season differential mutate \
+.PHONY: help bootstrap bootstrap-pascal fetch unpack analyze build build-mixed verify compiler turbo season differential mutate \
         run-compare edition-delta check-records progress test check-private clean
 
 help:
@@ -17,6 +17,7 @@ help:
 	@echo "build             assemble and link build/1-095.EXE from source"
 	@echo "build-mixed       the same with the Pascal routines: build/1-095-mixed.EXE"
 	@echo "verify            compare build/1-095.EXE with the pinned digests"
+	@echo "compiler          SOURCE=file or folder: take Turbo Pascal 7.0 from your own copy"
 	@echo "turbo             compile src/tp7 with the private Turbo Pascal 7.0 and compare every byte"
 	@echo "differential  (*) run original and Pascal routines side by side under Unicorn"
 	@echo "season        (*) play whole seasons in the emulator: original against the mixed build"
@@ -59,6 +60,9 @@ build-mixed:
 
 verify:
 	$(PYTHON) tools/verify.py
+
+compiler:
+	$(PYTHON) tools/unpack_compiler.py "$(SOURCE)"
 
 turbo: build
 	$(PYTHON) tools/turbo.py

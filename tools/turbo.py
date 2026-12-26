@@ -148,7 +148,7 @@ def main():
     ap.add_argument("--padded", action="store_true", help="build a program with padding in every unit instead, to be played")
     a = ap.parse_args()
     if not (a.compiler / "TPC.EXE").exists():
-        raise SystemExit(f"Turbo Pascal 7.0 (TPC.EXE, TURBO.TPL) is not in {a.compiler}; it is not part of this repository.")
+        raise SystemExit(f"Turbo Pascal 7.0 (TPC.EXE, TURBO.TPL) is not in {a.compiler}; it is not part of this repository. From your own copy: make compiler SOURCE=file")
     if a.padded:
         size = len(build_padded(a.compiler)[0])
         print(f"build/padded/ONENIL95.EXE: {size} bytes, every unit moved; play it with tools/run_dosbox.py")
