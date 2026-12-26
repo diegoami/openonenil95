@@ -74,7 +74,7 @@ make bootstrap && make build && make verify      # build/1-095.EXE, no original 
 - [x] Reported apart: matching the unpacked program, matching the packed file, matching behaviour ([docs/release.md](docs/release.md)).
 - [x] Held-out differential scenarios with denominators; known gaps listed ([docs/release.md](docs/release.md)).
 - [x] The packed file is out of scope: it is the unpacked program put through LZEXE 0.91, a tool of others, and holds nothing more of the game.
-- [x] Tracked files and the git history audited for private material ([docs/release.md](docs/release.md)); [v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0) tagged and released by the owner.
+- [x] Tracked files and the git history audited for private material ([docs/release.md](docs/release.md)); [v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0) and [v1.0.1](https://github.com/diegoami/openonenil95/releases/tag/v1.0.1) tagged and released by the owner.
 
 ## Owner decisions
 

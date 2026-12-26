@@ -5,7 +5,7 @@ compiler. [Released](https://github.com/diegoami/openonenil95/releases/tag/v1.0)
 
 ## v1.0.1
 
-The program is that of v1.0. In `src/tp7` one comment is corrected; `src/pas`, `src/asm` and `src/gen` are the same files. What is said below about v1.0 holds for it too. New:
+[Released](https://github.com/diegoami/openonenil95/releases/tag/v1.0.1) by the owner on 2026-12-26. The program is that of v1.0. In `src/tp7` one comment is corrected; `src/pas`, `src/asm` and `src/gen` are the same files. What is said below about v1.0 holds for it too. New:
 
 - a licence for this project's own work ([LICENSE.md](../LICENSE.md)); none is claimed for the game;
 - [how the game works](architecture.md);
