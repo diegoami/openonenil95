@@ -1,0 +1,37 @@
+# What anybody can check without the game's files or Turbo Pascal. Tests that need them are skipped.
+name: public tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact:
+    name: exact build and public tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm
+      - run: make bootstrap build verify
+      - run: python -m unittest discover -t . -s . -v
+      - run: make check-private
+  pascal:
+    name: Free Pascal build against the original code
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-source-3.2.2
+      - run: make bootstrap bootstrap-pascal
+      - run: python -m unittest tests.test_match -v

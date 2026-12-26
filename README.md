@@ -23,6 +23,7 @@ Release: [v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0).
 | Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
 
 Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
+**[How the game works](docs/architecture.md)**: the calendar, clubs and players, money, the match engine, random numbers, and what to know before porting it.
 Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain),
 [docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits), [docs/r2-data.md](docs/r2-data.md) (data and records),
 [docs/release.md](docs/release.md) (the release: what matches, how it was tested, known gaps), [docs/r3-turbo.md](docs/r3-turbo.md) (the exact source),
@@ -66,6 +67,8 @@ make season           # whole seasons by a scripted manager, both programs in th
 make mutate           # would the comparison notice a mistake? takes hours
 make run-compare      # matches, a new game and all screens in DOSBox: original, rebuilt, mixed
 ```
+
+GitHub runs the public tests on every pull request, the full comparison of the Free Pascal build among them ([.github/workflows/test.yml](.github/workflows/test.yml)).
 
 `make progress` measures the figures above again; `make check-private` refuses tracked game bytes.
 

@@ -953,7 +953,7 @@ begin
     HasOrder := BitSet(Order, Clubs^[MatchClubs[Ord(SideOf)]].Tactics);
 end;
 
-{ 1AE2. An over-confident player who is boastful adds 32 to whatever Value held before: it is not set there. }
+{ 1AE2. For an over-confident player of a side that is not boastful Value is not set: 32 is added to what it held before. }
 function TMatchPlayer.SkillOf(Skill: Word): Word;
 var
   Value, Raw: Word;
