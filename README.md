@@ -4,7 +4,7 @@ A decompilation of *One-Nil 95*, the DOS football management game of 1995: reada
 original again, byte for byte. The original is the measure, not an ingredient. Nothing is improved or modernised.
 
 - **[How the game works](docs/architecture.md)**: the calendar, clubs and players, money, the match engine, random numbers, and what to know before porting it
-- **[Release v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0)**, and [what matches, how it was tested, and what is not known](docs/release.md)
+- **[Releases](https://github.com/diegoami/openonenil95/releases)**, and [what matches, how it was tested, and what is not known](docs/release.md)
 
 [onenil](https://github.com/diegoami/onenil), a modern engine, and [onenil-archaeology](https://github.com/diegoami/onenil-archaeology), research on the game, are separate projects.
 
