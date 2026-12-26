@@ -113,8 +113,8 @@ A watched match also ran in DOSBox. Frames of a running match are not compared, 
 same ones; the statistics, the commentary, every screen before and after and the save are.
 
 **Not reproduced: one uninitialised variable.** For a player whose confidence is 32 or more, in a side that is not "boastful", the
-original adds 32 to a variable it never set (1B34). A side is not boastful when the computer runs it, it plays outside the leagues,
-and a manager's club is the opponent. The value is what an earlier call left on the stack; in one place it is a segment
+original adds 32 to a variable it never set (1B34). A side is not boastful when the computer runs it, it plays in the Super League
+(division 0), and a manager's club is the opponent. The value is what an earlier call left on the stack; in one place it is a segment
 address, which depends on where DOS loaded the program. The Pascal takes it as 0 (owner decision, 2026-12-25). The matches with such sides are compared with players whose
 skill is 0, where the value has no effect.
 

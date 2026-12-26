@@ -1,3 +1,4 @@
+import re
 import unittest
 
 from tests.support import ROOT
@@ -35,6 +36,18 @@ class Policy(unittest.TestCase):
         for name in ("src/gen/x/DATA.asm", "src/gen/generate.json", "src/asm/DATA.asm", "docs/src/gen/DATA.asm", "src/pas/screens.pas",
                      "src/tp7/x/screens.pas", "src/tp7/screens.txt"):
             self.assertFalse(check_private.ALLOWED.fullmatch(name))
+
+    def test_the_guide_names_real_things(self):
+        """docs/architecture.md: every routine it gives an address for is there, and every name in code style is in the source."""
+        text = (ROOT / "docs/architecture.md").read_text()
+        routines = {(name, address.split(":")[1]) for address, name, *_ in analyze.rows(ROOT / "config/symbols.tsv")}
+        given = re.findall(r"`(\w+)`[^`\n]{0,40}?[(,] ?(?:`\w+`, )?([0-9A-F]{4})\)", text)
+        given += re.findall(r"\(`(\w+)`, ([0-9A-F]{4})\)", text) + re.findall(r"\((\w+), ([0-9A-F]{4})\)", text)
+        self.assertGreater(len(given), 25)
+        self.assertEqual({g for g in given if g not in routines and g[0] not in ("season", "compet")}, set())
+        source = " ".join(f.read_text() for f in (ROOT / "src/tp7").glob("*.pas")).lower()
+        words = {w for w in re.findall(r"`([A-Z][A-Za-z]+)`", text)}
+        self.assertEqual({w for w in words if not re.search(rf"\b{w.lower()}\b", source)}, set())
 
     def test_private_bytes_are_found(self):
         secret = bytes(range(7, 107))
