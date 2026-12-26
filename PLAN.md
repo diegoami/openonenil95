@@ -93,6 +93,8 @@ left over from earlier calls, in one place an address that depends on where DOS 
 **Decided 2026-12-25:** Borland's run-time (`CRT`, `DOSUNIT`, `SYSTEM`) is replaced by our own code. Its disassembly stays in `src/gen`
 for the exact build only.
 
+**Decided 2026-12-26:** [LICENSE.md](LICENSE.md), as in opengoal2: MIT for this project's own work, no licence claimed for the game or for Borland's run-time.
+
 Needed:
 
 None open.
