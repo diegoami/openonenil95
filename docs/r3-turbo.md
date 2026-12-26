@@ -5,7 +5,8 @@ load image, the 2,649 places the loader relocates, entry point, stack and heap l
 proprietary and not in this repository.
 
 ```bash
-make turbo                    # needs .cache/tp7/tp/TPC.EXE and TURBO.TPL, and DOSBox
+make compiler SOURCE=file     # once: a folder, disk image, installer or archive of your own copy; checks the version
+make turbo                    # needs DOSBox
 ```
 
 [tools/turbo.py](../tools/turbo.py) compiles the program in DOSBox and compares it with `build/1-095.EXE`, the rebuild whose digests are

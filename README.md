@@ -1,90 +1,97 @@
-# One-Nil 95 reconstruction
+# openonenil95
 
-Recover human-readable, compilable source for the DOS game *One-Nil 95* (`1-095.EXE`) and rebuild a
-working executable from it. The original executable is the oracle, not an ingredient: the end state
-builds from this repository's source alone. No gameplay changes, no modernisation.
+A decompilation of *One-Nil 95*, the DOS football management game of 1995: readable Pascal source, recovered from the program, that compiles to the
+original again, byte for byte. The original is the measure, not an ingredient. Nothing is improved or modernised.
 
-[onenil-archaeology](https://github.com/diegoami/onenil-archaeology) (research) and
-[onenil](https://github.com/diegoami/onenil) (a modern engine) are separate, read-only references.
+- **[How the game works](docs/architecture.md)**: the calendar, clubs and players, money, the match engine, random numbers, and what to know before porting it
+- **[Release v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0)**, and [what matches, how it was tested, and what is not known](docs/release.md)
 
-## Where it stands
+[onenil](https://github.com/diegoami/onenil), a modern engine, and [onenil-archaeology](https://github.com/diegoami/onenil-archaeology), research on the game, are separate projects.
 
-Release: [v1.0](https://github.com/diegoami/openonenil95/releases/tag/v1.0).
+## State
 
-| | |
-| --- | --- |
-| Rebuilt program | `build/1-095.EXE`: the unpacked program reproduced exactly (207,472 image bytes, 2,649 relocations, entry, stack, allocation). It runs in DOSBox with the original data |
-| How, without a private compiler | 62,335 instructions reassembled by NASM as text, none as bytes, linked by a linker in this repository |
-| Its source | complete enough to build without the original. **0.13 %** is hand-written (7 routines, 266 bytes); the rest is disassembly *generated* from the executable, committed in `src/gen`. This row is about the build with NASM; the Pascal below has none of it |
-| Data | the whole data segment is declared and typed: screens and texts are readable, 281 initialised bytes are not understood; record types in Pascal, checked on the code and a save |
-| High-level source | everything the game's makers wrote: ten game units and their studio library, 829 routines, 97 % of the code bytes, are Pascal. Compiled into a mixed build together with our own run-time instead of Borland's: no disassembled code is left in it. Every routine equals the original machine code in 59,694 differential calls (those of the run-time included), whole matches among them; the mixed build starts a new game, plays quick and watched matches and writes the same save. It needs no private compiler, and its bytes are not the original's |
-| Byte-matching source | **all of it**: `src/tp7`, compiled by the original's compiler, Turbo Pascal 7.0, is the original program. Its tables, texts and screens are in the source; nothing comes from the disassembly. Every one of its 207,472 bytes is equal, Borland's units included, and so are entry, stack, heap limits and relocations ([docs/r3-turbo.md](docs/r3-turbo.md)). The compiler is private and not in this repository |
-| Whole seasons | sixteen scripted managers play original and mixed build in the emulator, most for 60 weeks: every display and every saved game equal, but for one value the original never sets ([docs/release.md](docs/release.md)) |
-| Not reproduced | the LZEXE-packed distribution file; the original MZ header padding (LZEXE discards it) |
+**The source is complete.** All 829 routines the makers wrote are Pascal, with their tables, texts and 132 screens. There are two versions:
 
-Current figures: [inventory/progress.json](inventory/progress.json). Work and its order: [PLAN.md](PLAN.md), the only roadmap.
-**[How the game works](docs/architecture.md)**: the calendar, clubs and players, money, the match engine, random numbers, and what to know before porting it.
-Evidence: [docs/r0-binary.md](docs/r0-binary.md) (the binary, compiler, toolchain),
-[docs/r1-rebuild.md](docs/r1-rebuild.md) (the rebuild, its limits), [docs/r2-data.md](docs/r2-data.md) (data and records),
-[docs/release.md](docs/release.md) (the release: what matches, how it was tested, known gaps), [docs/r3-turbo.md](docs/r3-turbo.md) (the exact source),
-[docs/r3-matchaux.md](docs/r3-matchaux.md), [docs/r3-helpers.md](docs/r3-helpers.md) and [docs/r3-units.md](docs/r3-units.md) (the units in Pascal).
+| | Compiler | Result |
+| --- | --- | --- |
+| `src/tp7` | Turbo Pascal 7.0, that of the original; from your own copy | **the original program**: all 207,472 bytes and 2,649 relocations are equal |
+| `src/pas` | Free Pascal, with a run-time written for this project | another program that **plays the same**: whole seasons equal in every display and every saved game, but for [one value](docs/release.md#known-gaps) the original never sets |
 
-## Build
+| File in `src/tp7` | Segment | What |
+| --- | --- | --- |
+| `onenil95.pas` | 0000 | the main program |
+| `career.pas` | 0005 | main menu, the manager's desk, past seasons |
+| `season.pas` | 01EE | a week and a season, tables, scout, staff, jobs |
+| `finance.pas` | 06E4 | money, cup draws, transfers, the turn of the year |
+| `match.pas` | 0AB5 | the match and its engine, squads, tactics, contracts |
+| `matchaux.pas` | 1994 | match statistics, form and fitness |
+| `compet.pas` | 1B51 | clubs, players, results, crowds, saved games |
+| `screens.pas`, `world.pas` | 2306, 2307 | the stored screens; the records and shared tables |
+| `helpers.pas`, `studio.pas` | 231A, 24AC | keys, lists and files; the makers' library |
+| `gamedata.pas` | | the types of the records |
 
-Python 3.10+ and NASM 2.16. The original executable is not needed:
+The segment is where a unit stands in the original. The comment before a routine gives its offset there.
+
+Names and comments are ours: a compiled program does not keep the makers'. The file that was sold is packed with LZEXE; the unpacked program is reproduced, not the packed file.
+
+## Use
+
+Python 3.10+ and NASM 2.16. The original program is not needed.
 
 ```sh
-make bootstrap        # check NASM, install capstone and unicorn at pinned versions
-make build            # source -> build/1-095.EXE
-make verify           # against the digests in target.json
-make test             # public tests; the ones on the original skip without it
+make bootstrap                      # check NASM, install two Python packages
+make build verify                   # build/1-095.EXE with free tools, from a disassembly; checked by digests
+make test                           # tests that need private files are skipped without them
 ```
 
-With Turbo Pascal 7.0's own `TPC.EXE` and `TURBO.TPL` in `.cache/tp7/tp`, and DOSBox:
+From the Pascal source, with your own copy of Turbo Pascal 7.0 and DOSBox:
 
 ```sh
-make turbo            # src/tp7 -> build/tp7/ONENIL95.EXE, compared byte for byte
+make compiler SOURCE=tp7.zip        # once; a folder, disk image, installer or archive
+make turbo                          # build/tp7/ONENIL95.EXE, compared byte for byte
 ```
 
-To play, copy `build/1-095.EXE` into a folder with your own One-Nil 95 data files and start it in DOSBox.
-
-With the owner's private `1-095.EXE`, the generated source can be derived again:
+From the Pascal source with free tools only:
 
 ```sh
-make fetch            # private Drive folder -> .cache/orig, or set ORIGINAL=/path/1-095.EXE
+sudo apt install fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-source-3.2.2
+make bootstrap-pascal build-mixed   # build/1-095-mixed.EXE
+```
+
+**To play**, copy one of these programs into a folder with your own One-Nil 95 files (league files, palette, font) and start it in DOSBox.
+
+<details>
+<summary>With the original program as well, to check and to go on</summary>
+
+```sh
+make fetch            # the owner's private Drive folder -> .cache/orig, or set ORIGINAL=/path/1-095.EXE
 make analyze          # original -> src/gen; `git diff` stays empty
-make check-records    # record types against the code and a 95 save
-```
-
-The mixed build with compiled Pascal, and its comparison with the original:
-
-```sh
-sudo apt install fp-compiler-3.2.2 fp-units-rtl-3.2.2 fp-units-base-3.2.2 fpc-source-3.2.2 \
-    dosbox xvfb xdotool imagemagick
-make bootstrap-pascal build-mixed
-make differential     # original machine code against compiled Pascal, under Unicorn; ten minutes
+make differential     # original machine code against compiled Pascal, routine by routine; ten minutes
 make season           # whole seasons by a scripted manager, both programs in the emulator; three minutes
+make run-compare      # matches, a new game and all screens in DOSBox; needs dosbox xvfb xdotool imagemagick
 make mutate           # would the comparison notice a mistake? takes hours
-make run-compare      # matches, a new game and all screens in DOSBox: original, rebuilt, mixed
+make check-records    # record types against the code and a saved game
+make progress         # measure inventory/progress.json again
 ```
 
-GitHub runs the public tests on every pull request, the full comparison of the Free Pascal build among them ([.github/workflows/test.yml](.github/workflows/test.yml)).
+</details>
 
-`make progress` measures the figures above again; `make check-private` refuses tracked game bytes.
+GitHub runs the public tests on every pull request, and compares the Free Pascal build with the original's code.
 
 ## Layout
 
 | Path | |
 | --- | --- |
-| `src/tp7` | the program in Pascal for Turbo Pascal 7.0: the original byte for byte |
-| `src/asm`, `src/pas` | hand-written recovered source: matching assembly, and the same program for Free Pascal, with our own run-time |
-| `src/gen` | generated disassembly, one module per original segment; not edited by hand |
-| `config/` | segments, the data segment item by item (`data.tsv`), names with their evidence, reviewed code addresses, recovered ranges, link order |
-| `inventory/` | measured progress, every routine, inherited findings by provenance, the 95/96 delta |
-| `tools/` | analysis, source generator, OMF linker, verification, emulator and DOSBox comparison |
-| `build/`, `.cache/` | ignored: executables, screenshots and the private originals |
+| `src/tp7` | **the source** |
+| `src/pas`, `src/asm` | the same program for Free Pascal, with our own run-time |
+| `src/gen` | generated disassembly, for the build without a private compiler. Not recovered source, not edited by hand |
+| `config/` | names, data and types with their evidence |
+| `inventory/` | measured figures, every routine, findings taken over from research |
+| `tools/`, `tests/` | analysis, linker, builds, comparisons |
+| `build/`, `.cache/` | ignored: executables, screenshots, private files |
 
-Addresses are `SEGMENT:OFFSET`, SEGMENT being the paragraph in the unrelocated module.
+Further reading: the [exact source](docs/r3-turbo.md) and what it shows about the original; the [binary](docs/r0-binary.md), the [rebuild](docs/r1-rebuild.md), the [data](docs/r2-data.md);
+the units one by one ([1](docs/r3-matchaux.md), [2](docs/r3-helpers.md), [3](docs/r3-units.md)). [PLAN.md](PLAN.md) is the roadmap, all of it done; [CLAUDE.md](CLAUDE.md) has the working rules.
 
 ## Licence
 
